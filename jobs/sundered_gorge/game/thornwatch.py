@@ -1,12 +1,13 @@
 """Thornwatch, the safe town: a menu of its places. Pictures of them come later."""
 import theme
+from explore import Explore
 from menu import Button, Menu
 from parts import VIEW, draw_cards, draw_keys, draw_story, draw_wilds, small
+from warrens import WARRENS
 
 # name, what the sign says, what is seen from outside, what it is for (None: it is open)
 PLACES = (
-    ("gate", "The gate", "The road to the gorge starts here. The night watch shuts it at dark.",
-     "The road to the gorge is still being built. The first caves come in the next steps."),
+    ("gate", "The gate", "The road to the gorge starts here. The night watch shuts it at dark.", None),
     ("inn", "The Crooked Lamp", "Warm, loud and a little crooked. Somebody always knows something.", None),
     ("chapel", "The chapel", "Healing and potions, and the dead brought back for nothing.",
      "The chapel opens when there are fights to be hurt in."),
@@ -17,6 +18,8 @@ PLACES = (
 )
 ARRIVE = ("You reach Thornwatch", "The last walled town before the wilds. Guards look you over from the wall, shrug, "
                                   "and let you in.\n\nHalf a day's march away, the gorge is waiting.")
+BACK_AGAIN = ("Back in Thornwatch", "It is dark by the time you knock at the gate. The guards count you, look surprised, and "
+                                   "let you in.\n\nA new day, and perhaps some new talk at the inn.")
 
 
 class Thornwatch(Menu):
@@ -46,9 +49,16 @@ class Thornwatch(Menu):
             self.story = ("At the Crooked Lamp", f"Somebody leans over and says:\n\n\"{words}\"\n\nIs it true? Hard to say.")
             self.redraw()
             return
+        if name == "gate":
+            self.window.show(Explore(self.adventure, WARRENS, self.come_home, self.title_screen))
+            return
         for one, sign, _, not_yet in PLACES:
             if one == name:
                 self.say(sign, not_yet)
+
+    def come_home(self):
+        self.story = BACK_AGAIN
+        self.window.show(self)
 
     def back(self):
         self.at = "leave"

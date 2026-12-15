@@ -1,0 +1,175 @@
+"""Walking through a lair in first person."""
+import theme
+from cave_art import FLAME, Painter
+from level import WAYS
+from parts import MAP, STORY, VIEW, draw_cards, draw_keys, draw_story, small
+
+FRAMES, PAUSE = 4, 38                # pictures for one step or turn, and the milliseconds between them
+BOB = (2, 3, 2, 0)                   # how far the torch drops during a step
+LEFT, TOP = VIEW[0] + 6, VIEW[1] + 6
+
+TUNNELS = ("In the tunnels", "Low, narrow and dark. The torch hisses, and small things scurry away from the light.")
+SAID = {
+    "opened": ("The door", "It swings open with a long, loud creak."),
+    "jammed": ("A jammed door", "It is swollen tight in its frame. Somebody strong could break it down, with a lot of "
+                                "noise.\n\n(Forcing doors isn't built yet.)"),
+    "locked": ("A locked door", "A good lock, and well oiled. Somebody cares about what is in there.\n\n"
+                                "(Picking locks isn't built yet.)"),
+}
+LEAVE = ("Leave the game?", "Your party will be lost: the game can't save yet.\n\nPress Esc again to leave, or any "
+                            "other key to stay.")
+EMPTY = "\n\n(Nobody to see yet: they come when fighting is built.)"
+
+
+class Explore:
+    painter = None                   # made the first time it is needed, then kept
+
+    def __init__(self, adventure, level, go_home, title_screen):
+        """go_home: called when the party walks out."""
+        if not Explore.painter:
+            Explore.painter = Painter()
+        self.adventure, self.cave = adventure, adventure.enter(level)
+        self.go_home, self.title_screen = go_home, title_screen
+        self.window = None
+        self.coming = []             # the pictures still to show: (x, y, turn, bob)
+        self.moving = None           # the key being carried out
+        self.waiting = None          # a key pressed meanwhile
+        self.leaving = False
+        self.flicker = 0
+        self.rows = None
+        self.story = (level.name, "You light a torch and duck inside.")
+        self.stand()
+
+    # ---------- moving ----------
+    def stand(self):
+        """The party stands still in the middle of its square."""
+        self.pose = (self.cave.at[0] + 0.5, self.cave.at[1] + 0.5, self.cave.facing, 0)
+        self.rows = None
+
+    def key(self, window, name):
+        self.window = window
+        if self.coming:
+            # A held key would pile up, so walking on needs a new press. Turns may be tapped quickly.
+            if name != self.moving or name in ("left", "right"):
+                self.waiting = name
+            return
+        if name == "escape":
+            if self.leaving:
+                window.show(self.title_screen)
+            else:
+                self.leaving = True
+                window.redraw()
+            return
+        if self.leaving:
+            self.leaving = False
+            window.redraw()
+            return
+        if name in ("left", "right"):
+            self.turn(name, 1 if name == "right" else -1)
+        elif name in ("up", "down"):
+            self.walk(name)
+
+    def turn(self, name, way):
+        x, y, turn, _ = self.pose
+        self.cave.turn(way)
+        self.go(name, [(x, y, turn + way * i / FRAMES, 0) for i in range(1, FRAMES + 1)])
+
+    def walk(self, name):
+        (x, y, turn, _), room = self.pose, self.cave.room()
+        happened = self.cave.step(name == "up")
+        if happened == "moved":
+            nx, ny = self.cave.at[0] + 0.5, self.cave.at[1] + 0.5
+            self.look_round(room)
+            self.go(name, [(x + (nx - x) * i / FRAMES, y + (ny - y) * i / FRAMES, turn, BOB[i - 1])
+                           for i in range(1, FRAMES + 1)])
+        elif happened == "out":
+            self.adventure.back_to_town()
+            self.go_home()
+        elif happened in SAID:
+            self.story = SAID[happened]
+            self.rows = None
+            self.window.redraw()
+
+    def look_round(self, room_before):
+        """What to say after a step."""
+        cave, room = self.cave, self.cave.room()
+        thing = next((t for t in cave.level.things if t.at == cave.at), None)
+        if room and room != room_before:
+            title = room.name[0].upper() + room.name[1:]
+            if room.name in cave.visited:
+                self.story = (title, "You have been here before.")
+            else:
+                cave.visited.add(room.name)
+                lived_in = any(group.room == room.name for group in cave.level.groups)
+                self.story = (title, room.arrive + (EMPTY if lived_in else ""))
+        elif not room:
+            self.story = TUNNELS
+        if thing:
+            self.story = (self.story[0], thing.look)
+
+    def go(self, name, poses):
+        self.moving, self.coming = name, poses
+        self.next_picture()
+
+    def next_picture(self):
+        window = self.window
+        if window.screen is not self or not self.coming:
+            return
+        self.pose, self.rows = self.coming.pop(0), None
+        if self.coming:
+            self.draw_view(window)
+            window.later(PAUSE, self.next_picture)
+            return
+        self.stand()
+        window.redraw()
+        name, self.waiting = self.waiting, None
+        if name:
+            self.key(window, name)
+
+    def tick(self, window):
+        self.flicker = (self.flicker + 1) % 4
+        if not self.coming:
+            self.draw_flame(window)
+
+    # ---------- drawing ----------
+    def draw_view(self, window):
+        if not self.rows:
+            x, y, turn, bob = self.pose
+            self.rows = self.painter.paint(self.cave.looks_like, x, y, turn, bob)
+        window.dots("view", self.rows, LEFT, TOP)
+        self.draw_flame(window)
+
+    def draw_flame(self, window):
+        if self.rows:
+            window.dots("flame", self.painter.flame_on(self.rows, self.flicker, self.pose[3]),
+                        LEFT + FLAME[0] * theme.PIXEL, TOP + FLAME[1] * theme.PIXEL)
+
+    def draw(self, window):
+        self.window = window
+        window.panel(*VIEW)
+        self.draw_view(window)
+        name = self.cave.level.name
+        window.box(LEFT, TOP, LEFT + window.text_width(name, 17) + 22, TOP + 30, theme.PANEL_DARK)
+        window.text(LEFT + 10, TOP + 15, name, 17, theme.GOLD, anchor="w")
+        self.draw_compass(window)
+        draw_story(window, *(LEAVE if self.leaving else self.story))
+        draw_cards(window, self.adventure.heroes)
+        draw_keys(window, (("Up Down", "walk"), ("Left Right", "turn"), ("Esc", "main menu"), ("F11", "full screen")))
+        right, bottom = VIEW[2] - 6, VIEW[3] - 6
+        for x0, x1, key in ((LEFT, LEFT + 200, "left"), (LEFT + 200, right - 200, "up"), (right - 200, right, "right")):
+            window.click_area(x0, TOP, x1, bottom, lambda key=key: self.key(window, key))
+
+    def draw_compass(self, window):
+        """Stands where the map will be."""
+        window.panel(*MAP, theme.PARCHMENT)
+        left, top = MAP[0], MAP[1]
+        window.text(left + 18, top + 8, "Map", 22, "#50341e")
+        x, y = (MAP[0] + MAP[2]) / 2, 150
+        for i, (letter, (dx, dy)) in enumerate(zip("NESW", WAYS)):
+            facing = i == self.cave.facing
+            tip, wide = (54, 11) if facing else (40, 7)
+            window.polygon([(x + dx * tip, y + dy * tip), (x + dy * wide, y + dx * wide), (x - dy * wide, y - dx * wide)],
+                           "#b02c22" if facing else "#a08458", theme.INK)
+            window.text(x + dx * 70, y + dy * 70, letter, 20 if facing else 15, "#b02c22" if facing else theme.INK,
+                        anchor="center")
+        small(window, left + 20, 256, "The map isn't drawn yet.", theme.INK)

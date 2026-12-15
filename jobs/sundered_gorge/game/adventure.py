@@ -1,6 +1,8 @@
 """The state of one game: the party, the day, what has been heard (no tkinter). Saving will write this down."""
 import random
 
+from level import DOOR, DOORS, JAMMED, ROCK, SECRET, WAYS
+
 # What people say at the Crooked Lamp: (is it true?, the words). The player is never told which are lies.
 RUMOURS = (
     (True, "The rat-folk by the mouth of the gorge are cowards. Hit them hard and they run."),
@@ -27,6 +29,7 @@ class Adventure:
         self.day = 1
         self.heard = []              # numbers of the rumours heard so far, in order
         self.heard_on = 0            # the day of the last one
+        self.caves = {}              # level name -> Cave
 
     def rumour(self):
         """One rumour a day. Asking again the same day gives the same one. New ones come first."""
@@ -35,3 +38,60 @@ class Adventure:
             self.heard.append(random.choice(fresh or [i for i in range(len(RUMOURS)) if i != self.heard[-1]]))
             self.heard_on = self.day
         return RUMOURS[self.heard[-1]][1]
+
+    def enter(self, level):
+        """Go into a lair by its way in. What was opened and seen there before is still so."""
+        cave = self.caves.setdefault(level.name, Cave(level))
+        cave.at, cave.facing = level.start, level.facing
+        return cave
+
+    def back_to_town(self):
+        """Half a day's march there and half a day back, so it is the next day."""
+        self.day += 1
+
+
+class Cave:
+    """Where the party is in a lair, and what it has changed or seen there."""
+    def __init__(self, level):
+        self.level = level
+        self.at, self.facing = level.start, level.facing
+        self.opened = set()          # squares of doors that stand open
+        self.visited = set()         # names of rooms the party has been in
+
+    def room(self):
+        return self.level.room_at(*self.at)
+
+    def turn(self, steps):
+        self.facing = (self.facing + steps) % 4
+
+    def step(self, forwards=True):
+        """Try to walk one square. Says what happened: "moved", "rock", "out" (through the way in), "opened" (a door:
+        the party is still in front of it), "jammed" or "locked"."""
+        way = self.facing if forwards else (self.facing + 2) % 4
+        spot = (self.at[0] + WAYS[way][0], self.at[1] + WAYS[way][1])
+        if spot == self.outside():
+            return "out"
+        tile = self.level.tile(*spot)
+        if tile in (ROCK, SECRET) and spot not in self.opened:
+            return "rock"
+        if tile in DOORS and spot not in self.opened:
+            if tile == DOOR:
+                self.opened.add(spot)
+                return "opened"
+            return "jammed" if tile == JAMMED else "locked"
+        self.at = spot
+        return "moved"
+
+    def outside(self):
+        """The square of daylight beyond the way in."""
+        (x, y), (dx, dy) = self.level.start, WAYS[self.level.facing]
+        return (x - dx, y - dy)
+
+    def looks_like(self, x, y):
+        """What cave_art.py should paint at a square. A secret door looks like rock, a hidden trap like floor."""
+        if (x, y) == self.outside():
+            return "outside"
+        tile = self.level.tile(x, y)
+        if tile in DOORS:
+            return "doorway" if (x, y) in self.opened else "rock" if tile == SECRET else "door"
+        return "rock" if tile == ROCK else "open"

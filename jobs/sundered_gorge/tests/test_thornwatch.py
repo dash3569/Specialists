@@ -4,6 +4,7 @@ import unittest
 import adventure
 import party
 from adventure import RUMOURS, Adventure
+from explore import Explore
 from thornwatch import PLACES, Thornwatch
 
 
@@ -48,6 +49,8 @@ class Town(unittest.TestCase):
             self.town.visit(name)
             if not_yet:
                 self.assertEqual(self.town.note, (sign, not_yet))
+            elif name == "gate":
+                self.assertIsInstance(self.town.window.shown, Explore)
             else:
                 self.assertIsNone(self.town.note)
                 self.assertIn(self.town.adventure.rumour(), self.town.story[1])

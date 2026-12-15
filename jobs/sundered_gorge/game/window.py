@@ -31,6 +31,7 @@ class Window:
         self.waiting = None
         self.areas = []              # what can be clicked: (x0, y0, x1, y1, action, when_pointed_at)
         self.images = {}             # name -> (zoom it was made for, Tk picture)
+        self.moving = {}             # name -> Tk picture, see dots
         self.widths = {}             # (font, words) -> width, see text_width
         self.screen = first_screen
         self.canvas.bind("<Configure>", self.resized)
@@ -177,6 +178,27 @@ class Window:
         if self.images.get(name, (None,))[0] != self.zoom:
             self.images[name] = (self.zoom, tk.PhotoImage(data=art.ppm(theme.PIXEL * self.zoom), format="ppm"))
         self.canvas.create_image(self.x(x), self.y(y), image=self.images[name][1], anchor="nw", tags=tags)
+
+    def dots(self, name, rows, x, y):
+        """Show rows of colours (three bytes each) quickly, for pictures that change all the time. If it is already on
+        the screen it changes in place. Anything drawn over it stays on top."""
+        size = theme.PIXEL * self.zoom
+        times = round(size)
+        if abs(size - times) > 0.001:                    # only in a very small window
+            wide, high = range(round(len(rows[0]) * size)), range(round(len(rows) * size))
+            rows, times = [[rows[int(j / size)][int(i / size)] for i in wide] for j in high], 1
+        image = tk.PhotoImage(data=b"P6 %d %d 255\n" % (len(rows[0]), len(rows)) + b"".join([b"".join(r) for r in rows]),
+                              format="ppm")
+        if times > 1:
+            image = image.zoom(times)
+        if self.canvas.find_withtag(name):
+            self.canvas.itemconfigure(name, image=image)
+        else:
+            self.canvas.create_image(self.x(x), self.y(y), image=image, anchor="nw", tags=name)
+        self.moving[name] = image                        # Tk forgets a picture that nothing holds
+
+    def later(self, milliseconds, action):
+        self.root.after(milliseconds, action)
 
     def click_area(self, x0, y0, x1, y1, action, when_pointed_at=None):
         self.areas.append((x0, y0, x1, y1, action, when_pointed_at))
