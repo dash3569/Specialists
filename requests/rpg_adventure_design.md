@@ -37,6 +37,24 @@ The lairs are lower near the mouth and more dangerous further up.
    members are acolytes, their risen dead (undead, so the cleric's turning matters), and the
    Lantern-Keeper, a priest who casts hold person and keeps the traitor's letters.
 
+## Wandering monsters in the lairs
+Every lair has wandering monsters, as well as the random encounters in the wilds.
+- **When:** every third turn of exploring, roll 1d6; on a 1, something turns up. Resting inside a lair
+  or making noise (fighting, breaking down a door) calls for an extra roll. Moving quietly in the
+  Coiled Dark avoids the extra noise rolls.
+- **Who:** each lair has its own short list, kept in a table in the code, not spread through it:
+  - Gnawer warrens: Gnawer patrols, giant rats.
+  - Grenn caves: Grenn scouts, who try to run for help instead of fighting to the death.
+  - Tusk hall: a Tusk brute or two, sometimes with the cave-boar until it is killed.
+  - The Coiled Dark: cave vermin, or the sound of the wyrm moving closer (a warning, not a fight).
+  - Mire-folk mound: Mire-folk sentries, who talk first and only fight if attacked.
+  - Shrine of the Drowned Lantern: risen dead (the cleric can turn them), acolytes on their rounds.
+- **Numbers are limited:** clan members met wandering come out of that lair's total, so beating them
+  thins it out. When none are left, that clan sends no more. Restocking a half-cleared lair refills it.
+- **Little treasure:** they carry a few coins at most, so they are a danger to avoid, not a way to farm
+  experience.
+- **Not always a fight:** the party can talk, hide or run, and Charisma's reaction bonus applies.
+
 ## What makes it feel right
 - **The clans react.** Clear one lair and the others hear about it: they post more guards,
   move treasure, take hostages, or ask for a truce. A lair the party left half-cleared has
@@ -71,7 +89,8 @@ the characters from this one.
 - Milestone 1 (party + first-person dungeon): Thornwatch's menu and the Gnawer warrens. The character
   record (every field of the export format above) is defined here, in its own file, so saving and
   exporting later need no changes to it.
-- Milestone 2 (grid combat): fights in the warrens.
+- Milestone 2 (grid combat): fights in the warrens, including its wandering monsters. Each later lair
+  adds its own wandering monster list when it is built.
 - Milestone 3 (items, shop, XP): Thornwatch's shops and trainer, plus the Grenn caves.
 - Milestone 4 (spells): the Tusk hall and the Coiled Dark.
 - Milestone 5 (story, saving, the rest): the wilds, the Mire-folk, the shrine, the traitor and the ending.
