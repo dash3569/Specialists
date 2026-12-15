@@ -1,0 +1,32 @@
+# Progress: The Sundered Gorge (the RPG)
+
+Whoever is working updates this after every step. Newest notes at the top of the log.
+
+**Now:** design finished, no game code written yet.
+**Half done:** nothing.
+**Next step:** Milestone 1, step 1. Waiting for the owner to say start.
+
+## Milestone 1: make a party and walk the Gnawer warrens (no fighting yet)
+- [ ] 1. Game folder, main window, title screen, Credits / License screen
+- [ ] 2. The character record (every field of the export format, `"format": 1`) in its own file, with tests
+- [ ] 3. Making a party: roll your own, or the ready-made four
+- [ ] 4. Thornwatch's menu (places not built yet say so)
+- [ ] 5. The Gnawer warrens map, designed by hand, with a test that every room can be reached
+- [ ] 6. First-person view in pixel art with torchlight; moving and turning
+- [ ] 7. The map that fills itself in
+- [ ] 8. Sounds, then a full check; the owner plays it
+
+## Later milestones (see "Build order" in the design)
+2 fighting; 3 shops, gear, character sheet, Grenn caves; 4 spells, Tusk hall, Coiled Dark;
+5 the wilds, Mire-folk, shrine, traitor, ending, saving; 6 random cave and levels past 6.
+
+## Known problems
+None yet.
+
+## Questions for the owner
+- Humans lost their main advantage when race level limits were dropped. Give them something small?
+- Are the Crooked Lamp, the gate and the shops wanted as pictures, or is a plain menu fine?
+
+## Log
+- 2026-12-15 (Claude): design decisions recorded, this file and AGENTS.md written,
+  `tools/check_game.py` added.
