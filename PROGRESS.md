@@ -2,10 +2,24 @@
 
 Whoever is working updates this after every step. Newest notes at the top of the log.
 
-**Now:** milestone 1 is built (all 8 steps); the owner is to play it. Start the game with `python3 jobs/sundered_gorge/game/main.py`.
-**Half done:** nothing.
-**Next step:** fix what the owner finds while playing. Then milestone 2 (fighting), only after the owner says go:
-split it into small steps here first, as for milestone 1. Waiting for the owner to say go.
+**Now:** milestone 1 is built, and the owner has played it and liked it. Start the game with
+`python3 jobs/sundered_gorge/game/main.py`.
+**Half done:** nothing. `settings.txt` shows as changed in git: that is the owner's own model choice, not a cut-off
+step. Leave it alone and keep it out of commits.
+**Next step:** milestone 2, step 1 (fight rules). The owner has said go for this one step. Stop after it and wait for
+the next go, as after every step: the owner checks usage in between.
+
+## Milestone 2: fighting in the warrens (plan shown to the owner on 2026-12-15, no changes asked for)
+- [ ] 1. Fight rules with no screen: who goes first, hitting, damage, falling and dying. Tests only. Keep them in a
+      file without tkinter, all numbers from `rules_tables.py`. The monsters' own numbers (hit dice, armour class,
+      damage) go in one table in the game folder; see `references/rpg_rules/README.md`.
+- [ ] 2. Gnawers and giant rats drawn in the first-person view (`gnawer()` in `mockup/draw_mockup.py` is approved)
+- [ ] 3. The fight screen: a grid; click a square to move and a monster to attack; one key repeats the last action;
+      dice shown with the number needed
+- [ ] 4. Monsters that think: move, gang up, and run when it goes badly (Gnawers are cowards)
+- [ ] 5. After a fight: experience, treasure, resting, death and what happens if all four fall
+- [ ] 6. Wandering monsters, and forcing jammed doors (noise can attract them)
+- [ ] 7. Fight sounds and a full check; then the owner plays it
 
 ## Milestone 1: make a party and walk the Gnawer warrens (no fighting yet)
 - [x] 1. Game folder, main window, title screen, Credits / License screen
@@ -15,7 +29,7 @@ split it into small steps here first, as for milestone 1. Waiting for the owner 
 - [x] 5. The Gnawer warrens map, designed by hand, with a test that every room can be reached
 - [x] 6. First-person view in pixel art with torchlight; moving and turning
 - [x] 7. The map that fills itself in
-- [x] 8. Sounds, then a full check (the owner still has to play it)
+- [x] 8. Sounds, then a full check (the owner has played it)
 
 ## How the code is laid out (jobs/sundered_gorge/game/)
 - `main.py` starts it. `window.py` is the only file that imports tkinter: scaling, drawing helpers, keys, clicks.
@@ -55,11 +69,25 @@ split it into small steps here first, as for milestone 1. Waiting for the owner 
 None yet.
 
 ## Questions for the owner
-None right now.
+Not needed for step 1. Ask before the step that needs them:
+- Before step 3: should the first-level spells (sleep, magic missile, cure light wounds...) already work in fights? The
+  design puts spells in milestone 4, but until then a magic-user or cleric has little to do in a fight.
+- Before step 3 or 4: the design says the warrens are too low for tall characters to fight well. Who counts as tall,
+  and what should it cost them?
+- Before step 6: there is no rule in `rules_tables.py` for forcing a door. Suggest one (by Strength) and ask.
+
+## What the owner likes
+- The old-school look (said so of the title screen), and the approved mock-ups.
+- Small steps, a short plain-words report after each, and the game opened on their screen when they say "run it" or
+  "show me" (start it in the background). Their own party is lost if you close the game, so never close it for them.
+- The sounds, except harsh or buzzy ones: the first door creak had to go. An AI can't hear, so ask.
 
 ## Log
+- 2026-12-15 (Claude): handed over to Codex for milestone 2, step 1. Added tests/play_through.py and the notes for Codex
+  in AGENTS.md.
 - 2026-12-15 (Claude): the owner played milestone 1 and liked it, except the door sound. Replaced the creak with a
-  latch, a soft rub and a thump; waiting to hear if that is better.
+  latch, a soft rub and a thump; the owner has heard the new one and asked for
+  no more changes.
 - 2026-12-15 (Claude): step 8 done, milestone 1 complete. Played through from title to warrens and home by script on an
   invisible screen. Nobody has listened to the sounds yet: loudness and character are guesses until the owner hears them.
 - 2026-12-15 (Claude): step 7 done. The torch maps the whole room and 3 squares along each tunnel (LIGHT).

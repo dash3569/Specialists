@@ -50,6 +50,17 @@ It reads the code for mistakes, runs the tests, plays the game in a sandbox on a
 saves `screenshot.png`. Look at the picture: passing doesn't mean it looks right. The sandbox holds
 only the game's `.py` files and the sound kit, so the game must still start if `OGL.txt` is missing.
 
+After changing a screen, also run `python3 jobs/sundered_gorge/tests/play_through.py FOLDER` (a folder outside the
+project) and look at the pictures it saves. Add each new screen to it.
+
+### For Codex
+Tested on 2026-12-15 with codex-cli 0.177.4: inside your workspace-write sandbox the unit tests run, but
+`check_game.py` and `play_through.py` can't start their invisible screen, `.git` is read-only, and there is no network.
+Ask the owner for approval to run the full check, the play-through, `git commit` and `git push` outside the sandbox.
+Don't skip them or weaken the checks. Quick tests that need no approval:
+
+    PYTHONPATH=jobs/sundered_gorge/game PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s jobs/sundered_gorge/tests
+
 ## Leave these alone unless the owner asks
 - `settings.txt`, the finished games in `jobs/`, and anything outside this folder.
 - Don't start local model jobs (`specialists.py new` or `continue`) on your own. They run the computer

@@ -1,0 +1,110 @@
+"""Plays milestone 1 from start to end on an invisible 1920 x 1080 screen, and saves pictures to look at.
+
+    python3 jobs/sundered_gorge/tests/play_through.py FOLDER        (FOLDER gets 1_cave.png, 2_map.png, 3_town.png)
+
+Not one of the automatic tests: run it after changing a screen, then look at the pictures. It uses real key presses
+and clicks, a real window manager (metacity), and Pillow for the pictures (the game itself never needs Pillow).
+Add to PLAY when a new screen is built. No sound comes out, and the owner's home folder is not touched.
+"""
+import os
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+from PIL import Image
+
+sys.dont_write_bytecode = True
+GAME = Path(__file__).resolve().parents[1] / "game"
+sys.path.insert(0, str(GAME.parents[2]))
+import specialists as sp  # noqa: E402
+
+PLAY = '''
+import builtins, collections, os, random, subprocess, sys, time
+sys.path.insert(0, os.environ["GAME"])
+heard = collections.Counter()
+builtins._specialists_sound_played = lambda name: heard.update([name])
+from title import TitleScreen
+from window import Window
+random.seed(5)
+title = TitleScreen(); w = Window(title); root = w.root
+
+def shot(name):
+    root.update(); root.update_idletasks()
+    subprocess.run(["xwd", "-root", "-silent", "-out", os.path.join(os.environ["OUT"], name + ".xwd")], check=True)
+def wait(seconds):
+    end = time.time() + seconds
+    while time.time() < end: root.update(); time.sleep(.01)
+def keys(*names):
+    for name in names:
+        w.canvas.focus_force(); w.canvas.event_generate("<KeyPress>", keysym=name); root.update()
+        while getattr(w.screen, "coming", None): root.update(); time.sleep(.002)       # a step is being shown
+def enabled(name):
+    return any(b.name == name and b.enabled for b in w.screen.buttons())
+def click(name):
+    b = next(b for b in w.screen.buttons() if b.name == name)
+    assert b.enabled, name
+    w.canvas.event_generate("<Button-1>", x=int(w.x((b.x0 + b.x1) / 2)), y=int(w.y((b.y0 + b.y1) / 2))); root.update()
+
+while not title.art: root.update(); time.sleep(.005)
+wait(.3)
+keys("Return"); click("roll")
+for job in ("fighter", "cleric", "magic-user", "thief"):
+    for tries in range(200):
+        w.screen.tumbling = 0; w.redraw()
+        race = next((r for r in ("human", "dwarf", "elf", "halfling") if enabled("race " + r)), None)
+        if race: click("race " + race)
+        if enabled("class " + job): break
+        click("roll")
+    click("class " + job)
+    if job == "magic-user": click("spell sleep"); click("spell shield")
+    click("next")
+keys("Return"); town = w.screen
+print("party:", [h["name"] for h in town.adventure.heroes])
+click("inn"); click("gate"); cave = w.screen
+assert w.sounds.music == "torch"
+keys(*["Up"] * 5); shot("1_cave")
+keys("Up", "Up", "Up", "m"); shot("2_map"); keys("m")
+cave.cave.at = cave.cave.level.start; cave.cave.facing = 2; cave.stand(); keys("Up")
+assert w.screen is town and town.adventure.day == 2 and w.sounds.music is None
+shot("3_town"); keys("Escape", "Escape"); assert w.screen is title
+print("sounds played:", dict(heard)); w.close(); print("ALL WELL")
+'''
+
+
+def main():
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    out = Path(sys.argv[1]).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    number = next(n for n in range(120, 190) if not os.path.exists(f"/tmp/.X11-unix/X{n}"))
+    home, started = tempfile.mkdtemp(), []
+    env = {"PATH": os.environ["PATH"], "HOME": home, "XDG_RUNTIME_DIR": home, "DISPLAY": f":{number}",
+           "PYTHONDONTWRITEBYTECODE": "1", "GAME": str(GAME), "OUT": str(out)}
+    quiet = {"stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
+    try:
+        started.append(subprocess.Popen([sp.find_xvfb(), f":{number}", "-screen", "0", "1920x1080x24", "-nolisten", "tcp"],
+                                        **quiet))
+        time.sleep(1.5)
+        started.append(subprocess.Popen(["dbus-run-session", "--", "metacity"], env=env, **quiet))
+        time.sleep(2.5)
+        done = subprocess.run(["timeout", "80", sys.executable, "-c", PLAY], env=env)
+    finally:
+        for process in reversed(started):
+            process.terminate()
+            process.wait()
+        shutil.rmtree(home, ignore_errors=True)
+    for path in out.glob("*.xwd"):
+        data = path.read_bytes()
+        head = struct.unpack(">25I", data[:100])
+        Image.frombuffer("RGB", (head[4], head[5]), data[head[0] + head[19] * 12:], "raw",
+                         "BGRX" if head[11] == 32 else "BGR", head[12], 1).save(path.with_suffix(".png"))
+        path.unlink()
+    sys.exit(done.returncode)
+
+
+if __name__ == "__main__":
+    main()
