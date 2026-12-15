@@ -85,6 +85,16 @@ def play_fight(name):
         while fight.battle.active.name != town.adventure.heroes[0]["name"].split()[0]: keys("Tab")
         keys("w"); shot("9_bow"); square(fight.battle.monsters[0].at)
         shot("9_bow_again"); settle()
+        b = fight.battle
+        if b.turn == "heroes":                                      # turn away from an enemy
+            hero, foe = b.active, b.monsters[0]
+            hero.at = next(s for s in sorted(b.squares) if not b.standing_at(s) and any(
+                b.standing_at(t) is None for t in b.steps_from(s)) and b.ways(hero) is not None)
+            foe.at = next(s for s in b.steps_from(hero.at) if not b.standing_at(s)); foe.free = True; w.redraw()
+            risky = [s for s, way in b.ways(hero).items() if b.risk(hero, way)]
+            shot("9_red_dots")
+            if risky: square(risky[0]); shot("9_free_swing")
+            settle()
     while fight.battle.turn != "over":
         turns += 1; assert turns < 400
         b, hero = fight.battle, fight.battle.active

@@ -91,7 +91,7 @@ None yet.
 ## Questions for the owner
 Not needed for step 1. Ask before the step that needs them:
 - Before step 4: the owner decided the party retreats from a fight the same way it came in (in the design, not built yet).
-  Still to confirm: do enemies get a free swing at a hero who turns away from them? (Claude suggested yes.)
+  Enemies get a free swing at whoever turns away (decided and built; it works for both sides, so fleeing monsters get it too).
 - Before step 6: there is no rule in `rules_tables.py` for forcing a door. Suggest one (by Strength) and ask.
 
 ## What the owner likes
@@ -101,12 +101,12 @@ Not needed for step 1. Ask before the step that needs them:
 - The sounds, except harsh or buzzy ones: the first door creak had to go. An AI can't hear, so ask.
 
 ## Log
+- 2026-12-15 (Claude): free swings done (the owner said yes). Red dots show where leaving costs one. Clicking an enemy or
+  using Space never takes such a way by itself; the player has to walk it.
 - 2026-12-15 (Claude): step 3b done. The owner played 3a and missed spells, a character pane and ranged weapons (only the
   thief had one, and nothing said so). New characters now start with a short bow (fighter) or darts (magic-user), the
   cards list spare weapons, and the W key says what it will take in hand.
   Automatic fights with shooting at a distance: 89% won in the big den, 88% in the chief's den, 100% elsewhere (400 each).
-  A hero with a bow who is sent at an enemy beside them steps back first, then shoots, at no cost: the free-swing
-  question for step 4 decides whether that stays free.
 - 2026-12-15 (Claude): step 3a done. The owner decided: first-level spells in fights, -1 to hit for humans and elves in
   the warrens, dwarves' bonus counts against Gnawers. Step 3 was split so spells get their own step. My choices, told to
   the owner: changing weapons is free before attacking, nobody can shoot with an enemy next to them, a turn ends after

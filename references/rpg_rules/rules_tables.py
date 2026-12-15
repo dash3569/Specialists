@@ -369,6 +369,8 @@ MOVE_FT_PER_SQUARE = 30
 # OUR RULE: where the roof is low (the Gnawer warrens), tall people fight badly: this is added to their to-hit rolls.
 TALL_RACES = ("human", "elf")
 LOW_ROOF_TO_HIT = -1
+# OUR RULE: whoever steps away from an enemy next to them turns their back: that enemy gets a free swing from behind
+# (ATTACK_MODIFIERS "rear attack"). Each fighter gets one free swing a round, and needs a hand weapon for it.
 # OUR RULE: nobody can shoot or throw while an enemy is next to them.
 SIDE_DIE = "d6"
 SURPRISED_UP_TO = 2

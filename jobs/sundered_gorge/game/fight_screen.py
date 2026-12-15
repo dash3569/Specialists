@@ -2,6 +2,7 @@
 import math
 
 import theme
+from battle import far
 from cave_art import dotted, light, stone
 from creatures import portrait
 from faces import face
@@ -179,8 +180,12 @@ class FightScreen:
             way = battle.way_to(hero, there)
             if way is None:
                 reason = battle.why_not(hero, there)
-                self.say(cap(there.name), f"It is too far for {hero.name} to reach this round."
-                         if reason == "Too far away." else reason)
+                if not hero.swings and any(far(spot, there.at) == 1 for spot in battle.ways(hero)):
+                    reason = f"To get at that one, {hero.name} has to turn away from an enemy, who gets a free swing. " \
+                             "Walk first if you want to risk it (red dots)."
+                elif reason == "Too far away.":
+                    reason = f"It is too far for {hero.name} to reach this round."
+                self.say(cap(there.name), reason)
                 self.window.redraw()
             else:
                 self.go_and_strike(hero, there, way)
@@ -197,12 +202,24 @@ class FightScreen:
 
     def walk(self, hero, spot):
         came_from = hero.at
-        way = self.battle.walk_to(hero, spot)
-        if way:
-            self.show_walk(hero, came_from, way, self.carry_on)
+        tied, happened = self.battle.tied, self.battle.walk_to(hero, spot)
+        if happened:
+            way, swings = happened
+            self.shown[hero] = came_from
+            self.show_swings(hero, swings, tied, lambda: self.show_walk(hero, came_from, way, self.carry_on))
         elif spot in self.battle.squares:
             self.say(hero.name, "Can't walk that far this round." if hero.steps else "Has no steps left this round.")
             self.window.redraw()
+
+    def show_swings(self, hero, swings, tied, then):
+        """The free swings at somebody who turned away, one after the other."""
+        if not swings:
+            then()
+            return
+        foe, blow = swings[0]
+        self.show_roll(foe, hero, tied, blow, "swings at")
+        self.window.redraw()
+        self.after(READ, lambda: self.show_swings(hero, swings[1:], tied, then))
 
     def go_and_strike(self, hero, target, way):
         came_from = hero.at
@@ -213,14 +230,14 @@ class FightScreen:
         self.show_roll(piece, target, self.battle.tied, self.battle.attack(piece, target))
         self.carry_on()
 
-    def show_roll(self, piece, target, tied, blow):
+    def show_roll(self, piece, target, tied, blow, doing="attacks"):
         self.window.play("dice")
-        notes = []
+        notes = [f"{target.name} turned away: a free swing from behind."] if doing == "swings at" else []
         if blow.multiplier > 1:
             notes.append(f"From behind: the damage dice count {blow.multiplier} times!")
         if tied and blow.hit:
             notes.append("Both sides act at once: the blow lands when everybody has acted.")
-        self.roll = (f"{cap(piece.name)} attacks {target.name}", blow, " ".join(notes))
+        self.roll = (f"{cap(piece.name)} {doing} {target.name}", blow, " ".join(notes))
 
     def tend(self, ally):
         hero = self.battle.active
@@ -347,17 +364,18 @@ class FightScreen:
             self.choose(spot)
 
     def draw_choices(self, window):
-        """Dots where the active hero can walk (gold ones for a backstab), (draw_piece frames who can be struck)."""
+        """Dots where the active hero can walk: gold ones for a backstab, red ones where leaving gives a free swing.
+        (draw_piece frames who can be struck.)"""
         battle, hero, wide = self.battle, self.battle.active, self.size * theme.PIXEL
         thief = hero.body.character["class"] == "thief" and not hero.shoots()
-        for spot in battle.ways(hero) if not hero.swings else ():
+        for spot, way in battle.ways(hero).items() if not hero.swings else ():
             x, y = self.corner(spot)
             x, y = x + wide / 2, y + wide / 2
             sneaky = thief and any(battle.behind(foe, spot, hero) and not battle.why_not(hero, foe, spot=spot)
                                    for foe in battle.monsters)
             r = 5 if sneaky else 3
             window.box(x - r - 1, y - r - 1, x + r + 1, y + r + 1, "#1a1210")
-            window.box(x - r, y - r, x + r, y + r, theme.GOLD if sneaky else "#cbb48c")
+            window.box(x - r, y - r, x + r, y + r, "#e8604a" if battle.risk(hero, way) else theme.GOLD if sneaky else "#cbb48c")
 
     def frame(self, window, spot, colour, thick):
         (x, y), wide = self.corner(spot), self.size * theme.PIXEL

@@ -24,6 +24,7 @@ class Piece:
         self.foe = None              # who they are fighting hand to hand
         self.unaware = False         # taken by surprise, and the first round isn't over
         self.steps, self.swings, self.done = 0, 0, True
+        self.free = True             # can still take a free swing at somebody who turns away, this round
         self.last = None             # what repeat() does: ("attack", piece) or ("end", None)
 
     @property
@@ -98,6 +99,8 @@ class Battle:
 
     def new_round(self, ours=False, theirs=False):
         self.round += 1
+        for piece in self.heroes + self.monsters:
+            piece.free = True
         if self.round > 1:
             for piece in self.monsters:
                 piece.unaware = False
@@ -170,18 +173,36 @@ class Battle:
 
     def ways(self, piece):
         """Every square this one can still walk to: {spot: [the squares on the way, the spot itself last]}.
-        Friends let you through, enemies don't."""
-        ways, edge = {piece.at: []}, [piece.at]
-        for _ in range(piece.steps):
-            further = []
-            for spot in edge:
+        Friends let you through, enemies don't. The way with the fewest free swings, then the shortest."""
+        enemies = {foe.at for foe in self.monsters + self.heroes if foe.standing and foe.side != piece.side}
+        near = any(far(foe, piece.at) <= piece.steps + 1 for foe in enemies)
+        best, edge = {piece.at: (0, 0, [])}, {piece.at: ([], frozenset())}
+        for n in range(1, piece.steps + 1):
+            further = {}
+            for spot, (way, foes) in edge.items():
                 for to in self.steps_from(spot):
-                    other = self.standing_at(to)
-                    if to not in ways and (not other or other.side == piece.side):
-                        ways[to] = ways[spot] + [to]
-                        further.append(to)
+                    if to == piece.at or to in enemies:
+                        continue
+                    met = foes.union(self.leaving(piece, spot, to)) if near else foes
+                    new = (len(met), n, way + [to])
+                    if to not in best or new < best[to]:
+                        best[to], further[to] = new, (new[2], met)
             edge = further
-        return {spot: way for spot, way in ways.items() if way and not self.standing_at(spot)}
+        return {spot: way for spot, (_, _, way) in best.items() if way and not self.standing_at(spot)}
+
+    def safe_ways(self, piece):
+        return {spot: way for spot, way in self.ways(piece).items() if not self.risk(piece, way)}
+
+    def leaving(self, piece, spot, to):
+        """The enemies who get a free swing when this one steps from spot to the next square."""
+        return [foe for foe in (self.monsters if piece.side == "heroes" else self.heroes)
+                if far(foe.at, spot) == 1 and foe.standing and foe.free and not foe.unaware and not self.falling(foe)
+                and (foe.side == "monsters" or foe.weapon and not foe.shoots())
+                and foe.at in self.steps_from(spot) and foe.at not in self.steps_from(to)]
+
+    def risk(self, piece, way):
+        """Everybody who would get a free swing along this way."""
+        return {foe for spot, to in zip([piece.at] + way, way) for foe in self.leaving(piece, spot, to)}
 
     def in_sight(self, a, b):
         """No rock on the straight line between two squares."""
@@ -233,29 +254,60 @@ class Battle:
 
     def way_to(self, piece, target):
         """The way to a square this one can strike target from: [] if here is fine, None if there isn't one.
-        A thief goes round the back if that can be done."""
+        A thief goes round the back if that can be done. Never a way that gives an enemy a free swing: the player has
+        to choose that by walking."""
         if not self.why_not(piece, target):
             return []
         if piece.swings:
             return None
         sneaky = piece.side == "heroes" and piece.body.character["class"] == "thief" and not piece.shoots()
-        good = [(sneaky and not self.behind(target, spot, piece), len(way), way) for spot, way in self.ways(piece).items()
+        good = [(sneaky and not self.behind(target, spot, piece), len(way), way) for spot, way in self.safe_ways(piece).items()
                 if not self.why_not(piece, target, spot=spot)]
         return min(good)[2] if good else None
 
     def walk(self, piece, way):
+        """Walk until the end, or until a free swing brings them down. Returns (the way walked, [(enemy, Strike)])."""
+        walked, swings = [], []
         for spot in way:
+            for foe in self.leaving(piece, piece.at, spot):
+                if piece.standing:
+                    swings.append((foe, self.free_swing(foe, piece)))
+            if not piece.standing:
+                break
             self.face(piece, spot)
             piece.at = spot
-        piece.steps -= len(way)
+            piece.steps -= 1
+            walked.append(spot)
+        return walked, swings
 
     def walk_to(self, piece, spot):
-        """A hero walks. Returns the way, or None if it is too far."""
+        """A hero walks. Returns the same as walk(), or None if it is too far."""
         way = self.ways(piece).get(spot) if not piece.swings else None
-        if way:
-            self.walk(piece, way)
+        if not way:
+            return None
+        happened = self.walk(piece, way)
+        if piece.standing:
             self.end_if_stuck(piece)
-        return way
+        else:
+            self.finish(piece)
+        return happened
+
+    def free_swing(self, piece, target):
+        """A blow at the back of somebody who turns away."""
+        piece.free = False
+        blow = strike(piece.body, target.body, rear=True, **({"low_roof": self.low_roof} if piece.side == "heroes" else {}))
+        self.face(piece, target.at)
+        self.tell(piece, "swings at", target, blow)
+        return blow
+
+    def tell(self, piece, doing, target, blow):
+        """Write a blow in the log, and let it land (now, or at the end of a tied round)."""
+        self.log.append(f"{piece.name[0].upper()}{piece.name[1:]} {doing} {target.name}"
+                        + (f" for {blow.damage}." if blow.hit else "." if doing != "swings at" else " and misses."))
+        if self.tied:
+            self.pending.append(blow)
+        else:
+            self.land([blow])
 
     def end_if_stuck(self, piece):
         """Move on by itself when there is nothing left to do."""
@@ -285,12 +337,7 @@ class Battle:
         words = "hits" if blow.hit else "misses"
         if blow.multiplier > 1:
             words = "backstabs" if blow.hit else "fails to backstab"
-        self.log.append(f"{piece.name[0].upper()}{piece.name[1:]} {words} {target.name}"
-                        + (f" for {blow.damage}." if blow.hit else "."))
-        if self.tied:
-            self.pending.append(blow)
-        else:
-            self.land([blow])
+        self.tell(piece, words, target, blow)
         if piece.side == "monsters" or not self.targets(piece):
             self.finish(piece)
         return blow
@@ -357,16 +404,14 @@ class Battle:
             away.update((spot, n) for spot in edge)
             edge = {to for spot in edge for to in self.steps_from(spot) if to not in away}
             n += 1
-        ways = {piece.at: [], **self.ways(piece)} if not piece.swings else {piece.at: []}
+        ways = {piece.at: [], **self.safe_ways(piece)} if not piece.swings else {piece.at: []}
         return min(ways.values(), key=lambda way: (away.get(way[-1] if way else piece.at, 999), len(way)))
 
     # ---------- the monsters (simple for now: straight at the nearest hero) ----------
     def monster_moves(self):
         """The next monster walks. Returns (piece, the way)."""
         piece = next(monster for monster in self.monsters if not monster.done)
-        way = self.way_closer(piece)
-        self.walk(piece, way)
-        return piece, way
+        return piece, self.walk(piece, self.way_closer(piece))[0]
 
     def monster_strikes(self, piece):
         """Returns the target and the Strike, or None if nobody is near enough."""

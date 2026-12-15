@@ -168,6 +168,41 @@ class OnTheGrid(unittest.TestCase):
             made.monster_strikes(foe)
         self.assertEqual((made.winner, bram.standing), ("heroes", False))
 
+    def test_turning_away_gives_a_free_swing(self):
+        made = self.make()
+        pip, foe = piece_of(made, "Pip"), made.monsters[0]
+        self.put(made, Pip=(4, 2))
+        made.active = pip
+        ways = made.ways(pip)
+        self.assertFalse(made.risk(pip, ways[3, 2]))                # still next to it
+        self.assertEqual(made.risk(pip, ways[4, 3]), {foe})
+        self.assertNotIn((4, 3), made.safe_ways(pip))
+        with patch.object(rules, "roll", side_effect=[20, 2]):
+            way, swings = made.walk_to(pip, (4, 3))
+        self.assertEqual((way, pip.at, pip.body.character["hit_points"]), ([(4, 3)], (4, 3), 4))
+        self.assertEqual(swings[0][1].bonus, rules.ATTACK_MODIFIERS["rear attack"])
+        pip.at = (4, 2)
+        self.assertFalse(made.risk(pip, [(4, 3)]))                  # only one a round
+
+    def test_a_free_swing_can_stop_you(self):
+        made = self.make()
+        pip, foe = piece_of(made, "Pip"), made.monsters[0]
+        self.put(made, Pip=(4, 2))
+        made.active = pip
+        pip.body.character["hit_points"] = 1
+        with patch.object(rules, "roll", side_effect=[20, 2]):
+            way, _ = made.walk_to(pip, (4, 3))
+        self.assertEqual((way, pip.at, pip.standing, pip.done), ([], (4, 2), False, True))
+        self.assertIsNot(made.active, pip)
+
+    def test_bows_do_not_step_back_by_themselves(self):
+        made = self.make()
+        bram, foe = piece_of(made, "Bram"), made.monsters[0]
+        self.put(made, Bram=(4, 2))
+        made.swap(bram)
+        self.assertIsNone(made.way_to(bram, foe))
+        self.assertIn((4, 3), made.ways(bram))
+
     def test_bandaging(self):
         made = self.make()
         bram, dorra = piece_of(made, "Bram"), piece_of(made, "Dorra")
