@@ -1,6 +1,6 @@
-"""Plays milestone 1 from start to end on an invisible 1920 x 1080 screen, and saves pictures to look at.
+"""Plays through the warrens from start to end on an invisible 1920 x 1080 screen, and saves pictures to look at.
 
-    python3 jobs/sundered_gorge/tests/play_through.py FOLDER        (FOLDER gets 1_cave.png, 2_map.png, 3_town.png)
+    python3 jobs/sundered_gorge/tests/play_through.py FOLDER        (FOLDER gets cave, map, town and monster pictures)
 
 Not one of the automatic tests: run it after changing a screen, then look at the pictures. It uses real key presses
 and clicks, a real window manager (metacity), and Pillow for the pictures (the game itself never needs Pillow).
@@ -66,8 +66,17 @@ keys("Return"); town = w.screen
 print("party:", [h["name"] for h in town.adventure.heroes])
 click("inn"); click("gate"); cave = w.screen
 assert w.sounds.music == "torch"
-keys(*["Up"] * 5); shot("1_cave")
+shot("4_lookout")
+keys("Up"); shot("5_gnawers")
+keys(*["Up"] * 4); shot("1_cave")
 keys("Up", "Up", "Up", "m"); shot("2_map"); keys("m")
+for at, name in [((21, 9), "6_rats"), ((12, 4), "7_chief"), ((5, 10), "8_nest")]:
+    cave.cave.at = at
+    cave.cave.look()
+    cave.stand()
+    cave.look_round(None)
+    w.redraw()
+    shot(name)
 cave.cave.at = cave.cave.level.start; cave.cave.facing = 2; cave.stand(); keys("Up")
 assert w.screen is town and town.adventure.day == 2 and w.sounds.music is None
 shot("3_town"); keys("Escape", "Escape"); assert w.screen is title

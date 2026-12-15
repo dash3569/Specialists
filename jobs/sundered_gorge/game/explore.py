@@ -1,6 +1,7 @@
 """Walking through a lair in first person."""
 import theme
 from cave_art import FLAME, Painter
+from creatures import inhabitants
 from maps import draw_big, draw_small
 from parts import VIEW, draw_cards, draw_keys, draw_story
 
@@ -18,7 +19,7 @@ SAID = {
 }
 LEAVE = ("Leave the game?", "Your party will be lost: the game can't save yet.\n\nPress Esc again to leave, or any "
                             "other key to stay.")
-EMPTY = "\n\n(Nobody to see yet: they come when fighting is built.)"
+PREVIEW = "\n\n(Fighting is not built yet. You can walk past.)"
 
 
 class Explore:
@@ -30,6 +31,7 @@ class Explore:
         if not Explore.painter:
             Explore.painter = Painter()
         self.adventure, self.cave = adventure, adventure.enter(level)
+        self.figures = inhabitants(level)
         self.go_home, self.title_screen = go_home, title_screen
         self.window = None
         self.coming = []             # the pictures still to show: (x, y, turn, bob)
@@ -119,7 +121,7 @@ class Explore:
                 cave.visited.add(room.name)
                 self.window.play("room")
                 lived_in = any(group.room == room.name for group in cave.level.groups)
-                self.story = (title, room.arrive + (EMPTY if lived_in else ""))
+                self.story = (title, room.arrive + (PREVIEW if lived_in else ""))
         elif not room:
             self.story = TUNNELS
         if thing:
@@ -153,7 +155,7 @@ class Explore:
     def draw_view(self, window):
         if not self.rows:
             x, y, turn, bob = self.pose
-            self.rows = self.painter.paint(self.cave.looks_like, x, y, turn, bob)
+            self.rows = self.painter.paint(self.cave.looks_like, x, y, turn, bob, self.figures)
         window.dots("view", self.rows, LEFT, TOP)
         self.draw_flame(window)
 

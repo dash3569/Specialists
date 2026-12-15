@@ -228,18 +228,29 @@ class Painter:
             self.grounds[key] = list(zip(*rows))
         return self.grounds[key]
 
-    def paint(self, what_is_at, x, y, turn, bob=0):
+    def paint(self, what_is_at, x, y, turn, bob=0, figures=()):
         """The view, as rows of colours. what_is_at(x, y) gives "open", "doorway", or the name of a wall texture.
         bob: how far the torch has dropped, for walking."""
         angle = turn * math.pi / 2
         ax, ay = math.sin(angle), -math.cos(angle)
         rx, ry = -ay, ax
         eye_x, eye_y = x - ax * BACK, y - ay * BACK
-        columns = []
+        columns, depth = [], []
         for i, ground in enumerate(self.ground(eye_x, eye_y, (ax, ay), (rx, ry))):
             c = (2 * (i + 0.5) / WIDTH - 1) * FIELD
-            columns.append(self.column(what_is_at, eye_x, eye_y, ax + rx * c, ay + ry * c, i, ground))
-        rows = list(zip(*columns))
+            far, strip = self.column(what_is_at, eye_x, eye_y, ax + rx * c, ay + ry * c, i, ground)
+            depth.append(far)
+            columns.append(strip)
+        rows = [list(row) for row in zip(*columns)]
+        visible = []
+        for wx, wy, size, picture in figures:
+            dx, dy = wx - eye_x, wy - eye_y
+            distance = dx * ax + dy * ay
+            across = dx * rx + dy * ry
+            if .55 < distance < 7 and abs(across) < FIELD * distance + size:
+                visible.append((distance, across, size, picture))
+        for distance, across, size, picture in sorted(visible, key=lambda item: -item[0]):
+            figure(rows, depth, distance, across, size, picture)
         rows = [[g[colour] for g, colour in zip(glow, row)] for glow, row in zip(self.glow, rows)]
         for i, j, colour in self.torch:
             if j + bob < HEIGHT:
@@ -279,7 +290,7 @@ class Painter:
         first, last = max(0, math.ceil(top)), min(HEIGHT, math.ceil(top + high))
         each = N / high
         start = -top * each
-        return (*ground[:first], *[shade[y & 3][strip[int(start + y * each) & 63]] for y in range(first, last)],
+        return far, (*ground[:first], *[shade[y & 3][strip[int(start + y * each) & 63]] for y in range(first, last)],
                 *ground[last:])
 
     def flame_on(self, rows, frame, bob=0):
@@ -290,3 +301,32 @@ class Painter:
             if left <= x < right and top <= y + bob < bottom:
                 part[y + bob - top][x - left] = colour
         return part
+
+
+def figure(rows, depth, distance, across, size, picture):
+    """Project a floor shadow and figure, clipping each column at the first wall."""
+    centre = WIDTH / 2 * (1 + across / (FIELD * distance))
+    foot = round((HEIGHT + TALL / distance) / 2)
+    high = round(TALL * size / distance)
+    wide = round(high * len(picture[0]) / len(picture))
+    left, top = round(centre - wide / 2), foot - high
+    columns = [(x, (x - left) * len(picture[0]) // wide)
+               for x in range(max(0, left), min(WIDTH, left + wide)) if distance < depth[x]]
+    if not columns:
+        return
+    tint = plus(times(light(level(distance)), .85), (.16, .16, .16))
+    palette = {}
+    radius = max(1, round(high * .06))
+    for y in range(foot - radius, min(HEIGHT, foot + radius + 1)):
+        reach = wide * .42 * math.sqrt(1 - ((y - foot) / radius) ** 2)
+        for x, _ in columns:
+            if abs(x - centre) < reach:
+                rows[y][x] = bytes(channel // 2 for channel in rows[y][x])
+    for y in range(max(0, top), min(HEIGHT, foot)):
+        source = picture[(y - top) * len(picture) // high]
+        for x, u in columns:
+            colour = source[u]
+            if colour is not None:
+                if colour not in palette:
+                    palette[colour] = bytes(min(255, round(v * t)) for v, t in zip(colour, tint))
+                rows[y][x] = palette[colour]

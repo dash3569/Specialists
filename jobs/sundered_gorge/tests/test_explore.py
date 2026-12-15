@@ -1,10 +1,11 @@
 """Step 6: walking through a cave, and the picture of it."""
 import unittest
-from collections import deque
+from collections import Counter, deque
 
 import cave_art
 import party
 from adventure import Adventure, Cave
+from creatures import inhabitants
 from explore import Explore
 from level import DOOR, FLOOR, JAMMED, LOCKED, SECRET, TRAP, WAY_IN
 from warrens import WARRENS
@@ -172,12 +173,32 @@ class Screen(unittest.TestCase):
 
 
 class Pictures(unittest.TestCase):
+    def test_room_populations(self):
+        expected = Counter()
+        for group in WARRENS.groups:
+            expected[group.room] += group.count
+        actual = Counter(WARRENS.room_at(int(x), int(y)).name for x, y, _, _ in inhabitants(WARRENS))
+        self.assertEqual(actual, expected)
+
+    def test_larder_door_hides_rats(self):
+        painter, cave = cave_art.Painter(), Cave(WARRENS)
+        rats = [f for f in inhabitants(WARRENS) if 7 <= f[1] < 10 and f[0] > 18]
+        self.assertEqual(len(rats), 3)
+
+        def view(figures):
+            return painter.paint(cave.looks_like, 21.5, 11.5, 0, figures=figures)
+
+        self.assertEqual(view(rats), view([]))
+        cave.opened.add((21, 10))
+        self.assertNotEqual(view(rats), view([]))
+
     def test_every_view_can_be_painted(self):
+        figures = inhabitants(WARRENS)
         painter, cave = cave_art.Painter(), Cave(WARRENS)
         cave.opened = set(WARRENS.squares(DOOR + JAMMED + LOCKED + SECRET))
         for i, (x, y) in enumerate(sorted(WARRENS.reach(shut=""))):
             for turn in (i % 4, i % 4 + 0.25):
-                rows = painter.paint(cave.looks_like, x + 0.5, y + 0.5, turn, i % 4)
+                rows = painter.paint(cave.looks_like, x + 0.5, y + 0.5, turn, i % 4, figures)
                 self.assertEqual((len(rows), {len(row) for row in rows}), (cave_art.HEIGHT, {cave_art.WIDTH}))
         self.assertEqual({len(colour) for row in painter.flame_on(rows, 0) for colour in row}, {3})
 

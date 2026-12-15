@@ -2,18 +2,18 @@
 
 Whoever is working updates this after every step. Newest notes at the top of the log.
 
-**Now:** milestone 2, step 1 is complete. Fight rules are tested but fights are not on screen yet. Start the game with
+**Now:** milestone 2, step 2 is complete. Monsters are visible. You can still walk past them. Start the game with
 `python3 jobs/sundered_gorge/game/main.py`.
 **Half done:** nothing. `settings.txt` shows as changed in git: that is the owner's own model choice, not a cut-off
 step. Leave it alone and keep it out of commits.
-**Next step:** wait for the owner's go before milestone 2, step 2 (drawing Gnawers and giant rats).
+**Next step:** wait for the owner's go before milestone 2, step 3 (fight screen). Ask about spells and tall heroes below.
 Stop after every step so the owner can check usage.
 
 ## Milestone 2: fighting in the warrens (plan shown to the owner on 2026-12-15, no changes asked for)
 - [x] 1. Fight rules with no screen: who goes first, hitting, damage, falling and dying. Tests only. Keep them in a
       file without tkinter, all numbers from `rules_tables.py`. The monsters' own numbers (hit dice, armour class,
       damage) go in one table in the game folder; see `references/rpg_rules/README.md`.
-- [ ] 2. Gnawers and giant rats drawn in the first-person view (`gnawer()` in `mockup/draw_mockup.py` is approved)
+- [x] 2. Gnawers and giant rats drawn in the first-person view (`gnawer()` in `mockup/draw_mockup.py` is approved)
 - [ ] 3. The fight screen: a grid; click a square to move and a monster to attack; one key repeats the last action;
       dice shown with the number needed
 - [ ] 4. Monsters that think: move, gang up, and run when it goes badly (Gnawers are cowards)
@@ -55,7 +55,8 @@ Stop after every step so the owner can check usage.
 - `adventure.py` also has `Cave`: where the party is in a lair, doors opened, rooms visited, and the rules for a step.
 - `cave_art.py`: `Painter` paints the first-person view in about 10 ms (its top comment explains how). Shown with
   `window.dots()`, which swaps a picture in place. `explore.py` is the screen: keys, smooth steps, what is said.
-  Monsters in the view (milestone 2) go over the rows that `paint()` returns; it doesn't keep wall distances yet.
+- `creatures.py` paints the Gnawers and rats. Explore passes fixed figures from inhabitants() to Painter.paint().
+  Each column keeps the wall distance so only visible parts show. Replace fixed poses with living groups later.
 - `maps.py` draws the corner map and the big one (M) from `Cave.seen`, which `Cave.look()` fills in. Call `look()`
   again after anything that opens the way, such as forcing a door or finding a secret one (add it to `Cave.opened`).
 - `sounds.py` makes the sounds; `soundkit.py` is an unchanged copy of `tools/soundkit.py` that plays them. Screens use
@@ -87,6 +88,10 @@ Not needed for step 1. Ask before the step that needs them:
 - The sounds, except harsh or buzzy ones: the first door creak had to go. An AI can't hear, so ask.
 
 ## Log
+- 2026-12-15 (Codex): milestone 2 step 2 done. Gnawers based on the approved drawing, chief with a flowered
+  hat, unarmed nest residents and giant rats. Fixed positions chosen for the preview. Full check passed (78 tests),
+  including room counts and the larder door hiding rats. Inspected screenshot and all eight play-through pictures.
+  The script jumps to the larder, chief and nest for pictures. No fighting or monster movement yet.
 - 2026-12-15 (Codex): milestone 2 step 1 done. Added fight rules and eight tests. Provisional monster stats
   in MONSTERS make rats and ordinary Gnawers weak enough for extra fighter swings. Guards and chiefs are stronger.
   Backstab replaces the rear bonus. Monsters fall at zero. No balance playtest yet. Full check passed (76 tests),
