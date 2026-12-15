@@ -105,7 +105,8 @@ RACES = {
     "human": {
         "adjust": {}, "limits": {}, "classes": ["fighter", "cleric", "magic-user", "thief"],
         "move": 120, "infravision": 0, "level_limit": {},
-        "notes": "No special abilities and no limits."},
+        "xp_bonus_percent": 10,      # OUR RULE: humans learn fast (other races have no such entry: use 0)
+        "notes": "Learns fast: 10% extra experience."},
     "dwarf": {
         "adjust": {"CON": 1, "CHA": -1},
         "limits": {"STR": (8, 18), "DEX": (3, 17), "CON": (12, 19), "INT": (3, 18), "WIS": (3, 18), "CHA": (3, 16)},
@@ -177,7 +178,7 @@ CLASSES = {
 }
 # OUR RULE: every character is skilled with every weapon its class may use (no proficiency slots).
 # OUR RULE: a prime score (STR for fighters, WIS clerics, INT magic-users, DEX thieves) of 16 or more
-#           gives +10% experience points.
+#           gives +10% experience points. A human's own 10% (see RACES) is added to it: 20% in all.
 
 MAX_LEVEL = 6
 

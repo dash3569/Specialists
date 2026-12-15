@@ -24,9 +24,10 @@ Whoever is working updates this after every step. Newest notes at the top of the
 None yet.
 
 ## Questions for the owner
-- Humans lost their main advantage when race level limits were dropped. Give them something small?
+None right now.
 
 ## Log
+- 2026-12-15 (Claude): owner decided humans get a little extra experience; set to 10% in rules_tables.py.
 - 2026-12-15 (Claude): owner decided Thornwatch starts as plain menus, with pictures later. Owner also wants
   to stop after every step to check usage, so wait for a go-ahead between steps.
 - 2026-12-15 (Claude): drew an outdoor mock-up of the gorge; the owner likes it too.

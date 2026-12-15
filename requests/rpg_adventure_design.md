@@ -30,6 +30,8 @@ goes out again. Treasure carried home is experience (1 xp per gold piece).
   points, experience, spells and gear. The player equips weapons, armour and items from it, and armour
   class and damage update straight away. Gear a class can't use says so.
 - **No level limits by race:** dwarves, elves and halflings can go as high as humans in any class they may take.
+- **Humans learn fast:** they get 10% extra experience on their share, since they lost their old advantage when
+  level limits went. It adds to the bonus for a high main ability score.
 - **Death:** a character who dies can be brought back at Thornwatch's chapel at no cost.
 - **Experience:** shared equally by all 4, including anyone who died on the trip.
 - **If all 4 die:** the Thornwatch guards carry them back and they are revived, but they lose half the
