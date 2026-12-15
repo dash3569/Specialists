@@ -251,7 +251,43 @@ class Character:
             return 0
         return rules.thief_skill(skill, self["level"], min(19, self["abilities"]["DEX"]), self["race"])
 
+    def prepare(self, name):
+        """Have a spell ready after the next night's rest. If every slot of its level is taken, the oldest choice gives
+        way. Returns False if this hero can't prepare it."""
+        if name not in self.castable_spells():
+            return False
+        level = rules.SPELLS[name]["level"]
+        ready = self["spells_prepared"]
+        same = [other for other in ready if rules.SPELLS[other]["level"] == level]
+        if len(same) >= self.spell_slots()[level - 1]:
+            ready.remove(same[0])
+        ready.append(name)
+        return True
+
     # ---------- things carried ----------
+    def why_not_use(self, thing):
+        """None if this hero can wear or wield something from their armour or weapons, else the reason."""
+        name = thing["name"]
+        if name in rules.ARMOUR or name in rules.SHIELDS:
+            return None if self.may_wear(name) else f"A {self['class']} can't wear {name}."
+        return None if self.may_wield(name) else f"A {self['class']} can't use a {name}."
+
+    def use(self, thing):
+        """Put armour or a shield on, or take it off; or take a weapon in hand. Returns the reason if it can't be done."""
+        reason = self.why_not_use(thing)
+        if reason:
+            return reason
+        if any(thing is weapon for weapon in self["weapons"]):
+            for weapon in self["weapons"]:
+                weapon["in_hand"] = weapon is thing
+            return None
+        kind = rules.SHIELDS if thing["name"] in rules.SHIELDS else rules.ARMOUR
+        wear = not thing["worn"]
+        for other in self["armour"]:             # one suit and one shield at a time
+            if other["name"] in kind:
+                other["worn"] = wear and other is thing
+        return None
+
     def give_armour(self, name, worn=False, magic=0):
         if name not in rules.ARMOUR and name not in rules.SHIELDS:
             raise ValueError(f"no armour called {name}")

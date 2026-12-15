@@ -10,6 +10,7 @@ from faces import face
 from fight import Harm
 from parts import MAGIC, MAP, STORY, VIEW, called, draw_cards, draw_keys, draw_story, small
 from pixels import Picture, times
+from sheet import Sheet
 
 LEFT, TOP = VIEW[0] + 6, VIEW[1] + 6
 WIDE, HIGH = (VIEW[2] - VIEW[0] - 12) // theme.PIXEL, (VIEW[3] - VIEW[1] - 12) // theme.PIXEL
@@ -173,6 +174,13 @@ class FightScreen:
                 return
             self.say("Nobody to bandage", f"{battle.active.name} must be next to somebody who is bleeding.")
         window.redraw()
+
+    def open_sheet(self, number):
+        if not self.next:                # opening it would stop what is going on by itself
+            self.stop_casting()
+            self.leaving = False
+            self.window.play("page")
+            self.window.show(Sheet(self.adventure, number, "fight", self))
 
     def go_on(self):
         if self.battle.turn == "over":
@@ -424,7 +432,7 @@ class FightScreen:
         done = [piece.body.character for piece in battle.heroes if piece.done] if battle.turn == "heroes" else []
         draw_cards(window, self.adventure.heroes, active, done, {
             piece.body.character["id"]: ", ".join(cap(f"{name} ({left})") for name, left in piece.effects.items())
-            for piece in battle.heroes if piece.standing and piece.effects})
+            for piece in battle.heroes if piece.standing and piece.effects}, self.open_sheet)
         if battle.turn in ("start", "over"):
             draw_keys(window, (("Space", "go on"), ("Esc", "main menu"), ("F10", "sound"), ("F11", "full screen")))
         else:
@@ -529,6 +537,7 @@ class FightScreen:
         x, battle = MAP[0] + 20, self.battle
         if battle.turn == "start":
             window.text(x, 22, "A fight!", 22, theme.GOLD)
+            small(window, x, 62, "Click a hero's card at any time to see their sheet.", theme.DIM, 258)
             return
         window.text(x, 20, f"Round {battle.round}", 22, theme.GOLD)
         ours, theirs = battle.dice

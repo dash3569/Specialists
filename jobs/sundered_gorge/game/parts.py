@@ -36,12 +36,14 @@ def describe(hero):
     return f"{hero['race'].capitalize()} {hero['class']} {hero['level']}"
 
 
-def draw_cards(window, heroes, active=None, done=(), effects=None):
+def draw_cards(window, heroes, active=None, done=(), effects=None, open_sheet=None):
     """The four characters along the bottom. In a fight: whose turn it is, who has finished for this round, and the
-    spells working on them, {id: words}."""
+    spells working on them, {id: words}. open_sheet(number) is called when a card is clicked."""
     for i, hero in enumerate(heroes):
         x, y = 10 + i * 286, CARDS_TOP
         window.panel(x, y, x + 278, y + 144)
+        if open_sheet:
+            window.click_area(x, y, x + 278, y + 144, lambda i=i: open_sheet(i))
         if hero is active:
             for edge in ((x, y, x + 278, y + 4), (x, y + 140, x + 278, y + 144), (x, y, x + 4, y + 144),
                          (x + 274, y, x + 278, y + 144)):

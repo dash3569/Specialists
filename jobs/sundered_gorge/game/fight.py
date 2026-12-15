@@ -138,6 +138,21 @@ class Strike(namedtuple("Strike", "target die needed bonus damage_roll multiplie
         return max(rules.LEAST_DAMAGE, self.damage_roll * self.multiplier + self.damage_bonus)
 
 
+def with_weapon(character, weapon):
+    """(damage dice, to-hit bonus, damage bonus) of somebody with a weapon, before anything about the target."""
+    name = weapon["name"]
+    bonus, damage_bonus = character.hit_and_damage_bonus()
+    if name in rules.MISSILE_WEAPONS:
+        dice, bonus = rules.MISSILE_WEAPONS[name][0], character.dexterity()[0]
+        if not name.endswith("(thrown)"):
+            damage_bonus = 0
+    else:
+        dice = rules.WEAPONS[name][0]
+    skilled = rules.RACES[character["race"]].get("weapon_to_hit", {})
+    bonus += skilled.get("bow" if name.endswith(" bow") else name, 0) + weapon["magic"]
+    return dice, bonus, damage_bonus + weapon["magic"]
+
+
 def strike(attacker, target, *, rear=False, unaware=False, busy=False,
            prone=False, stunned=False, invisible=False, distance_ft=0, low_roof=False, extra=0, shielded=False):
     """Roll without applying damage. All warrens targets are man-sized or smaller.
@@ -161,23 +176,17 @@ def strike(attacker, target, *, rear=False, unaware=False, busy=False,
         if not weapon:
             raise ValueError("Choose a weapon first.")
         name = weapon["name"]
-        bonus, damage_bonus = c.hit_and_damage_bonus()
+        dice, bonus, damage_bonus = with_weapon(c, weapon)
         if name in rules.MISSILE_WEAPONS:
-            dice, _, _, step, *_ = rules.MISSILE_WEAPONS[name]
-            bonus = c.dexterity()[0] + max(0, (distance_ft - 1) // step) * rules.RANGE_PENALTY
-            if not name.endswith("(thrown)"):
-                damage_bonus = 0
+            step = rules.MISSILE_WEAPONS[name][3]
+            bonus += max(0, (distance_ft - 1) // step) * rules.RANGE_PENALTY
         else:
-            dice = rules.WEAPONS[name][0]
             backstab = job == "thief" and rear and (unaware or busy)
             if backstab:
                 multiplier = rules.BACKSTAB_DAMAGE_TIMES[level]
-        racial = rules.RACES[c["race"]].get("weapon_to_hit", {})
-        bonus += racial.get("bow" if name.endswith(" bow") else name, 0) + weapon["magic"]
         bonus += rules.RACES[c["race"]].get("to_hit_bonus_vs", {}).get(target.kind.sort, 0)
         if low_roof and c["race"] in rules.TALL_RACES:
             bonus += rules.LOW_ROOF_TO_HIT
-        damage_bonus += weapon["magic"]
 
     bonus += extra
     mods = rules.ATTACK_MODIFIERS

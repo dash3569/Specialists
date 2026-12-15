@@ -6,6 +6,7 @@ from creatures import inhabitants, residents
 from fight_screen import LEAVE, FightScreen
 from maps import draw_big, draw_small
 from parts import VIEW, draw_cards, draw_keys, draw_story
+from sheet import Sheet
 
 FRAMES, PAUSE = 4, 38                # pictures for one step or turn, and the milliseconds between them
 BOB = (2, 3, 2, 0)                   # how far the torch drops during a step
@@ -74,10 +75,18 @@ class Explore:
             self.leaving = False
             window.redraw()
             return
-        if name in ("left", "right"):
+        if name == "c":
+            self.open_sheet(0)
+        elif name in ("left", "right"):
             self.turn(name, 1 if name == "right" else -1)
         elif name in ("up", "down"):
             self.walk(name)
+
+    def open_sheet(self, number):
+        if not self.coming and not self.fight:
+            self.leaving = False
+            self.window.play("page")
+            self.window.show(Sheet(self.adventure, number, "cave", self))
 
     def show_map(self, big):
         self.big_map = big
@@ -199,9 +208,9 @@ class Explore:
             self.draw_first_person(window)
         draw_small(window, self.cave, lambda: self.show_map(not self.big_map))
         draw_story(window, *(LEAVE if self.leaving else self.story))
-        draw_cards(window, self.adventure.heroes)
+        draw_cards(window, self.adventure.heroes, open_sheet=self.open_sheet)
         ends = (("M", "close the map"),) if self.big_map else (("M", "map"), ("Esc", "main menu"))
-        draw_keys(window, (("Up Down", "walk"), ("Left Right", "turn"), *ends, ("F10", "sound"), ("F11", "full screen")))
+        draw_keys(window, (("Up Down", "walk"), ("Left Right", "turn"), ("C", "character sheet"), *ends, ("F10", "sound"), ("F11", "full screen")))
 
     def draw_first_person(self, window):
         window.panel(*VIEW)

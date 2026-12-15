@@ -5,7 +5,7 @@ cast(...) does it. A cast spell is gone from spells_prepared until the caster ha
 """
 import rules_tables as rules
 from battle import far
-from fight import Harm
+from fight import Harm, Hero
 
 # What the player has to choose, in plain words. None: nothing, it works on the caster.
 CHOOSE = {
@@ -110,6 +110,19 @@ def cast(battle, caster, name, spot):
             battle.face(caster, spot)
     battle.finish(caster)
     return words
+
+
+def heal_outside(caster, friend):
+    """Cure light wounds between fights, on characters. Returns what happened, or None if it can't be done."""
+    name = "cure light wounds"
+    if name not in caster["spells_prepared"] or not Hero(caster).standing or friend["condition"] != "alive" \
+            or friend["hit_points"] >= friend["max_hit_points"]:
+        return None
+    caster["spells_prepared"].remove(name)
+    if rules.percent(rules.CLERIC_SPELL_FAILURE.get(caster["abilities"]["WIS"], 0)):
+        return "The prayer isn't answered, and the spell is gone."
+    back = Hero(friend).heal(rules.roll(rules.SPELL_NUMBERS[name]["heals"]))
+    return f"{friend['name'].split()[0]} gets {back} hit point{'' if back == 1 else 's'} back."
 
 
 # ---------- what each one does: (battle, caster, who it reaches) -> words ----------

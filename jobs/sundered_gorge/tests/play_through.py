@@ -65,6 +65,9 @@ for job in ("fighter", "cleric", "magic-user", "thief"):
     click("next")
 shot("0_party"); keys("Return"); town = w.screen
 print("party:", [h["name"] for h in town.adventure.heroes])
+keys("c"); shot("13_sheet_fighter"); keys("2"); shot("13_sheet_cleric"); keys("4"); shot("13_sheet_thief")
+keys("3"); click("spell shield"); click("weapon 1"); shot("13_sheet_mage"); click("spell sleep"); keys("Escape")
+assert w.screen is town
 click("inn"); click("gate"); cave = w.screen
 assert w.sounds.music == "torch"
 shot("4_lookout")
@@ -112,6 +115,9 @@ def play_fight(name):
 for hero in town.adventure.heroes: hero["hit_points_by_level"] = [60]; hero["max_hit_points"] = hero["hit_points"] = 60
 assert play_fight("10_lookout") == "heroes"
 keys("space"); assert w.screen is cave and "the lookout" in cave.cave.beaten
+town.adventure.heroes[0]["hit_points"] = 20
+w.canvas.event_generate("<Button-1>", x=int(w.x(400)), y=int(w.y(600))); root.update(); shot("13_sheet_cave"); keys("Escape")
+assert w.screen is cave
 keys(*["Up"] * 3); shot("1_cave")
 keys("Up", "Up", "Up", "m"); shot("2_map"); keys("m")
 for at, name in [((21, 9), "6_rats"), ((12, 4), "7_chief"), ((5, 10), "8_nest")]:

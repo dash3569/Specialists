@@ -3,6 +3,7 @@ import theme
 from explore import Explore
 from menu import Button, Menu
 from parts import VIEW, draw_cards, draw_keys, draw_story, draw_wilds, small
+from sheet import Sheet
 from warrens import WARRENS
 
 # name, what the sign says, what is seen from outside, what it is for (None: it is open)
@@ -66,6 +67,17 @@ class Thornwatch(Menu):
         self.window.play("town")
         self.window.show(self)
 
+    def open_sheet(self, number):
+        self.leaving = False
+        self.window.play("page")
+        self.window.show(Sheet(self.adventure, number, "town", self))
+
+    def key(self, window, name):
+        if name == "c" and not self.note:
+            self.open_sheet(0)
+        else:
+            super().key(window, name)
+
     def back(self):
         self.at = "leave"
         self.leave()
@@ -88,5 +100,5 @@ class Thornwatch(Menu):
               "Back to the title screen.", theme.WARM if self.leaving else theme.DIM)
         draw_wilds(window, "Thornwatch")
         draw_story(window, *self.story)
-        draw_cards(window, self.adventure.heroes)
-        draw_keys(window, (("Arrows", "choose"), ("Enter", "go in"), ("Esc", "main menu"), ("F10", "sound"), ("F11", "full screen")))
+        draw_cards(window, self.adventure.heroes, open_sheet=self.open_sheet)
+        draw_keys(window, (("Arrows", "choose"), ("Enter", "go in"), ("C", "character sheet"), ("Esc", "main menu"), ("F10", "sound"), ("F11", "full screen")))
