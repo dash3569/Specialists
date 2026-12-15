@@ -25,9 +25,10 @@ None yet.
 
 ## Questions for the owner
 - Humans lost their main advantage when race level limits were dropped. Give them something small?
-- Are the Crooked Lamp, the gate and the shops wanted as pictures, or is a plain menu fine?
 
 ## Log
+- 2026-12-15 (Claude): owner decided Thornwatch starts as plain menus, with pictures later. Owner also wants
+  to stop after every step to check usage, so wait for a go-ahead between steps.
 - 2026-12-15 (Claude): drew an outdoor mock-up of the gorge; the owner likes it too.
 - 2026-12-15 (Claude): drew a mock-up of the warrens screen; the owner likes it. It is the look to match.
 - 2026-12-15 (Claude): design decisions recorded, this file and AGENTS.md written,

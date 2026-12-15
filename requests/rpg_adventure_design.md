@@ -72,6 +72,8 @@ These come on top of what rules_tables.py already gives each class.
 - Shops: smithy (weapons and armour), general store (rope, torches, oil, rations), healer's chapel
   (paid healing, potions, and bringing the dead back for free), no trainer is needed.
 - **Levelling up is free:** rest at Thornwatch with enough experience and the character goes up a level.
+- **Look:** plain menus first, so the game gets playable sooner. Pictures of the inn, the gate and the shops
+  are added later.
 - The Crooked Lamp inn: rumours. Each visit gives one random rumour; some are true, some are lies.
 - A traitor lives inside the walls, passing news to the cult. Clues in the gorge can expose them.
 
