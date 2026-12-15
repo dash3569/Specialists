@@ -13,6 +13,8 @@ goes out again. Treasure carried home is experience (1 xp per gold piece).
   or take a ready-made party of 4 and start right away.
 - **The ready-made party:** Bram Holloway (human fighter), Dorra Flint (dwarf cleric), Ilyen Vale (elf
   magic-user) and Pip Tansy (halfling thief).
+- **A new magic-user's spells:** the player picks any two of the four first-level spells. Ready-made Ilyen
+  comes with sleep and magic missile, so that party can start right away.
 - **Fights:** the player controls all 4 characters, choosing every move and action. No auto-fight.
 - **Fight controls:** click a square to move, click a monster to attack, and one key repeats the last
   action. Keep groups of weak monsters small so easy fights stay quick.

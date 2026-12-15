@@ -39,8 +39,8 @@ None yet.
 None right now.
 
 ## Log
-- 2026-12-15 (Claude): step 2 done. Not decided yet, for step 3: which spells a new magic-user knows, and what
-  gear the ready-made four start with (the mock-up shows Bram AC 4, Dorra AC 5, Ilyen AC 9, Pip AC 6).
+- 2026-12-15 (Claude): step 2 done. The owner decided a new magic-user's player picks any two
+  first-level spells (see the design). Still to choose in step 3: what gear the ready-made four start with (the mock-up shows Bram AC 4, Dorra AC 5, Ilyen AC 9, Pip AC 6).
 - 2026-12-15 (Claude): step 1 done. Opens maximized, scales to any window size, F11 for full screen. Tested on an
   invisible 1920 x 1080 screen with a window manager, and with tools/check_game.py; not on the owner's real desktop.
 - 2026-12-15 (Claude): owner decided humans get a little extra experience; set to 10% in rules_tables.py.
