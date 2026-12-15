@@ -2,15 +2,15 @@
 
 Whoever is working updates this after every step. Newest notes at the top of the log.
 
-**Now:** milestone 1, steps 1 to 3 are done. Start the game with `python3 jobs/sundered_gorge/game/main.py`.
+**Now:** milestone 1, steps 1 to 4 are done. Start the game with `python3 jobs/sundered_gorge/game/main.py`.
 **Half done:** nothing.
-**Next step:** Milestone 1, step 4 (Thornwatch's menu). Waiting for the owner to say go.
+**Next step:** Milestone 1, step 5 (the Gnawer warrens map). Waiting for the owner to say go.
 
 ## Milestone 1: make a party and walk the Gnawer warrens (no fighting yet)
 - [x] 1. Game folder, main window, title screen, Credits / License screen
 - [x] 2. The character record (every field of the export format, `"format": 1`) in its own file, with tests
 - [x] 3. Making a party: roll your own, or the ready-made four
-- [ ] 4. Thornwatch's menu (places not built yet say so)
+- [x] 4. Thornwatch's menu (places not built yet say so)
 - [ ] 5. The Gnawer warrens map, designed by hand, with a test that every room can be reached
 - [ ] 6. First-person view in pixel art with torchlight; moving and turning
 - [ ] 7. The map that fills itself in
@@ -29,8 +29,11 @@ Whoever is working updates this after every step. Newest notes at the top of the
 - `menu.py`: base every screen with buttons on its `Menu` (mouse, arrow keys, Tab, Enter, Escape, pop-up notes).
 - `party.py` has the rules for making a party (`Maker`), the first gear (`KITS`), names and `ready_made()`;
   `faces.py` draws portraits from a record's "look"; `party_screens.py` has the three screens.
-- `LookOver.go()` ("Go to Thornwatch") only shows a "still being built" note until step 4. It has the four
-  characters in `self.heroes`. Nothing is saved yet, so a party is gone when the game closes.
+- `adventure.py`: `Adventure` is the state of one game (heroes, day, rumours heard). Put anything that must be
+  saved later in it. Nothing is saved yet, so a party is gone when the game closes.
+- `parts.py`: the pieces of the main screen layout (party cards, key bar, story panel, map of the wilds, portraits).
+- `thornwatch.py`: the town menu. PLACES holds the texts; a place with a last text shows it as "not built yet".
+  The gate is where the way to the warrens goes in (step 6). The inn already gives rumours, one a day.
 
 ## Later milestones (see "Build order" in the design)
 2 fighting; 3 shops, gear, character sheet, Grenn caves; 4 spells, Tusk hall, Coiled Dark;
@@ -43,6 +46,7 @@ None yet.
 None right now.
 
 ## Log
+- 2026-12-15 (Claude): step 4 done. The inn's rumours are written already (RUMOURS in adventure.py, six of them lies).
 - 2026-12-15 (Claude): the owner found the rolled scores too low, so each is now the best of three rolls of 3d6
   (OUR RULE in rules_tables.py).
 - 2026-12-15 (Claude): step 3 done. First gear is chosen for each class and paid from the rolled starting gold

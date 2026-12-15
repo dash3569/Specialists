@@ -9,6 +9,7 @@ A screen is an object with:
 Anything clickable is made with button() or click_area().
 """
 import tkinter as tk
+import tkinter.font as tkfont
 
 import theme
 
@@ -30,6 +31,7 @@ class Window:
         self.waiting = None
         self.areas = []              # what can be clicked: (x0, y0, x1, y1, action, when_pointed_at)
         self.images = {}             # name -> (zoom it was made for, Tk picture)
+        self.widths = {}             # (font, words) -> width, see text_width
         self.screen = first_screen
         self.canvas.bind("<Configure>", self.resized)
         self.canvas.bind("<Button-1>", self.clicked)
@@ -146,6 +148,29 @@ class Window:
              tags=()):
         return self.canvas.create_text(self.x(x), self.y(y), text=words, fill=colour, anchor=anchor, tags=tags,
                                        font=self.font(size, family, bold), width=width * self.zoom if width else 0)
+
+    def text_width(self, words, size=17, family=theme.SERIF, bold=True):
+        """How wide one line will be, in layout units."""
+        font = self.font(size, family, bold)
+        if (font, words) not in self.widths:             # measuring is slow, so remember the answers
+            if len(self.widths) > 2000:
+                self.widths.clear()
+            self.widths[font, words] = tkfont.Font(root=self.root, font=font).measure(words)
+        return self.widths[font, words] / self.zoom
+
+    def text_to_fit(self, x, y, words, width, size=17, colour=theme.TEXT, family=theme.SERIF, bold=True):
+        """One line, in smaller letters if it would be too wide."""
+        while size > 9 and self.text_width(words, size, family, bold) > width:
+            size -= 1
+        self.text(x, y, words, size, colour, family, bold)
+
+    def line(self, points, colour, width=1, smooth=False, tags=()):
+        self.canvas.create_line(*[v for x, y in points for v in (self.x(x), self.y(y))], fill=colour, smooth=smooth,
+                                width=max(1, width * self.zoom), capstyle="round", tags=tags)
+
+    def polygon(self, points, fill, outline="", width=1, tags=()):
+        self.canvas.create_polygon(*[v for x, y in points for v in (self.x(x), self.y(y))], fill=fill, outline=outline,
+                                   width=width * self.zoom, tags=tags)
 
     def picture(self, name, art, x, y, tags=()):
         """Show a pixels.Picture. The Tk copy is kept under its name until the window changes size."""

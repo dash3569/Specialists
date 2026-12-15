@@ -4,30 +4,16 @@ import random
 import party
 import rules_tables as rules
 import theme
-from faces import face
+from adventure import Adventure
 from menu import Button, Menu
+from parts import describe, draw_face, small
+from thornwatch import Thornwatch
 
 TUMBLE = 5                       # how many ticks the dice roll before they stop
 
 
-def small(window, x, y, words, colour=theme.TEXT, width=None, size=14):
-    window.text(x, y, words, size, colour, theme.MONO, False, width=width)
-
-
 def bonus(number):
     return f"+{number}" if number > 0 else str(number)
-
-
-def draw_face(window, x, y, look, race, char_class):
-    """A framed portrait, 84 x 90."""
-    window.box(x, y, x + 84, y + 90, theme.EDGE)
-    window.box(x + 2, y + 2, x + 82, y + 88, theme.EDGE_DARK)
-    name = f"face {race} {char_class} {sorted(look.items())}"
-    window.picture(name, face(look, race, char_class), x + 3, y + 3)
-
-
-def describe(hero):
-    return f"{hero['race'].capitalize()} {hero['class']} {hero['level']}"
 
 
 def draw_hero(window, x, hero, words):
@@ -111,8 +97,7 @@ class LookOver(Menu):
         self.window.show(self.before)
 
     def go(self):
-        self.say("The gates are still shut", "Your party is ready, but Thornwatch is still being built. It comes in "
-                                             "the next step.")
+        self.window.show(Thornwatch(Adventure(self.heroes), self.title_screen))
 
     def draw_page(self, window):
         window.panel(10, 10, 1146, 74)
