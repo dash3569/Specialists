@@ -43,11 +43,15 @@ class Adventure:
         """Go into a lair by its way in. What was opened and seen there before is still so."""
         cave = self.caves.setdefault(level.name, Cave(level))
         cave.at, cave.facing = level.start, level.facing
+        cave.look()
         return cave
 
     def back_to_town(self):
         """Half a day's march there and half a day back, so it is the next day."""
         self.day += 1
+
+
+LIGHT = 3                        # how many squares along a tunnel the torch shows well enough to map
 
 
 class Cave:
@@ -57,6 +61,8 @@ class Cave:
         self.at, self.facing = level.start, level.facing
         self.opened = set()          # squares of doors that stand open
         self.visited = set()         # names of rooms the party has been in
+        self.seen = set()            # squares on the map
+        self.look()
 
     def room(self):
         return self.level.room_at(*self.at)
@@ -77,10 +83,29 @@ class Cave:
         if tile in DOORS and spot not in self.opened:
             if tile == DOOR:
                 self.opened.add(spot)
+                self.look()
                 return "opened"
             return "jammed" if tile == JAMMED else "locked"
         self.at = spot
+        self.look()
         return "moved"
+
+    def look(self):
+        """Put on the map what the torch shows from here: the room, and a little way along each tunnel."""
+        self.seen.add(self.at)
+        room = self.room()
+        if room:
+            left, top, right, bottom = room.corners
+            self.seen.update((x, y) for x in range(left, right + 1) for y in range(top, bottom + 1))
+        for dx, dy in WAYS:
+            for far in range(1, LIGHT + 1):
+                spot = (self.at[0] + dx * far, self.at[1] + dy * far)
+                look = self.looks_like(*spot)
+                if look in ("rock", "outside"):
+                    break
+                self.seen.add(spot)
+                if look == "door":
+                    break
 
     def outside(self):
         """The square of daylight beyond the way in."""

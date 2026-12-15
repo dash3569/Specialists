@@ -2,9 +2,9 @@
 
 Whoever is working updates this after every step. Newest notes at the top of the log.
 
-**Now:** milestone 1, steps 1 to 6 are done. Start the game with `python3 jobs/sundered_gorge/game/main.py`.
+**Now:** milestone 1, steps 1 to 7 are done. Start the game with `python3 jobs/sundered_gorge/game/main.py`.
 **Half done:** nothing.
-**Next step:** Milestone 1, step 7 (the map that fills itself in). Waiting for the owner to say go.
+**Next step:** Milestone 1, step 8 (sounds, then a full check and the owner plays). Waiting for the owner to say go.
 
 ## Milestone 1: make a party and walk the Gnawer warrens (no fighting yet)
 - [x] 1. Game folder, main window, title screen, Credits / License screen
@@ -13,7 +13,7 @@ Whoever is working updates this after every step. Newest notes at the top of the
 - [x] 4. Thornwatch's menu (places not built yet say so)
 - [x] 5. The Gnawer warrens map, designed by hand, with a test that every room can be reached
 - [x] 6. First-person view in pixel art with torchlight; moving and turning
-- [ ] 7. The map that fills itself in
+- [x] 7. The map that fills itself in
 - [ ] 8. Sounds, then a full check; the owner plays it
 
 ## How the code is laid out (jobs/sundered_gorge/game/)
@@ -41,7 +41,8 @@ Whoever is working updates this after every step. Newest notes at the top of the
 - `cave_art.py`: `Painter` paints the first-person view in about 10 ms (its top comment explains how). Shown with
   `window.dots()`, which swaps a picture in place. `explore.py` is the screen: keys, smooth steps, what is said.
   Monsters in the view (milestone 2) go over the rows that `paint()` returns; it doesn't keep wall distances yet.
-- Step 7 replaces `Explore.draw_compass()`, which stands where the map will be.
+- `maps.py` draws the corner map and the big one (M) from `Cave.seen`, which `Cave.look()` fills in. Call `look()`
+  again after anything that opens the way, such as forcing a door or finding a secret one (add it to `Cave.opened`).
 
 ## Later milestones (see "Build order" in the design)
 2 fighting; 3 shops, gear, character sheet, Grenn caves; 4 spells, Tusk hall, Coiled Dark;
@@ -54,6 +55,7 @@ None yet.
 None right now.
 
 ## Log
+- 2026-12-15 (Claude): step 7 done. The torch maps the whole room and 3 squares along each tunnel (LIGHT).
 - 2026-12-15 (Claude): step 6 done. Going to the gorge and back takes one day (my choice, told to the owner). Not built
   yet, and the game says so for the first two: forcing doors, picking locks, traps going off, finding secret doors.
 - 2026-12-15 (Claude): step 5 done. The map is not in the game yet; step 6 shows it. For milestone 2: the design says

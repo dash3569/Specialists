@@ -1,8 +1,8 @@
 """Walking through a lair in first person."""
 import theme
 from cave_art import FLAME, Painter
-from level import WAYS
-from parts import MAP, STORY, VIEW, draw_cards, draw_keys, draw_story, small
+from maps import draw_big, draw_small
+from parts import VIEW, draw_cards, draw_keys, draw_story
 
 FRAMES, PAUSE = 4, 38                # pictures for one step or turn, and the milliseconds between them
 BOB = (2, 3, 2, 0)                   # how far the torch drops during a step
@@ -35,6 +35,7 @@ class Explore:
         self.moving = None           # the key being carried out
         self.waiting = None          # a key pressed meanwhile
         self.leaving = False
+        self.big_map = False         # the whole map is open, in place of the view
         self.flicker = 0
         self.rows = None
         self.story = (level.name, "You light a torch and duck inside.")
@@ -53,6 +54,10 @@ class Explore:
             if name != self.moving or name in ("left", "right"):
                 self.waiting = name
             return
+        if name == "m" or name == "escape" and self.big_map:
+            self.leaving = False
+            self.show_map(not self.big_map)
+            return
         if name == "escape":
             if self.leaving:
                 window.show(self.title_screen)
@@ -68,6 +73,10 @@ class Explore:
             self.turn(name, 1 if name == "right" else -1)
         elif name in ("up", "down"):
             self.walk(name)
+
+    def show_map(self, big):
+        self.big_map = big
+        self.window.redraw()
 
     def turn(self, name, way):
         x, y, turn, _ = self.pose
@@ -108,7 +117,7 @@ class Explore:
             self.story = (self.story[0], thing.look)
 
     def go(self, name, poses):
-        self.moving, self.coming = name, poses
+        self.moving, self.coming = name, poses[-1:] if self.big_map else poses
         self.next_picture()
 
     def next_picture(self):
@@ -128,7 +137,7 @@ class Explore:
 
     def tick(self, window):
         self.flicker = (self.flicker + 1) % 4
-        if not self.coming:
+        if not self.coming and not self.big_map:
             self.draw_flame(window)
 
     # ---------- drawing ----------
@@ -146,30 +155,22 @@ class Explore:
 
     def draw(self, window):
         self.window = window
+        if self.big_map:
+            draw_big(window, self.cave, lambda: self.show_map(False))
+        else:
+            self.draw_first_person(window)
+        draw_small(window, self.cave, lambda: self.show_map(not self.big_map))
+        draw_story(window, *(LEAVE if self.leaving else self.story))
+        draw_cards(window, self.adventure.heroes)
+        ends = (("M", "close the map"),) if self.big_map else (("M", "map"), ("Esc", "main menu"))
+        draw_keys(window, (("Up Down", "walk"), ("Left Right", "turn"), *ends, ("F11", "full screen")))
+
+    def draw_first_person(self, window):
         window.panel(*VIEW)
         self.draw_view(window)
         name = self.cave.level.name
         window.box(LEFT, TOP, LEFT + window.text_width(name, 17) + 22, TOP + 30, theme.PANEL_DARK)
         window.text(LEFT + 10, TOP + 15, name, 17, theme.GOLD, anchor="w")
-        self.draw_compass(window)
-        draw_story(window, *(LEAVE if self.leaving else self.story))
-        draw_cards(window, self.adventure.heroes)
-        draw_keys(window, (("Up Down", "walk"), ("Left Right", "turn"), ("Esc", "main menu"), ("F11", "full screen")))
         right, bottom = VIEW[2] - 6, VIEW[3] - 6
         for x0, x1, key in ((LEFT, LEFT + 200, "left"), (LEFT + 200, right - 200, "up"), (right - 200, right, "right")):
             window.click_area(x0, TOP, x1, bottom, lambda key=key: self.key(window, key))
-
-    def draw_compass(self, window):
-        """Stands where the map will be."""
-        window.panel(*MAP, theme.PARCHMENT)
-        left, top = MAP[0], MAP[1]
-        window.text(left + 18, top + 8, "Map", 22, "#50341e")
-        x, y = (MAP[0] + MAP[2]) / 2, 150
-        for i, (letter, (dx, dy)) in enumerate(zip("NESW", WAYS)):
-            facing = i == self.cave.facing
-            tip, wide = (54, 11) if facing else (40, 7)
-            window.polygon([(x + dx * tip, y + dy * tip), (x + dy * wide, y + dx * wide), (x - dy * wide, y - dx * wide)],
-                           "#b02c22" if facing else "#a08458", theme.INK)
-            window.text(x + dx * 70, y + dy * 70, letter, 20 if facing else 15, "#b02c22" if facing else theme.INK,
-                        anchor="center")
-        small(window, left + 20, 256, "The map isn't drawn yet.", theme.INK)

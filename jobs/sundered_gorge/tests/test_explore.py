@@ -78,6 +78,41 @@ class Walking(unittest.TestCase):
             self.assertEqual({cave.looks_like(*spot) for spot in WARRENS.squares(tile)}, {look})
 
 
+class TheMap(unittest.TestCase):
+    def test_it_starts_small_and_fills_in(self):
+        cave = Cave(WARRENS)
+        self.assertEqual(cave.seen, {(12, 17), (12, 16), (12, 15), (12, 14)})
+        cave.step()
+        cave.step()
+        self.assertTrue({(11, 14), (13, 15)} <= cave.seen)                     # the whole lookout
+        self.assertNotIn((12, 7), cave.seen)
+
+    def test_it_never_gives_a_secret_away(self):
+        """Walk everywhere without finding secrets: nothing behind them, or the doors themselves, may be mapped."""
+        cave, can_reach = Cave(WARRENS), WARRENS.reach(shut=JAMMED + LOCKED + SECRET)
+        cave.opened = set(WARRENS.squares(DOOR))
+        for cave.at in sorted(can_reach):
+            cave.look()
+        self.assertEqual(cave.seen, can_reach | set(WARRENS.squares(JAMMED + LOCKED)))
+
+    def test_a_shut_door_hides_what_is_behind_it(self):
+        cave = Cave(WARRENS)
+        cave.at, cave.facing = (12, 6), 0
+        cave.look()
+        self.assertIn((12, 5), cave.seen)
+        self.assertNotIn((12, 4), cave.seen)
+        cave.step()
+        self.assertIn((12, 4), cave.seen)
+
+    def test_it_is_kept_when_the_party_goes_home(self):
+        game = Adventure(party.ready_made())
+        cave = game.enter(WARRENS)
+        cave.step()
+        cave.step()
+        seen = set(cave.seen)
+        self.assertEqual(game.enter(WARRENS).seen, seen)
+
+
 class Screen(unittest.TestCase):
     def setUp(self):
         self.window, self.home = FakeWindow(), []
@@ -104,6 +139,12 @@ class Screen(unittest.TestCase):
             self.screen.key(self.window, name)
         self.window.wait()
         self.assertEqual((self.screen.cave.at, self.screen.cave.facing), ((12, 16), 1))
+
+    def test_the_big_map(self):
+        self.press("m", "up", "right")                   # walking goes on with the map open
+        self.assertEqual((self.screen.big_map, self.screen.cave.at, self.screen.cave.facing), (True, (12, 16), 1))
+        self.press("escape")                             # closes the map and does not ask to leave
+        self.assertEqual((self.screen.big_map, self.screen.leaving), (False, False))
 
     def test_walking_out_takes_a_day(self):
         self.press("down")
