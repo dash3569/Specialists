@@ -364,6 +364,12 @@ TURN_UNDEAD = {  # cleric level: [type 1, 2, 3, 4, 5, 6]
 # Any new wound while unconscious kills. Resting heals 1 hit point a day; four weeks of rest heals fully.
 # OUR RULE: grid combat uses 10 ft squares; a character moves (move rate / 30) squares a round
 # (120 -> 4 squares, 90 -> 3, 60 -> 2) and may move and then attack an enemy next to them.
+SIDE_DIE = "d6"
+SURPRISED_UP_TO = 2
+ATTACK_DIE = "d20"
+RANGE_PENALTY = -2
+BLEED_PER_ROUND = 1
+FULL_HIT_DIE = (1, 0)  # (hit dice, extra points)
 DEATH_AT = -10
 
 

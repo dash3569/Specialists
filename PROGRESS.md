@@ -2,15 +2,15 @@
 
 Whoever is working updates this after every step. Newest notes at the top of the log.
 
-**Now:** milestone 1 is built, and the owner has played it and liked it. Start the game with
+**Now:** milestone 2, step 1 is complete. Fight rules are tested but fights are not on screen yet. Start the game with
 `python3 jobs/sundered_gorge/game/main.py`.
 **Half done:** nothing. `settings.txt` shows as changed in git: that is the owner's own model choice, not a cut-off
 step. Leave it alone and keep it out of commits.
-**Next step:** milestone 2, step 1 (fight rules). The owner has said go for this one step. Stop after it and wait for
-the next go, as after every step: the owner checks usage in between.
+**Next step:** wait for the owner's go before milestone 2, step 2 (drawing Gnawers and giant rats).
+Stop after every step so the owner can check usage.
 
 ## Milestone 2: fighting in the warrens (plan shown to the owner on 2026-12-15, no changes asked for)
-- [ ] 1. Fight rules with no screen: who goes first, hitting, damage, falling and dying. Tests only. Keep them in a
+- [x] 1. Fight rules with no screen: who goes first, hitting, damage, falling and dying. Tests only. Keep them in a
       file without tkinter, all numbers from `rules_tables.py`. The monsters' own numbers (hit dice, armour class,
       damage) go in one table in the game folder; see `references/rpg_rules/README.md`.
 - [ ] 2. Gnawers and giant rats drawn in the first-person view (`gnawer()` in `mockup/draw_mockup.py` is approved)
@@ -61,6 +61,10 @@ the next go, as after every step: the owner checks usage in between.
 - `sounds.py` makes the sounds; `soundkit.py` is an unchanged copy of `tools/soundkit.py` that plays them. Screens use
   `window.play("door")`; a screen's `loop` repeats while it shows. F10 is sound on and off (M is the map).
 
+- `fight.py` holds MONSTERS and the fight rules. Wrap each character in Hero once per fight. Roll surprise once
+  per side, then initiative each round. Collect strike results for both sides together on ties, then apply_phase.
+  The grid must check positions and action counts, and call bleed once per round for untended fallen heroes.
+
 ## Later milestones (see "Build order" in the design)
 2 fighting; 3 shops, gear, character sheet, Grenn caves; 4 spells, Tusk hall, Coiled Dark;
 5 the wilds, Mire-folk, shrine, traitor, ending, saving; 6 random cave and levels past 6.
@@ -83,6 +87,10 @@ Not needed for step 1. Ask before the step that needs them:
 - The sounds, except harsh or buzzy ones: the first door creak had to go. An AI can't hear, so ask.
 
 ## Log
+- 2026-12-15 (Codex): milestone 2 step 1 done. Added fight rules and eight tests. Provisional monster stats
+  in MONSTERS make rats and ordinary Gnawers weak enough for extra fighter swings. Guards and chiefs are stronger.
+  Backstab replaces the rear bonus. Monsters fall at zero. No balance playtest yet. Full check passed (76 tests),
+  title screenshot inspected. No screen changed.
 - 2026-12-15 (Claude): handed over to Codex for milestone 2, step 1. Added tests/play_through.py and the notes for Codex
   in AGENTS.md.
 - 2026-12-15 (Claude): the owner played milestone 1 and liked it, except the door sound. Replaced the creak with a

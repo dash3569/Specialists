@@ -1,0 +1,177 @@
+"""Fight rules. The grid supplies position, range, and the player's chosen actions.
+Call strike for each attack in a phase, then apply_phase once for the whole phase.
+On tied initiative BOTH sides share that phase, so neither loses a return blow.
+"""
+from collections import namedtuple
+
+import rules_tables as rules
+
+
+Kind = namedtuple("Kind", "hd plus ac damage")
+
+MONSTERS = {
+    "giant rat": Kind(1, -4, 8, "1d3"),
+    "gnawer": Kind(1, -2, 7, "1d4"),
+    "gnawer guard": Kind(1, 0, 6, "1d6"),
+    "gnawer chief": Kind(2, 0, 5, "1d6+1"),
+}
+
+
+class Monster:
+    def __init__(self, name):
+        self.name = name
+        self.kind = kind = MONSTERS[name]
+        self.hp = self.max_hp = rules.monster_hit_points(kind.hd, kind.plus)
+        self.level = rules.monster_attack_level(kind.hd, kind.plus)
+        self.xp = rules.monster_xp(kind.hd, kind.plus, self.max_hp)
+
+    @property
+    def standing(self):
+        return self.hp > 0
+
+    def wound(self, damage):
+        self.hp = max(0, self.hp - max(0, damage))
+
+
+class Hero:
+    """Keep one wrapper per character during combat. Wounds go straight onto the record."""
+    def __init__(self, character):
+        self.character = character
+        self.bleeding = self.unconscious
+
+    @property
+    def standing(self):
+        return self.character["condition"] == "alive" and self.character["hit_points"] > 0
+
+    @property
+    def unconscious(self):
+        return self.character["condition"] == "alive" and self.character["hit_points"] <= 0
+
+    def _lose_hp(self, amount, fatal=False):
+        hero = self.character
+        hero["hit_points"] -= amount
+        if fatal or hero["hit_points"] <= rules.DEATH_AT:
+            hero["condition"] = "dead"
+        self.bleeding = self.unconscious
+
+    def wound(self, damage):
+        if damage > 0 and self.character["condition"] == "alive":
+            self._lose_hp(damage, fatal=self.unconscious)
+
+    def bleed(self):
+        """Once per round while down. Blood loss isn't a new wound."""
+        if self.bleeding and self.unconscious:
+            self._lose_hp(rules.BLEED_PER_ROUND)
+
+    def tend(self, ally, *, adjacent):
+        if self.standing and adjacent and ally.unconscious and ally.bleeding:
+            ally.bleeding = False
+            return True
+        return False
+
+
+def surprise(bonus=0):
+    """Roll once per side before the first round. Return the die and whether the side misses it."""
+    die = rules.roll(rules.SIDE_DIE)
+    return die, die + bonus <= rules.SURPRISED_UP_TO
+
+
+def initiative(heroes_surprised=False, monsters_surprised=False):
+    """Return the two dice (heroes first) and phases. Only pass surprise on round one."""
+    heroes = rules.roll(rules.SIDE_DIE)
+    monsters = rules.roll(rules.SIDE_DIE)
+    sides = []
+    if not heroes_surprised:
+        sides.append("heroes")
+    if not monsters_surprised:
+        sides.append("monsters")
+    if monsters > heroes:
+        sides.reverse()
+    phases = [tuple(sides)] if heroes == monsters and sides else [(side,) for side in sides]
+    return heroes, monsters, phases
+
+
+def attacks_per_round(hero, target):
+    """Check the target again before each extra swing."""
+    if not hero.standing:
+        return 0
+    c = hero.character
+    weapon = c.weapon_in_hand()
+    if not weapon:
+        return 0
+    if weapon["name"] in rules.MISSILE_WEAPONS:
+        return rules.MISSILE_WEAPONS[weapon["name"]][2]
+    if c["class"] == "fighter" and (target.kind.hd, target.kind.plus) < rules.FULL_HIT_DIE:
+        return c["level"]
+    return 1
+
+
+class Strike(namedtuple("Strike", "target die needed bonus damage_roll multiplier damage_bonus")):
+    __slots__ = ()
+
+    @property
+    def hit(self):
+        return self.die + self.bonus >= self.needed
+
+    @property
+    def damage(self):
+        return max(0, self.damage_roll * self.multiplier + self.damage_bonus) if self.hit else 0
+
+
+def strike(attacker, target, *, rear=False, unaware=False, busy=False,
+           prone=False, stunned=False, invisible=False, distance_ft=0):
+    """Roll without applying damage. All warrens targets are man-sized or smaller."""
+    if not attacker.standing or not target.standing:
+        raise ValueError("Both sides of a strike must be standing.")
+    multiplier = 1
+    backstab = False
+    if isinstance(attacker, Monster):
+        job, level = "fighter", attacker.level
+        ac = target.character.armour_class(from_behind=rear or prone or stunned)
+        dice = attacker.kind.damage
+        bonus = damage_bonus = 0
+    else:
+        c = attacker.character
+        job, level = c["class"], c["level"]
+        ac = target.kind.ac
+        weapon = c.weapon_in_hand()
+        if not weapon:
+            raise ValueError("Choose a weapon first.")
+        name = weapon["name"]
+        bonus, damage_bonus = c.hit_and_damage_bonus()
+        if name in rules.MISSILE_WEAPONS:
+            dice, _, _, step, *_ = rules.MISSILE_WEAPONS[name]
+            bonus = c.dexterity()[0] + max(0, (distance_ft - 1) // step) * rules.RANGE_PENALTY
+            if not name.endswith("(thrown)"):
+                damage_bonus = 0
+        else:
+            dice = rules.WEAPONS[name][0]
+            backstab = job == "thief" and rear and (unaware or busy)
+            if backstab:
+                multiplier = rules.BACKSTAB_DAMAGE_TIMES[level]
+        racial = rules.RACES[c["race"]].get("weapon_to_hit", {})
+        bonus += racial.get("bow" if name.endswith(" bow") else name, 0) + weapon["magic"]
+        damage_bonus += weapon["magic"]
+
+    mods = rules.ATTACK_MODIFIERS
+    if rear:
+        bonus += mods["backstab" if backstab else "rear attack"]
+    if prone:
+        bonus += mods["target prone"]
+    if stunned:
+        bonus += mods["target stunned"]
+    if invisible:
+        bonus += mods["target invisible"]
+    needed = rules.to_hit_needed(job, level, ac)
+    die = rules.roll(rules.ATTACK_DIE)
+    damage_roll = rules.roll(dice) if die + bonus >= needed else 0
+    return Strike(target, die, needed, bonus, damage_roll, multiplier, damage_bonus)
+
+
+def apply_phase(strikes):
+    """Simultaneous blows land together, before anyone newly unconscious can bleed."""
+    totals = {}
+    for blow in strikes:
+        totals[blow.target] = totals.get(blow.target, 0) + blow.damage
+    for target, damage in totals.items():
+        target.wound(damage)
