@@ -30,13 +30,17 @@ def describe(hero):
     return f"{hero['race'].capitalize()} {hero['class']} {hero['level']}"
 
 
-def draw_cards(window, heroes):
-    """The four characters along the bottom."""
+def draw_cards(window, heroes, active=None, done=()):
+    """The four characters along the bottom. In a fight: whose turn it is, and who has finished for this round."""
     for i, hero in enumerate(heroes):
         x, y = 10 + i * 286, CARDS_TOP
         window.panel(x, y, x + 278, y + 144)
+        if hero is active:
+            for edge in ((x, y, x + 278, y + 4), (x, y + 140, x + 278, y + 144), (x, y, x + 4, y + 144),
+                         (x + 274, y, x + 278, y + 144)):
+                window.box(*edge, theme.GOLD)
         draw_face(window, x + 12, y + 14, hero["look"], hero["race"], hero["class"])
-        window.text_to_fit(x + 106, y + 14, hero["name"], 152, 17, theme.GOLD)
+        window.text_to_fit(x + 106, y + 14, hero["name"], 152, 17, theme.DIM if any(hero is one for one in done) else theme.GOLD)
         window.text_to_fit(x + 106, y + 38, describe(hero), 160, 14, theme.DIM, theme.MONO, False)
         health, most = hero["hit_points"], hero["max_hit_points"]
         dead = hero["condition"] == "dead"

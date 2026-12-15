@@ -76,4 +76,4 @@ TRAPS = (
          "The floor gives way, and you drop into a pit!", "1d6"),
 )
 
-WARRENS = Level("The Gnawer Warrens", ROWS, 0, ROOMS, GROUPS, THINGS, TRAPS, WANDERING)
+WARRENS = Level("The Gnawer Warrens", ROWS, 0, ROOMS, GROUPS, THINGS, TRAPS, WANDERING, low_roof=True)

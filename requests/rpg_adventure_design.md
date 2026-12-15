@@ -21,6 +21,9 @@ goes out again. Treasure carried home is experience (1 xp per gold piece).
 - **Fights:** the player controls all 4 characters, choosing every move and action. No auto-fight.
 - **Fight controls:** click a square to move, click a monster to attack, and one key repeats the last
   action. Keep groups of weak monsters small so easy fights stay quick.
+- **First-level spells work in fights from milestone 2** (the later ones come with milestone 4).
+- **Low tunnels:** in the Gnawer warrens humans and elves get -1 to hit; dwarves and halflings fight as usual.
+- **Gnawers count as goblin-kind**, so dwarves get their +1 to hit against them.
 - **Look:** pixel art in first person: stone walls, torchlight fading into the dark, drawn monsters.
   Not plain lines and flat colours. The owner approved `jobs/sundered_gorge/mockup/mockup.png`: match its
   style, colours and screen layout (view, map, dice and story, four characters, keys along the bottom).

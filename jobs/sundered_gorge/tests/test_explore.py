@@ -122,7 +122,8 @@ class Screen(unittest.TestCase):
     def setUp(self):
         self.window, self.home = FakeWindow(), []
         self.game = Adventure(party.ready_made())
-        self.screen = Explore(self.game, WARRENS, lambda: self.home.append(1), "the title")
+        self.screen = Explore(self.game, WARRENS, self.home.append, "the title")
+        self.screen.cave.beaten.update(WARRENS.rooms)          # nobody to fight: see test_battle.py for that
         self.window.show(self.screen)
 
     def press(self, *names):
@@ -163,7 +164,7 @@ class Screen(unittest.TestCase):
 
     def test_walking_out_takes_a_day(self):
         self.press("down")
-        self.assertEqual((self.home, self.game.day), ([1], 2))
+        self.assertEqual((self.home, self.game.day), ([False], 2))
 
     def test_leaving_needs_escape_twice(self):
         self.press("escape", "up")

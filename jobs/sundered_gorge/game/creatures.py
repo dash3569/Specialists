@@ -3,6 +3,7 @@ from pixels import Picture
 
 INK, FUR, DARK, LIGHT = (28, 20, 20), (128, 98, 74), (88, 64, 50), (164, 130, 98)
 PINK, GOLD, TOOTH = (206, 140, 128), (200, 170, 80), (245, 240, 215)
+PLATE = (58, 34, 32)             # behind a portrait
 WHISKER, RED = (200, 190, 170), (255, 70, 40)
 
 
@@ -103,7 +104,7 @@ def rat():
     return p
 
 
-# Fixed poses for exploration until the fight grid supplies living groups.
+# How everybody stands until the party comes in. battle.py starts a fight from the same places.
 POSES = {
     "the lookout": ("knife", "spear", "knife"),
     "the big den": ("spear", "knife") * 4,
@@ -122,11 +123,31 @@ SPOTS = {
 }
 
 
-def inhabitants(level):
+def residents(level, room):
+    """Those who fight in a room: [(kind, role, x, y)]. kind is a name in fight.MONSTERS, role is how it looks."""
+    kinds = [group.kind for group in level.groups if group.room == room and group.fights]
+    named = {"chief": "gnawer chief", "rat": "giant rat"}
+    others = [kind for kind in kinds if kind not in named.values()]
+    return [(named.get(role) or others[0], role, x, y) for role, (x, y) in zip(POSES[room], SPOTS[room])] if kinds else []
+
+
+def portrait(role):
+    """Just the head, for the fight grid."""
+    whole = rat() if role == "rat" else gnawer(role)
+    left, top, right, bottom = (0, 0, 38, 36) if role == "rat" else (7, 0, 54, 42)
+    p = Picture(right - left, bottom - top)
+    p.rows = [[colour or PLATE for colour in row[left:right]] for row in whole.rows[top:bottom]]
+    return p
+
+
+def inhabitants(level, beaten=()):
+    """Figures for the first-person view. beaten: names of rooms where nobody is left."""
     sizes = {"young": .42, "chief": .73, "rat": .31}
     pictures = {}
     figures = []
     for room in level.rooms:
+        if room in beaten:
+            continue
         for i, (role, (x, y)) in enumerate(zip(POSES.get(room, ()), SPOTS.get(room, ()))):
             if role not in pictures:
                 pictures[role] = rat() if role == "rat" else gnawer(role)

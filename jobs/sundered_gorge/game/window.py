@@ -197,10 +197,12 @@ class Window:
         self.canvas.create_polygon(*[v for x, y in points for v in (self.x(x), self.y(y))], fill=fill, outline=outline,
                                    width=width * self.zoom, tags=tags)
 
-    def picture(self, name, art, x, y, tags=()):
-        """Show a pixels.Picture. The Tk copy is kept under its name until the window changes size."""
-        if self.images.get(name, (None,))[0] != self.zoom:
-            self.images[name] = (self.zoom, tk.PhotoImage(data=art.ppm(theme.PIXEL * self.zoom), format="ppm"))
+    def picture(self, name, art, x, y, tags=(), pixel=theme.PIXEL):
+        """Show a pixels.Picture. The Tk copy is kept under its name until the window changes size.
+        pixel: how wide one of its pixels is in the layout."""
+        size = pixel * self.zoom
+        if self.images.get(name, (None,))[0] != size:
+            self.images[name] = (size, tk.PhotoImage(data=art.ppm(size), format="ppm"))
         self.canvas.create_image(self.x(x), self.y(y), image=self.images[name][1], anchor="nw", tags=tags)
 
     def dots(self, name, rows, x, y):

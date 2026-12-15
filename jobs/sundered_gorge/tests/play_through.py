@@ -68,7 +68,35 @@ click("inn"); click("gate"); cave = w.screen
 assert w.sounds.music == "torch"
 shot("4_lookout")
 keys("Up"); shot("5_gnawers")
-keys(*["Up"] * 4); shot("1_cave")
+keys("Up")                                                          # into the lookout: a fight
+fight = w.screen; assert type(fight).__name__ == "FightScreen"; shot("9_fight_starts")
+def settle():
+    end = time.time() + 20
+    while w.screen is fight and (fight.next or fight.battle.turn == "monsters"):
+        assert time.time() < end; root.update(); time.sleep(.005)
+def square(spot):
+    (x, y), half = fight.corner(spot), fight.size * 1.5
+    w.canvas.event_generate("<Button-1>", x=int(w.x(x + half)), y=int(w.y(y + half))); root.update()
+def play_fight(name):
+    """Click on enemies that can be reached, and use Space for the rest."""
+    keys("space"); settle(); turns = 0; pictures = 0
+    while fight.battle.turn != "over":
+        turns += 1; assert turns < 400
+        b, hero = fight.battle, fight.battle.active
+        foe = next((m for m in b.monsters if b.way_to(hero, m) is not None), None)
+        if pictures == 0 or pictures == 1 and foe and turns > 6: shot(name + ("_first", "_later")[pictures]); pictures += 1
+        hits = fight.roll
+        if foe: square(foe.at)
+        else: hero.last = hero.last or ("attack", b.monsters[0]); keys("space")
+        while fight.shown: root.update(); time.sleep(.002)
+        if pictures == 2 and fight.roll and fight.roll is not hits and fight.roll[1].hit: shot(name + "_hit"); pictures = 3
+        if fight.next: keys("space")
+        settle()
+    settle(); shot(name + "_over"); return fight.battle.winner
+for hero in town.adventure.heroes: hero["hit_points_by_level"] = [60]; hero["max_hit_points"] = hero["hit_points"] = 60
+assert play_fight("10_lookout") == "heroes"
+keys("space"); assert w.screen is cave and "the lookout" in cave.cave.beaten
+keys(*["Up"] * 3); shot("1_cave")
 keys("Up", "Up", "Up", "m"); shot("2_map"); keys("m")
 for at, name in [((21, 9), "6_rats"), ((12, 4), "7_chief"), ((5, 10), "8_nest")]:
     cave.cave.at = at
@@ -77,8 +105,14 @@ for at, name in [((21, 9), "6_rats"), ((12, 4), "7_chief"), ((5, 10), "8_nest")]
     cave.look_round(None)
     w.redraw()
     shot(name)
-cave.cave.at = cave.cave.level.start; cave.cave.facing = 2; cave.stand(); keys("Up")
-assert w.screen is town and town.adventure.day == 2 and w.sounds.music is None
+cave.cave.at = (12, 11); cave.cave.facing = 0; cave.stand(); keys("Up")          # the big den, and lose
+fight = w.screen; assert type(fight).__name__ == "FightScreen"
+for hero in town.adventure.heroes: hero["hit_points"] = 3
+assert play_fight("11_den") == "monsters"
+keys("space"); assert w.screen is town and town.adventure.day == 2; shot("12_carried_home")
+assert all(hero["hit_points"] == 60 for hero in town.adventure.heroes)
+click("gate"); cave = w.screen; keys("Down")
+assert w.screen is town and town.adventure.day == 3 and w.sounds.music is None
 shot("3_town"); keys("Escape", "Escape"); assert w.screen is title
 print("sounds played:", dict(heard)); w.close(); print("ALL WELL")
 '''
@@ -100,7 +134,7 @@ def main():
         time.sleep(1.5)
         started.append(subprocess.Popen(["dbus-run-session", "--", "metacity"], env=env, **quiet))
         time.sleep(2.5)
-        done = subprocess.run(["timeout", "80", sys.executable, "-c", PLAY], env=env)
+        done = subprocess.run(["timeout", "240", sys.executable, "-c", PLAY], env=env)
     finally:
         for process in reversed(started):
             process.terminate()

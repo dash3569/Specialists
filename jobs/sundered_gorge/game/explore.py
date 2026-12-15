@@ -1,7 +1,9 @@
 """Walking through a lair in first person."""
 import theme
+from battle import Battle
 from cave_art import FLAME, Painter
-from creatures import inhabitants
+from creatures import inhabitants, residents
+from fight_screen import LEAVE, FightScreen
 from maps import draw_big, draw_small
 from parts import VIEW, draw_cards, draw_keys, draw_story
 
@@ -17,9 +19,7 @@ SAID = {
     "locked": ("A locked door", "A good lock, and well oiled. Somebody cares about what is in there.\n\n"
                                 "(Picking locks isn't built yet.)"),
 }
-LEAVE = ("Leave the game?", "Your party will be lost: the game can't save yet.\n\nPress Esc again to leave, or any "
-                            "other key to stay.")
-PREVIEW = "\n\n(Fighting is not built yet. You can walk past.)"
+WON = "The fight is won.\n\n(Experience and treasure aren't built yet.)"
 
 
 class Explore:
@@ -27,16 +27,17 @@ class Explore:
     painter = None                   # made the first time it is needed, then kept
 
     def __init__(self, adventure, level, go_home, title_screen):
-        """go_home: called when the party walks out."""
+        """go_home(carried): called when the party walks out, or is carried out after losing a fight."""
         if not Explore.painter:
             Explore.painter = Painter()
         self.adventure, self.cave = adventure, adventure.enter(level)
-        self.figures = inhabitants(level)
+        self.figures = inhabitants(level, self.cave.beaten)
         self.go_home, self.title_screen = go_home, title_screen
         self.window = None
         self.coming = []             # the pictures still to show: (x, y, turn, bob)
         self.moving = None           # the key being carried out
         self.waiting = None          # a key pressed meanwhile
+        self.fight = None            # a fight about to start: (the room's name, where the party came from)
         self.leaving = False
         self.big_map = False         # the whole map is open, in place of the view
         self.left_foot = False
@@ -89,18 +90,19 @@ class Explore:
         self.go(name, [(x, y, turn + way * i / FRAMES, 0) for i in range(1, FRAMES + 1)])
 
     def walk(self, name):
-        (x, y, turn, _), room = self.pose, self.cave.room()
+        (x, y, turn, _), room, came_from = self.pose, self.cave.room(), self.cave.at
         happened = self.cave.step(name == "up")
         if happened == "moved":
             self.left_foot = not self.left_foot
             self.window.play("step1" if self.left_foot else "step2")
             nx, ny = self.cave.at[0] + 0.5, self.cave.at[1] + 0.5
             self.look_round(room)
+            self.meet(room, came_from)
             self.go(name, [(x + (nx - x) * i / FRAMES, y + (ny - y) * i / FRAMES, turn, BOB[i - 1])
                            for i in range(1, FRAMES + 1)])
         elif happened == "out":
             self.adventure.back_to_town()
-            self.go_home()
+            self.go_home(False)
         elif happened == "rock":
             self.window.play("bump", 0.5)
         elif happened in SAID:
@@ -120,12 +122,34 @@ class Explore:
             else:
                 cave.visited.add(room.name)
                 self.window.play("room")
-                lived_in = any(group.room == room.name for group in cave.level.groups)
-                self.story = (title, room.arrive + (PREVIEW if lived_in else ""))
+                self.story = (title, room.arrive)
         elif not room:
             self.story = TUNNELS
         if thing:
             self.story = (self.story[0], thing.look)
+
+    def meet(self, room_before, came_from):
+        """Somebody who wants to fight may live here."""
+        room = self.cave.room()
+        if room and room != room_before and room.name not in self.cave.beaten and residents(self.cave.level, room.name):
+            self.fight = (room.name, came_from)
+
+    def start_fight(self):
+        (room, came_from), self.fight, self.waiting = self.fight, None, None
+        battle = Battle.in_room(self.cave, room, came_from, self.adventure.heroes)
+
+        def is_over(winner):
+            if winner == "monsters":
+                self.adventure.back_to_town()
+                self.go_home(True)
+                return
+            self.cave.beaten.add(room)
+            self.figures = inhabitants(self.cave.level, self.cave.beaten)
+            self.story, self.rows = (self.story[0], WON), None
+            self.window.show(self)
+        title, words = self.story
+        self.window.show(FightScreen(self.adventure, battle, (title, words + "\n\n(Space to fight)"), is_over,
+                                     self.title_screen))
 
     def go(self, name, poses):
         self.moving, self.coming = name, poses[-1:] if self.big_map else poses
@@ -142,6 +166,9 @@ class Explore:
             return
         self.stand()
         window.redraw()
+        if self.fight:
+            self.start_fight()
+            return
         name, self.waiting = self.waiting, None
         if name:
             self.key(window, name)

@@ -49,6 +49,12 @@ class Adventure:
     def back_to_town(self):
         """Half a day's march there and half a day back, so it is the next day."""
         self.day += 1
+        self.patch_up()
+
+    def patch_up(self):
+        """FOR NOW, until resting and the chapel are built: a night in town heals everybody and wakes the dead."""
+        for hero in self.heroes:
+            hero["condition"], hero["hit_points"] = "alive", hero["max_hit_points"]
 
 
 LIGHT = 3                        # how many squares along a tunnel the torch shows well enough to map
@@ -62,6 +68,7 @@ class Cave:
         self.opened = set()          # squares of doors that stand open
         self.visited = set()         # names of rooms the party has been in
         self.seen = set()            # squares on the map
+        self.beaten = set()          # names of rooms where the party has won its fight
         self.look()
 
     def room(self):

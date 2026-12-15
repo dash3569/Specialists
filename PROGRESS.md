@@ -2,11 +2,11 @@
 
 Whoever is working updates this after every step. Newest notes at the top of the log.
 
-**Now:** milestone 2, step 2 is complete. Monsters are visible. You can still walk past them. Start the game with
+**Now:** milestone 2, step 3a is complete: walking into a room with enemies starts a fight on a grid. Start the game with
 `python3 jobs/sundered_gorge/game/main.py`.
 **Half done:** nothing. `settings.txt` shows as changed in git: that is the owner's own model choice, not a cut-off
 step. Leave it alone and keep it out of commits.
-**Next step:** wait for the owner's go before milestone 2, step 3 (fight screen). Ask about spells and tall heroes below.
+**Next step:** when the owner says go: step 3b, first-level spells in fights (the owner said yes to this).
 Stop after every step so the owner can check usage.
 
 ## Milestone 2: fighting in the warrens (plan shown to the owner on 2026-12-15, no changes asked for)
@@ -14,10 +14,14 @@ Stop after every step so the owner can check usage.
       file without tkinter, all numbers from `rules_tables.py`. The monsters' own numbers (hit dice, armour class,
       damage) go in one table in the game folder; see `references/rpg_rules/README.md`.
 - [x] 2. Gnawers and giant rats drawn in the first-person view (`gnawer()` in `mockup/draw_mockup.py` is approved)
-- [ ] 3. The fight screen: a grid; click a square to move and a monster to attack; one key repeats the last action;
+- [x] 3a. The fight screen: a grid; click a square to move and a monster to attack; one key repeats the last action;
       dice shown with the number needed
-- [ ] 4. Monsters that think: move, gang up, and run when it goes badly (Gnawers are cowards)
-- [ ] 5. After a fight: experience, treasure, resting, death and what happens if all four fall
+- [ ] 3b. First-level spells in fights: sleep, magic missile, shield, burning hands, cure light wounds, bless,
+      protection from evil. Slots come back with a night in town
+- [ ] 4. Monsters that think: move, gang up, and run when it goes badly (Gnawers are cowards). Now they walk straight at
+      the nearest hero. Also the fighter's "hold the line" (see the design), and how the party can run from a fight
+- [ ] 5. After a fight: experience, treasure, resting, death and what happens if all four fall. Replace
+      `Adventure.patch_up()`, which for now heals everybody and wakes the dead whenever the party is back in town
 - [ ] 6. Wandering monsters, and forcing jammed doors (noise can attract them)
 - [ ] 7. Fight sounds and a full check; then the owner plays it
 
@@ -66,6 +70,11 @@ Stop after every step so the owner can check usage.
   per side, then initiative each round. Land each blow at once with apply_phase([blow]); only on ties collect both
   sides' strikes and apply them together. When a fight ends, anyone still bleeding counts as bandaged (step 5).
   The grid must check positions and action counts, and call bleed once per round for untended fallen heroes.
+- `battle.py` is one fight on the grid (no tkinter): turns, walking, sight, who is behind whom, "the same again", simple
+  monsters. Its top comment says how a round goes. Each cave square is 2 x 2 fight squares. `Cave.beaten` holds the
+  rooms that were won. `creatures.residents()` says who fights in a room and where they stand.
+- `fight_screen.py` shows a Battle and passes it keys and clicks. Things that happen after a pause go through after();
+  Space skips the pause. `explore.py` starts fights (meet, start_fight).
 
 ## Later milestones (see "Build order" in the design)
 2 fighting; 3 shops, gear, character sheet, Grenn caves; 4 spells, Tusk hall, Coiled Dark;
@@ -76,11 +85,7 @@ None yet.
 
 ## Questions for the owner
 Not needed for step 1. Ask before the step that needs them:
-- Before step 3: should the first-level spells (sleep, magic missile, cure light wounds...) already work in fights? The
-  design puts spells in milestone 4, but until then a magic-user or cleric has little to do in a fight.
-- Before step 3 or 4: the design says the warrens are too low for tall characters to fight well. Who counts as tall,
-  and what should it cost them?
-- Before step 3: dwarves get +1 to hit "goblin-kind" (rules_tables.py). Do Gnawers count? fight.py ignores it so far.
+- Before step 4: how should the party run from a fight? There is no way out of one yet except winning or losing.
 - Before step 6: there is no rule in `rules_tables.py` for forcing a door. Suggest one (by Strength) and ask.
 
 ## What the owner likes
@@ -90,6 +95,12 @@ Not needed for step 1. Ask before the step that needs them:
 - The sounds, except harsh or buzzy ones: the first door creak had to go. An AI can't hear, so ask.
 
 ## Log
+- 2026-12-15 (Claude): step 3a done. The owner decided: first-level spells in fights, -1 to hit for humans and elves in
+  the warrens, dwarves' bonus counts against Gnawers. Step 3 was split so spells get their own step. My choices, told to
+  the owner: changing weapons is free before attacking, nobody can shoot with an enemy next to them, a turn ends after
+  attacking, and a night in town heals everybody for now. Played automatically 400 times a room from full health with
+  the ready-made four (no spells): they win 71% in the big den, 85% in the chief's den and always in the other three.
+  Played by script on an invisible screen, one win and one loss; nobody has played it by hand yet.
 - 2026-12-15 (Claude): checked Codex's steps 1 and 2 (good) and fixed three things in the fight rules: blows land at
   once unless initiative is tied, a bandaged hero doesn't bleed again in the next fight, and a hit does at least 1
   damage (OUR RULE, LEAST_DAMAGE). Three new tests. Level 1 fights may be hard (heroes hit Gnawers 35-41% of the

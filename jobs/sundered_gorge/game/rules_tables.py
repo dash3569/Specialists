@@ -364,6 +364,12 @@ TURN_UNDEAD = {  # cleric level: [type 1, 2, 3, 4, 5, 6]
 # Any new wound while unconscious kills. Resting heals 1 hit point a day; four weeks of rest heals fully.
 # OUR RULE: grid combat uses 10 ft squares; a character moves (move rate / 30) squares a round
 # (120 -> 4 squares, 90 -> 3, 60 -> 2) and may move and then attack an enemy next to them.
+SQUARE_FT = 10
+MOVE_FT_PER_SQUARE = 30
+# OUR RULE: where the roof is low (the Gnawer warrens), tall people fight badly: this is added to their to-hit rolls.
+TALL_RACES = ("human", "elf")
+LOW_ROOF_TO_HIT = -1
+# OUR RULE: nobody can shoot or throw while an enemy is next to them.
 SIDE_DIE = "d6"
 SURPRISED_UP_TO = 2
 ATTACK_DIE = "d20"

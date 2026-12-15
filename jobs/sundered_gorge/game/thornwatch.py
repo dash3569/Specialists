@@ -10,7 +10,7 @@ PLACES = (
     ("gate", "The gate", "The road to the gorge starts here. The night watch shuts it at dark.", None),
     ("inn", "The Crooked Lamp", "Warm, loud and a little crooked. Somebody always knows something.", None),
     ("chapel", "The chapel", "Healing and potions, and the dead brought back for nothing.",
-     "The chapel opens when there are fights to be hurt in."),
+     "The priest isn't here yet. For now, a night in town heals everybody, even the dead."),
     ("smithy", "The smithy", "Swords, shields and armour. You hear it before you see it.",
      "The smith is still lighting the fire. The shops come once fighting is built."),
     ("store", "The general store", "Rope, torches, oil and rations, and a bell on the door.",
@@ -20,6 +20,8 @@ ARRIVE = ("You reach Thornwatch", "The last walled town before the wilds. Guards
                                   "and let you in.\n\nHalf a day's march away, the gorge is waiting.")
 BACK_AGAIN = ("Back in Thornwatch", "It is dark by the time you knock at the gate. The guards count you, look surprised, and "
                                    "let you in.\n\nA new day, and perhaps some new talk at the inn.")
+CARRIED = ("Carried home", "You wake in Thornwatch. The guards found you at the mouth of the gorge, and carried all four of "
+                           "you back.\n\nNobody says a word about it. They don't have to.")
 
 
 class Thornwatch(Menu):
@@ -58,8 +60,9 @@ class Thornwatch(Menu):
             if one == name:
                 self.say(sign, not_yet)
 
-    def come_home(self):
-        self.story = BACK_AGAIN
+    def come_home(self, carried=False):
+        """carried: the party lost a fight."""
+        self.story = CARRIED if carried else BACK_AGAIN
         self.window.play("town")
         self.window.show(self)
 

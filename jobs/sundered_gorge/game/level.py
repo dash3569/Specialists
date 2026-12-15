@@ -24,10 +24,12 @@ Trap = namedtuple("Trap", "at name found sprung damage")
 
 
 class Level:
-    def __init__(self, name, rows, facing, rooms, groups=(), things=(), traps=(), wandering=()):
+    def __init__(self, name, rows, facing, rooms, groups=(), things=(), traps=(), wandering=(), low_roof=False):
+        """low_roof: tall people fight badly here."""
         self.name, self.rows, self.facing = name, rows, facing
         self.rooms = {room.name: room for room in rooms}
         self.groups, self.things, self.wandering = groups, things, wandering
+        self.low_roof = low_roof
         self.traps = {trap.at: trap for trap in traps}
         self.width, self.height = len(rows[0]), len(rows)
         self.start = next((x, y) for y, row in enumerate(rows) for x, tile in enumerate(row) if tile == WAY_IN)

@@ -1,0 +1,315 @@
+"""Fights on the grid, without a window."""
+import random
+import unittest
+from unittest.mock import patch
+
+import battle
+import fight
+import party
+import rules_tables as rules
+from adventure import Adventure, Cave
+from battle import Battle, far
+from creatures import residents
+from explore import Explore
+from fight_screen import FightScreen
+from level import DOOR, JAMMED, LOCKED, SECRET
+from test_explore import FakeWindow
+from warrens import WARRENS
+
+ROOM = {(x, y) for x in range(8) for y in range(8)}
+
+
+def piece_of(fight_now, name):
+    return next(piece for piece in fight_now.heroes if piece.name == name)
+
+
+class OnTheGrid(unittest.TestCase):
+    def make(self, foes=(("gnawer", "knife", 4, 1),), order=(6, 1), squares=ROOM, **more):
+        """Bram, Dorra, Ilyen and Pip against some foes, with nobody surprised. order: the two sides' dice."""
+        self.party = party.ready_made()
+        made = Battle(self.party, foes, squares, [(3, 6), (4, 6), (3, 7), (4, 7)], **more)
+        with patch.object(rules, "roll", side_effect=[6, 6, *order]):
+            made.begin()
+        return made
+
+    def put(self, fight_now, **places):
+        for name, at in places.items():
+            piece_of(fight_now, name).at = at
+
+    def hit(self, fight_now, piece, target, die=20, damage=1):
+        with patch.object(rules, "roll", side_effect=[die, damage]):
+            return fight_now.attack(piece, target)
+
+    def test_the_front_two_stand_in_front_and_foes_keep_apart(self):
+        made = self.make([("gnawer", "knife", 3, 6)] * 4)
+        self.assertEqual({piece_of(made, "Bram").at, piece_of(made, "Dorra").at}, {(3, 6), (4, 6)})
+        spots = [piece.at for piece in made.heroes + made.monsters]
+        self.assertEqual(len(set(spots)), 8)
+        self.assertTrue(all(far(m.at, h.at) >= battle.APART for m in made.monsters for h in made.heroes))
+
+    def test_steps_come_from_the_move_rate(self):
+        made = self.make()
+        self.assertEqual([piece.steps for piece in made.heroes], [3, 3, 4, 3])
+        self.assertEqual(max(map(len, made.ways(piece_of(made, "Ilyen")).values())), 4)
+
+    def test_rocks_and_enemies_block_but_friends_do_not(self):
+        lane = {(0, y) for y in range(8)}
+        made = self.make([("gnawer", "knife", 0, 0)], squares=ROOM)
+        made.squares = lane
+        self.put(made, Bram=(0, 7), Dorra=(0, 6), Ilyen=(7, 7), Pip=(7, 6))
+        made.monsters[0].at = (0, 4)
+        self.assertEqual(set(made.ways(piece_of(made, "Bram"))), {(0, 5)})
+        made.squares = {(0, 0), (1, 1), (1, 0)}
+        self.assertNotIn((1, 1), made.steps_from((0, 0)))          # no squeezing past a corner
+
+    def test_walk_then_attack_ends_the_turn(self):
+        made = self.make()
+        bram, foe = piece_of(made, "Bram"), made.monsters[0]
+        foe.body.hp, foe.at = 9, (4, 2)
+        way = made.way_to(bram, foe)
+        self.assertLessEqual(len(way), 3)
+        made.walk(bram, way)
+        self.hit(made, bram, foe)
+        self.assertTrue(bram.done)
+        self.assertIsNot(made.active, bram)
+        self.assertEqual((foe.foe, foe.body.hp), (bram, 7))         # 1 and 1 for strength
+
+    def test_low_roof_and_goblin_kind(self):
+        bonus = {}
+        for low in (False, True):
+            made = self.make(low_roof=low)
+            foe = made.monsters[0]
+            foe.body.hp = 99
+            self.put(made, Bram=(3, 1), Dorra=(5, 1), Ilyen=(3, 0), Pip=(4, 0))
+            for piece in made.heroes:
+                foe.foe = None
+                bonus[piece.name, low] = self.hit(made, piece, foe).bonus
+        self.assertEqual([bonus[name, False] for name in ("Bram", "Dorra", "Ilyen", "Pip")], [0, 1, 0, 0])
+        self.assertEqual([bonus[name, True] for name in ("Bram", "Dorra", "Ilyen", "Pip")], [-1, 1, -1, 0])
+        made = self.make([("giant rat", "rat", 4, 1)])
+        self.put(made, Dorra=(5, 1))
+        self.assertEqual(self.hit(made, piece_of(made, "Dorra"), made.monsters[0]).bonus, 0)
+
+    def test_backstab_needs_somebody_to_hold_the_target(self):
+        made = self.make()
+        bram, pip, foe = piece_of(made, "Bram"), piece_of(made, "Pip"), made.monsters[0]
+        foe.body.hp = 99
+        self.put(made, Bram=(4, 2), Pip=(4, 0))
+        self.assertFalse(made.behind(foe, pip.at, pip))             # it would turn round
+        self.hit(made, bram, foe)
+        self.assertTrue(made.behind(foe, pip.at, pip))
+        self.assertFalse(made.behind(foe, (3, 1), pip))             # beside it is not behind it
+        blow = self.hit(made, pip, foe)
+        self.assertEqual((blow.multiplier, blow.bonus), (2, 4))
+        self.assertIs(foe.foe, bram)
+
+    def test_the_thief_walks_round_the_back(self):
+        made = self.make()
+        bram, pip, foe = piece_of(made, "Bram"), piece_of(made, "Pip"), made.monsters[0]
+        foe.body.hp = 99
+        self.put(made, Bram=(4, 2), Pip=(6, 2))
+        self.hit(made, bram, foe)
+        self.assertTrue(made.behind(foe, made.way_to(pip, foe)[-1], pip))
+
+    def test_shooting(self):
+        made = self.make()
+        pip, foe = piece_of(made, "Pip"), made.monsters[0]
+        self.assertEqual(made.swap(pip), "sling")
+        self.assertIsNone(made.why_not(pip, foe))
+        foe.at = (5, 6)
+        self.assertIn("too close", made.why_not(pip, foe))
+        foe.at = (4, 1)
+        made.squares = ROOM - {(4, 4)}
+        self.assertIn("can't see", made.why_not(pip, foe))
+        self.assertEqual(made.swap(pip), "short sword")
+        self.assertEqual(sum(weapon["in_hand"] for weapon in pip.body.character["weapons"]), 1)
+
+    def test_fighters_cut_down_several_weak_ones(self):
+        made = self.make([("gnawer", "knife", 3, 1), ("gnawer", "knife", 4, 1), ("gnawer", "knife", 5, 1)])
+        bram = piece_of(made, "Bram")
+        bram.body.character["level"] = 2
+        self.put(made, Bram=(4, 2))
+        for foe in list(made.monsters):
+            foe.body.hp = 1
+        self.hit(made, bram, made.monsters[0])
+        self.assertFalse(bram.done)
+        self.hit(made, bram, made.monsters[0])
+        self.assertTrue(bram.done)
+        self.assertEqual(len(made.monsters), 1)
+
+    def test_tied_dice_let_the_fallen_hit_back(self):
+        made = self.make(order=(3, 3))
+        bram, foe = piece_of(made, "Bram"), made.monsters[0]
+        self.put(made, Bram=(4, 2))
+        foe.body.hp = bram.body.character["hit_points"] = 1
+        self.hit(made, bram, foe)
+        self.assertTrue(foe.standing and made.falling(foe))
+        self.assertIn("finished", made.why_not(piece_of(made, "Dorra"), foe))
+        for piece in made.heroes[1:]:
+            made.end(piece)
+        self.assertEqual(made.turn, "monsters")
+        made.monster_moves()
+        with patch.object(rules, "roll", side_effect=[20, 1]):
+            made.monster_strikes(foe)
+        self.assertEqual((made.winner, bram.standing), ("heroes", False))
+
+    def test_bandaging(self):
+        made = self.make()
+        bram, dorra = piece_of(made, "Bram"), piece_of(made, "Dorra")
+        bram.body.wound(bram.body.character["hit_points"])
+        self.assertEqual(made.tendable(dorra), [bram])
+        made.active = dorra
+        self.assertTrue(made.tend(dorra, bram))
+        self.assertTrue(dorra.done)
+        self.assertFalse(bram.body.bleeding)
+
+    def test_the_same_again(self):
+        made = self.make()
+        bram, foe = piece_of(made, "Bram"), made.monsters[0]
+        self.assertIsNone(made.again(bram))
+        bram.last, foe.at = ("attack", foe), (4, 2)
+        self.assertEqual(made.again(bram)[:2], ("attack", foe))
+        foe.at, bram.steps = (0, 0), 1
+        self.assertEqual((made.again(bram)[0], len(made.again(bram)[2])), ("walk", 1))
+        bram.last = ("end", None)
+        self.assertEqual(made.again(bram)[0], "end")
+
+    def test_surprise(self):
+        made = Battle(party.ready_made(), [("gnawer", "knife", 4, 1)], ROOM, [(3, 6), (4, 6), (3, 7), (4, 7)])
+        with patch.object(rules, "roll", side_effect=[1, 1, 3, 3, 5, 2]):
+            made.begin()                                            # both: the whole first round is lost
+        self.assertEqual((made.round, made.turn), (2, "heroes"))
+        made = Battle(party.ready_made(), [("gnawer", "knife", 4, 1)], ROOM, [(3, 6), (4, 6), (3, 7), (4, 7)])
+        with patch.object(rules, "roll", side_effect=[1, 6, 6, 1]):
+            made.begin()
+        self.assertEqual(made.turn, "monsters")
+
+
+class WholeFights(unittest.TestCase):
+    def test_every_room_from_every_side_to_the_end(self):
+        """Many fights with "the same again" and random other choices. Nobody may ever stand in rock or in each other."""
+        random.seed(3)
+        cave, fought, winners = Cave(WARRENS), set(), set()
+        cave.opened = set(WARRENS.squares(DOOR + JAMMED + LOCKED + SECRET))
+        for room in WARRENS.rooms:
+            people = residents(WARRENS, room)
+            if not people:
+                continue
+            left, top, right, bottom = WARRENS.rooms[room].corners
+            for spot in sorted(WARRENS.reach(shut="")):
+                beside = any(WARRENS.room_at(spot[0] + dx, spot[1] + dy) is WARRENS.rooms[room]
+                             for dx, dy in ((0, 1), (1, 0), (0, -1), (-1, 0)))
+                if WARRENS.room_at(*spot) or not beside:
+                    continue
+                for _ in range(3):
+                    made = Battle.in_room(cave, room, spot, party.ready_made())
+                    self.assertEqual(len(made.monsters), len(people))
+                    made.begin()
+                    self.play(made)
+                    winners.add(made.winner)
+                fought.add(room)
+        self.assertEqual(fought, {"the lookout", "the big den", "the larder", "the bone hall", "the chief's den"})
+        self.assertEqual(winners, {"heroes", "monsters"})
+
+    def play(self, made):
+        for _ in range(3000):
+            standing = [piece.at for piece in made.heroes + made.monsters if piece.standing]
+            self.assertEqual(len(standing), len(set(standing)))
+            self.assertLessEqual(set(standing), made.squares)
+            if made.turn == "over":
+                return
+            if made.turn == "monsters":
+                made.monster_strikes(made.monster_moves()[0])
+                continue
+            hero = made.active
+            self.assertTrue(hero.standing and not hero.done)
+            if made.tendable(hero):
+                made.tend(hero, made.tendable(hero)[0])
+                continue
+            if random.random() < .2:
+                made.swap(hero)
+            if random.random() < .2 and made.ways(hero) and not hero.swings:
+                made.walk_to(hero, random.choice(sorted(made.ways(hero))))
+                continue
+            hero.last = hero.last or ("attack", made.monsters[0])
+            doing, target, way = made.again(hero)
+            made.walk(hero, way)
+            if doing == "attack":
+                made.attack(hero, target)
+            else:
+                made.finish(hero)
+        self.fail("the fight never ended")
+
+
+class OnScreen(unittest.TestCase):
+    def setUp(self):
+        random.seed(11)
+        self.window, self.home = FakeWindow(), []
+        self.game = Adventure(party.ready_made())
+        self.cave_screen = Explore(self.game, WARRENS, self.home.append, "the title")
+        self.window.show(self.cave_screen)
+        for _ in range(2):
+            self.press("up")
+
+    def press(self, name):
+        self.window.screen.key(self.window, name)
+        self.window.wait()
+
+    def play(self):
+        self.press("space")
+        screen = self.window.screen
+        for _ in range(2000):
+            if screen.battle.turn == "over":
+                break
+            hero = screen.battle.active
+            hero.last = hero.last or ("attack", screen.battle.monsters[0])
+            self.press("space")
+        self.press("space")
+        return screen
+
+    def test_walking_in_starts_a_fight_and_winning_empties_the_room(self):
+        self.assertIsInstance(self.window.screen, FightScreen)
+        for hero in self.game.heroes:
+            hero["hit_points"] = 500
+        self.assertEqual(self.play().battle.winner, "heroes")
+        self.assertIs(self.window.screen, self.cave_screen)
+        self.assertFalse([f for f in self.cave_screen.figures if 14 <= f[1] < 16 and 11 <= f[0] < 14])
+        self.press("down")
+        self.press("up")
+        self.assertIs(self.window.screen, self.cave_screen)         # nobody left to fight
+        for _ in range(3):
+            self.press("down")
+        self.assertEqual(self.home, [False])
+        self.assertFalse(self.game.enter(WARRENS).beaten ^ {"the lookout"})
+
+    def test_losing_means_being_carried_home_and_patched_up(self):
+        for hero in self.game.heroes:
+            hero["hit_points"] = 1
+        with patch.dict(fight.MONSTERS, {"gnawer": fight.Kind(6, 0, -5, "1d6", 90, None)}):
+            screen = self.window.screen
+            for monster in screen.battle.monsters:
+                monster.body = fight.Monster("gnawer")
+            self.assertEqual(self.play().battle.winner, "monsters")
+        self.assertEqual((self.home, self.game.day), ([True], 2))
+        self.assertTrue(all(h["hit_points"] == h["max_hit_points"] and h["condition"] == "alive" for h in self.game.heroes))
+
+    def test_keys(self):
+        self.press("space")
+        screen = self.window.screen
+        while screen.battle.turn != "heroes":
+            self.window.wait()
+        first = screen.battle.active
+        self.press("space")
+        self.assertIn("hasn't done anything", screen.story[1])
+        self.press("tab")
+        self.assertIsNot(screen.battle.active, first)
+        for name in ("w", "b", "e", "up", "left"):
+            self.press(name)
+        self.press("escape")
+        self.assertTrue(screen.leaving)
+        self.press("escape")
+        self.assertEqual(self.window.screen, "the title")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -8,13 +8,14 @@ from collections import namedtuple
 import rules_tables as rules
 
 
-Kind = namedtuple("Kind", "hd plus ac damage")
+# move: feet a turn, like a character's. sort: what "to_hit_bonus_vs" in rules.RACES looks at, or None.
+Kind = namedtuple("Kind", "hd plus ac damage move sort")
 
 MONSTERS = {
-    "giant rat": Kind(1, -4, 8, "1d3"),
-    "gnawer": Kind(1, -2, 7, "1d4"),
-    "gnawer guard": Kind(1, 0, 6, "1d6"),
-    "gnawer chief": Kind(2, 0, 5, "1d6+1"),
+    "giant rat": Kind(1, -4, 8, "1d3", 120, None),
+    "gnawer": Kind(1, -2, 7, "1d4", 90, "goblin-kind"),
+    "gnawer guard": Kind(1, 0, 6, "1d6", 90, "goblin-kind"),
+    "gnawer chief": Kind(2, 0, 5, "1d6+1", 90, "goblin-kind"),
 }
 
 
@@ -123,7 +124,7 @@ class Strike(namedtuple("Strike", "target die needed bonus damage_roll multiplie
 
 
 def strike(attacker, target, *, rear=False, unaware=False, busy=False,
-           prone=False, stunned=False, invisible=False, distance_ft=0):
+           prone=False, stunned=False, invisible=False, distance_ft=0, low_roof=False):
     """Roll without applying damage. All warrens targets are man-sized or smaller."""
     if not attacker.standing or not target.standing:
         raise ValueError("Both sides of a strike must be standing.")
@@ -155,6 +156,9 @@ def strike(attacker, target, *, rear=False, unaware=False, busy=False,
                 multiplier = rules.BACKSTAB_DAMAGE_TIMES[level]
         racial = rules.RACES[c["race"]].get("weapon_to_hit", {})
         bonus += racial.get("bow" if name.endswith(" bow") else name, 0) + weapon["magic"]
+        bonus += rules.RACES[c["race"]].get("to_hit_bonus_vs", {}).get(target.kind.sort, 0)
+        if low_roof and c["race"] in rules.TALL_RACES:
+            bonus += rules.LOW_ROOF_TO_HIT
         damage_bonus += weapon["magic"]
 
     mods = rules.ATTACK_MODIFIERS
