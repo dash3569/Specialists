@@ -1,0 +1,153 @@
+Spells
+
+91
+
+itself is not affected by the caster’s level, only the range at
+which the caster may cause the bolt to originate.
+All items hit by the full force of the bolt must make item
+saving throws or be destroyed. The force of the bolt is often sufficient to blast doors into smouldering ruin. If the
+bolt strikes an object that does not conduct electricity,
+such as a stone wall, it will be deflected backward toward
+the caster (potentially inflicting a second shock upon those
+in the target area). Note that the length of a deflected bolt
+is not increased; the bolt will only rebound for the distance
+remaining in its original area of effect.
+
+Limited Wish
+Arcane Conjuration/ Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 7
+Unlimited
+Instantaneous
+See below
+V
+See below
+See below
+
+Limited wish is a powerful spell, allowing the caster to
+reshape reality in accordance with his or her desire, but
+only to a limited degree. The spell may be used to grant
+minor wishes (undoing curses, granting small quantities
+of gold, duplicating the effects of lower level spells, etc.)
+The effects of the spell will be permanent for most minor
+requests, particularly when used to duplicate a lower-level
+spell that has a permanent or instantaneous duration.
+However, a limited wish is not powerful enough to make
+major changes in reality. It cannot bring the dead back to
+life, grant a level, or permanently change ability scores.
+In many cases, the GM will be called upon to determine
+whether the caster’s wish is within the power of a limited
+wish spell or whether the results of the request will suffer from flaws due to the spell’s limitations. Flaws would
+include limited durations or partial results. The guidelines
+set forth above should give the GM some assistance in
+making such determinations.
+In the case of unreasonable wishes, the GM may decide
+to follow the wording of the spell precisely but pervert
+the intent, limit the duration of the spell to a very limited
+time (perhaps mere seconds!) or simply rule that the whole
+spell fails.
+The guideline here is that wishes are granted by someone
+or something, which may or may not be kindly disposed to
+the player characters. The more greedy or selfish a wish,
+the greater the chance that a mischievous or actually evil
+power will take the opportunity to teach this upstart mortal a lesson.
+
+20 ft/ level
+1 round/ level
+See below
+V,S,M
+2 segments
+None
+
+Other than as noted above, this spell is identical to the
+clerical spell locate object.
+
+Lower Water (Reversible)
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 6
+80 ft
+5 rounds/ level
+5 × 5 ft square area/ level
+V,S,M
+1 turn
+None
+
+Except as may be noted above, this spell is identical to the
+clerical spell lower water. The spell’s reverse can raise water
+no more than 5 ft / level.
+
+Mage’s Faithful Hound
+Arcane Conjuration/ Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 5
+10 ft
+2 rounds/ level
+See below
+V,S,M
+5 segments
+None
+
+This spell summons an invisible watchdog to guard an
+area. The hound is invisible to all but the caster, who may
+order it to keep watch over a particular area. The area must
+be close to the caster, however, for if the caster is more
+than 30 ft from the area the hound guards, it will return to
+the spirit realm. The hound can detect virtually any creature that enters the area: it can detect invisibility (which
+includes creatures on the astral and æthereal planes), can
+see creatures that are moving between dimensions, and
+can detect virtually any other method that might be employed to sneak into an area. If any creature larger than
+a cat or small dog enters the area, the hound will begin
+baying with its echoing, supernatural bark. Moreover, it
+will seek to attack intruders from behind (it does not make
+frontal assaults) and can attack as a monster of 10 HD for
+3d6 damage, even if the opponent requires up to a +3
+magical weapon to be hit. The hound cannot be harmed
+by any means other than by dispelling it.
+
+Mage’s Sword
+
+Locate Object
+
+Arcane Evocation
+
+Arcane Divination
+Level:
+
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 2
+
+Level:
+Range:
+
+Magic user 7
+30 ft
+
+

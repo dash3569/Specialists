@@ -1,0 +1,168 @@
+Spells
+
+85
+
+spell’s casting might choose not to step through the gate
+into the material plane—summoning Thor is unlikely to
+bring the thunder god from the halls of Valhalla—however, a being of some kind will certainly respond to the
+summons. Thor, if summoned, might choose to send a
+Valkyrie, for instance. Casting this spell can be risky, for
+the caster has no control over the summoned creature
+unless proper precautions are taken, such as a protection
+from evil spell, the drawing of appropriate magical circles,
+etc. Beings summoned from distant planes, particularly
+beings with individual names of their own, can be powerful and irascible.
+
+Casting Time:
+Saving Throw:
+
+Geas
+
+Globe of Invulnerability
+
+This spell causes opaque materials to become transparent,
+either to the caster alone or to anyone, at the caster’s option. The dimensions of the transparent area are 3 × 2 ft,
+and the depth depends upon the nature of the substance
+being made transparent. Lead and gold, being the base
+and pure metals respectively, are not affected by the spell
+at all. Only four inches of any other metal can be made
+transparent, but stone can be seen through to a distance
+of 6 ft, and wood to a distance of 20 ft.
+
+Arcane Enchantment/ Charm
+
+Arcane Abjuration
+
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 6
+Touch
+See below
+One creature
+V,S
+4 segments
+None
+
+A geas is a magical compulsion placed upon an intelligent
+creature to perform, or refrain from performing, some task
+set by the caster. While the geas cannot compel suicide or
+its equivalent, it is a very powerful spell. If the creature under the geas avoids or is prevented from performing the
+task, it will sicken and die within 1d4 weeks if the task is
+not resumed. The disease will, of course, create symptoms
+that the GM will determine; if the geas is resumed, these
+may or may not remain until the task is completed. Even a
+remove curse spell will not remove a geas, although a wish
+spell is powerful enough to dispel it.
+
+Glass-steel
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 8
+Touch
+Permanent
+One object
+V,S,M
+8 segments
+None
+
+This spell grants a glass object the strength of steel, while
+retaining its transparent properties. The weight of the object can be no more than 10 lbs per caster level. In most
+cases, the object will make item saving throws on the more
+favourable of the glass or metal tables.
+
+Glasseye
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+
+Magic user 6
+Touch
+1 round/ level
+See below
+V,S,M
+
+1 round
+None
+
+Magic user 6
+0
+1 round/ level
+Sphere, 5 ft radius
+V,S,M
+1 round
+None
+
+This spell creates a spherical shield, impermeable to spells.
+It functions as the spell minor globe of invulnerability except as noted above and in that it protects against spells
+level 1-4 rather than 1-3.
+
+Grasping Hand
+Arcane Evocation
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 7
+10 ft/ level
+1 round/ level
+Magical hand
+V,S,M
+7 segments
+None
+
+This spell is a more powerful evocation of the forceful hand
+spell, acting in the same manner but able to hold motionless a creature of up to 1,000 lbs or move creatures with
+twice the force of a forceful hand.
+
+Guards and Wards
+Arcane Abjuration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 6
+0
+2 hours/level
+Up to 200 sq. ft/level
+V,S,M
+3 turns
+See below
+
+This powerful spell is primarily used to defend the caster’s
+stronghold. The ward protects 200 square ft per caster
+level. The warded area can be as much as 20 ft high and
+shaped as the caster desires. The magic user can ward several stories of a stronghold by dividing the area among
+
+

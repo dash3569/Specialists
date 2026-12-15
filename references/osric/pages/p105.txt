@@ -1,0 +1,64 @@
+                                                                     93                                                         Spells
+
+the magic jar. The caster retains his or her own mind while               This spell functions as does charm monster, but affects
+possessing the other body, so if the body possesses the                   more than one creature. Total hit dice limits the number of
+correct physical attributes the caster can continue to cast               creatures affected; the caster cannot affect a total number
+his or her spells from within the new body.                               of hit dice more than twice his or her caster level. All of the
+                                                                          target creatures must be within a 30 × 30 ft area.
+Magic Missile
+Arcane Evocation                                                          Mass Invisibility
+Level:                    Magic user 1                                    Arcane Illusion/ Phantasm
+Range:                    60 ft + 10 ft/ caster level                     Level:                   Magic user 7
+Duration:                 Instantaneous                                   Range:                   10 ft/ level
+Area of Effect:           1+ creatures in a 10 × 10 ft area               Duration:                See below
+Components:               V,S                                             Area of Effect:          30 × 30 ft radius
+Casting Time:             1 segment                                       Components:              V,S,M
+Saving Throw:             None                                            Casting Time:            7 segments
+                                                                          Saving Throw:            None
+When this spell is cast, missiles of magical energy dart
+forth from the caster’s fingertips, striking unerringly at                This spell acts in the same manner as an invisibility spell,
+his or her intended target(s), even if the target(s) are in               but has an effective radius of 30 × 30 ft, possibly hiding as
+melee or are partially concealed. The missiles inflict 1d4+1              many as 300 medium-sized creatures if they are packed in
+points of damage each. For every two caster levels beyond                 close and do not jostle one another.
+first, the caster gains an additional missile; thus, a first-level
+magic user can cast one missile, a third-level caster may                 Massmorph
+cast 2, a fifth-level caster may cast 3, and so on.                       Arcane Illusion/ Phantasm
+                                                                          Level:                   Magic user 4
+Magic Mouth                                                               Range:                   10 ft/ level
+Arcane Transmutation/ Alteration                                          Duration:                See below
+Level:                    Magic user 2                                    Area of Effect:          10 × 10 ft square/ level
+Range:                    See below                                       Components:              V,S,M
+Duration:                 Permanent until triggered                       Casting Time:            1 turn
+Area of Effect:           One object                                      Saving Throw:            None (willing creatures only)
+Components:               V,S,M
+Casting Time:             2 segments                                      This spell causes creatures of man size or smaller to appear
+Saving Throw:             None                                            like an innocent grove of trees to any observers. Up to 10
+                                                                          creatures may be enchanted in this manner. The illusion
+This spell is cast upon an object, so that when a set of                  is so powerful that it is maintained even if the massmor-
+particular conditions are met, a mouth will appear in the                 phed creatures are touched. The “tree’s” reaction to being
+object and speak a specific message. The length of the                    stabbed or hacked at is fairly likely to indicate that it is no
+message cannot exceed 25 words. The magic user can set                    normal tree, of course, although the illusion is not actually
+any condition for the appearance of the magic mouth, but                  dispelled by a successful attack. The illusion persists until
+the caster’s power limits the range at which the mouth can                the caster dies or dismisses it (or it is dispelled).
+detect the triggering events. The mouth can “perceive”
+events at a range of 5 ft/ caster level, but cannot detect                Maze
+invisible creatures. It has no perceptions other than visual,             Arcane Conjuration/ Summoning
+although it does not actually see. Obviously, a player can-
+                                                                          Level:                   Magic user 8
+not try to phrase conditions using game terms such as “hit
+                                                                          Range:                   5 ft/ level
+dice,” “class,” “level,” etc. but must use terms that would
+                                                                          Duration:                See below
+be familiar to the character.
+                                                                          Area of Effect:          One creature
+                                                                          Components:              V,S
+Mass Charm                                                                Casting Time:            3 segments
+Arcane Enchantment/ Charm                                                 Saving Throw:            None
+Level:                    Magic user 8
+Range:                    5 ft/ level                                     The targeted creature is trapped by this spell into an inter-
+Duration:                 See below                                       dimensional reality similar to that created by the second
+Area of Effect:           See below                                       level spell rope trick. This wormhole has an entrance, which
+Components:               V                                               closes immediately after the target is trapped, and an exit,
+Casting Time:             8 segments                                      which is difficult to find in the branching, twisting maze
+Saving Throw:             Negates                                         of the dimensional labyrinth. A creature’s intelligence
+

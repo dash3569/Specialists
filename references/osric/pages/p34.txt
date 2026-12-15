@@ -1,0 +1,67 @@
+Creating a Character                                              22
+
+                                               ROLL REQUIRED TO HIT ARMOUR CLASS
+Level -10    -9   -8    -7    -6   -5    -4    -3   -2    -1           0     1     2      3     4      5     6      7     8      9     10
+ 10    20    20   19    18    17   16    15    14   13    12           11   10      9     8      7     6      5     4      3     2     1
+ 11    20    19   18    17    16   15    14    13   12    11           10    9      8     7      6     5      4     3      2     1     0
+ 12    19    18   17    16    15   14    13    12   11    10           9     8      7     6      5     4      3     2      1     0     -1
+ 13    18    17   16    15    14   13    12    11   10        9        8     7      6     5      4     3      2     1      0     -1    -2
+ 14    17    16   15    14    13   12    11    10    9        8        7     6      5     4      3     2      1     0     -1     -2    -3
+ 15    16    15   14    13    12   11    10    9     8        7        6     5      4     3      2     1      0     -1    -2     -3    -4
+ 16    15    14   13    12    11   10    9     8     7        6        5     4      3     2      1     0     -1     -2    -3     -4    -5
+ 17    14    13   12    11    10    9    8     7     6        5        4     3      2     1      0     -1    -2     -3    -4     -5    -6
+ 18    13    12   11    10    9     8    7     6     5        4        3     2      1     0     -1     -2    -3     -4    -5     -6    -7
+ 19    12    11   10    9     8     7    6     5     4        3        2     1      0     -1    -2     -3    -4     -5    -6     -7    -8
+20+ 11       10    9    8     7     6    5     4     3        2        1     0     -1     -2    -3     -4    -5     -6    -7     -8    -9
+
+RANGER
+Rangers are a special variation of the fighter class. They             Armour/Shield Permitted: Any
+                                                                       Weapons Permitted:       Any
+are modelled on such characters of fiction as Aragorn
+                                                                       Weapon Proficiencies:    3 + 1 every 2
+and Robin Hood and are particularly expert in wilderness
+                                                                       Penalty to hit for       -2
+situations. Rangers are defenders of the poor and serve to             non-proficiency:
+protect civilisation from the evil forces that lurk beyond             Weapon Specialisation: Optional rule—as fighter
+civilised lands.                                                       * Rangers are different from fighters and paladins in terms of hit
+Rangers must abide by certain limitations, in the same                 points. Rangers roll 8-sided dice to determine their hp, but they
+fashion as paladins:                                                   receive two such dice at first level. They gain 1d8 per level there-
+                                                                       after until they achieve a ceiling of 11 hit dice (at tenth level).
+First, the ranger must always remain of good alignment
+(lawful, neutral or chaotic). Any deliberate change in the             Ranger Class Abilities
+ranger’s alignment away from good will result in the char-             Alert Against Surprise: Rangers are less likely to be sur-
+acter becoming a mere fighter, with 8-sided hit dice, never            prised (only on a 1 on 1d6), and more likely to surprise
+able to regain ranger-hood. An unintentional change will               others (1-3 on 1d6) than other character classes.
+transform the character into a fighter as above, but in this
+                                                                       Damage Bonus vs Humanoids: Rangers receive a bonus
+case, with sufficient questing and atonement, the ranger
+                                                                       of +1 damage per ranger level against evil humanoid or
+may be permitted to recover his or her status. The GM will
+                                                                       giantish opponents (including such creatures as orcs,
+determine the precise details of this process according to
+                                                                       goblins, and giants, for example). Thus, a 3rd level ranger
+the situation.
+                                                                       would receive +3 damage per hit against these creatures.
+Second, rangers may not employ mercenaries or servants                 This damage bonus applies only in hand-to-hand “melee”
+until they reach 8th level or higher. Even once permitted,             combat.
+a ranger may not employ any mercenary or servant who
+                                                                       Tracking: Rangers may track other creatures, with a base
+he or she suspects (or ought to suspect) is not of good
+                                                                       90% chance of success in rural settings (modified by the
+alignment.
+                                                                       GM according to such factors as the age of the trail, the
+Third, a maximum of three rangers may travel or operate                prevailing terrain and current weather conditions) and
+together at any one time.                                              a base 65% chance in urban or dungeon settings (again,
+Fourth, rangers travel light and may not keep any more                 modified by the GM to take account of local conditions).
+treasure than they can lift (including any amount the
+                                                                       Advanced Abilities
+ranger can carry on his or her steed, if any).
+                                                                       Bonus Attacks (8th): Rangers gain additional attacks as
+The Ranger Character                                                   fighters do, but less swiftly. A ranger has one attack at 1st
+Minimum Scores:              Str 13, Dex 6, Con 14, Int 13,            to 7th level, 3/2 attacks at 8th to 14th level, and two at-
+                             Wis 14, Cha 6                             tacks at 15th and above. If the optional weapon specialisa-
+Hit Die Type:                d8 (max 11 at 10th level)                 tion rules are permitted by the GM, rangers may specialise
+Initial Hit Die:             2*                                        as fighters do, save that they receive fewer proficiencies
+Alignment:                   Any good                                  and gain extra attacks more slowly as described above.
+Experience bonus:            Str, Int, and Wis 16+
+

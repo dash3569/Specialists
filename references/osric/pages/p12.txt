@@ -1,0 +1,57 @@
+﻿	                                                                     x
+
+     Weapon Proficiencies; Each character class may only                   The Weapon of Proficiency must be an individual weapon
+     have a certain number of “Weapons of Proficiency” at first            type (e.g. “Longsword” rather than “Sword”). If a charac-
+     level. All classes gain additional proficiencies at regular           ter is fighting with a weapon with which he or she is not
+     intervals. The weapon proficiencies for each specific class           proficient, the Non-Proficiency Penalty is applied to his
+     are described in the rules entry pertaining to that class.            or her rolls “to hit”.
+
+
+
+                PREAMBLE: OSRIC—FIRST EDITION REBORN
+     Much has happened since my friend and colleague Matt                  freely of their time and expertise to bring it to you. I am
+     Finch wrote the paragraphs below (the ones entitled                   immensely proud of it.
+     “Introduction and Purpose”). I think it’s fair to say that Matt       There have been challenges along the way, and doubt-
+     wrote these words in fear and hope—fear that the docu-                less there are more to come, but nevertheless, OSRIC has
+     ment might not be well-received by the gaming public,                 reached the stage where I feel I can truly describe it as: First
+     balanced by the hope that we would achieve what we al-                Edition Reborn. I hope there remain new heights to reach.
+     ways intended: a revival of First Edition in print. I certainly
+     believe that Matt’s fears have been allayed, and his hopes            I cannot thank everyone I ought to thank, or this book
+     wildly exceeded.                                                      would be much longer. Writing OSRIC has been such a
+                                                                           huge project, involving so many people, that it is quite
+     I write this now with the advantage of considerable hind-             beyond me to express my gratitude to every single one of
+     sight, and I can say that OSRIC’s success has gone beyond             you. So I hope you will forgive me for simply saying, if you
+     anything we ever expected. I certainly never expected                 contributed to OSRIC in some way—large or small, with
+     such demand for a print edition! And neither did I expect             advice, suggestions, or merely a kindly word of encourage-
+     to receive so much help in drafting it.                               ment—then, thank you!
+     This document is a collaborative work from more than                  — Stuart Marshall
+     twenty artists, editors and authors, who have given
+
+
+
+                                INTRODUCTION AND PURPOSE
+     This document represents a compilation of rules for old               rules into an open license, as permitted by law. Great
+     school-style fantasy gaming. The book is intended to re-              pains have been taken to ensure that we have used none
+     produce underlying rules used in the late 1970s to early              of the original artistic presentation, for we have the great-
+     1980s, which being rules are not subject to copyright,                est possible respect for the authors who originally created
+     without using any of the copyrighted “artistic presenta-              these games.
+     tion” originally used to convey those rules. In creating              We considered the non-copyrightable rules to be the nu-
+     this new “artistic presentation,” we have made use of the             merical algorithms that would be in a computer version of
+     System Reference Document produced by Wizards of the                  the game (most precedent in the area of game copyrights
+     Coast (“WOTC”).                                                       has come from computer games, not RPGs), and have in-
+     The reason for going back to square one and restating the             cluded these and the relations between the results of the
+     underlying rules is simple. It allows old school publishers           formulae. “To hit” numbers are a clear example. On the
+     (both commercial and fans) to reference the rules set forth           other hand, level titles other than “name” level are clearly
+     in this document without making reference to any pro-                 artistic presentation and are excluded.
+     tected trademark. (This document is trademarked, but the              When “name” level does not create a numerical effect such
+     use of the trademark is permitted under the terms of the              as taxes from a stronghold or the ability to improve fight-
+     OSRIC Open License—see below). By using this document                 ing power with followers, we have not used name level
+     in tandem with the Open Game License (“OGL”) of WOTC, a               titles, even though the titles themselves are generic words.
+     publisher should be able to create products for old-school
+     fantasy gaming and clearly refer to this particular rule set          In a few cases you may find that rules themselves have
+     without violating the terms of the OGL.                               been clarified, or are more based on the SRD than on origi-
+                                                                           nal rules (when it was difficult to separate rules from artis-
+     Thus, in many ways, this entire book is nothing more than             tic presentation). The greatest difference is in the inclusion
+     a tool for old-school writers, a stepping stone to put the            of some random factors into the experience progression.
+     original, non-copyrightable portion of the old-school
+

@@ -1,0 +1,146 @@
+Spells
+
+99
+
+constitution or die (see, “constitution”). Moreover, there
+is a base 100% likelihood that the transformed creature
+will lose its memories and former identity in the change,
+becoming, for all intents and purposes, the creature
+into which it was transformed (intelligence cannot be
+increased by virtue of such a transformation, however).
+For every intelligence point of the transformed creature,
+the base chance is reduced by 5%, and there is a further
++/-5% alteration for each level (or HD) by which the original
+form’s level (or HD) differs from that of the new form. This
+check is made on a daily basis, so such a transformation
+will, eventually, become inevitable according to the laws of
+chance if the transformed creature is not magically brought
+back to its original form. A transformed creature retains its
+former hit points, but otherwise assumes all the physical
+characteristics of the new form immediately. The transformation may be dispelled, but the second change of shape
+will necessitate another system shock check.
+
+Polymorph Self
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 4
+Caster
+2 turns/ level
+Caster
+V
+3 segments
+None
+
+This spell enables the magic user to cloak him- or herself
+in the physical shape of another creature, and to continue
+shape-shifting at will for the length of the spell’s duration.
+The transformation is of an entirely lesser order than that
+of polymorph other, incurring no risk of a system shock or
+of truly becoming the transformed creature. Changing
+from one shape to another requires only 30 seconds, and
+when the caster returns to his or her original form (ending
+the spell) he or she will be healed of 1d12 points of any
+damage inflicted against the polymorphed forms he or
+she assumed.
+The caster can polymorph into forms no smaller than a
+songbird and no heavier than 2,000 lbs. Only the movement capabilities of the new form can be used, not its
+attacks, defences, or other abilities. The magic user can
+transform him- or herself into a lion, and run as fast as a
+lion, but his or her claws will do no more damage than a
+human’s soft fists. Similarly, if he or she transforms into a
+dragon, he or she will have the dragon’s ability to fly but
+no breath weapon. As an orc, he or she would be able to
+use whatever weapons he or she could use in his original
+shape, but would lack infravision. The caster retains his or
+her own hit points and armour class.
+
+Power Word, Blind
+Arcane Conjuration/ Summoning
+Level:
+Range:
+
+Magic user 8
+5 ft/ level
+
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+See below
+15 ft radius
+V
+1 segment
+None
+
+The word of power to blind removes vision from creatures
+within the area of effect. The duration of the blindness depends on how many total hp the affected creatures have.
+If the total is 50 or less, the blindness lasts 1d4+1 turns. If
+the total is 51 hit points to 100, the blindness lasts 1d4+1
+rounds, as opposed to turns. The spell does not affect more
+than 100 hp of creatures in total. The caster may target
+specific creatures within the area of effect.
+
+Power Word, Kill
+Arcane Conjuration/ Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 9
+2½ ft/ level
+Instantaneous
+10 ft radius
+V
+1 segment
+None
+
+Upon the casting of this spell, the magic user specifies
+whether the spell is to kill one creature or multiple creatures. The spell will instantly deal death to a creature of up
+to 60 hit points, offering no saving throw (magic resistance
+does apply). The spell may, alternatively, be used to slaughter up to 120 hp of creatures with 10 or fewer hit points each.
+The total number of hit points is based upon the target’s
+current hit points, not maximum hit points, so wounded
+creatures are more vulnerable to the spell. All creatures to
+be killed must be within the spell’s area of effect.
+
+Power Word, Stun
+Arcane Conjuration/ Summoning
+Level:
+Magic user 7
+Range:
+5 ft/ level
+Duration:
+See below
+Area of Effect:
+One creature
+Components:
+V
+Casting Time:
+1 segment
+Saving Throw:
+None
+The creature targeted by a stunning power word hears the
+word as a thundering roar, although others hear it normally. The impact of the word’s magical power stuns the
+victim, rendering him unable to think clearly or act in any
+manner (including movement). The duration of the spell’s
+effect is determined by the target’s current hit points (not
+its normal maximum). A creature with 1-30 remaining hit
+points will be stunned for 4d4 rounds, a creature with 3160 hp remaining will be stunned for 2d4 rounds, a creature
+with 61-90 hp remaining will be stunned for 1d4 rounds,
+and creatures with 90+ hit points will be able to shrug off
+the effect of the spell entirely.
+
+

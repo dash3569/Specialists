@@ -1,0 +1,62 @@
+Creating a Character                                               8
+
+A common house rule in OSRIC-compatible games is the                   • Fighter               Unlimited
+adjustment or removal of demi-human level limits. This                 • Illusionist           Unlimited
+will unbalance the game in favour of demi-humans un-
+less humans are given some corresponding advantage.                    • Magic User            Unlimited
+GMs considering such a house rule for their own OSRIC-                 • Paladin               Unlimited
+compatible games are advised to ensure that in most                    • Ranger                Unlimited
+campaigns, humans should still represent an attractive
+choice for their players.                                              • Thief                 Unlimited
+
+Level Limitations:                                                     Starting age:
+
+• Assassin             15                                              • Cleric                20+1d4
+
+• Cleric               Unlimited                                       • Fighter               15+1d4
+
+• Druid                14                                              • Mage                  24+2d8
+                                                                       • Thief                 20+1d4
+
+
+CHARACTER CLASSES
+A character’s class is a matter for the creating player’s              Virtually all cities (and many towns) will have a guild of assas-
+choice, within the range of classes for which the charac-              sins operating within the city walls and in the surrounding
+ter qualifies by virtue of his or her ability scores and race.         region, made up of 6-24 assassins of varying level. Player
+Some classes—particularly those with very high ability                 character assassins, if they are identified by the local guild,
+score requirements, such as paladin—should be very rare                will be invited to join (such invitations ranging from polite to
+within the campaign, and even if some exceptional player               violent). Joining a guild places the assassin under the com-
+character qualifies for the class, non-player characters of            mand of the local guildmaster, which may be inconvenient
+that class will be very uncommon.                                      (and will require the assassin to pay a share of his take to
+Non-player characters will, for the most part, lack any kind           the guild), but assassins’ guilds take a very dim view of free-
+of class at all. Such individuals are called “0-level” and their       lancers working in their territory. Freelance assassins—and
+abilities are subsumed into fighters, hence the “0-level”              their companions—do not ordinarily live to enjoy old age.
+entries for fighters; all player character fighters should             There are, of course, benefits to joining such a guild; training
+begin at level 1. In the author’s campaign, perhaps one                costs may be reduced, and the guild may be a good source
+non-player character in a hundred has a class (rising to as            of information about potential missions or nearby enemies.
+many as one in fifty in borderlands, or even one in thirty             Assassins’ guilds are controlled by a guildmaster of 14th
+in the wilderness).                                                    level—an assassin of lower level might take control, but
+                                                                       would be unable to inspire the fear necessary to keep
+ASSASSIN                                                               rival guilds from forming. To gain 14th level, an assassin
+Assassins are stealthy killers, trained by their shadowy               character must take control of an assassins’ guild by killing
+guilds in the arts of spying, disguise, poison, and murder.            (directly or indirectly) the existing guildmaster. Whenever
+Although assassins of lower level are little more than well-           the control of an assassins’ guild changes hands, most of
+trained thugs, the eminences of this reprehensible pro-                the assassins will abandon the guild and depart the area,
+fession are so feared as to be spoken of only in whispers.             normally leaving the guild reduced to a quarter of its origi-
+High-level assassins are artists of murder, and their expe-            nal membership.
+rience with hunting highly-placed targets, coupled with                The grandmaster of assassins (a campaign may have one or
+extensive education and training, often gives the sinister             more) is a figure of legend and fear. These dark eminences
+nobility of this class a silken, refined veneer over their true,       usually live far from the cities, in remote and well-guarded
+murderous natures. This veneer, like many things pertain-              locations—their fame is such that those who need their
+ing to the assassins, is deceptive; survival in the higher             services will seek them out. To advance to 15th level, an as-
+echelons of an assassins’ guild requires animal cunning                sassin must find and kill one of the existing grandmasters.
+and a complete absence of mercy. Assassin characters
+must begin with an evil alignment.                                     The Assassin Character
+                                                                       Minimum Scores:                   Str 12, Dex 12, Con 6,
+                                                                                                         Int 11, Wis 6
+                                                                       Hit Die Type:                     d6 (max 15)
+                                                                       Alignment:                        Any evil
+                                                                       Experience bonus:                 None
+                                                                       Armour/Shield Permitted:          Leather or studded leather
+                                                                                                         only (shields allowed)
+

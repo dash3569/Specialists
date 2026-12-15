@@ -1,0 +1,70 @@
+                                                                 3                                     Creating a Character
+
+WISDOM                                                                  Charisma       Maximum Loyalty Bonus Reaction
+A character’s wisdom score (“Wis”) indicates how “in tune”                Score        Henchmen    (d%)      Bonus (d%)
+the character is with his or her surroundings. This trans-                  3               1             -30             -25
+lates not only to general awareness, but also to mystical at-               4               1             -25             -20
+tunement and the ability to understand peoples’ motives.
+                                                                            5               2             -20             -15
+It is, in many ways, a measure of the “sixth sense.” Wisdom
+                                                                            6               2             -15             -10
+is the most important attribute for clerics and druids.
+                                                                            7               3             -10              -5
+        Wisdom Score            Mental Saving Throw Bonus                   8               3              -5               0
+                                                                            9               4               0               0
+               3                             -3
+                                                                           10               4               0               0
+               4                             -2
+                                                                           11               4               0               0
+               5                             -1
+                                                                           12               5               0               0
+               6                             -1
+                                                                           13               5               0             +5
+               7                             -1
+                                                                           14               6             +5              +10
+               8                              0
+                                                                           15               7             +15             +15
+               9                              0
+                                                                           16               8             +20             +25
+              10                              0
+                                                                           17              10             +30             +30
+              11                              0
+                                                                           18              15             +40             +35
+              12                              0
+                                                                           19              20             +50             +40
+              13                              0
+              14                              0
+              15                             +1                      CHARACTER RACES
+              16                             +2
+                                                                     A character’s race is a matter for the creating player’s
+              17                             +3                      choice, from all the races for which the character quali-
+              18                             +4                      fies by virtue of his or her ability scores. It is possible for
+              19                             +5                      a player voluntarily to lower an ability score in order to
+                                                                     qualify for a desired race, but not to raise it for the same
+CHARISMA                                                             reason unless the GM grants special permission.
+
+Charisma (“Cha”) determines the character’s maximum                  A note on starting ages and aging: It is a matter for the
+number of henchmen (see Chapter III), the henchmen’s                 GM’s discretion whether to adjust a character’s ability
+loyalty (which is also applied as a modifier to the hench-           scores based on the character’s age. Some GMs add to
+men’s morale scores, see “Morale” in Chapter III) and a              constitution, and sometimes strength, and subtract from
+Reaction Bonus. The Reaction Bonus should be added to                wisdom for younger characters, and make the converse
+the d% roll which indicates how an NPC or creature reacts            change for older ones.
+to negotiation approaches; scores under 30% will gener-              A note on racial languages: Demi-humans usually begin
+ally indicate hostility or attacks, while higher scores may          with several “free” languages. None may learn more than
+indicate a willingness to negotiate or even make friends.            two additional languages over and above these, however,
+Note that a character is not always permitted a Reaction             irrespective of their intelligence, save elves, who may learn
+roll, since some creatures will be hostile irrespective of the       three languages if their intelligence is 18.
+character’s charisma, and of course any negotiation ap-
+proaches must be made in a language that the creature                DWARFS
+understands.                                                         Dwarfs are a short and burly race, living in mountain fast-
+Charisma does not determine the outcome of negotia-                  nesses underground. They are loyal friends and fierce
+tions, although it will affect them. The GM may well wish            adversaries, known for their steadfastness in all things.
+to roleplay through the encounter and determine the                  The dwarfs are inherently resistant to many spells and
+creature or NPC’s reactions based on what the player says            spell-like effects. Dwarfish characters gain bonuses
+rather than the scores on the character sheet.                       against the use of most magic, including all spells, wands,
+For players who understand the importance of henchmen                rods, and staves. The amount of the bonus depends upon
+and use them intelligently, charisma is the most important           the dwarf’s constitution: every 3.5 points of constitution
+attribute in OSRIC.                                                  (rounding down fractions) grants a bonus of +1 against
+                                                                     such magic. Moreover, the hardy dwarfish nature imparts
+                                                                     a similar bonus on any saving throws against poison.
+

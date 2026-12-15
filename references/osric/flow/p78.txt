@@ -1,0 +1,152 @@
+Spells
+
+66
+
+On casting this spell, the druid’s hand ignites with an eldritch fire that causes no harm to the druid but is otherwise
+equivalent to the flame of a torch. It can be used to set fires
+and may also be thrown as a missile. The throwing range
+of the flame is 40 ft, and when the flame hits an object it
+will explode, igniting all combustible material in a radius of
+15 ft. (Materials are entitled to saving throws against normal fire.) The druid may banish the magical flame at will,
+but fires set by it must be extinguished by normal means.
+
+Protection From Fire
+Druidic Abjuration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 3
+Touch
+See below
+One creature
+V,S,M
+5 segments
+None
+
+The druid may use this spell to confer considerable protection from fire upon another creature, but if he or she casts
+it upon him- or herself the effects are far greater, conferring temporary invulnerability even to fires of magical nature, such as dragon’s breath. If the spell is cast upon another creature, the recipient gains immunity to normal fire
+and a saving throw bonus of +4 against fire based attacks.
+Any damage incurred by fire attacks will also reduced by
+half. If the spell is cast upon the druid, he or she becomes
+completely invulnerable to normal fire and also ignores
+all damage from magical fire (dragon breath, fireball, etc.)
+until a total of 12 hp/caster level has been absorbed by the
+spell, at which time the spell will be dissipated.
+
+Protection From Lightning
+Druidic Abjuration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 4
+Touch
+See below
+One creature
+V,S,M
+6 segments
+None
+
+This spell lends the recipient the same protection against
+lightning and electricity as the third level spell protection
+from fire affords against fire.
+
+Purify Water (Reversible)
+Druidic Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 1
+40 ft
+Instantaneous
+1 cubic ft/ caster level
+V,S
+1 round
+None
+
+This spell removes all impurities from water, making it clear
+and drinkable. The reverse of the spell contaminates water,
+making it impossible to drink, and will negate the properties of holy and unholy water.
+
+Pyrotechnics
+Druidic Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 3
+160 ft
+See below
+See below
+V,S,M
+5 segments
+None
+
+The pyrotechnics spell may be used to produce two entirely
+different effects: a bright display of fiery light or a massive
+pall of smoke. Both possible uses of the spell require an
+existing fire source (which may be anywhere in the spell’s
+range), and the spell’s area of effect depends on the size
+of the originating fire.
+If the spell is used to produce fireworks, the flashing display will temporarily blind (for 1d4+1 rounds) all creatures
+in the area of effect and 120 ft beyond—provided that the
+display is not obstructed from view, of course. The fireworks fill an area ten times the volume of the original fire
+source and persist for 1 segment/ caster level.
+If the spell is used to produce smoke, a billowing cloud
+will emanate from the fire source, obscuring vision beyond
+20 ft in an area 100 times the volume of the fire source.
+Whatever fire is used as the spell’s source is extinguished
+immediately as the spell is cast.
+
+Reincarnate
+Druidic Necromancy
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 7
+Touch
+Instantaneous
+Creature touched
+V,S,M
+1 turn
+None
+
+Provided that a body has been dead for no more than a
+week, a powerful druid can recall its spirit from the dead—
+but into another body. The form of the new body is not
+subject to the druid’s control, and is determined by means
+of the tables below. The new body will appear within 1d6
+turns near the soul’s former body. Elves may be brought
+back to life by reincarnation. There is a 35% chance that
+the new incarnation will be from the “humanoid” table and
+a 65% chance that the new incarnation will be from the
+animal table. The new incarnation (if sapient) will retain the
+original character’s experience points, but will have new
+physical (Str, Dex, Con) ability scores randomly rolled and
+adjusted for the new race. The character will retain his or
+her original mental ability scores (Int, Wis, Cha).
+
+

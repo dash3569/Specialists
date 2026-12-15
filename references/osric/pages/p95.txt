@@ -1,0 +1,74 @@
+                                                                83                                                          Spells
+
+approximately thirty-three 10 × 10 ft squares. Thus, if a            This spell grants the power of flight with aerial agility level
+fireball explodes in the middle of a corridor 10 ft wide and         V (see Chapter III) to any creature the magic user touches.
+10 ft high, the blast will extend a staggering 165 ft in both        The base movement rate for flight is 120 ft per round,
+directions. It is quite possible, particularly in dungeoneer-        with the base speed being doubled when diving, halved
+ing environments, for the magic user to be caught in the             when climbing. The GM secretly rolls a 1d6 to determine
+backblast of his or her own fireball spell. The flames do            how much time the spell will last after the base duration
+not create any significant change in air pressure, but the           expires.
+furnace-like heat causes all items in the blast to make sav-
+ing throws against magical fire or ignite (or, in the case           Fool’s Gold
+of metals, melt).                                                    Arcane Transmutation/ Alteration
+                                                                     Level:                    Magic user 2
+Flame Arrow                                                          Range:                    10 ft
+Arcane Evocation                                                     Duration:                 6 turns/ level
+Level:                  Magic user 3                                 Area of Effect:           1 cubic foot/ level
+Range:                  Touch                                        Components:               V,S,M
+Duration:               1 segment/ level                             Casting Time:             1 round
+Area of Effect:         Arrows or bolts                              Saving Throw:             See below
+Components:             V,S,M
+Casting Time:           3 segments                                   This spell achieves the much sought-after goal of trans-
+Saving Throw:           None                                         muting copper or brass into gold. Regrettably, the effect
+                                                                     is temporary, but an amoral caster might seek to shift the
+By means of this spell, the magic user may enchant one               consequent feelings of regret onto another person than
+arrow per segment, causing it to burst into normal flame.            him- or herself. Whatever motives drive the caster, he or
+The enchanted arrows have no bonus to hit, and the en-               she may use this spell to transmute roughly 2,000 copper
+chantment is not powerful enough to hit a creature that              coins (about a cubic foot) per caster level into a metal that
+can be damaged only by magical weapons. Each arrow                   closely resembles gold. Anyone viewing this metal has a
+causes 1 hp of fire damage in addition to its normal dam-            chance to notice that it is not truly gold. If the result of d20
+age. The arrows (or crossbow bolts) will burn up in one              plus the caster’s level is equal to or less than the observer’s
+round, so they must be shot before this time.                        intelligence, the fraud is detected (the GM may pick a rep-
+                                                                     resentative number for creatures whose exact intelligence
+Floating Disk                                                        is not known, or roll a die). By combining expensive mate-
+Arcane Evocation                                                     rial components with the spell, the caster can make it more
+                                                                     likely that the gold will seem true—conversely, there are
+Level:                  Magic user 1
+                                                                     mundane methods that give a chance to detect this very
+Range:                  20 ft
+                                                                     spell, such as striking the “gold” with cold iron (10% chance
+Duration:               3 turns + 1 turn/ level
+                                                                     of changing the metal back). The GM will decide for his or
+Area of Effect:         See below
+                                                                     her campaign exactly what can be done to improve and
+Components:             V,S,M
+                                                                     detect this spell.
+Casting Time:           1 segment
+Saving Throw:           None
+                                                                     Forceful Hand
+This evocation produces an invisible disk about three ft             Arcane Evocation
+across, shaped like a shallow bowl. The disk floats in the           Level:                    Magic user 6
+air and moves in accordance with the caster’s commands               Range:                    10 ft/ level
+(although if it is allowed more than 20 ft from the caster           Duration:                 1 round/ level
+it will disappear). The disk cannot move faster than 60 ft           Area of Effect:           See below
+per round. A floating disk can carry up to 100 lbs per level         Components:               V,S,M
+of the caster.                                                       Casting Time:             6 segments
+                                                                     Saving Throw:             None
+Fly
+Arcane Transmutation/ Alteration                                     This spell creates a powerful, magical hand similar to
+                                                                     that of the magic user spell interposing hand. Unlike the
+Level:                  Magic user 3
+                                                                     interposing hand, the forceful hand can push opponents or
+Range:                  Touch
+                                                                     objects. The hand can move a creature weighing 500 lbs or
+Duration:               6 turns/ level + 1d6 turns
+                                                                     less. It reduces the speed of a creature between 500 and
+Area of Effect:         One creature
+                                                                     2,000 lbs to no greater than 10 ft / round, and it slows the
+Components:             V,S,M
+                                                                     movement of creatures heavier than 2,000 lbs but smaller
+Casting Time:           3 segments
+                                                                     than 8,000 lbs to one-half. As in the case of the interposing
+Saving Throw:           None
+                                                                     hand, the forceful hand has as many hit points as the caster.
+

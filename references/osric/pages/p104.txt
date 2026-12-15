@@ -1,0 +1,65 @@
+Spells                                                            92
+
+Duration:                1 round/ level                                Components:                V,S,M
+Area of Effect:          Summoned sword                                Casting Time:              1 round
+Components:              V,S,M                                         Saving Throw:              Negates
+Casting Time:            7 segments
+Saving Throw:            None                                          This risky spell allows the caster to transfer his or her mind
+                                                                       into that of another creature, trapping the other creature’s
+                                                                       soul in a gem (of not less than 100 gp value) that is the
+                                                                       material component of the spell and becomes the magic
+                                                                       jar. To accomplish the transfer of souls, the magic user
+                                                                       must trap his or her own life essence within the jar prior
+                                                                       to the transfer. If the transfer fails (e.g., if the targeted crea-
+                                                                       ture makes a successful saving throw), the caster’s soul is
+                                                                       trapped until it can take over a host or otherwise escape.
+                                                                       The caster can make successive attempts to take over the
+                                                                       same host, but no more than one per round. The spell’s
+                                                                       range applies to two matters; when the magic user first
+                                                                       transfers his or her own life essence into the jar, his or her
+                                                                       body must be within the spell’s range of the jar. The range
+                                                                       also limits the distance at which the magic user’s soul may
+The caster evokes a magical sword into being and can                   later escape from the jar and into another body. After the
+wield it by exerting his or her will. While doing so, he or            caster’s soul moves into the jar, his or her physical body
+she cannot cast spells, use magic items, or move, although             becomes inert and lifeless.
+the spell does not end if the magic user’s concentration               The spell represents, in many ways, a contest of will be-
+is broken; the sword simply does not attack during that                tween the magic user and the creature whose body he or
+round. The sword attacks as a fighter one-half the magic               she seeks to possess. The caster and the target creature
+user’s caster level (and always hits on a natural 19 or 20),           each total their intelligence and wisdom scores (such be-
+and it can hit creatures that can ordinarily be hit only with          ing calculated or approximated by the GM for a monster).
+magic weapons. The damage caused by the sword is con-                  This combined score represents the character’s mental
+siderable; it inflicts 5d4 hp against size S and M creatures,          power for purposes of the spell. The two numbers are
+or 5d6 against larger creatures. The sword can be dispelled            compared, and the difference is used in two important
+by dispel magic. The material components for the spell cost            calculations: the saving throw and the chance for escape.
+500 gp or more.                                                        One third of the difference (rounded down) is the modifier
+                                                                       on the saving throw, a bonus if the target creature has the
+Magic Aura                                                             higher mental power, a penalty if the magic user’s mental
+Arcane Illusion/Phantasm                                               power is higher.
+Level:                   Magic user 1                                  If a creature’s soul is trapped in the magic jar by the caster,
+Range:                   Touch                                         it has a chance to escape. If it escapes, the caster’s soul is
+Duration:                1 day/ level                                  returned to the magic jar. If the difference in mental power
+Area of Effect:          See below                                     between the caster and the possessed creature is 4 or less
+Components:              V,S,M                                         in favour of the caster, or is in favour of the possessed crea-
+Casting Time:            1 round                                       ture, the creature can attempt a new saving throw every
+Saving Throw:            See below                                     round. If the difference is from 5 to 8 in the caster’s favour,
+                                                                       one saving throw is permitted per turn. If the difference is
+This spell creates a false magical aura around a single
+                                                                       9 to 12 in the caster’s favour, the saving throw is made once
+object of not more than five lbs per caster level. A detect
+                                                                       per day, and if the caster’s mental power exceeds that of
+magic spell will incorrectly perceive the item as magical,
+                                                                       the target creature by 13+, the saving throw can only be
+but if it is actually handled by the caster of the detect magic
+                                                                       made once per week.
+spell, he or she will be permitted a saving throw to real-
+ize that the aura is, in fact, not a true magical aura but a           While the caster is in the magic jar waiting to possess an-
+counterfeit.                                                           other body, he or she can sense creatures beyond the jar,
+                                                                       but not their nature. The jar may be moved from its original
+Magic Jar                                                              location, but not, obviously, by the caster. When the caster
+Arcane Possession                                                      possesses another body, he or she gains complete control
+                                                                       of its movement and acquires any memories that the body
+Level:                   Magic user 5                                  might reflexively recall (how to fly, fight with claws, use
+Range:                   10 ft/ level                                  innate magical powers, etc). He or she does not gain any
+Duration:                See below                                     knowledge from the creature’s mind, such as languages
+Area of Effect:          One creature                                  known or the location of a lair, for the mind is trapped in
+

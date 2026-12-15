@@ -1,0 +1,57 @@
+                                                                    165                     Dungeons, Towns and Wildernesses
+
+Table 7: Exit Direction, Chamber Passage (1d20)                           Table 11: Treasure Hidden By or In (1d20)
+This table is for use with passages (which exit a chamber).                 Die                          Hidden by or in
+For doors, consult Table 20: Behind the Door.                                1-2     Behind a loose wall stone
+   Die                Direction                                              3-4     Illusion to change appearance or hide item
+   1-16                  Straight                                            5-7     Invisibility
+  17-18             Left 45 degrees*                                         8-11    In a nearby secret room
+  19-20            Right 45 degrees*                                          12     In an ordinary container in plain view
+                                                                              13     Inside or under trash or dung heap
+*If passage cannot bend in the direction indicated, bend the pas-
+sage the other way. For example, a left 45 degree bend would                  14     Non-magically disguised
+become a right 45 degree bend.                                                15     Secret space under container
+Proceed to Table 22: Passage Width                                          16-17    Secret compartment in container
+                                                                            18-20    Under a loose flooring stone
+Table 8: Chamber or Room Contents (1d20)
+  Die                             Result                                  Table 12: Treasure Amount (1d20)
+
+  1-7 Empty                                                               If the treasure is guarded by a monster, roll twice and add
+ 8-11 Monster (determine randomly)                                        1 to each roll. Otherwise roll once at no bonus.
+ 12-17 Monster and Treasure (refer to GM monster tables and see             Die                               Result
+       Table 9: Treasure)                                                    1-5     2d10 × 100cp
+  18 Stairs (see Table 13: Stairs)                                          6-10     2d10 × 100 sp
+  19 Trick or Trap (see above)                                              11-13    2d8 × 100 ep
+  20 Treasure (see Chapter V: Treasure and Table 9)                         14-15    1d4 × 100 gp
+Proceed to Table 9: Treasure Container                                      16-17    2d10 × 10pp
+                                                                             18      Gems/Jewellery—roll 1d8, 1-5 = 1d3 gems, 6-8 = 1
+Table 9: Treasure Container (d20)                                                    jewellery
+  Die         Container            Die          Container                    19      Roll 1d8, 1-5 = no treasure, 6-8 = 1 magic item
+                                                                             20      1 magic item
+ 1-2              Bags            11-12        Pottery Jars
+ 3-4              Sacks           13-14         Metal Urns                Results from this table should be multiplied by the level
+ 5-6             Coffers          15-16      Stone Containers             of the dungeon concerned. So if the party is on the third
+ 7-8             Chests           17-18         Iron Trunks               dungeon level and the d20 shows “13”, they will receive 3d4
+ 9-10         Large Chests        19-20         None, loose               × 100 gp rather than 1d4. If the party is on the fifth dungeon
+                                                                          level and a magic item is rolled, the party actually receives
+Optional, or 50% chance: Consult Tables 10 and 11.                        5 magic items. The GM should adjust any extreme results
+Treasure amounts are determined on Table 12.                              to keep them proportional.
+Table 10: Treasure Guards & Wards (1d20)                                  Table 13: Stairs (1d20)
+  Die                           Treasure                                    Die            Result          Die               Result
+ 1-2 Blade scything across inside                                           1-5 Down 1 level               12 Chimney up 1 level, passage
+ 3-4 Contact poison on container                                                                                continues
+ 5-6 Contact poison on treasure                                              6      Down 2 levels          13 Chimney up 2 levels, passage
+   7 Gas released by opening container                                                                          continues
+   8 Explosive runes                                                         7      Down 3 levels          14 Chimney down 2 levels,
+ 9-10 Poisoned needles in lock                                                                                  passage continues
+  11 Poisoned needles in handles                                            8-9 Up 1 level                15-16 Trap door down 1 level,
+  12 Poisonous insect or reptile living inside container                                                        passage continues
+  13 Spears released from walls when container opened                       10 Up to a dead end            17 Trap door down 2 levels,
+  14 Spring darts firing from front of container                                                                passage continues
+  15 Spring darts firing from top of container                              11 Down to a dead end         18-20 Down 1 level into chamber
+  16 Spring darts firing up from inside bottom of container
+  17 Stone block dropping in front of container                           Table 14: Caves (1d20)
+  18 Symbol                                                               Note: The lowest levels of dungeons are often composed
+  19 Trapdoor opening in front of container                               of caves and caverns. Use this table for caves and roll for
+  20 Trapdoor opening 6 ft in front of container                          exits on Table 5.
+

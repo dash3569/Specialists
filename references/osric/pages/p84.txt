@@ -1,0 +1,60 @@
+Spells                                                            72
+
+This spell is, as its name suggests, the creation of illusory          Casting Time:            1 segment
+sounds. The caster designates a focal point for the spell,             Saving Throw:            None
+which must, of course, be within the spell’s range. The fo-
+cal point can be moved by the caster at will until the spell’s         While casting this spell, the magic user touches his or her
+duration expires. The spell can create any type of sound,              thumbs together, and a sheet of flame explodes from his
+but the maximum volume of the noise depends upon the                   or her fingers to burn opponents within the spell’s short (3
+caster’s level. A third level caster can produce the noise             ft) range. The flames inflict 1 hp of damage per caster level
+of 4 people shouting (or acting more quietly). Each ad-                (no saving throw applies). Any combustible items caught
+ditional caster level allows the caster to add the sound of            in the sheet of flame must pass a saving throw against
+four more people into the illusion. As a benchmark, the                normal fire or be destroyed.
+sound of an explosion or landslide would require a caster
+level of approximately 8th. Listeners are only entitled to             Cacodemon
+saving throws if they have cause to doubt the apparent                 Arcane Conjuration/ Summoning
+sounds. Players must state such disbelief, while the GM will           Level:                   Magic user 7
+make such determinations for monsters and NPCs based                   Range:                   10 ft
+on the plausibility of the audible glamour.                            Duration:                See below
+                                                                       Area of Effect:          One summoned creature
+Blink                                                                  Components:              V,S,M
+Arcane Transmutation/ Alteration                                       Casting Time:            5 hours
+Level:                   Magic user 3                                  Saving Throw:            See below
+Range:                   Caster                                        This spell summons a demon or other fiend (such as a devil)
+Duration:                1 round/ level                                from the lower planes of existence into the material planes.
+Area of Effect:          Caster                                        In order to cast the spell, the caster must know the fiend’s
+Components:              V,S                                           true name, but such information is often contained in for-
+Casting Time:            1 segment                                     bidden tomes of lost lore. The spell cannot summon the
+Saving Throw:            None                                          lesser sorts of demons that have no personal names, nor is
+This spell is a weak and rather unreliable form of one of              it powerful enough to summon members of the demonic
+the true mage’s most powerful capabilities: teleportation              or diabolical nobility. The spell provides no protection what-
+magic. For the duration of the spell, the magic user tel-              soever against the wrath of the summoned creature—and
+eports 2 ft in a random direction once per round. The seg-             make no mistake, the summoned creature will be extremely
+ment in which the magic user disappears and reappears is               resentful of the caster’s temerity.
+determined on 2d4, while the compass direction is rolled               In general, this spell is cast only with multiple protections
+on a d8. If the direction roll would result in the caster being        against the summoned fiend, such as a pentacle to contain
+teleported into a solid object, the caster will blink a second         the demon and a magic circle to protect the magic user.
+time, for a distance of no more than 10 ft. If this second             The exact nature of any discussions or negotiations with
+blink also results in the caster occupying a solid object, the         creatures of the nether planes is, of course, a matter to be
+spell will end, marooning the caster in the æthereal plane             handled in the course of the game, with the GM deciding
+of existence. During and after the segment in which the                what the fiend is thinking and how it acts.
+teleportation occurs, the magic user’s sudden change of                It is treacherous in the extreme to deal with demons, for
+location prevents any direct attacks upon him or her. The              they are intelligent and ruthless. They are not, however,
+caster may only be attacked directly if the attack is made             unreliable; since the caster knows the fiend’s true name,
+before the blink takes place. If the caster teleports both             it is compelled to abide by any agreements it might make,
+from and into an area which is affected by an area of ef-              although it might be able to twist the spirit of the agree-
+fect spell, he will suffer its effects. The constant changes of        ment while still abiding to the letter of it.
+location take a toll upon the caster, who has a 25% chance
+of failing at attempts to cast spells, use most magic items,           Certain spells (spirit-rack or trap the soul, for example) can
+or take any action beyond making physical attacks.                     be (and often are) used to strengthen the magic user’s
+                                                                       hand in any negotiations with a demon.
+Burning Hands
+Arcane Transmutation/ Alteration                                       Charm Monster
+                                                                       Arcane Enchantment/ Charm
+Level:                   Magic user 1
+Range:                   Caster                                        Level:                   Magic user 4
+Duration:                1 round                                       Range:                   60 ft
+Area of Effect:          Fan of flame 3 ft long in a                   Duration:                See below
+                         120-degree arc                                Area of Effect:          See below
+Components:              V,S                                           Components:              V,S
+

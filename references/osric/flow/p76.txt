@@ -1,0 +1,172 @@
+Spells
+
+64
+
+of –2; three creatures or 12 sq yards suffer a penalty of –1;
+and four creatures or 16 sq yards suffer no penalty on the
+saving throw.
+
+Insect Plague
+Druidic Conjuration/ Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 5
+320 ft
+1 turn/ caster level
+Cloud of 160 ft radius, 40 ft high
+V,S,M
+7 segments
+None
+
+Except as noted above, this spell is identical to the fifth
+level clerical spell insect plague.
+
+Invisibility to Animals
+Druidic Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 1
+Touch
+1 turn + 1 round/ level
+Creature touched
+S,M
+4 segments
+None
+
+With a gesture, the druid or other recipient of the spell
+fades from the sight, sound, and smell of any animal (i.e.
+creature listed under “Animal” in Chapter V). Creatures
+with intelligence of 6+ are not affected by the spell. This
+powerful form of invisibility is not dispelled if the druid
+attacks, although a particular creature being attacked
+with a hand-held weapon will, of course, be aware of the
+druid’s general location and be entitled to attack with a –4
+penalty until the druid moves out of its immediate area.
+Druids will, by nature of their calling, not use this spell to
+commit wholesale slaughter upon animals except in extraordinary circumstances.
+
+Locate Animals
+Druidic Divination
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 1
+Caster
+1 round/ caster level
+Path 20 ft wide, 20 ft/ caster level
+long
+V,S,M
+1 round
+None
+
+The caster becomes able to divine the presence of a particular kind of animal in the direction he or she views. The
+druid must concentrate for a full round in a particular direction in order to gain the insight granted by the spell.
+The spell’s enchantment affects the caster, so the effects
+move with him or her. The divination is not blocked by any
+intervening substance, of any thickness.
+
+Locate Plants
+Druidic Divination
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 2
+Caster
+1 turn/ caster level
+5 ft radius/ caster level
+V,S,M
+1 round
+None
+
+Upon casting this spell, the druid is imbued with the ability
+mentally to locate any specific type of plant upon which he
+or she concentrates, in the area the spell radiates around
+him or her as he or she moves.
+
+Neutralise Poison (Reversible)
+Druidic Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 3
+Touch
+Instantaneous
+Creature touched
+V,S
+5 segments
+None (Negates)
+
+Other than as may be described above, this spell is identical to the clerical spell of the same name.
+
+Obscurement
+Druidic Transmutation/ Alteration
+Level:		 Druid 2
+Range:
+0
+Duration:
+4 rounds/ caster level
+Area of Effect:
+10 × 10 ft cube / caster level
+Components:
+V,S
+Casting Time:
+4 segments
+Saving Throw:
+None
+As this spell is completed, an enchanted mist billows from
+the area where the druid stands, rapidly filling the area
+of effect and reducing visibility therein to 1d4 × 2 ft. The
+spell is affected by natural conditions such as strong winds,
+which will reduce the spell’s effective duration.
+
+Pass Plant
+Druidic Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 5
+Touch
+See below
+See below
+V,S,M
+7 segments
+None
+
+By means of this spell, the druid steps into one tree and steps
+out from a distant tree of the same type. The druid determines
+the direction in which he or she will travel from one tree to
+another. Most trees permit a maximum distance of travel of
+
+

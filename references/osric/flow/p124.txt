@@ -1,0 +1,174 @@
+Spells
+
+112
+
+ILLUSIONIST SPELLS
+Unlike clerical and druidic spells, illusionist spells (also
+known as Phantasmal spells in the OSRIC system) do not
+require any special material components. There are some
+illusionist spells that can be cast within the area of effect
+of a silence spell, since they have no verbal component.
+
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Alter Reality
+
+Except as may be noted above, this spell functions in the
+same manner as the magic user spell of the same name.
+
+Phantasmal Illusion
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 7
+Unlimited
+Varies (GM discretion)
+Varies (GM discretion)
+Varies (GM discretion)
+Varies (GM discretion)
+Varies (GM discretion)
+
+This spell has the same effect as the magic user spell limited wish, but requires the creation of a phantasmal force
+prior to casting, which serves as a focus for the spell.
+
+Arcane Spells, Level 1
+Various
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 7
+See below
+See below
+See below
+See below
+See below
+See below
+
+This spell enables the illusionist to memorise several first
+level magic user spells in place of one seventh level illusionist spell. The illusionist may substitute a number of
+magic user spells equal to his or her level minus ten (4 at
+14th level, 5 at 15th level, etc.). The mage spells must be
+chosen at the same time as the Arcane Spells, Level 1 spell
+is memorised.
+
+Astral Spell
+Phantasmal Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 7
+Touch
+See below
+One to six creatures
+V,S
+3 turns
+None
+
+Except as may be noted above, this spell is identical to the
+magic user spell of the same name.
+
+Audible Glamour
+Phantasmal Illusion
+Level:
+Range:
+
+Illusionist 1
+60 ft + 10 ft/ level
+
+3 rounds/ level
+Hearing range
+V,S
+5 segments
+See below
+
+Blindness
+Phantasmal Illusion
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 2
+30 ft
+Permanent
+One creature
+V,S
+2 segments
+Negates
+
+This spell causes the subject to become blind, but causes
+no damage to the eyes themselves. The effect cannot be
+removed by any spell that restores physical health (such
+as a healing spell, cure disease, etc), but may be dispelled
+normally. The caster can end the condition at will.
+
+Blur
+Phantasmal Illusion
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 2
+Caster
+3 rounds + 1 round/ level
+Caster
+V,S
+2 segments
+None
+
+The illusionist’s outline becomes blurred, as if seen
+through shimmering waves of heat. In consequence, the
+illusionist gains a bonus of +1 against any targeted magical
+attack. Additionally, any opponent’s first attack against the
+illusionist will incur a penalty of –4, and subsequent attacks incur a penalty of –2 (after one attack, the opponent
+has become accustomed to the spell’s distorting effect).
+
+Change Self
+Phantasmal Illusion
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 1
+Caster
+2d6 rounds + 2rounds/ level
+Caster
+V,S
+1 segment
+None
+
+By means of this spell, the illusionist changes his or her
+appearance into any bipedal humanoid form (although
+size and weight can only be altered by one foot and 50
+
+

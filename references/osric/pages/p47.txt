@@ -1,0 +1,38 @@
+                                                                       35                                     Creating a Character
+
+Gnome or Halfling Male                                                      Half-Orc Male
+  d%   Description               Height               Weight                  d%     Description         Height               Weight
+  01-10        Small        2 ft 10 in + 1d3 in   50 lbs + 1d20 lbs          01-10       Small      5 ft 3 in + 1d4 in    130 lbs + 1d20 lbs
+  11-25         Slim        3 ft 1 in + 1d3 in    55 lbs + 1d20 lbs          11-25        Slim      5 ft 7 in + 1d4 in    140 lbs + 1d20 lbs
+  26-55       Normal        3 ft 2 in + 1d3 in    60 lbs + 1d20 lbs          26-55      Normal      5 ft 8 in + 1d4 in    150 lbs + 1d20 lbs
+  56-85        Stout        3 ft 2 in + 1d3 in    65 lbs + 1d20 lbs          56-85       Stout      5 ft 8 in + 1d4 in    165 lbs + 1d20 lbs
+  86-95         Tall        3 ft 5 in + 1d3 in    65 lbs + 1d20 lbs          86-95        Tall      6 ft 0 in + 1d4 in    160 lbs + 1d20 lbs
+  96-00       Outsize       3 ft 7 in + 1d3 in    70 lbs + 1d20 lbs          96-00      Outsize     6 ft 3 in + 1d4 in    170 lbs + 1d20 lbs
+Gnome or Halfling Female                                                    Half-Orc Female
+  d%   Description       Height                       Weight                  d%      Description        Height               Weight
+  01-15       Petite        2 ft 8 in + 1d3 in    42 lbs + 1d20 lbs          01-15      Petite      4 ft 10 in + 1d4 in   100 lbs + 1d20 lbs
+  16-30       Svelte        2 ft 11 in + 1d3 in   45 lbs + 1d20 lbs          16-30      Svelte      5 ft 2 in + 1d4 in    110 lbs + 1d20 lbs
+  31-65       Normal        3 ft 0 in + 1d3 in    50 lbs + 1d20 lbs          31-65      Normal      5 ft 3 in + 1d4 in    120 lbs + 1d20 lbs
+  66-85        Curvy        3 ft 0 in + 1d3 in    55 lbs + 1d20 lbs          66-85       Curvy      5 ft 3 in + 1d4 in    135 lbs + 1d20 lbs
+  86-95         Tall        3 ft 3 in + 1d3 in    55 lbs + 1d20 lbs          86-95        Tall      5 ft 7 in + 1d4 in    130 lbs + 1d20 lbs
+  96-00       Outsize       3 ft 5 in + 1d3 in    60 lbs + 1d20 lbs          96-00      Outsize     5 ft 10 in + 1d4 in   140 lbs + 1d20 lbs
+Half-Elf Male                                                               Human Male
+  d%      Description            Height               Weight                  d%   Description           Height               Weight
+  01-10        Small        5 ft 1 in + 1d4 in    105 lbs + 1d20 lbs         01-10       Small      5 ft 4 in + 1d4 in    140 lbs + 1d20 lbs
+  11-30         Slim        5 ft 5 in + 1d4 in    115 lbs + 1d20 lbs         11-30        Slim      5 ft 8 in + 1d4 in    155 lbs + 1d20 lbs
+  31-70       Normal        5 ft 6 in + 1d4 in    125 lbs + 1d20 lbs         31-70      Normal      5 ft 9 in + 1d4 in    170 lbs + 1d20 lbs
+  71-80        Stout        5 ft 6 in + 1d4 in    135 lbs + 1d20 lbs         71-80       Stout      5 ft 9 in + 1d4 in    185 lbs + 1d20 lbs
+  81-95         Tall        5 ft 10 in + 1d4 in   135 lbs + 1d20 lbs         81-95        Tall      6 ft 1 in + 1d4 in    185 lbs + 1d20 lbs
+  96-00       Outsize       6 ft 1 in + 1d4 in    145 lbs + 1d20 lbs         96-00      Outsize     6 ft 4 in + 1d4 in    200 lbs + 1d20 lbs
+Half-Elf Female                                                             Human Female
+  d%      Description            Height               Weight                  d%   Description           Height               Weight
+  01-15       Petite        4 ft 9 in + 1d4 in     80 lbs + 1d20 lbs         01-15      Petite      4 ft 11 in + 1d4 in   105 lbs + 1d20 lbs
+  16-30       Svelte        5 ft 1 in + 1d4 in     90 lbs + 1d20 lbs         16-30      Svelte      5 ft 3 in + 1d4 in    115 lbs + 1d20 lbs
+  31-65       Normal        5 ft 2 in + 1d4 in    100 lbs + 1d20 lbs         31-65      Normal      5 ft 4 in + 1d4 in    125 lbs + 1d20 lbs
+  66-85        Curvy        5 ft 2 in + 1d4 in    110 lbs + 1d20 lbs         66-85       Curvy      5 ft 4 in + 1d4 in    135 lbs + 1d20 lbs
+  86-95         Tall        5 ft 6 in + 1d4 in    110 lbs + 1d20 lbs         86-95        Tall      5 ft 8 in + 1d4 in    135 lbs + 1d20 lbs
+  96-00       Outsize       5 ft 9 in + 1d4 in    120 lbs + 1d20 lbs         96-00      Outsize     5 ft 11 in + 1d4 in   145 lbs + 1d20 lbs
+
+These tables provide base height and weight. Then roll 1d6; on a “1”, subtract 1d4 in and 1d20 lbs, and reroll. On a “6”, add 1d4 in and
+1d20 lbs, and reroll. Continue rolling until a 2, 3, 4, or 5 appears. Discard any nonsensical results.
+

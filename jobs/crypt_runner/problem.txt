@@ -1,0 +1,5 @@
+The program was started and mouse and keyboard input was simulated for 10 seconds.
+Result: Shapes keep piling up on the canvas: 36340 to 81761 in 6 seconds, of which 34822 to 80242 are exact copies stacked on top of an identical shape. Something is being drawn again (each frame, each click, or each update) without deleting the shapes drawn before, so old copies pile up underneath: the screen shows stale things and the game gets slower and slower. Delete the old shapes (canvas.delete with the saved ids or a tag) before drawing new ones, or move them with canvas.coords instead of drawing them again. Shapes on screen each second: 24228, 36340, 48453, 57537, 66621, 74191, 81761; stacked copies: 22710, 34822, 46934, 56018, 65102, 72672, 80242.
+
+Error output:
+(none)

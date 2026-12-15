@@ -1,0 +1,134 @@
+Creating a Character
+
+8
+
+A common house rule in OSRIC-compatible games is the
+adjustment or removal of demi-human level limits. This
+will unbalance the game in favour of demi-humans unless humans are given some corresponding advantage.
+GMs considering such a house rule for their own OSRICcompatible games are advised to ensure that in most
+campaigns, humans should still represent an attractive
+choice for their players.
+
+• Fighter
+
+Unlimited
+
+• Illusionist
+
+Unlimited
+
+• Magic User
+
+Unlimited
+
+• Paladin
+
+Unlimited
+
+• Ranger
+
+Unlimited
+
+• Thief
+
+Unlimited
+
+Level Limitations:
+
+Starting age:
+
+• Assassin
+• Cleric
+• Druid
+
+15
+
+• Cleric
+
+Unlimited
+
+• Fighter
+
+20+1d4
+15+1d4
+
+14
+
+• Mage
+
+24+2d8
+
+• Thief
+
+20+1d4
+
+CHARACTER CLASSES
+A character’s class is a matter for the creating player’s
+choice, within the range of classes for which the character qualifies by virtue of his or her ability scores and race.
+Some classes—particularly those with very high ability
+score requirements, such as paladin—should be very rare
+within the campaign, and even if some exceptional player
+character qualifies for the class, non-player characters of
+that class will be very uncommon.
+Non-player characters will, for the most part, lack any kind
+of class at all. Such individuals are called “0-level” and their
+abilities are subsumed into fighters, hence the “0-level”
+entries for fighters; all player character fighters should
+begin at level 1. In the author’s campaign, perhaps one
+non-player character in a hundred has a class (rising to as
+many as one in fifty in borderlands, or even one in thirty
+in the wilderness).
+
+ASSASSIN
+Assassins are stealthy killers, trained by their shadowy
+guilds in the arts of spying, disguise, poison, and murder.
+Although assassins of lower level are little more than welltrained thugs, the eminences of this reprehensible profession are so feared as to be spoken of only in whispers.
+High-level assassins are artists of murder, and their experience with hunting highly-placed targets, coupled with
+extensive education and training, often gives the sinister
+nobility of this class a silken, refined veneer over their true,
+murderous natures. This veneer, like many things pertaining to the assassins, is deceptive; survival in the higher
+echelons of an assassins’ guild requires animal cunning
+and a complete absence of mercy. Assassin characters
+must begin with an evil alignment.
+
+Virtually all cities (and many towns) will have a guild of assassins operating within the city walls and in the surrounding
+region, made up of 6-24 assassins of varying level. Player
+character assassins, if they are identified by the local guild,
+will be invited to join (such invitations ranging from polite to
+violent). Joining a guild places the assassin under the command of the local guildmaster, which may be inconvenient
+(and will require the assassin to pay a share of his take to
+the guild), but assassins’ guilds take a very dim view of freelancers working in their territory. Freelance assassins—and
+their companions—do not ordinarily live to enjoy old age.
+There are, of course, benefits to joining such a guild; training
+costs may be reduced, and the guild may be a good source
+of information about potential missions or nearby enemies.
+Assassins’ guilds are controlled by a guildmaster of 14th
+level—an assassin of lower level might take control, but
+would be unable to inspire the fear necessary to keep
+rival guilds from forming. To gain 14th level, an assassin
+character must take control of an assassins’ guild by killing
+(directly or indirectly) the existing guildmaster. Whenever
+the control of an assassins’ guild changes hands, most of
+the assassins will abandon the guild and depart the area,
+normally leaving the guild reduced to a quarter of its original membership.
+The grandmaster of assassins (a campaign may have one or
+more) is a figure of legend and fear. These dark eminences
+usually live far from the cities, in remote and well-guarded
+locations—their fame is such that those who need their
+services will seek them out. To advance to 15th level, an assassin must find and kill one of the existing grandmasters.
+The Assassin Character
+Minimum Scores:
+Hit Die Type:
+Alignment:
+Experience bonus:
+Armour/Shield Permitted:
+
+Str 12, Dex 12, Con 6,
+Int 11, Wis 6
+d6 (max 15)
+Any evil
+None
+Leather or studded leather
+only (shields allowed)
+
+

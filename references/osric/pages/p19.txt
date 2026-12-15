@@ -1,0 +1,80 @@
+                                                                  7                                     Creating a Character
+
+Languages: Common, dwarfish, gnome, goblin, halfling                  Summary of half-orcish racial abilities:
+and orcish. For every point of intelligence above 16, a hal-
+                                                                      • +1 Str and Con, -2 Cha
+fling may learn an additional language, but may not more
+than two additional languages regardless of intelligence.             Languages: Common, orcish. A half-orc may learn a
+                                                                      maximum of two additional languages, regardless of
+Multi-class restrictions: Use of thieving abilities is only
+                                                                      intelligence.
+possible when wearing armour permitted to thieves.
+                                                                      Multi-class Restrictions: For armour, the more restrictive
+Permitted Class Options: Fighter, Druid, Thief, or Fighter/
+                                                                      of any two class requirements apply to multi-classed half-
+Thief.
+                                                                      orc characters for the use of class abilities. For weapons,
+Infravision: 60 ft                                                    the less restrictive requirements apply.
+Movement Rate: 90 ft                                                  Class Options: Assassin, Cleric, Fighter, Thief, Cleric/
+                                                                      Fighter, Cleric/Thief, Cleric/Assassin, Fighter/Thief, Fighter/
+Starting Age:
+                                                                      Assassin.
+• Fighter              20+3d4                                         Infravision: 60 ft
+• Druid                40+3d4                                         Movement Rate: 120 ft
+• Thief                40+2d4
+                                                                      Starting Age:
+Racial Limitations:
+                                                                      • Cleric               20+1d4
+Minimum/Maximum ability scores (after adjustment for                  • Fighter              13+1d4
+race); if the ability scores rolled do not fall within these
+limits, then the race of halfling is not a valid choice for           • Thief                20+2d4
+the character:                                                        Racial Limitations:
+• Strength             6/17
+                                                                      Minimum/Maximum ability scores (after adjustment for
+• Dexterity            8/19                                           race); if the ability scores rolled do not fall within these
+• Constitution         10/18                                          limits, then the race of half-orc is not a valid choice for the
+                                                                      character:
+• Intelligence         6/18
+                                                                      • Strength             6/18
+• Wisdom               3/17
+                                                                      • Dexterity            3/17
+• Charisma             3/18
+                                                                      • Constitution         13/19
+Level Limitations:
+                                                                      • Intelligence         3/17
+• Assassin             N/A                                            • Wisdom               3/14
+• Cleric               N/A                                            • Charisma             3/12
+• Druid                6
+                                                                      Level Limitations:
+• Fighter              4
+                                                                      • Assassin             15
+• Illusionist          N/A
+                                                                      • Cleric               4
+• Magic User           N/A
+                                                                      • Druid                N/A
+• Paladin              N/A
+                                                                      • Fighter              10
+• Ranger               N/A
+                                                                      • Illusionist          N/A
+• Thief                Unlimited
+                                                                      • Magic User           N/A
+HALF-ORCS                                                             • Paladin              N/A
+The progeny of human/orc breeding are normally indistin-              • Ranger               N/A
+guishable from orcs. However, a few are sufficiently human
+                                                                      • Thief                7 (Dex 17), 6 (Dex 16 and below)
+to gain levels in a character class, although they are severely
+limited in classes that do not focus upon violence and death.
+                                                                      HUMANS
+Orcish blood runs strong in these half-breeds, and most
+                                                                      Humans are the standard for the game, and as such,
+of them are shifty, morally questionable, and unsophisti-
+                                                                      humans have no unusual abilities or limitations in game
+cated. They are typically ugly, carrying the mark of orcish
+                                                                      terms. Because of their potential for unlimited progression
+ancestry, but the same ancestry makes them deadly ad-
+                                                                      in all the character classes save assassin and druid, humans
+versaries when the chips are down and the swords are out.
+                                                                      are a popular choice for most players. This is an intentional
+Half-orcs can live to be 70 years old or older.
+                                                                      feature of the rules.
+

@@ -1,0 +1,46 @@
+Creating a Character                                                   10
+
+Assassin Saving Throw Table
+                                                            TYPE OF SAVING THROW
+              Aimed Magic Items                                    Death, Paralysis,                 Petrifaction,         Spells for unlisted
+  Level     (e.g., rod, staff, wand)     Breath Weapons                Poison                         Polymorph               categories
+    1-4                  14                       16                             13                         12                       15
+    5-8                  12                       15                             12                         11                       13
+   9-12                  10                       14                             11                         10                       11
+   13-15                  8                       13                             10                          9                        9
+
+Assassin To Hit Table
+                                                  ROLL REQUIRED TO HIT ARMOUR CLASS
+Level -10    -9     -8        -7   -6   -5   -4        -3    -2   -1        0         1    2    3       4        5    6    7    8         9    10
+ 1-4   26    25     24        23   22   21   20        20    20   20        20        20   19   18     17        16   15   14   13        12   11
+ 5-8   24    23     22        21   20   20   20        20    20   20        19        18   17   16     15        14   13   12   11        10   9
+9-12 21      20     20        20   20   20   20        19    18   17        16        15   14   13     12        11   10   9    8         7    6
+13-15 20     20     20        20   20   19   18        17    16   15        14        13   12   11     10        9    8    7    6         5    4
+
+
+
+
+CLERIC
+Clerics are moral and spiritual leaders, warriors of faith                  books as a focus for their meditation. Cleric spells are
+who preach the will of the gods, interpret omens and                        automatically acquired as the cleric gains levels and no
+portents, and strike down the evil or unfaithful. Most                      check is necessary to ensure they are understood; thus
+clerics have a patron deity, but some are champions of a                    clerics may normally memorise any spell appropriate to
+particular moral alignment, venerating all deities of that                  their level. However, in some circumstances the powers
+alignment in addition to a patron deity, and yet others                     the cleric serves may intervene and grant different spells
+are the servants of a particular pantheon of deities. In a                  to those requested; it is suggested that this is only done
+world of swords and sorcery, force of arms often speaks                     in extreme cases (such as when the cleric has been guilty
+louder than moral suasion, and clerics are trained to do                    of an alignment transgression of some kind, for example;
+battle against the enemies of their gods. Some clerics are                  more serious transgressions may result in fewer spells be-
+fanatics, zealously seeking new converts or hunting her-                    ing granted, or even none at all). Some GMs may permit
+etics. Others seem almost burdened by an inconvenient                       clerics of specific deities to have slightly different abilities
+or even oppressive relationship with the divine forces.                     from those described here.
+Evil clerics—sinister villains who prey upon fear and                       When a cleric attains ninth level, he or she has accumu-
+jealousy—sow discord in the world and gather converts                       lated sufficient divine favour and mortal renown to found a
+for their demonic masters.                                                  temple/stronghold. Such places are normally carved from
+Clerics play an important support role for an adventur-                     the wilderness, in the same manner as a fighter establishes
+ing party. Most clerical spells are oriented toward heal-                   a freehold. For a cleric to assume the leadership of an exist-
+ing, strengthening, and defending others. However,                          ing temple, the details are left to the discretion of the GM;
+when the need arises the cleric is fully capable of taking                  a level somewhat higher than ninth might be required.
+a place in the line of battle and smiting down infidels and                 Whether the cleric estab-lishes a stronghold or a temple,
+foes. Clerics employ their holy symbols rather than spell                   followers and acolytes will flock to the cleric’s banner.
+

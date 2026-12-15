@@ -1,0 +1,180 @@
+Spells
+
+76
+
+Likelihood that the
+Number of fundamental Likelihood that the knowledge
+interpretation of the
+Chance of insanity (reduced by
+metaphysical contradictions is available at this level of information gleans the wrong 5% per point of intelligence
+(selected by the caster)
+metaphysical abstraction
+result
+over 15)
+1
+2
+3
+4
+5
+6
+7
+8
+9
+
+60%
+65%
+70%
+75%
+80%
+85%
+90%
+95%
+98%
+
+If the caster is driven insane by what he or she finds or
+by simple cognitive breakdown, the insanity will last 1-10
+weeks, and there is a 1% chance that the caster will die or
+commit suicide at the end of this period if it is not removed
+(by a remove curse spell, wish, etc.).
+
+Continual Light
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 2
+60 ft
+Permanent
+60 ft radius sphere
+V,S
+2 segments
+See below
+
+This spell brings into being a bright, magical illumination
+almost sufficient to rival the light of day. In all respects,
+the spell is identical to the first level cleric spell light, but
+its effects are permanent until dispelled. The light cast is
+greater than that produced by a light spell, extending 60
+ft into the darkness. The magic user spell cannot be used
+to create continual darkness.
+
+Control Weather
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 6
+0
+4d6 hours
+4d4 square miles
+V,S,M
+1 turn
+None
+
+Except as may be noted above, this spell is identical to the
+clerical spell control weather.
+
+Crushing Hand
+Arcane Evocation
+Level:
+Range:
+Duration:
+Area of Effect:
+
+Magic user 9
+5 ft/ level
+1 round/ level
+See below
+
+35%
+33%
+30%
+27%
+25%
+22%
+19%
+15%
+10%
+Components:
+Casting Time:
+Saving Throw:
+
+5%
+10%
+15%
+20%
+25%
+30%
+35%
+40%
+50%
+V,S,M
+9 segments
+None
+
+This spell calls into existence a large, floating hand much
+like that summoned by the other hand spells. The crushing hand attacks any foe the caster directs, grabbing it
+and squeezing with great power. Damage increases as the
+hand continues to constrict, doing 1d10 points of damage
+in the first round, 2d10 points of damage in the second
+and third round, and 4d10 points of damage per round
+thereafter. As with the other hand spells, the hand has as
+many hit points as its caster. The caster cannot engage in
+any other activity while directing the hand.
+
+Dancing Lights
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 1
+40 ft + 10 ft/ caster level
+2 rounds/ caster level
+See below
+V,S,M
+1 segment
+None
+
+This spell creates small lights at a chosen distance, under the
+caster’s control. The magic user may create 1-4 (at his or her
+option) torch-like lights, 1-4 (at his or her option) spherical
+lights, or a single, faintly human-like glow. The lights move
+at the caster’s mental command, without any particular
+concentration required. If the magic user allows the lights
+to move beyond the spell’s range, the lights will disappear
+and the spell will end.
+
+Darkness, 15 ft Radius
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 2
+10 ft/ level
+1 turn + 1 round/ level
+15 ft radius sphere
+V,M
+2 segments
+See below
+
+

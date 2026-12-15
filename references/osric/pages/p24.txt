@@ -1,0 +1,54 @@
+Creating a Character                                                   12
+
+Cleric Saving Throw Table
+                                                                 TYPE OF SAVING THROW
+              Aimed Magic Items                                    Death, Paralysis,                 Petrifaction,             Spells for unlisted
+  Level     (e.g., rod, staff, wand)     Breath Weapons                Poison                         Polymorph                   categories
+    1-3                  14                       16                             10                         13                           15
+    4-6                  13                       15                              9                         12                           14
+    7-9                  11                       13                              7                         10                           12
+   10-12                 10                       12                              6                          9                           11
+   13-15                  9                       11                              5                          8                           10
+   16-18                  8                       10                              4                          7                            9
+    19+                   6                        8                              2                          5                            7
+
+Cleric To Hit Table
+                                                  ROLL REQUIRED TO HIT ARMOUR CLASS
+Level -10    -9     -8        -7   -6   -5   -4        -3   -2    -1        0         1    2    3       4        5       6     7    8         9    10
+ 1-3   25    24    23         22   21   20   20        20   20    20        20        19   18   17     16        15      14   13    12        11   10
+ 4-6   23    22    21         20   20   20   20        20   20    19        18        17   16   15     14        13      12   11    10        9    8
+ 7-9   21    20    20         20   20   20   20        19   18    17        16        15   14   13     12        11      10    9    8         7    6
+10-12 20     20    20         20   20   19   18        17   16    15        14        13   12   11     10        9       8     7    6         5    4
+13-15 20     20    20         19   18   17   16        15   14    13        12        11   10   9       8        7       6     5    4         3    2
+16-18 20     19    18         17   16   15   14        13   12    11        10        9    8    7       6        5       4     3    2         1    0
+19+ 19       18    17         16   15   14   13        12   11    10        9         8    7    6       5        4       3     2    1         0    -1
+
+
+DRUID
+Druids worship the spiritual power of nature, maintain and                  Druids receive bonus spells for high wisdom, just as cler-
+protect holy places, perform festivals and ritual observanc-                ics do. See the table provided under “Cleric” for details.
+es, and protect balance and harmony between civilisation                    There can only be a certain number of high-level druids in
+and nature. Their magic is rooted in the mystical oneness                   the world. The limits are: 12th level druid (High Druid)—no
+of nature, and they have particular power over fire, stone,                 more than 3 in the world at any one time; 13th level druid
+and weather, as well as over plant- and animal life.                        (Archdruid)—no more than 2 in the world at any given
+Some druids pay homage to particular nature gods (some                      time, 14th level druid (Supreme Druid)—no more than a
+of these quite savage), while others eschew all deities and                 single Supreme Druid can exist.
+commune directly with the spiritual power of nature.                        If a druid receives so many experience points that he or
+Rather than using a holy symbol as clerics do, druids                       she is eligible to increase to these levels, but all the va-
+require mistletoe, holly, or (if neither can be found) oak                  cant slots are already filled, then he or she must create
+leaves to cast their spells, and one of these is a required                 a vacancy. This is done by issuing a formal challenge to
+component for all druidic spells unless a druidic spell has                 the druid in question, following which the two characters
+no material component specified in the spell description.                   must compete in a contest of some kind—often, but not
+The druid must harvest these materials by the light of a                    necessarily, a duel.
+full moon, or the darkness of a new moon, in order for the                  The loser of the contest goes down to the next lowest level
+component to work with full efficacy. If mistletoe or holly                 (losing all experience down to the very minimum to qualify
+is not gathered by the druid’s hand at the proper time, the                 for the new level). This may, in turn, result in a further con-
+druid’s spells will have only half the normal effect. Oak                   test if the preceding level is also fully occupied.
+leaves always produce spells of half power, and if they are
+not harvested properly, oak leaves will permit spells of only               The Druid Character
+one-quarter power.                                                          Minimum Scores:                           Str 6, Dex 6, Con 6, Int 6,
+Player character druids must be neutral, although druids                                                              Wis 12, Cha 15
+of differing alignments may be found as non-player char-                    Hit Die Type:                             d8 (max 14)
+acters in some GMs’ campaigns.                                              Alignment:                                Neutral only
+                                                                            Experience bonus:                         Wisdom and Charisma 16+
+

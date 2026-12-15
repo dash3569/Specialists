@@ -1,0 +1,57 @@
+                                                                129                                    How to Play The First Time
+
+the GM should use discretion in following this guideline;             movement rate. It will attack a creature that is directly
+in cases where the monster clearly possesses the abilities            blocking its escape route, but otherwise may not fight.
+of another class, consideration should be given to using              The cleric or paladin must be holding his or her holy
+that matrix instead. (A good example might be a goblin                symbol to make a turning attempt. In most cases this will
+shaman, which could save as a cleric instead of a fighter.)           preclude attacking on the same round, and the cleric must
+In the case of powerful monsters that duplicate the abili-            sheathe or drop his or her weapon (or else set down his
+ties of several classes, the most favourable table should be          or her shield).
+used. (For example, a spell-casting dragon might save as              To turn undead, roll a d20 on the Turning Undead Table.
+a magic user or a fighter, whichever is better.) The level at         If the result is equal to or higher than the number shown,
+which monsters cast spells is also normally determined by             the attempt is successful.
+their hit dice unless the creature text indicates otherwise.
+For example, a magic-using dragon with 11 HD would cast               Exception: Certain religions exist where the cleric’s holy
+spells as a 12th level spell-caster.                                  symbol is also his or her weapon (for example, some GMs
+                                                                      may permit clerics of the god Thor to carry a hammer which
+Huge but unintelligent creatures may have their equiva-               doubles as a holy symbol). In this case, the cleric will be able
+lent level reduced for the purposes of saving throws, sub-            to make a turn undead attempt with his or her weapon in
+ject to the GM’s discretion; creatures such as dinosaurs              hand, although even this situation does not empower the
+would be appropriate for this. On rarer occasions, it may             cleric to attack and attempt to turn undead in the same
+also make sense to reduce the creature’s effective level              round. If the cleric is successful in a turning attempt, he or
+for the purposes of attack tables also; this might apply to           she may try again next round. If the cleric fails, no further
+a herbivorous dinosaur, for example.                                  turning attempt may be made during this encounter.
+Please note that certain creatures have a special bonus               Optional Rule: An evil cleric may control no more Hit
+to their effective attack level. Stirges, for example, are            Dice worth of undead than his or her level of experience;
+creatures with 1+1 hit die that attack as equivalent level 5.         thus a 9th level evil cleric could control no more than two
+Generally, the GM should take account of situations such as           wights, for example.
+positional bonuses. For example, where a group of mon-
+sters is attacking the party from a height advantage using
+spears, the GM may well wish to increase their effective
+equivalent level by 1.
+
+
+TURNING THE UNDEAD
+Clerics and paladins can turn undead, causing them to flee
+or even turning them to dust by the power of religious
+faith. An evil cleric can also turn a paladin, but cannot
+destroy the paladin by turning. Evil clerics may choose to
+control the undead instead of turning them. If an evil cleric
+gains a result of “D” on the table, the undead creature falls
+under the cleric’s control for 24 hours. Normally 2d6 crea-
+tures are affected by Turn Undead. Exceptions are paladins
+and Type 13 creatures, of which only 1d2 are affected, and
+results of “D”, which affect 1d6+6 creatures.
+Turning lasts for 3d4 rounds. While turned, the creature
+must move away from the cleric at its fastest possible
+
+Turning Undead Table
+                                                                                    Cleric Level
+  Type of Undead         Example           1       2      3            4       5         6         7      8    9-13   14-18    19+
+       Type 1             Skeleton        10       7       4           T        T        D         D      D     D       D        D
+       Type 2              Zombie         13      10       7           T        T        D         D      D     D       D        D
+       Type 3               Ghoul         16      13      10           4        T        T         D      D     D       D        D
+       Type 4             Shadow          19      16      13           7        4        T         T      D     D       D        D
+       Type 5               Wight         20      19      16          10        7        4         T      T     D       D        D
+       Type 6               Ghast          -      20      19          13       10        7         4      T     T       D        D
+

@@ -1,0 +1,152 @@
+Spells
+
+105
+
+Casting Time:
+Saving Throw:
+
+1 segment
+None
+
+When the magic user casts this spell, the recipient’s bare
+hands and feet become sticky enough to allow him or her
+to climb walls and even crawl along a ceiling. The movement rate for such climbing is 30 ft per round. The subject
+of this spell will find it difficult to employ tools or handle
+small objects with precision while the spell is in effect.
+
+Spirit-Rack
+Arcane Abjuration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 6
+10 ft + 1 ft/ level
+See below
+One fiend
+V,M
+8d6 hours
+None
+
+This spell is used to utterly banish a particular demon, devil,
+or the like to its home plane of existence for a number of
+years equal to the caster’s level. To cast the spell, the magic
+user must know the fiendish creature’s name, and inscribe it
+into a scroll, the preparation of which requires 8d6 hours and
+the expenditure of at least 5,000 gp. Once the spell is cast, if
+the scroll is read aloud by the caster in the fiend’s presence
+it will have the effects described below. A caster can create
+no more than one scroll for any particular fiend and can only
+keep three such scrolls in existence at any one time; the magic
+of one will fade if a fourth is created.
+When the caster speaks the first words of the scroll in the
+fiend’s presence, the demon is immediately held in place
+(unless its innate magic resistance allows it to escape this
+effect). Even if the fiend’s magic resistance protects it, the
+words of the scroll cause considerable agony, and if the
+creature has the ability to escape it is only 10% likely to
+remain and try to stop the final reading (0% likelihood if
+it has no means of attacking the magic user, gaining possession of the scroll, or otherwise influencing events in its
+favour). After one full minute of reading the scroll (i.e., in
+the second round), the fiend loses 1 hp/ hit die from pain.
+In the third round, the fiend loses 50% of its remaining hit
+points from the agony caused by the words of the scroll.
+After the third round of reading, the fiend is banished to
+its home plane, where it writhes in agony for a period of
+years equal to the caster’s level.
+Obviously, any fiend caught with this ritual will seek to
+negotiate its way out; the GM will determine probabilities
+based on the fiend’s goals and personality, but the base
+likelihood will be roughly 25% per round that the fiend
+will agree to perform a task for the caster in exchange for
+nothing more than the cessation of the ritual.
+
+Statue
+Arcane Transmutation/ Alteration
+Level:
+
+Magic user 7
+
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Touch
+6 turns/ level
+Creature touched
+V,S,M
+7 segments
+See below
+
+The statue spell allows the caster or other recipient of the
+spell to turn, apparently, into a statue made of stone. The
+creature can still utilize all of its senses, although the sense
+of touch is dulled, and only actual damage to the stone is felt.
+The ensorcelled creature can shift in and out of the statueform in one second and is not limited to one such shift in
+a single round. During the initial transformation, the creature must make a special system shock roll with a flat 82%
+chance of success, with a +1 for every point of constitution
+the creature possesses (100% chance at Con 18). Failing this
+roll means that the creature dies. The statue does radiate
+magic slightly and can be detected in this manner as well
+as with other similar divination spells or items. The initial
+transformation requires a full round. Damage that actually
+manages to hurt the stone statue will be incurred by the
+creature, but the stone is as hard and durable as granite and
+not easy to chip or break.
+
+Stinking Cloud
+Arcane Evocation
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 2
+30 ft
+1 round/ level
+20 ft radius spherical cloud
+V,S,M
+2 segments
+See below
+
+This spell creates a nauseating cloud of vapours to billow forth in a location chosen by the caster. All creatures
+caught within (or later entering) the noxious cloud must
+make saving throws. Any creature failing to save will be
+completely unable to act for 1d4+1 rounds, falling to the
+ground retching and gagging (treated as stunned). A
+creature that succeeds in making the saving throw may
+move from within the cloud and be free of the effects after
+only one round of gasping fresh air (again, being treated
+as stunned for this round). Even creatures that succeed
+in making a saving throw cannot do anything within the
+cloud other than to leave as fast as possible.
+
+Stone Shape
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 5
+Touch
+Instantaneous
+1 cubic ft/ level
+V,S,M
+1 round
+None
+
+

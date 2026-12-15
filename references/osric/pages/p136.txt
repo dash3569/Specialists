@@ -1,0 +1,64 @@
+How to Play The First Time                                     124
+
+Experience point awards for monsters slain                           turns (1 hour). Standard game candles shed 20 ft of illumi-
+                                                                     nation and burn out in 30 minutes, although longer-lasting
+    HD          Base      Per hp      Special Exceptional            ones may be purchased at additional cost.
+Less than 1-1      5         1            3          25              Other light sources, such as lamps or magic items, will have
+   1-1 to 1       10         1            5          35              their fields of lighting determined by the GM, who may use
+   1+1 to 2       30         1           10          50              the information provided in this section as a guideline.
+   2+1 to 3       50         2           15          60              Note that light sources can be seen from much further away
+  3+1 to 4        75         3           30          70              than the radius of illumination they shed. Approaching
+  4+1 to 5       110         4           45          80              light will warn intelligent creatures of the approach of
+  5+1 to 6       160         6           70         120              surface-dwellers, perhaps giving them a chance to pre-
+  6+1 to 7       225         8          120         200              pare. If the party’s light source is visible to creatures in
+   7+1 to 8      350        10          200         300              the dungeon, the GM should adjust the chance of surprise.
+  8+1 to 9       600        12          300         400
+                                                                     INFRAVISION
+  9+1 to 10      700        13          400         500
+ 10+1 to 11      900        14          500         600              Infravision is the ability to see in the dark and is common
+ 11+1 to 12     1,200       16          700         850              to almost all subterranean creatures. Infravision cannot
+ 12+1 to 13     1,500       17          800        1,000             be used within the ambit of any light source. Unless oth-
+                                                                     erwise stated, infravision has a range of 60 ft, although
+ 13+1 to 14     1,800       18          950        1,200
+                                                                     some exceptional subterranean creatures have a longer
+ 14+1 to 15     2,100       19         1,100       1,400
+                                                                     visual range. Infravision does not detect colours and is of
+ 15+1 to 16     2,400       20         1,250       1,600             little help while searching or making minute examinations,
+ 16+1 to 17     2,700       23         1,400       1,800             so sapient creatures such as orcs may well prefer torchlight
+ 17+1 to 18     3,000       25         1,550       2,000             even if they possess infravision.
+ 18+1 to 19     3,500       28         1,800       2,250
+ 19+1 to 20     4,000       30         2,100       2,500
+ 20+1 to 21     4,500       33         2,350       2,750             FALLING
+21+1 and up     5,000       35         2,600       3,000             It is inevitable that at some point a character will fall into
+                                                                     a pit, off a wall, or over a cliff. Damage from falling is de-
+“Special” is the bonus for slaying a monster with a special          termined as follows: Falls of less than 5 ft do no damage
+ability. If the monster has several such abilities, several          in game terms; falls of up to 10 ft cause 1d6 damage; if the
+such awards should be made. Examples of special abili-               distance fallen is 20 ft or less, 3d6 damage is inflicted; falls
+ties are use of spells or spell-like powers (3rd level and           of up to 30 ft cause 6d6, 40 ft is 10d6, 50 ft is 15d6, and falls
+below), invulnerability to non-magical weapons, three or             of over 50 ft cause 20d6 points of damage.
+more attacks, and so on. “Exceptional” denotes the bonus
+for an exceptional ability, such as a dragon’s fiery breath,         Optionally, kindly GMs may allow a saving throw against
+powerful spells or spell-like powers, very low armour class,         falling damage, and if the GM is so inclined and the saving
+very high damage potential, or unusual powers such as a              throw is actually passed, the damage taken will be halved.
+gaze which petrifies its victims.
+Some character classes allow an experience bonus for                 ITEM SAVING THROWS
+high stats.
+                                                                     Adventurers are not the only targets of the various im-
+                                                                     pacts and other damaging events that accompany a life
+LIGHT AND VISION                                                     of danger; the gear they carry is also susceptible to being
+                                                                     broken, ignited, frozen, etc. The table below sets forth sav-
+In a dungeon, the party’s light source is, of course, cru-           ing throws for various substances.
+cial. Torches may be blown out by gusts of wind or ex-
+tinguished by water or even magic. Various light sources             Generally if a player character makes a saving throw, his or
+are available on the equipment table, and details of the             her gear is assumed to pass all its saving throws automati-
+illumination they provide are set forth hereafter.                   cally. The table below should be employed only where the
+                                                                     player character fails the save.
+Bullseye lanterns illuminate 80 ft (in a 10 ft wide beam)
+and burn a pint of oil every 4 hours. Such lanterns can be           Note that magical items gain a +2 on all saving throws.
+masked.                                                              Additionally, magic items with a +2 bonus or more gain
+                                                                     a +1 saving throw bonus for every magical bonus point
+Hooded lanterns illuminate a 30 ft radius and also burn one          over +1. An exception is artifacts and relics; these have
+pint of oil every 4 hours. Magical weapons illuminate 10-20          saving throws of 2 or 3 in all categories, and even if they
+ft for an infinite period of time (dagger 10 ft, longsword           fail, usually cannot be so easily destroyed—only tempo-
+20 ft). Torches shed 40 ft of illumination and burn out in 6         rarily neutralised.
+

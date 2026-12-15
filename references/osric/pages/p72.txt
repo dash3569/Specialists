@@ -1,0 +1,67 @@
+Spells                                                             60
+
+The spell affects precipitation, temperature, and wind speed.           Casting Time:           9 segments
+Existing weather conditions cannot be utterly changed by                Saving Throw:           None
+the force of this spell, but druids are able to cause more of
+a change than clerics can with the same spell; effectively              The terrifying creeping doom spell causes a massive swarm
+twice the amount of change is possible for a druid. The druid           of insects, spiders, and centipedes to boil forth from the
+could not bring heavy rain forth on a clear day, but could              ground in front of the caster, marching in whatever direc-
+change the weather from clear to partly cloudy, and then                tion he or she orders, destroying and killing all that stands
+to fully cloudy (with light rain, perhaps), all in the course of        in their way. The swarm is composed of (1d6+4) ×100 non-
+one casting. By comparison, a cleric would only have been               flying vermin, each of which inflicts 1 hp damage against an
+able to bring about partial clouds. Hot weather can be made             opponent before dying. Only as many insects as are needed
+cool, and a strong wind can be raised from calm air. This spell         to kill an opponent will die, and once the target is dead the
+may be cast more than once in succession to bring about                 swarm will move on. If the druid allows the swarm to get
+a dramatic change, moving, for example, from a calm to a                more than 80 ft away from his or her person, 50 insects for
+strong wind, then from the strong wind to a full-scale storm.           every 10 ft beyond this range will depart the swarm. The
+                                                                        druid can order the swarm to attack specific targets and/
+Control Winds                                                           or to change direction. Although the spell can be devastat-
+                                                                        ing (potentially causing as much as 1,000 hp of damage in
+Druidic Transmutation/ Alteration
+                                                                        total), many means can be used to counter it—the most ob-
+Level:                    Druid 5                                       vious being a fireball or other area-of-effect damage spell.
+Range:                    Caster
+Duration:                 1 turn/ caster level (see below)              Cure Disease (Reversible)
+Area of Effect:           40 ft radius/ caster level                    Druidic Necromancy
+Components:               V,S,M
+Casting Time:             7 segments                                    Level:                  Druid 3
+Saving Throw:             None                                          Range:                  Touch
+                                                                        Duration:               Instantaneous (permanent)
+By the power of this spell, the druid can increase or de-               Area of Effect:         Creature touched
+crease the force of the winds. For every caster level, the dru-         Components:             V,S,M
+id may change the speed of the wind by 3 miles per hour.                Casting Time:           1 round
+An eye of calm with a radius of 40 ft remains around the                Saving Throw:           None (neg.)
+druid and travels with him or her. The wind force increases
+(or decreases) at a rate of 3 miles per hour every round until          This spell, with the exception of any distinctions noted
+the end of the spell’s duration, at which time it will return to        above, is identical to the clerical spell cure disease.
+normal, also at a rate of 3 miles per hour per turn.
+                                                                        Cure Critical Wounds (Reversible)
+Winds can be extremely destructive; ships are at great risk
+                                                                        Druidic Necromancy
+of sinking if wind speed reaches 60 miles per hour, and
+wind speeds of 75+ mph are as a full-fledged hurricane.                 Level:                  Druid 6
+                                                                        Range:                  Touch
+Create Water                                                            Duration:               Instantaneous (permanent)
+Druidic Transmutation/ Alteration                                       Area of Effect:         One creature
+                                                                        Components:             V,S,M
+Level:                    Druid 2                                       Casting Time:           8 segments
+Range:                    10 ft                                         Saving Throw:           None (neg.)
+Duration:                 Instantaneous (permanent)
+Area of Effect:           Up to 1 cubic ft/ caster level                Except as may be noted above, this spell is identical to the
+Components:               V,S                                           clerical spell of the same name.
+Casting Time:             1 turn
+Saving Throw:             None                                          Cure Light Wounds (Reversible)
+                                                                        Druidic Necromancy
+Other than as described above, this spell is similar to the
+clerical spell create water. Note that the druidic spell has no         Level:                  Druid 2
+reverse version; the druid may create, but not destroy, water.          Range:                  Touch
+                                                                        Duration:               Instantaneous (permanent)
+Creeping Doom                                                           Area of Effect:         Creature touched
+Druidic Conjuration/Summoning                                           Components:             V,S,M
+                                                                        Casting Time:           4 segments
+Level:                    Druid 7                                       Saving Throw:           None (neg.)
+Range:                    0
+Duration:                 4 rounds/ level                               The druidic cure light wounds is, except as described above,
+Area of Effect:           See below                                     identical to the clerical spell of the same name.
+Components:               V,S,M
+

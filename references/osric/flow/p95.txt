@@ -1,0 +1,156 @@
+Spells
+
+83
+
+approximately thirty-three 10 × 10 ft squares. Thus, if a
+fireball explodes in the middle of a corridor 10 ft wide and
+10 ft high, the blast will extend a staggering 165 ft in both
+directions. It is quite possible, particularly in dungeoneering environments, for the magic user to be caught in the
+backblast of his or her own fireball spell. The flames do
+not create any significant change in air pressure, but the
+furnace-like heat causes all items in the blast to make saving throws against magical fire or ignite (or, in the case
+of metals, melt).
+
+This spell grants the power of flight with aerial agility level
+V (see Chapter III) to any creature the magic user touches.
+The base movement rate for flight is 120 ft per round,
+with the base speed being doubled when diving, halved
+when climbing. The GM secretly rolls a 1d6 to determine
+how much time the spell will last after the base duration
+expires.
+
+Flame Arrow
+
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Arcane Evocation
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 3
+Touch
+1 segment/ level
+Arrows or bolts
+V,S,M
+3 segments
+None
+
+By means of this spell, the magic user may enchant one
+arrow per segment, causing it to burst into normal flame.
+The enchanted arrows have no bonus to hit, and the enchantment is not powerful enough to hit a creature that
+can be damaged only by magical weapons. Each arrow
+causes 1 hp of fire damage in addition to its normal damage. The arrows (or crossbow bolts) will burn up in one
+round, so they must be shot before this time.
+
+Floating Disk
+Arcane Evocation
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 1
+20 ft
+3 turns + 1 turn/ level
+See below
+V,S,M
+1 segment
+None
+
+This evocation produces an invisible disk about three ft
+across, shaped like a shallow bowl. The disk floats in the
+air and moves in accordance with the caster’s commands
+(although if it is allowed more than 20 ft from the caster
+it will disappear). The disk cannot move faster than 60 ft
+per round. A floating disk can carry up to 100 lbs per level
+of the caster.
+
+Fly
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 3
+Touch
+6 turns/ level + 1d6 turns
+One creature
+V,S,M
+3 segments
+None
+
+Fool’s Gold
+Arcane Transmutation/ Alteration
+Magic user 2
+10 ft
+6 turns/ level
+1 cubic foot/ level
+V,S,M
+1 round
+See below
+
+This spell achieves the much sought-after goal of transmuting copper or brass into gold. Regrettably, the effect
+is temporary, but an amoral caster might seek to shift the
+consequent feelings of regret onto another person than
+him- or herself. Whatever motives drive the caster, he or
+she may use this spell to transmute roughly 2,000 copper
+coins (about a cubic foot) per caster level into a metal that
+closely resembles gold. Anyone viewing this metal has a
+chance to notice that it is not truly gold. If the result of d20
+plus the caster’s level is equal to or less than the observer’s
+intelligence, the fraud is detected (the GM may pick a representative number for creatures whose exact intelligence
+is not known, or roll a die). By combining expensive material components with the spell, the caster can make it more
+likely that the gold will seem true—conversely, there are
+mundane methods that give a chance to detect this very
+spell, such as striking the “gold” with cold iron (10% chance
+of changing the metal back). The GM will decide for his or
+her campaign exactly what can be done to improve and
+detect this spell.
+
+Forceful Hand
+Arcane Evocation
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 6
+10 ft/ level
+1 round/ level
+See below
+V,S,M
+6 segments
+None
+
+This spell creates a powerful, magical hand similar to
+that of the magic user spell interposing hand. Unlike the
+interposing hand, the forceful hand can push opponents or
+objects. The hand can move a creature weighing 500 lbs or
+less. It reduces the speed of a creature between 500 and
+2,000 lbs to no greater than 10 ft / round, and it slows the
+movement of creatures heavier than 2,000 lbs but smaller
+than 8,000 lbs to one-half. As in the case of the interposing
+hand, the forceful hand has as many hit points as the caster.
+
+

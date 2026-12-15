@@ -1,0 +1,174 @@
+Spells
+
+95
+
+Casting Time:
+Saving Throw:
+
+2 segments
+None
+
+The mirror image spell creates 1d4 phantasmal images of
+the magic user, all mirroring his or her actions. The spell’s
+6ft radius also becomes slightly blurred to sight, like the
+reflection of a slightly distorted mirror. The combination
+of these two magical phenomena makes it impossible to
+distinguish the images from the caster without aid of a
+magical nature, such as true seeing. When an opponent
+makes a successful hit against one of the images, the image breaks up and disappears (the others remain). If an
+opponent attempts to attack a magic user obscured by
+this spell, it is randomly determined whether the to-hit
+roll is directed toward the person or one of the images. At
+the end of the spell’s duration, the images fade from sight.
+
+Mnemonic Enhancement
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 4
+Caster
+24 hours
+Caster
+V,S,M
+1 turn
+None
+
+This spell enhances the magic user’s precision of memory, allowing him or her to retain up to three additional
+spell levels in his or her mind (3 first level, 1 first and one
+second level, or 1 third level). The spell may be used for
+memorisation, or may be used to hold onto the memory
+of a spell just cast. The spell components are expensive,
+costing at least 100 gp, and might not be available in rural
+communities.
+
+d6
+1
+2
+3
+4
+5
+6
+
+Monster Summoned
+Rat, giant
+Goblin (dwarf)
+Hobgoblin (elf)
+Kobold (halfling)
+Orc (gnome)
+Kullule (badger, giant)
+
+Evil casters may get the monsters in parentheses, at the
+GM’s option.
+
+Monster Summoning II
+Arcane Conjuration/ Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 4
+40 ft
+3 rounds + 1 round/ level
+Summoned creatures
+V,S,M
+4 segments
+None
+
+This spell functions in the same manner as monster summoning I, but calls 1d6 creatures as determined on the
+following table:
+d6
+1
+2
+3
+4
+5
+6
+
+Monster Summoned
+Centipede, giant
+Devil, lemure
+Gnoll
+Stirge
+Toad, giant
+Troglodyte
+
+Monster Summoning III
+
+Monster Summoning I
+
+Arcane Conjuration/ Summoning
+
+Arcane Conjuration/Summoning
+
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 3
+30 ft
+2 rounds + 1 round/ level
+Summoned creatures
+V,S,M
+3 segments
+None
+
+By casting this spell, the magic user conjures up 2-8 monsters to serve him or her as allies in combat or to perform
+other services. The monsters appear from thin air within
+1d4 rounds of the spell’s completed casting. If the caster
+is in combat, the monsters will fight on his or her behalf,
+attacking whatever foes he directs, or guarding him or
+her. For more complex tasks, the magic user must somehow have the ability to communicate these more specific commands. The GM has the ultimate discretion as to
+what monsters will appear, but the general likelihood is
+described in the following table:
+
+Magic user 5
+50 ft
+4 rounds + 1 round/ level
+Summoned creatures
+V,S,M
+5 segments
+None
+
+This spell functions in the same manner as monster summoning I, but calls 1d4 creatures as determined on the
+following table:
+d10
+1
+2
+3
+4
+5
+6
+7
+
+Monster Summoned
+Beetle, giant boring
+Bugbear
+Gelatinous Cube
+Ghoul
+Lizard, giant
+Lycanthrope, wererat
+Ogre
+
+

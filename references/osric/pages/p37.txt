@@ -1,0 +1,76 @@
+                                                                 25                                      Creating a Character
+
+government. Of course, not all thieves are members of a               Thief Class Abilities
+guild. Some are freelancers, evading both the authorities
+                                                                      Backstab: If the thief can approach his or her target un-
+and the guild, living on the edge of the knife. Some are
+                                                                      observed and strike with a melee weapon, the attack is
+even found working on the side of the law; agents or spies
+                                                                      made at +4 to hit. Damage from a backstab is doubled—
+who use their skills in more accepted (though equally
+                                                                      or trebled if the thief is of 5th level or higher. Thieves of 9th
+shadowy) pursuits. A thief character must be of any neu-
+                                                                      level or higher do quadruple damage, while those of 13th
+tral or evil alignment. Neutral good thieves are permitted
+                                                                      or greater level quintuple the number shown on the die.
+because of the neutral component of their alignment.
+                                                                      Damage modifiers (such as those pertaining to strength
+Sensible adventuring parties will almost always include               or magic) are not multiplied from a backstab.
+a thief, for the skills of such a character are invaluable in
+                                                                      Climb: Climbing represents a thief’s ability to scale
+reaching inaccessible places via climb walls, pick locks,
+                                                                      sheer walls and surfaces, cling to ceilings, and perform
+and so on. In addition, dungeons frequently contain traps
+                                                                      other feats of climbing that would normally be impossible.
+which must be located and disarmed, and the thief’s cun-
+                                                                      Climbing checks must ordinarily be repeated for every ten
+ning and stealth conspire to make him or her very useful
+                                                                      ft of climbing. Non-thieves cannot climb walls, cliffs, or any
+in a scouting role.
+                                                                      vertical surface without the use of a rope or magic, making
+Thieves in OSRIC are modelled on characters of fiction                the presence of a thief vital to many adventuring parties.
+and legend, particularly characters from the works of
+                                                                      Find Traps: This ability represents the thief’s minute
+Fritz Leiber and Jack Vance. Leiber’s “Lankhmar” series
+                                                                      visual inspection of a new area for tiny telltale signs that
+is highly recommended, particularly for its description of
+                                                                      something of interest or danger may be concealed nearby.
+the operation of a typical thieves’ guild; but the high-level
+                                                                      It requires a full turn (10 minutes) to accomplish.
+thief’s ability to read (or misread) magic scrolls is a nod to
+Vance’s Cugel.                                                        Hide in Shadows: Some shadow must be present for this
+                                                                      ability to be used, but if the check is successful the thief is
+The Thief Character                                                   effectively invisible until he makes an attack or moves from
+Minimum Scores:          Str 6, Dex 9, Con 6, Int 6,                  the shadows. The ability can also be used to blend in with
+                         Cha 6                                        a crowd of people rather than disappear into shadows.
+Hit Die Type:            d6                                           Move Quietly: Use of this skill allows the thief to move
+Initial Hit Die:         1                                            with preternatural silence even over surfaces such as
+Alignment:               Any neutral or any evil                      squeaky floors.
+Experience bonus:        Dex 16+
+                                                                      Open Locks/ Disarm Traps: Opening locks and disarming
+Armour/Shield Permitted: Leather or studded leather
+                                                                      traps (without springing them) is a skill unique to thieves,
+                         only, no shields
+                                                                      which cannot be successfully attempted by members of
+Weapons Permitted:       Club, dagger, dart, oil, sling,
+                         single-handed swords                         other classes. A thief can also set traps (with the same
+                         (except bastard swords)                      chance as to disarm).
+Weapon Proficiencies:    2 + 1 every 4 levels                         Pick Pockets: If the thief’s pick pockets check fails by 20%
+Penalty to hit for       -3                                           or more, then his or her attempt has been discovered and
+non-proficiency:                                                      the intended victim will almost always take hostile action.
+Weapon Specialisation: N/A
+                                                                      Read Languages: The thief may attempt to read lan-
+                                                                      guages and ciphers of a non-magical nature only.
+                                                                      Thieves’ Cant: Thieves have their own language.
+
+                                                                      Advanced Abilities
+                                                                      Read Scrolls (10th): When a thief reaches 10th level, he
+                                                                      or she has become well-versed enough in training to cast
+                                                                      spells from an arcane or phantasmal scroll (magic user or
+                                                                      illusionist). However, this casting is not always successful.
+                                                                      The thief should roll against his or her intelligence as a
+                                                                      magic user or illusionist does, and if the score shown on
+                                                                      the die is insufficient for the thief to cast the spell, then the
+                                                                      casting will fail, possibly (at the GM’s option) having some
+                                                                      entirely unexpected effect.
+

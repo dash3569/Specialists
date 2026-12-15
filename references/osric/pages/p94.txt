@@ -1,0 +1,72 @@
+Spells                                                           82
+
+
+                    Caster Level                                      saving throw for half damage) provided the saving throw
+                                                                      is successful. If the magic user fails a saving throw against
+  1-2      3-5      6-8       9-11    12-14    15+ Familiar           a cold based attack, however, he or she will suffer twice
+ 01-05    01-05    01-06     01-06    01-07    01-07 Special          the normal damage. Hot flame offers the converse of the
+ 06-25    06-25    07-29     07-29    08-33    08-33 Cat              protections afforded by cold flame. Cold based attacks re-
+                                                                      ceive a bonus of +2 on saving throws and guarantee that
+ 26-35    26-36    30-40     30-41    34-45    34-46 Hawk
+                                                                      the caster receives only half damage (or none at all) if his
+ 36-45    37-47    41-51     42-53    46-57    47-59 Owl
+                                                                      or her saving throw is successful against attacks that would
+ 46-55    48-58    52-62     54-65    58-69    60-72 Raven
+                                                                      cause full or half damage.
+ 56-65    59-69    63-73     66-77    70-81    73-85 Toad
+ 66-75    70-80    74-84     78-89    82-93    86-98 Weasel           Fire Trap
+ 76-00    81-00    85-00     90-00    94-00    99-00 None             Arcane Evocation
+A special familiar is entitled to a saving throw in order to          Level:                    Magic user 4
+avoid the effect of the spell. The type of special familiar to        Range:                    Touch
+appear depends upon the magic user’s alignment:                       Duration:                 Permanent until triggered
+                                                                      Area of Effect:           One object
+Lawful good or Lawful neutral:          Brownie                       Components:               V,S,M
+Chaotic good, Neutral good, or Neutral: Pseudo-dragon                 Casting Time:             3 rounds
+Lawful evil or Neutral evil:            Imp
+                                                                      Saving Throw:             Half
+Chaotic evil or Chaotic Neutral:        Quasit
+                                                                      This spell enchants any item that can be opened or closed
+Fire Charm                                                            with a magical trap. When the item is opened by any per-
+Arcane Enchantment/ Charm                                             son other than the caster, magical fire explodes in an area
+Level:                     Magic user 4                               five ft in radius around the fire trapped object, causing
+Range:                     10 ft                                      1d4 plus the caster’s level hit points of damage to all crea-
+Duration:                  2 rounds/ level                            tures in this area. A successful saving throw indicates half
+Area of Effect:            15 ft radius around fire                   damage. The item upon which this spell is cast suffers no
+Components:                V,S,M                                      damage from the explosion. Detecting a fire trap is ex-
+Casting Time:              4 segments                                 traordinarily difficult; attempts to find traps are reduced
+Saving Throw:              Negates                                    by one-half in efficacy if the trap is a fire trap, and the trap
+                                                                      will detonate if an attempt to remove traps fails.
+This spell transforms an existing fire into a powerful men-
+tal snare. Any creature within the spell’s radius who even            Fireball
+so much as glances at the fire must make a saving throw               Arcane Evocation
+vs spells or be entranced by the dancing flames. While so
+                                                                      Level:                    Magic user 3
+entranced, the creature becomes susceptible to the caster’s
+                                                                      Range:                    100 ft + 10 ft/ level
+words, in the same manner as with a suggestion spell, but
+                                                                      Duration:                 Instantaneous
+with a penalty of –3 to the saving throw. The enchantment
+                                                                      Area of Effect:           20 ft radius sphere
+will be broken if the entranced creature can no longer see
+                                                                      Components:               V,S,M
+the flames or if it is attacked.
+                                                                      Casting Time:             3 segments
+                                                                      Saving Throw:             Half
+Fire Shield
+Arcane Evocation                                                      With a pointing gesture at the ending of the incantation,
+Level:                     Magic user 4                               the magic user causes a massive explosion of magical
+Range:                     Caster                                     fire at the target point. The fireball detonates with a low
+Duration:                  2 rounds + 1 round/ level                  roar, causing 1d6 damage per caster level to all creatures
+Area of Effect:            Caster                                     within the area of effect. Creatures making successful sav-
+Components:                V,S,M                                      ing throws suffer only half the indicated damage. When
+Casting Time:              4 segments                                 the magic user casts the spell, a bead of light streaks from
+Saving Throw:              None                                       his or her pointed finger to the target area, and if it strikes
+                                                                      another object directly in its path the fireball will deto-
+Pale flames envelope the caster upon the completion of                nate immediately. The blast fills the entire volume of the
+this spell, rendering him or her protection against either            spell radius, and if it is cast into an enclosed area smaller
+fire or cold based attacks, depending upon whether the                than the area of effect the flames will expand from this
+magic user elects to wreath him- or herself in cold flame             area until the spell’s full volume has been reached. The
+or hot flame. Cold flame grants the magic user a +2 bonus             volume of a 20 ft radius sphere is approximately 33,500
+on any saving throw vs fire damage, also guaranteeing half            cubic ft, and there are 1,000 cubic ft in a 10 × 10 × 10 ft
+damage (or no damage against all fire attacks that allow a            area, so in an area with a 10 ft ceiling the fireball will fill
+

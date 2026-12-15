@@ -1,0 +1,259 @@
+Creating a Character
+
+2
+
+Except in surprise situations, dexterity does not modify
+the initiative roll in melee combat. However, it may modify
+initiative in missile combat (see “Combat”).
+Dexterity
+Score
+
+Surprise Bonus
+
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+
+-3
+-2
+-1
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
++1
++2
++3
++3
+
+Missile Bonus
+to Hit
+AC Adjustment
+-3
+-2
+-1
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
++1
++2
++3
++3
+
++4
++3
++2
++1
+0
+0
+0
+0
+0
+0
+0
+0
+-1
+-2
+-3
+-4
+-4
+
+CONSTITUTION
+Constitution (“Con”) is a measure of the character’s overall
+health and vitality. A high constitution score can give the
+character bonus hit points (“hp”), so it is a desirable score
+for any character class. Constitution is also important in
+two other regards, for it determines both a character’s
+ability to survive being raised from the dead (Survive
+Resurrection/Raise Dead) and to survive a traumatic magical change in form, such as that caused by a polymorph
+spell (Survive System Shock).
+Survive
+Survive
+Resurrection/ System Shock
+Constitution
+Hit Point
+Raise Dead (Minor Test)
+Score
+Bonus per Die
+(d%)
+(d%)
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+
+-2
+-1
+-1
+-1
+0
+0
+0
+0
+0
+0
+0
+0
++1
++2
+
+40
+45
+50
+55
+60
+65
+70
+75
+80
+85
+90
+92
+94
+96
+
+35
+40
+45
+50
+55
+60
+65
+70
+75
+80
+85
+88
+91
+95
+
+Survive
+Survive
+Resurrection/ System Shock
+Constitution
+Hit Point
+Raise Dead (Minor Test)
+Score
+Bonus per Die
+(d%)
+(d%)
+17
+
++2 (+3 for
+Fighters,
+Paladins, and
+Rangers)
++2 (+4 for
+Fighters,
+Paladins, and
+Rangers)
++2 (+5 for
+Fighters,
+Paladins and
+Rangers)
+
+18
+
+19
+
+98
+
+97
+
+100
+
+99
+
+100
+
+99
+
+INTELLIGENCE
+Intelligence (“Int”) is a measure of a character’s raw mental power—his or her ability to calculate, recall facts, and
+solve abstract problems. It is the most important attribute
+for magic users and illusionists. Intelligence also determines how many additional languages the character may
+learn beyond those he or she knows at the start of play.
+Characters with intelligence higher than 18 are not affected by certain spells of the illusion type (whether cast
+by a magic user, cleric, illusionist, etc.). A character with
+intelligence 19 is immune to the effects of first level illusion
+spells. If a character were somehow to attain the godly intelligence of 20, he or she would also be immune to second
+level illusion spells, and so on.
+Intelligence Score
+
+Maximum Additional
+Languages
+
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+
+0
+0
+0
+0
+0
+1
+1
+2
+2
+3
+3
+4
+4
+5
+6
+7
+8
+
+

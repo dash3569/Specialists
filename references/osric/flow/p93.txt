@@ -1,0 +1,157 @@
+Spells
+
+81
+
+Fear
+
+Feign Death
+
+Arcane Illusion/ Phantasm
+
+Arcane Necromancy
+
+Level:
+Range:
+Duration:
+Area of Effect:
+
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 4
+0
+See below
+Cone, 60 ft long, 5 ft at origin, 30
+ft diameter at terminus
+V,S,M
+4 segments
+Negates
+
+This spell causes utter panic in the creatures exposed to
+the cone-shaped emanation of phantasmal terror the
+caster hurls forth. If any creature, of any level or hit dice,
+fails its saving throw against the spell, it will bolt away
+from the caster as fast as possible for as many rounds as
+the caster’s level. There is a base 60% chance for a creature
+to drop whatever it is holding (immediately upon failing
+the saving throw), reduced by 5% per HD or level of the
+panicked creature.
+
+Feather Fall
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 1
+10 ft/ caster level
+1 segment/ caster level
+10 cubic ft
+V,M
+Less than 1 segment
+None
+
+This spell causes creatures or objects in the area of effect
+to fall as slowly and lightly as feathers, at a rate of about 10
+ft in six seconds (1 segment). No damage is taken from the
+distance spent falling under the influence of the spell, but
+it is worthy of note that if the spell’s target has not landed
+by the time the spell expires, the fall will resume at normal
+speed and damage will be taken for the remaining distance.
+The magic user can affect a weight of up to 200 lbs plus
+another 200 lbs/ caster level. The spell may be used to slow
+propelled objects such as arrows, but will not affect sword
+blows or other non-propelled forces.
+
+Feeblemind
+Arcane Enchantment/ Charm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 5
+10 ft/ level
+Permanent
+One creature
+V,S,M
+5 segments
+Negates
+
+Except as may be noted above, this spell is identical to the
+druidic spell feeblemind.
+
+Magic user 3
+Touch
+6 rounds + 1 round/ level
+One creature
+V,S
+1 segment
+None; willing recipient only
+
+This spell magically slows the recipient’s metabolism into
+a state so close to death that it is impossible to distinguish
+the enspelled person from a corpse by any means other
+than magical. The recipient can hear, smell, and think; the
+senses of touch and sight no longer function. Damage
+caused to the pseudo-corpse is reduced by one half, and
+the spell’s recipient will not even know that the damage
+has been caused—potentially a dangerous situation. A
+person under the influence of this spell is not subject to
+level draining by the undead and will not be affected by
+poisons until the spell wears off or is otherwise removed;
+the caster can remove the catalepsy at will, and the spell
+is subject to being dispelled.
+
+Find Familiar
+Arcane Conjuration/ Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 1
+0
+See below
+1 mile radius/ caster level
+V,S,M
+2d12 hours
+See below
+
+Magic users of higher level often summon familiars to assist
+them with various tasks. Indeed, a familiar can also be of considerable benefit to a lower level magic user (even increasing
+others’ estimation of his or her power), but the risks inherent
+in losing a familiar can be daunting to a weaker spell caster. To
+summon a familiar, the magic user must intone the words of
+the spell over a well-stocked fire source, sprinkling the flames
+with expensive incense and powders (100 gp in total value).
+The caster must maintain his or her casting for as long as necessary (2d12 hours) until a familiar arrives (or the casting time
+expires without success). The spell may be attempted only
+once per year, and the caster has no control over the type
+of animal that will respond. When it arrives, the familiar is a
+faithful servant and ally to the caster. Normal familiars have
+1d3+1 hit points, are AC 7, and are as intelligent as a lowerthan-average human. When the familiar is within 120 ft of the
+magic user, the magic user gains additional hit points equal
+to the familiar’s. However, if the familiar is ever killed, the
+magic user permanently loses twice the familiar’s hit points.
+
+

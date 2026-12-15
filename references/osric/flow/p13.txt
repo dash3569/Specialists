@@ -1,0 +1,172 @@
+1
+
+CHAPTER I:
+
+CREATING A CHARACTER
+ABILITY SCORES
+A character’s basic attributes are represented in the
+game by six “ability scores.” These abilities are Strength
+(Str), Dexterity (Dex), Constitution (Con), Intelligence
+(Int), Wisdom (Wis), and Charisma (Cha). The first three
+represent the character’s physical qualities, and the second three his or her mental ones. Each of these abilities is
+represented by a number from 3-18, the higher the better. The Game Master (“GM”) will decide how you should
+generate these scores. For a truly brutal game, characters
+are generated using 3d6 for each ability in order. Because
+these numbers will be relatively low (compared to other
+methods for generating scores, described hereafter) and
+cannot be switched around, the players will be forced to
+use their utmost skill in creating a party of adventurers
+from whatever raw material the dice hand to them.
+Many GMs will allow the players to roll up six ability scores
+and then decide which scores will go with which ability.
+This gives the players more flexibility to create a good
+party and to decide among themselves who will be playing which class. A player may come to the table wanting to
+play a particular type of character, and unless the gamers
+agree that they want to test their skills with a completely
+random challenge it is usually best to let the players take
+on the fantasy roles that satisfy them most.
+Strength
+
+Bonus to
+Bonus to Hit Damage
+
+Encumbrance
+Adjustment (in lbs)
+
+3
+4-5
+6-7
+8-9
+10-11
+12-13
+14-15
+16
+17
+18
+18.01-18.50
+18.51-18.75
+18.76-18.90
+18.91-18.99
+
+-3
+-2
+-1
+0
+0
+0
+0
+0
++1
++1
++1
++2
++2
++2
+
+-1
+-1
+0
+0
+0
+0
+0
++1
++1
++2
++3
++3
++4
++5
+
+-35
+-25
+-15
+0
+0
++10
++20
++35
++50
++75
++100
++125
++150
++200
+
+19
+
++3
+
++6
+
++300
+
+As well as eliminating or reducing the randomness of a
+character’s strengths and weaknesses, the GM may also
+allow players a bit of a numerical advantage. Many GMs
+permit ability scores to be rolled using 4d6, dropping the
+result of the lowest die. This method, obviously, will tend
+to result in higher scores.
+
+STRENGTH
+Strength (“Str”) is a measure of physical power, and is the
+most important attribute for fighters. If a fighter, paladin, or ranger character rolls an 18 strength, the player
+then rolls a d%, and that number is added as a decimal,
+or percentage, to the 18 strength. (See the table below
+for details.) A roll of 00 on the percentage die indicates
+a strength score of 19. Members of other classes cannot
+naturally gain strength in excess of 18.
+The following table summarises the bonuses and penalties
+for strength scores. Note that an “Extraordinary Success”
+indicates the possibility for extremely strong characters
+to perform exceptional or normally impossible feats of
+strength, such as opening a door which is held closed by
+some relatively minor magic rather than a lock.
+
+Minor Tests, e.g. forcing Major Tests, e.g. bending bars and
+doors (chance on d6)
+lifting portcullis (chance on d%)
+1
+1
+1
+1-2
+1-2
+1-2
+1-2
+1-3
+1-3
+1-3
+1-3
+1-4
+1-4
+1-4 (1 in 6 extraordinary
+success)
+1-5 (1 in 6 extraordinary
+success)
+
+0
+0
+0
+1
+2
+4
+7
+10
+13
+16
+20
+25
+30
+35
+40
+
+DEXTERITY
+Dexterity (“Dex”) is a measure of the character’s speed,
+hand-eye coordination, and nimbleness of foot. It affects
+the accuracy of missile fire and the character’s ability to
+
+dodge blows, so a high dexterity score can be extremely
+useful to characters of any class. It is the most important
+ability score for thieves.
+
+

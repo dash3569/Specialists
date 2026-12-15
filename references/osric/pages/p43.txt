@@ -1,0 +1,57 @@
+                                                               31                                    Creating a Character
+
+majority of the characters’ income during the early levels.         1 platinum piece = 5 gold pieces
+If any players are skilled and fortunate enough that their          1 gold piece = 2 electrum pieces
+characters survive to higher levels, they will find that the        1 gold piece = 10 silver pieces
+construction and maintenance of a stronghold also creates           1 gold piece = 100 copper pieces
+a great strain on the purse; while creating magic items is          Each character begins the game with a certain amount of
+more expensive still.                                               money to buy initial equipment—how much depends on
+This constant drive for money should serve to motivate the          the character’s class. Clerics and druids receive 30-180gp
+player characters to explore dark dungeons, seek dragons’           (3d6 × 10); fighters, rangers and paladins receive 50-200gp
+hoards and otherwise constantly quest for wealth!                   ((3d6+2) × 10); magic users and illusionists receive 20-80gp
+OSRIC games normally use the following conversion rate              (2d4 × 10), while thieves and assassins receive 20-120gp
+for currency. Of course, a GM’s specific campaign may               (2d6 × 10). Multi-class individuals receive the award for
+change this, but in this case the GM should consider re-            the wealthiest of their classes (thus, a fighter/thief would
+vising the price lists provided in the following section.           receive the starting money of a fighter, while a cleric/magic
+                                                                    user would receive the starting money of a cleric).
+
+
+EQUIPMENT
+The following table shows suggested general equipment prices for a typical campaign. Players should check with their
+GM whether the prices show below apply in his or her specific campaign.
+
+                    Item             Weight         Cost                             Item                 Weight         Cost
+Ale, pint                       1               1 sp                Gown, silk                      1                50+ gp
+Backpack                        10 (empty)      2 gp                Grappling hook                  4                1 gp
+Barrel                          30 (empty)      2 gp                Hammer (tool, not war)          2                5 sp
+Bedroll                         5               2 sp                Holy symbol, silver             1                25 gp
+Bell                            -               1 gp                Holy symbol, pewter             1                5 gp
+Belt                            -               5 sp                Holy symbol, wooden             1                6 sp
+Blanket, woollen                2               5 cp                Horse, cart                     N/A              15 gp
+Block and tackle                5               5 gp                Horse, nag                      N/A              8 gp
+Boots, soft                     3               1 gp                Horse, palfrey                  N/A              40+ gp
+Boots, heavy                    5               2 gp                Horse, rouncey                  N/A              25 gp
+Bottle (wine), glass            1               2 gp                Horse, war, heavy               N/A              500+ gp
+Box (empty)                     15              1 gp                Horse, war, light               N/A              200+ gp
+Bracer, leather (archery)       1               8 sp                Horse, war, medium              N/A              350+ gp
+Caltrops                        2               1 gp                Hose                            -                1 gp
+Candle, beeswax                 -               1 cp                Iron spikes, dozen              5                1 gp
+Canvas (per sq. yd)             1               1 sp                Ladder (per 10 ft)              20               5 sp
+Cauldron and tripod             15              2 gp                Lamp (bronze)                   1                1 sp
+Chain (per 10 ft)               10              30 gp               Lantern, bullseye               3                12 gp
+Chalk, piece                    -               1 cp                Lantern, hooded                 2                7 gp
+Chest (empty)                   25              2 gp                Lock                            1                20+ gp
+Cloak                           2               3 cp                Manacles                        2                15 gp
+Crowbar                         5               2 gp                Mirror (small steel)            ½                20 gp
+Dice, bone, pair                -               5 sp                Mirror (small silver)           ½                45 gp
+Dice, loaded, pair              -               5 gp                Mule                            N/A              18 gp
+Doublet, linen                  1               3 gp                Musical instrument              1+               5+ gp
+Firewood (per day)              20              1 cp                Needle and thread               -                3 cp
+Fish hook                       -               1 sp                Oil (lamp) (per pint)           1                1 sp
+Fishing net (per 25 sq. ft)     -               1 sp                Ox                              N/A              15 gp
+Flask (leather)                 -               3 cp                Parchment (per sheet)           -                2 sp
+Flint and steel                 -               1 gp                Pin (cloak)                     -                4 sp
+Gloves, kidskin, pair           ½               3 gp                Piton                           ½                1 sp
+Gown, woollen                   1               5 cp                Pole (per 10 ft)                8                2 sp
+Gown, linen                     1               3 gp                Pony                            N/A              12 gp
+

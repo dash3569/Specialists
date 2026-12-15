@@ -1,0 +1,64 @@
+How to Play The First Time                                        142
+
+Optional Rule: At the discretion of the game master, a                  very life in defence of a player character or charge unbid-
+henchman of the appropriate class and level might be                    den into the thick of the fray to rescue him. Consequently,
+appointed as steward, rather than a mercenary captain.                  henchmen are highly sought after by experienced play-
+Weaponer: Required for the production of complex                        ers, and the number a character may have is limited by
+weaponry and the maintenance of the arms of any sol-                    his charisma score.
+diery; there must be at least one weaponer available for                Demographics: The number of henchmen available in
+every sixty men at arms retained. Each must be provided                 a particular locale depends on the total population, and
+with a workroom and forge at an additional cost, but                    its predisposition towards attracting adventurer types. A
+sufficient apprentices and assistants are assumed in his                prosperous trading city with 30,000 inhabitants might
+monthly wage. Whilst otherwise unoccupied and given                     have 300 characters capable of level advancement, but
+an initial month in which to prepare, or a year in the case             only 1 in 10 of them are likely to be available and interested
+of long and composite bows, a weaponer may produce                      in serving as henchmen. The incidence of adventurers may
+various arms at the below rates and at a cost determined                be higher or lower, depending on the settlement, its cir-
+by the game master. A leatherer is necessary for the crea-              cumstances, and the assumptions of the campaign milieu,
+tion of scabbards and sheaths.                                          perhaps varying by as much as a factor of five or more in
+                                                                        either direction.
+        Weapon Type                   Days to Produce                   Recruiting: There are four basic ways in which a player
+          Bow, Long                          6-15                       character may attempt to locate a henchman, and each
+       Bow, Composite                        6-15                       may be attempted only once a month, either individually
+       Crossbow, Heavy                        2                         or in combination. Hiring a public crier costs 10 gp, and
+           Scimitar                           3                         will attract 1d10% of those available, whilst posting no-
+        Sword, Bastard                       3¾                         tices in prominent places costs 50 gp to draw 10d4% of
+         Sword, Broad                         2                         the same. Using agents is costly at 300 gp, but will bring
+                                                                        5d10% of potential henchmen, and a minimum of 10%. A
+         Sword, Long                         2½
+                                                                        character willing to frequent the various inns and taverns
+         Sword, Short                        1½
+                                                                        available will induce 1d4% for every 10 gp spent ingratiat-
+      Sword, Two Handed                       6                         ing themselves with patrons and staff, to a maximum of
+            Other                             1                         5d4%, but every such establishment visited, up to a maxi-
+                                                                        mum of ten, reduces the effectiveness of the others by 1%.
+At the discretion of the game master, specialist weapon-                Furthermore, each method used in combination beyond
+ers may be required for the making of some weapons. For                 the first reduces the sum by 5%.
+instance, a blade smith for the forging of swords and dag-
+gers or a bowyer and fletcher for the whittling of bows,                Response: The modified total resulting from recruitment
+construction of crossbows and manufacturing of arrows.                  efforts is the percentage of all available potential hench-
+In any case, procuring the full time services of a weaponer             men that respond. Following the first efforts at recruit-
+should always be somewhat difficult.                                    ment, applicants will appear over the course of 2d4 days.
+                                                                        If the player character is not present at the agreed place
+A good deal more could be said on the subject of hirelings.             when an individual seeks them out, then that recruiting
+Many possible common professions are not represented                    opportunity is lost. Casting spells upon a prospective
+here, rates of pay that take into account the relative skill of         henchmen will result in an unfavourable response, though
+individual craftsmen are not provided, supply and demand                if they consent an exception might be made for know
+is not accounted for, nor is the difficulty and prospective             alignment or detect good/evil. Direct questions about
+cost of persuading standard hirelings to undertake work                 alignment and other breaches of etiquette will also be
+in hazardous conditions discussed. This is partly because               poorly received.
+such things are too variable to systemise adequately, but
+it also allows for individual game masters to develop the               Characteristics: Only relate to the interviewing player
+level of complexity that they are comfortable with.                     character what can be detected by normal observational
+                                                                        means. Do not blurt out the character’s alignment, consti-
+HENCHMEN                                                                tution score, or level. Instead, allow a general idea of these
+                                                                        attributes only as a reward to careful questioning on the
+Henchmen are classed and levelled non-player character                  part of the interviewer.
+adventurers in the service of higher level player charac-
+ters. A third level magic user, for instance, might take on a           Race: The race of each respondent depends on the local-
+first level fighter henchman to act as his personal guard.              ity, and should be in proportion to the established racial
+However, the henchmen of a player character are more sig-               demographic. That is to say, if the above prosperous trad-
+nificant than mere hirelings; they become his companions,               ing city has a human population of 24,000, then 80% of
+friends, and supporters, acting in his interests even in his            candidates should be of that race. If you wish to reflect a
+absence. Indeed, a very loyal henchman may sacrifice his                higher incidence of adventurers in the demi-human popu-
+                                                                        lation, then consider doubling the number who respond.
+

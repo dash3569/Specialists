@@ -1,0 +1,159 @@
+Spells
+
+104
+
+direct touch (requiring a successful attack roll) or through
+a conductive material such as metal. This spell is not powerful enough to deliver a dangerous shock through any
+significant volume of water, but a small quantity of water
+(a shallow puddle, for instance) could be used as a suitable
+conductor. The shocking grasp inflicts 1d8 hp of damage,
++1 hp per level of the caster.
+
+the weaker ones will be affected first. Creatures with hit
+dice over 4+4 are not affected by the spell.
+Hit Dice of Victim
+
+Number Affected
+
+1 or less
+1+ to 2
+2+ to 3
+3+ to 4
+4+1 to 4+4
+
+4d4
+2d4
+1d4
+1d2
+0 or 1 (d2-1)
+
+Simulacrum
+Arcane Illusion/ Phantasm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 7
+Touch
+Instantaneous (permanent)
+One creature
+V,S,M
+1 day
+None
+
+This eerie spell permits the magic user to make a living duplicate of another creature using ice or snow as the raw material of the duplicate’s substance. The simulacrum is identical
+in appearance to the original in even the minutest detail,
+although there are many differences in other respects. The
+simulacrum will always be weaker than the original, having
+only half of the original hit points and a lower level of experience (1d4+1 × 10%). The simulacrum does not have its own
+personality; it is under the caster’s control and has no volition
+without the caster’s spoken command. A simulacrum can be
+improved by the use of other spells; a reincarnation spell will
+provide it with its own personality, and a limited wish may
+be used to give it the original’s personality and 40-60% of
+the original’s memories. Casting the spell requires material
+components of 1,000 gp in value, and a part (even so small
+as a piece of hair) of the creature to be duplicated.
+
+Sleep
+Arcane Enchantment/ Charm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 1
+30 ft + 10 ft/ level
+5 rounds/ level
+See below
+V,S,M
+1 segment
+None
+
+This spell affects a circular area with a 15 ft radius. A number of creatures within this radius (determined by their
+HD) fall into a deep magical slumber with no saving throw
+allowed. Magically sleeping creatures may be killed or tied
+up at a rate of one per round by a single person, or can be
+attacked at twice the normal rate with an automatic hit
+for maximum damage, if the attacker chooses not to kill
+or bind them. A sleeping creature requires a full round to
+waken and must be shaken or slapped to bring it to consciousness; mere noise, however loud, will not disturb the
+enchanted slumber of a sleep spell’s victim. The number
+of enemies affected by the spell is a function of their hit
+dice. If there are creatures of different hit dice in the area,
+
+Slow
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 3
+90 ft + 10 ft/ level
+3 rounds + 1 round/ level
+1 creature/ level in a 40 × 40 ft
+area
+V,S,M
+3 segments
+None
+
+This spell acts upon its targets to slow down their movements, or can be used to negate the effects of a haste
+spell. Any creature affected by a slow spell will find that it
+can only move at half normal speed and attack at half its
+normal rate. The spell may be cast upon up to 1 creature/
+caster level, but all must be within the area of the spell’s
+area of effect at the time of casting. If more than one slow
+spell is cast upon the same subject, the effects of the two
+spells will be cumulative.
+
+Spell Immunity
+Arcane Abjuration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 8
+Touch
+1 turn/ level, divided among
+recipients
+One creature/ 4 levels
+V,S,M
+1 round/ recipient
+None
+
+This spell confers tremendous protection against magical
+attacks that affect the mind. A creature warded by this
+spell gains a +8 bonus to such saving throws. The caster
+may divide the spell’s duration among as many recipients
+as his or her caster level divided by four. The material component for this spell is a gem of any kind or size.
+
+Spider Climb
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+
+Magic user 1
+Touch
+1 round + 1 round/ level
+One creature
+V,S,M
+
+

@@ -1,0 +1,157 @@
+Spells
+
+84
+
+Forget
+Arcane Enchantment/ Charm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 2
+30 ft
+Instantaneous (permanent)
+1-4 creatures in a 20 ft square
+area
+V,S,M
+2 segments
+Negates
+
+This extremely potent spell causes the victims to forget
+events of the immediate past. The spell obliterates memory of the last round plus one additional round per three
+caster levels. The caster decides which creatures in the
+spell’s area to affect, and these must make saving throws
+or suffer the loss of memory. The caster may designate 1-4
+creatures as the targets of the spell. If one is targeted, the
+saving throw is made with a –2 penalty; if two are targeted,
+the penalty is –1; and if 3 or 4 creatures are targeted they
+suffer no penalty to the saving throw. Lost memories can
+only be restored by heal, restoration, or wish; the spell’s
+effect is not subject to being merely dispelled.
+
+Freezing Sphere
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 6
+See below
+See below
+See below
+V,S,M
+6 segments
+See below
+
+This spell may be employed in one of three different forms,
+depending upon the words and material component used
+during casting. At the time of memorisation, the magic
+user need not specify which will be used; these are alternate uses of the same spell, not different versions of it.
+Ice seed: conjures a sphere of an intensely cold magical
+substance that freezes water to a depth of 6 inches over
+a surface area 100 square ft/ caster level. The ice is thick
+enough to walk upon without fear of falling through. The
+duration of the ice is 1 round/ level. The material component for this use is a piece of crystal.
+
+caster level, it will explode at the time its duration ends.
+The material component for this use is also a gem worth
+1,000 gp.
+
+Friends
+Arcane Enchantment/ Charm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 1
+Caster
+1 round/ caster level
+10 ft radius + 10 ft/ caster level
+V,S,M
+1 segment
+See below
+
+This spell increases the magic user’s charisma in the eyes
+of all creatures within the area of effect that fail saving
+throws. For these creatures, the magic user’s charisma will
+effectively be increased by 2d4 (one roll for all). For those
+who succeed in making the saving throw, the caster’s charisma will effectively be lowered by 1d4.
+Unless the exact numbers are required for some purpose,
+the normal result of the spell will be that those who failed
+the saving throw will be well-disposed and friendly toward
+the caster, and those that succeeded in making the save
+will find him or her distasteful and somewhat suspect.
+
+Fumble
+Arcane Enchantment/ Charm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 4
+10 ft/ level
+1 round/ level
+One creature
+V,S,M
+4 segments
+Half
+
+This enchantment causes intense clumsiness in the affected creature. Attempting to run will result in an immediate
+fall to a prone position, and anything held in hand (or claw,
+etc.) will be dropped. A successful saving throw allows the
+affected creature to act as if under the influence of a slow
+spell in order to avoid the spell’s full effects.
+
+Gate
+Arcane Conjuration/ Summoning
+
+Ice ray: a ray of cold lances from the caster’s hand, inflicting 4 hp/ caster level against anything in its path. A successful saving throw results in no damage. Even if the ray
+strikes an object, it continues on the other side until it has
+extended 10 ft/ caster level or is stopped by a thickness
+of stone of 1 ft or more. The material component for this
+use is a gem worth 1,000 gp.
+
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Shattering globe: the spell forms a globe one inch in diameter, cold but not uncomfortable to the touch. When
+this sphere is thrown (by hand or sling), it will explode
+upon impact for 4d6 hit points of damage within a 10 ft
+radius (half if save vs spells). If not used within 1 round/
+
+A gate spell creates an opening between the material
+plane and another plane of existence, summoning forth
+a being from the other plane. The caster must know the
+name of the creature he or she is attempting to summon,
+or the spell will fail. The particular creature named in the
+
+Magic user 9
+30 ft
+See below
+One summoned creature
+V,S
+9 segments
+None
+
+

@@ -1,0 +1,69 @@
+                                                                     49                                                          Spells
+
+remains stationary if it was not originally cast upon a mov-              Duration:                 Instantaneous (permanent)
+able object or creature (in which case the target will bring              Area of Effect:           1 ft cube/ 2 caster levels or 1
+the illumination with it as it moves).                                                              creature
+                                                                          Components:               V,S
+Locate Object (Reversible)                                                Casting Time:             7 segments
+Clerical Divination                                                       Saving Throw:             None (neg.)
+Level:                    Cleric 3                                        This spell detoxifies any sort of venom in a creature or
+Range:                    60 ft + 10 ft/ caster level                     object touched by the cleric. An opponent (a venomous
+Duration:                 1 round/ caster level                           spider, for example) must be successfully touched by the
+Area of Effect:           See below                                       cleric, but is not entitled to a saving throw if the attack
+Components:               V,S,M                                           succeeds. Note that if the venomous creature produces
+Casting Time:             1 turn                                          new venom (normally a process that takes time), the new
+Saving Throw:             None                                            venom will be toxic, but any venom that is stored up in the
+                                                                          creature will be affected and detoxified. The spell may also
+Any object (not creature) known or familiar to the caster
+                                                                          be used to prevent a poisoned character from suffering the
+may be located within the spell’s range. It is not necessary
+                                                                          poison’s effects. The reverse of the spell allows the cleric to
+for the caster to have seen the precise object that the spell
+                                                                          deliver a lethally poisonous touch, requiring a successful
+will locate: if the caster is familiar with ladders in general, he
+                                                                          roll to hit, and allowing a saving throw against the poison.
+or she may cast the spell successfully to locate any ladder
+within the spell’s range. The spell is directional, requiring
+the cleric to turn in different directions in order to sense an
+                                                                          Part Water
+object in his or her path. The cleric may move after cast-                Clerical Transmutation/ Alteration
+ing the spell to search a broader area, and need not be                   Level:                    Cleric 6
+in actual line of sight of the object. (In other words, the               Range:                    20 ft/ caster level
+spell’s effect is not hindered by walls or other such obsta-              Duration:                 1 turn/ caster level
+cles.) The reverse of the spell may be used to obscure one                Area of Effect:           See below
+object from magical detection of virtually all kinds (includ-             Components:               V,S,M
+ing such means as a crystal ball as well as divination spells).           Casting Time:             1 turn
+                                                                          Saving Throw:             None
+Lower Water (Reversible)
+                                                                          This spell causes water to draw apart, forming a trench.
+Clerical Transmutation/ Alteration
+                                                                          The depth and length of the water displacement is deter-
+Level:                    Cleric 4                                        mined by the cleric’s level. For each caster level, the cleric
+Range:                    120 ft                                          may displace an area of water 30 ft deep and 20 ft wide.
+Duration:                 1 turn/ caster level                            The spell can affect other liquids besides water, but the
+Area of Effect:           See below                                       more different the physical properties of the other liquid,
+Components:               V,S,M                                           the less the cleric may be capable of displacing.
+Casting Time:             1 turn
+Saving Throw:             None                                            Plane Shift
+With a majestic gesture, the cleric forces an area of water to            Clerical Transmutation/ Alteration
+sink downward by 5% of its original depth per caster level.               Level:                    Cleric 5
+Despite its name, the spell’s power is not limited to wa-                 Range:                    Touch
+ter; it can affect other non-living fluid substances as well,             Duration:                 Instantaneous (permanent)
+including gases and materials slightly more viscous than                  Area of Effect:           See below
+water. The GM may adjust the amount by which the spell                    Components:               V,S,M
+affects other substances based upon the difference of their               Casting Time:             8 segments
+material properties from those of water. The spell’s area of              Saving Throw:             See below
+effect is a square with sides measuring 10 ft per level of the
+cleric. For example, a cleric of 7th level can affect a square            Up to seven people, in addition to the cleric, can travel from
+area up to 70 × 70 ft. The reverse of the spell raises water              one plane of existence to another by means of a plane shift
+in an area of effect similar to that of lower water, but not to           spell. All persons to make the journey must link hands in a
+the same degree of height, returning water to its natural                 circle, and when the cleric finishes the spell and completes
+level plus one foot per caster level.                                     the circle, the caster and his or her companions will be
+                                                                          drawn beyond the boundaries of the material plane and
+Neutralise Poison (Reversible)                                            into the supernatural regions beyond, the home realms of
+                                                                          gods, demons, and elementals. An unwilling victim must be
+Clerical Transmutation/ Alteration
+                                                                          touched by the cleric in order for the cleric to send him or her
+Level:                    Cleric 4                                        to another plane, and a saving throw is also applicable. The
+Range:                    Touch
+

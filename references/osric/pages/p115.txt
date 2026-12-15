@@ -1,0 +1,69 @@
+                                                                  103                                                         Spells
+
+entirely. If a creature fails the saving throw, however, it             properties of the shape-changed form as well as its physical
+will become frozen with terror. If forced, it can fight, but            capabilities. The spell does not allow the caster to assume the
+it suffers a penalty of –1 to all attacks, damage, and saving           form of any greater creature native to another plane of exist-
+throw rolls.                                                            ence, but virtually any other form can be assumed, from a
+                                                                        tree to an insect to a treasure chest to a dragon. The material
+Secret Chest                                                            component of the spell is a piece of jewellery worth 5,000 gp.
+Arcane Transmutation/ Alteration
+Level:                   Magic user 5
+                                                                        Shatter
+Range:                   See below                                      Arcane Transmutation/ Alteration
+Duration:                60 days                                        Level:                   Magic user 2
+Area of Effect:          One chest or box, 12 cubic ft                  Range:                   60 ft
+Components:              V,S,M                                          Duration:                Instantaneous
+Casting Time:            1 turn                                         Area of Effect:          One object
+Saving Throw:            None                                           Components:              V,S,M
+                                                                        Casting Time:            2 segments
+This spell allows the magic user to shift a magically crafted           Saving Throw:            Negates
+treasure chest into the æthereal plane, where it will be safe
+from those who might seek to steal the caster’s posses-                 This spell causes an item to shatter into pieces. It can af-
+sions. The chest itself must be crafted of the finest materials         fect objects of up to 10 lbs weight per caster level. Only
+in order to support the spell’s magic, and it will cost a mini-         brittle materials are affected by the spell (glass, earthen-
+mum of 5,000 gp to have a craftsman or craftsmen build it,              ware, etc.) excluding magical items of any kind. The item
+together with a second, miniature copy. When the magic                  is permitted a saving throw against a crushing blow to
+user casts the spell, one hand upon the chest and one upon              avoid destruction.
+the miniature, the chest disappears into the æthereal plane,
+together with its contents. These contents may be up to                 Shield
+one cubic foot of material per caster level (and no more                Arcane Evocation
+than this) regardless of the chest’s actual volume. If the
+                                                                        Level:                   Magic user 1
+chest contains any living matter, there is a 75% chance that
+                                                                        Range:                   Caster
+the spell will completely fail, although if it should succeed,
+                                                                        Duration:                5 rounds/ level
+the living creature will be imprisoned in the æthereal plane
+                                                                        Area of Effect:          See below
+until freed. The caster (and only the caster) can use the min-
+                                                                        Components:              V,S
+iature chest to pull the larger one from the æther wherever
+                                                                        Casting Time:            1 segment
+he or she might be. It is possible, although not likely, that
+                                                                        Saving Throw:            None
+some æthereal creature or æthereal traveller might happen
+upon the chest while it is in the æthereal plane. So long as            By means of this spell, the caster creates an invisible bar-
+the chest remains in the æthereal plane, the magic user                 rier of magical force. Magic missiles cannot penetrate the
+will still be able to retrieve it (although it may have been            barrier at all. The magic user gains an armour class of 2
+looted). No creature on the material plane has any chance               against any hurled weapon, armour class of 3 against
+using any magic known to humanity to locate a secret chest              propelled weapons such as arrows, and armour class of 4
+that has been hidden in the æthereal plane by means of this             against all other attacks. All saving throws against frontal
+spell. After the spell duration expires, there is a cumulative          attacks (by wands, dragon breath, etc.) are made at +1
+1 in 20 chance per day that the spell’s link to the chest will          during the spell’s duration. The shield is a frontal defence
+fail, and the chest will be irrecoverable.                              and grants no benefits against attacks from behind or from
+                                                                        the rear flanks.
+Shape Change
+Arcane Transmutation/ Alteration                                        Shocking Grasp
+Level:                   Magic user 9                                   Arcane Transmutation/ Alteration
+Range:                   0                                              Level:                   Magic user 1
+Duration:                1 turn/ level                                  Range:                   Touch
+Area of Effect:          Caster                                         Duration:                1 round
+Components:              V,S,M                                          Area of Effect:          One creature
+Casting Time:            9 segments                                     Components:              V,S
+Saving Throw:            None                                           Casting Time:            1 segment
+                                                                        Saving Throw:            None
+Upon casting this spell, the magic user becomes able to
+change shape almost at will (each change takes one seg-                 This spell imbues the caster’s hand with a powerful electri-
+ment, and incurs no system shock check). The caster retains             cal charge that the magic user may use to deliver a deadly
+his or her own mind and hit points, but assumes the magical             shock. The electrical charge can be delivered either by a
+

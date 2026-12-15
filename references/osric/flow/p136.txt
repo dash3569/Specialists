@@ -1,0 +1,203 @@
+How to Play The First Time
+
+124
+
+Experience point awards for monsters slain
+HD
+
+Base
+
+Per hp
+
+Less than 1-1
+1-1 to 1
+1+1 to 2
+2+1 to 3
+3+1 to 4
+4+1 to 5
+5+1 to 6
+6+1 to 7
+7+1 to 8
+8+1 to 9
+9+1 to 10
+10+1 to 11
+11+1 to 12
+12+1 to 13
+13+1 to 14
+14+1 to 15
+15+1 to 16
+16+1 to 17
+17+1 to 18
+18+1 to 19
+19+1 to 20
+20+1 to 21
+21+1 and up
+
+5
+10
+30
+50
+75
+110
+160
+225
+350
+600
+700
+900
+1,200
+1,500
+1,800
+2,100
+2,400
+2,700
+3,000
+3,500
+4,000
+4,500
+5,000
+
+1
+1
+1
+2
+3
+4
+6
+8
+10
+12
+13
+14
+16
+17
+18
+19
+20
+23
+25
+28
+30
+33
+35
+
+Special Exceptional
+3
+5
+10
+15
+30
+45
+70
+120
+200
+300
+400
+500
+700
+800
+950
+1,100
+1,250
+1,400
+1,550
+1,800
+2,100
+2,350
+2,600
+
+25
+35
+50
+60
+70
+80
+120
+200
+300
+400
+500
+600
+850
+1,000
+1,200
+1,400
+1,600
+1,800
+2,000
+2,250
+2,500
+2,750
+3,000
+
+“Special” is the bonus for slaying a monster with a special
+ability. If the monster has several such abilities, several
+such awards should be made. Examples of special abilities are use of spells or spell-like powers (3rd level and
+below), invulnerability to non-magical weapons, three or
+more attacks, and so on. “Exceptional” denotes the bonus
+for an exceptional ability, such as a dragon’s fiery breath,
+powerful spells or spell-like powers, very low armour class,
+very high damage potential, or unusual powers such as a
+gaze which petrifies its victims.
+Some character classes allow an experience bonus for
+high stats.
+
+LIGHT AND VISION
+In a dungeon, the party’s light source is, of course, crucial. Torches may be blown out by gusts of wind or extinguished by water or even magic. Various light sources
+are available on the equipment table, and details of the
+illumination they provide are set forth hereafter.
+Bullseye lanterns illuminate 80 ft (in a 10 ft wide beam)
+and burn a pint of oil every 4 hours. Such lanterns can be
+masked.
+Hooded lanterns illuminate a 30 ft radius and also burn one
+pint of oil every 4 hours. Magical weapons illuminate 10-20
+ft for an infinite period of time (dagger 10 ft, longsword
+20 ft). Torches shed 40 ft of illumination and burn out in 6
+
+turns (1 hour). Standard game candles shed 20 ft of illumination and burn out in 30 minutes, although longer-lasting
+ones may be purchased at additional cost.
+Other light sources, such as lamps or magic items, will have
+their fields of lighting determined by the GM, who may use
+the information provided in this section as a guideline.
+Note that light sources can be seen from much further away
+than the radius of illumination they shed. Approaching
+light will warn intelligent creatures of the approach of
+surface-dwellers, perhaps giving them a chance to prepare. If the party’s light source is visible to creatures in
+the dungeon, the GM should adjust the chance of surprise.
+
+INFRAVISION
+Infravision is the ability to see in the dark and is common
+to almost all subterranean creatures. Infravision cannot
+be used within the ambit of any light source. Unless otherwise stated, infravision has a range of 60 ft, although
+some exceptional subterranean creatures have a longer
+visual range. Infravision does not detect colours and is of
+little help while searching or making minute examinations,
+so sapient creatures such as orcs may well prefer torchlight
+even if they possess infravision.
+
+FALLING
+It is inevitable that at some point a character will fall into
+a pit, off a wall, or over a cliff. Damage from falling is determined as follows: Falls of less than 5 ft do no damage
+in game terms; falls of up to 10 ft cause 1d6 damage; if the
+distance fallen is 20 ft or less, 3d6 damage is inflicted; falls
+of up to 30 ft cause 6d6, 40 ft is 10d6, 50 ft is 15d6, and falls
+of over 50 ft cause 20d6 points of damage.
+Optionally, kindly GMs may allow a saving throw against
+falling damage, and if the GM is so inclined and the saving
+throw is actually passed, the damage taken will be halved.
+
+ITEM SAVING THROWS
+Adventurers are not the only targets of the various impacts and other damaging events that accompany a life
+of danger; the gear they carry is also susceptible to being
+broken, ignited, frozen, etc. The table below sets forth saving throws for various substances.
+Generally if a player character makes a saving throw, his or
+her gear is assumed to pass all its saving throws automatically. The table below should be employed only where the
+player character fails the save.
+Note that magical items gain a +2 on all saving throws.
+Additionally, magic items with a +2 bonus or more gain
+a +1 saving throw bonus for every magical bonus point
+over +1. An exception is artifacts and relics; these have
+saving throws of 2 or 3 in all categories, and even if they
+fail, usually cannot be so easily destroyed—only temporarily neutralised.
+
+

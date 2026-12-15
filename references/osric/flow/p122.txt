@@ -1,0 +1,162 @@
+Spells
+
+110
+
+Wall of Ice
+
+Casting Time:
+Saving Throw:
+
+Arcane Evocation
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 4
+10 ft/ level
+1 turn/ level
+Wall, area 100 sq. ft/ level, 10 ft
+thick/level
+V,S,M
+4 segments
+None
+
+A wall of ice spell creates a huge wall of ice, with a front
+face of up to 100 square ft per level. Its exact dimensions
+are adjustable by the caster. Thus, if the wall is cast by a
+20th level caster, the dimensions of the wall could be any
+combination of dimensions that multiply to equal 2,000
+square ft. The wall might be 10 ft high and 200 ft long, or 5
+ft high and 400 ft long, or 20 ft high and 100 ft long, etc. The
+wall need not be cast so that it is attached to anything, and
+it can even be cast in the air to fall upon opponents, doing
+3d10 points of damage in the area where it falls. Breaking
+through the ice with a melee weapon causes 2 hit points of
+damage from ice shards per inch of thickness, and can be
+broken out at a rate of 10 ft per round. Normal fire has no
+measurable effect upon the wall, but magical fire will melt
+through it in one round. If the wall is destroyed by fire in a
+single round, it will cause a massive cloud of water vapour
+to form and linger for a full turn, obscuring vision by 50%.
+
+Wall of Iron
+Magic user 5
+5 ft/ level
+Permanent
+15 × 15 ft square/ level
+V,S,M
+5 segments
+None
+
+By casting wall of iron, the magic user creates a sheet of
+solid iron, one quarter of an inch thick per caster level, with
+dimensions of 15 sq. ft/ caster level. The configuration of
+the square footage is determined by the caster, but must
+be rectangular. The wall must be vertical if it is created
+upon the ground, but may be created horizontally in the
+air, falling to crush whatever is beneath. The wall is natural
+iron and can be affected by rust or transmutations, but its
+existence is magical and may be dispelled.
+
+Wall of Stone
+Arcane Evocation
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+
+When the spell is completed, a wall of stone is called into
+being, sprouting from existing stone formations. In order
+for the spell to succeed, there must be existing rock large
+enough to serve as the anchor on each side of the wall. No
+rock from the foundation is consumed; the wall’s stone is
+created from nothing, but needs existing rock from which
+to emerge and with which to meld. The wall itself is one
+quarter of an inch thick for each level of the magic user
+and has an area of 20 × 20 ft per caster level. The wall
+need not be vertical, but must be anchored—a bridge is a
+good example of a way to create and use a horizontal wall
+of stone. The wall may be dispelled, but otherwise has all
+the characteristics of natural stone.
+
+Water Breathing (Reversible)
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 3
+Touch
+1 round/ level
+One creature
+V,S,M
+3 segments
+None
+
+Except as noted above, this spell is identical to the druidic
+spell water breathing.
+
+Web
+
+Arcane Evocation
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+5 segments
+None
+
+Magic user 5
+5 ft/ level
+Permanent
+20 × 20 ft square/ level
+V,S,M
+
+Arcane Evocation
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 2
+5 ft/ level
+2 turns/ level
+80 cubic ft between anchoring
+points
+V,S,M
+2 segments
+See below
+
+This spell causes a mass of tough, sticky webs to appear,
+filling in any open spaces where the webs can be anchored
+on both sides (floor and ceiling, between walls, etc.), up to
+the maximum of the spell’s area of effect. Any creature in
+the area must make a saving throw at a penalty of –2. The
+effect of a successful saving throw depends upon how close
+the target is to the edge of the area of effect; if the creature
+is within five ft of the edge of the spell’s area of effect, the
+creature has jumped free and is not affected by the web. If
+the creature is not within five ft of the edge and makes its
+save, that creature will be able to fight its way through the
+web at twice normal speed (at a rate of 1 ft per turn if its
+strength is less than 13) and will have no chance of suffocating. No creature within the area of effect, whether a saving
+throw is made or not, can cast spells or attack. Any creature
+that fails its saving throw has a cumulative 5% chance of
+
+

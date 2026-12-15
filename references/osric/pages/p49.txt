@@ -1,0 +1,50 @@
+                                                                 37                                                           Spells
+
+The precise nature of the material component for most
+spells has been left as a matter for the GM to determine, if
+relevant. Where such components are costly, an approxi-
+mate cost is provided. Otherwise, the components should
+not usually be rare or difficult to acquire.
+As typical examples, the spell fireball might require ex-
+plosive materials such as charcoal or saltpetre, while the
+spell sleep might require a pinch of sand thrown towards
+the targets at the culmination of the spell.
+It is possible for high level magic users and illusionists
+to research new spells. Such spells should be assigned a
+level by the GM which should be commensurate with the
+approximate power of the spell. The GM should always
+ensure that such spell research is difficult, demanding,
+dangerous and very, very expensive!
+The spell names provided are generic, and may (or
+should) be adjusted for additional flavour and relevance
+to the particular campaign in question. Thus, for exam-
+ple, Animate Dead might be re-named Jaxon’s Fearsome                   researched it in that particular campaign—or perhaps, af-
+Marching Corpse after the name of the mage who originally              ter the spell’s most famous (or infamous) victim.
+
+
+CLERIC SPELLS BY LEVEL
+                  Level One                                   Level Two                                    Level Three
+  1 Bless                                       1 Augury                                      1 Animate Dead
+  2 Command                                     2 Chant                                       2 Continual Light
+  3 Create Water                                3 Detect Charm                                3 Create Food and Water
+  4 Cure Light Wounds                           4 Find Traps                                  4 Cure Blindness
+  5 Detect Evil                                 5 Hold Person                                 5 Cure Disease
+  6 Detect Magic                                6 Know Alignment                              6 Dispel Magic
+  7 Light                                       7 Resist Fire                                 7 Feign Death
+  8 Protection From Evil                        8 Silence 15’ Radius                          8 Glyph of Warding
+  9 Purify Food and Drink                       9 Slow Poison                                 9 Locate Object
+ 10 Remove Fear                                10 Snake Charm                                10 Prayer
+ 11 Resist Cold                                11 Speak With Animals                         11 Remove Curse
+ 12 Sanctuary                                  12 Spiritual Weapon                           12 Speak with Dead
+           Level Four                         Level Five                         Level Six                      Level Seven
+  1 Cure Serious Wounds              1 Atonement                        1 Aerial Servant                 1 Astral Spell
+  2 Detect Lie                       2 Commune                          2 Animate Object                 2 Control Weather
+  3 Divination                       3 Cure Critical Wounds             3 Blade Barrier                  3 Earthquake
+  4 Exorcise                         4 Dispel Evil                      4 Conjure Animals                4 Gate
+  5 Lower Water                      5 Flame Strike                     5 Find the Path                  5 Holy Word
+  6 Neutralise Poison                6 Insect Plague                    6 Heal                           6 Regenerate
+  7 Protection From Evil 10 ft r.    7 Plane Shift                      7 Part Water                     7 Restoration
+  8 Speak With Plants                8 Quest                            8 Speak With Monsters            8 Resurrection
+  9 Sticks to Snakes                 9 Raise Dead                       9 Stone Tell                     9 Symbol
+ 10 Tongues                         10 True Seeing                     10 Word of Recall                10 Wind Walk
+

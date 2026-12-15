@@ -1,0 +1,62 @@
+Spells                                                              104
+
+direct touch (requiring a successful attack roll) or through              the weaker ones will be affected first. Creatures with hit
+a conductive material such as metal. This spell is not pow-               dice over 4+4 are not affected by the spell.
+erful enough to deliver a dangerous shock through any
+significant volume of water, but a small quantity of water                      Hit Dice of Victim               Number Affected
+(a shallow puddle, for instance) could be used as a suitable                         1 or less                          4d4
+conductor. The shocking grasp inflicts 1d8 hp of damage,
+                                                                                      1+ to 2                            2d4
++1 hp per level of the caster.
+                                                                                      2+ to 3                            1d4
+Simulacrum                                                                            3+ to 4                            1d2
+                                                                                    4+1 to 4+4                      0 or 1 (d2-1)
+Arcane Illusion/ Phantasm
+Level:                    Magic user 7
+Range:                    Touch                                           Slow
+Duration:                 Instantaneous (permanent)                       Arcane Transmutation/ Alteration
+Area of Effect:           One creature                                    Level:                     Magic user 3
+Components:               V,S,M                                           Range:                     90 ft + 10 ft/ level
+Casting Time:             1 day                                           Duration:                  3 rounds + 1 round/ level
+Saving Throw:             None                                            Area of Effect:            1 creature/ level in a 40 × 40 ft
+This eerie spell permits the magic user to make a living dupli-                                      area
+cate of another creature using ice or snow as the raw mate-               Components:                V,S,M
+rial of the duplicate’s substance. The simulacrum is identical            Casting Time:              3 segments
+in appearance to the original in even the minutest detail,                Saving Throw:              None
+although there are many differences in other respects. The                This spell acts upon its targets to slow down their move-
+simulacrum will always be weaker than the original, having                ments, or can be used to negate the effects of a haste
+only half of the original hit points and a lower level of experi-         spell. Any creature affected by a slow spell will find that it
+ence (1d4+1 × 10%). The simulacrum does not have its own                  can only move at half normal speed and attack at half its
+personality; it is under the caster’s control and has no volition         normal rate. The spell may be cast upon up to 1 creature/
+without the caster’s spoken command. A simulacrum can be                  caster level, but all must be within the area of the spell’s
+improved by the use of other spells; a reincarnation spell will           area of effect at the time of casting. If more than one slow
+provide it with its own personality, and a limited wish may               spell is cast upon the same subject, the effects of the two
+be used to give it the original’s personality and 40-60% of               spells will be cumulative.
+the original’s memories. Casting the spell requires material
+components of 1,000 gp in value, and a part (even so small                Spell Immunity
+as a piece of hair) of the creature to be duplicated.                     Arcane Abjuration
+Sleep                                                                     Level:                     Magic user 8
+Arcane Enchantment/ Charm                                                 Range:                     Touch
+                                                                          Duration:                  1 turn/ level, divided among
+Level:                    Magic user 1                                                               recipients
+Range:                    30 ft + 10 ft/ level                            Area of Effect:            One creature/ 4 levels
+Duration:                 5 rounds/ level                                 Components:                V,S,M
+Area of Effect:           See below                                       Casting Time:              1 round/ recipient
+Components:               V,S,M                                           Saving Throw:              None
+Casting Time:             1 segment
+Saving Throw:             None                                            This spell confers tremendous protection against magical
+                                                                          attacks that affect the mind. A creature warded by this
+This spell affects a circular area with a 15 ft radius. A num-            spell gains a +8 bonus to such saving throws. The caster
+ber of creatures within this radius (determined by their                  may divide the spell’s duration among as many recipients
+HD) fall into a deep magical slumber with no saving throw                 as his or her caster level divided by four. The material com-
+allowed. Magically sleeping creatures may be killed or tied               ponent for this spell is a gem of any kind or size.
+up at a rate of one per round by a single person, or can be
+attacked at twice the normal rate with an automatic hit                   Spider Climb
+for maximum damage, if the attacker chooses not to kill                   Arcane Transmutation/ Alteration
+or bind them. A sleeping creature requires a full round to
+waken and must be shaken or slapped to bring it to con-                   Level:                     Magic user 1
+sciousness; mere noise, however loud, will not disturb the                Range:                     Touch
+enchanted slumber of a sleep spell’s victim. The number                   Duration:                  1 round + 1 round/ level
+of enemies affected by the spell is a function of their hit               Area of Effect:            One creature
+dice. If there are creatures of different hit dice in the area,           Components:                V,S,M
+

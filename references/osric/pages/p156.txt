@@ -1,0 +1,63 @@
+How to Play The First Time                                144
+
+Racial Preferences of Hireling or Henchman                      Treatment*
+
+   Relationship        Player Character          Allies                        Type                             Modifier
+      Hated                  -20%                -10%                         Vicious                             -20%
+    Antipathy                -10%                 -5%                          Cruel                              -10%
+    Tolerated                 0%                  0%                          Normal                              +0%
+     Friendly                +10%                +5%                           Kind                               +10%
+    Preferred                +20%                +10%                        Beneficent                           +20%
+
+Status of Hireling or Henchmen                                  Discipline*
+
+            Type                           Modifier                            Type                             Modifier
+             Slave                          -30%                               Brutal                             -10%
+           Conscript                        -20%                             Indifferent                          +0%
+            Hireling                        -10%                                Fair                              +10%
+           Follower                         +0%
+                                                                *As long as the hireling or henchmen fears the player character
+          Henchman                          +10%
+                                                                and believes its actions will likely be observed or reported to
+                                                                some consequence, treat negative modifiers as positive.
+Length of Service                                               Other Considerations: Many other situations and cir-
+                                                                cumstances are not accounted for or systemised above,
+           Length                          Modifier
+                                                                and the game master should feel free to do so himself.
+          0-1 month                          -5%                Being outnumbered or outclassed by enemies in a combat
+           0-1 years                        +0%                 situation is a good example, as is the death, capture or
+           1-2 years                        +5%                 incapacitation of leaders. Acts of dishonour or evil may
+           2-3 years                        +10%                lower morale, just as acts of heroism and charity might
+           3-4 years                        +15%                raise it, depending on the alignment and disposition of
+           4-5 years                        +20%                the characters or monsters in question. Such factors could
+           5+ years                         +25%                potentially swing immediate morale up to fifty percent or
+                                                                more in either direction.
+Training of Hireling or Henchmen                                Loyalty Test: A loyalty test may be called for in a variety
+                                                                of situations; most commonly it is taken when significant
+            Type                           Modifier             casualties are suffered during a combat encounter, but
+                                                                other moments of stress for a test to determine how a
+           Untrained                        -30%
+                                                                non-player character reacts. Typical examples include
+         Semi-trained                       -20%
+                                                                being persuaded to give up a magic item, having the op-
+     Trained, but untested                  -10%
+                                                                portunity to steal without being discovered, or offered
+            Trained                         +0%                 an inducement to act against the interests of the player
+            Veteran                         +10%                character. In such circumstances, a 1d100 is rolled and if
+              Elite                         +20%                the result is higher than the adjusted loyalty score of the
+            Leader                          +30%                character, then he gives into temptation.
+
+Payment of Hirelings or Henchmen                                   Adjusted
+                                                                 Loyalty Score                          Loyalty
+       Status                        Modifier
+                                                                     < 01          None: Could desert or worse at any time.
+       Unpaid                             -20%                       01-25         Disloyal: Will seek personal gain at all times.
+         Late                             -15%                       26-50         Somewhat Loyal: Will serve, but exploit any advan-
+      Very Poor                           -10%                                     tage to the full.
+        Poor                               -5%                       51-75         Fairly Loyal: Will perform routine tasks most of
+      Standard                            +0%                                      the time.
+        Good                              +5%                        76-100        Loyal: Will attempt to serve, even in difficult
+      Very Good                           +10%                                     situations.
+                                                                     > 100         Fanatical: Will serve unquestioningly and fight to
+                                                                                   the death
+

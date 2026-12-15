@@ -1,0 +1,64 @@
+Creating a Character                                            18
+
+The full underlying principles of magic are beyond mortal            Armour/Shield Permitted: None
+comprehension; even wizards of the profoundest intel-                Weapons Permitted:       Dagger, dart, oil, staff
+lect struggle from momentary inklings to understand its
+                                                                     Weapon Proficiencies:         1 + 1 per 5 levels
+more complex patterns. Nevertheless, those character                 Penalty to hit for            -5
+who possess formidable intelligence and a certain intui-             non-proficiency:
+tive gift, who are willing to devote themselves to a lifetime        Weapon Specialisation:        N/A
+of study, may in time sufficiently master the art to be ca-
+pable of shifting mountains and shattering entire armies.            Magic User Class Abilities
+High-level magic users are the most feared and dangerous             Spellcasting: Magic users may memorise and cast arcane
+characters in the game.                                              spells in accordance with the tables provided below. A be-
+Magic users do not gain bonus spells for high intelligence           ginning magic user character will know four spells. One of
+scores; intelligence does determine which spells they can            these will automatically be Read Magic. The second spell
+understand and how many spells they may learn for each               should be chosen by the player from the list of first level
+spell level.                                                         spells, and the last two should be determined randomly
+                                                                     from the list of first level spells.
+Magic users are dependent upon their spell books, and
+normally may only cast spell they have learned from these            Advanced Abilities
+books (exception: magic users may cast spells from arcane
+magical scrolls). Mages may not cast spells from divine,             Eldritch Craft (7th): Mages of 7th or higher level may cre-
+druidic or phantasmal magic scrolls. The acquisition of a            ate magical potions, scribe arcane scrolls (of spells that he
+new spell is difficult and demanding and must normally be            or she already knows) and recharge magical rods, staves
+accomplished through adventuring, although the mage                  and wands. This process should be overseen by the GM,
+will automatically receive one new spell of the highest              who must take care to ensure that it is not too easy! A long
+spell level that he or she may cast upon acquiring a new             list of ingredients will always be required, some of which
+level of experience.                                                 should be expensive, and others of which should be a chal-
+                                                                     lenge to acquire.
+OSRIC magic users are superficially similar to the wizards
+of fantasy literature such as Gandalf and Merlin, but they           Eldritch Power (12th): Magic users of 12th level or higher
+are more closely similar to mages described in the works             may attempt to create other magical items by means of the
+of Jack Vance. His “Dying Earth” cycle, and particularly             enchant an item spell. However, this is even more difficult
+“Rhialto the Marvellous”, are highly recommended.                    than creating a potion or scroll, and the various compo-
+                                                                     nents required should be of a rarity and value appropriate
+Magic users are the only class capable of fabricating magic          to the magic item under consideration. Even then, success
+items that they cannot themselves employ. Clerics, druids            will not be guaranteed.
+and illusionists can fabricate magic items, but only those
+they themselves can use; items such as magical swords,               Magic User Spell Acquisition Table
+that no primary spell casting class may use, are in their                                               Minimum/Maximum
+creation the sole province of magic users.                           Intelligence Chance to Understand Spells Understood Per
+At 11th level, a magic user may establish a stronghold (usu-            Score          Spells (d%)             Level
+ally a tower or small keep) in the same manner as a fighter.
+                                                                           9                  35                       4/6
+The Magic User Character                                                 10-12                45                       5/7
+                                                                         13-14                55                       6/9
+Minimum Scores:               Str 3, Dex 6, Int 9, Wis 6,
+                                                                         15-16                65                       7/11
+                              Con 6, Cha 6
+Hit Die Type:                 d4 (max 11)                                 17                  75                       8/14
+Alignment:                    Any                                         18                  85                       9/18
+Experience bonus:             Int 16+                                     19                  90                      10/22
+
+Magic User Level Advancement
+                                                                                                       SPELLS BY LEVEL
+                Base Experience
+  Level         Points Required         Hit Dice (d4)                 Notes              1    2    3     4   5    6      7    8   9
+     1                  0                     1                                           1   -    -     -    -   -      -    -   -
+     2               2,400                    2                                           2   -    -     -    -   -      -    -   -
+     3                4,800                   3                                           2   1    -     -    -   -      -    -   -
+     4               10,250                   4                                           3   2    -     -    -   -      -    -   -
+     5               22,000                   5                                           4   2    1     -    -   -      -    -   -
+     6               40,000                   6                                           4   3    2     -    -   -      -    -   -
+

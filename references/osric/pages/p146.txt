@@ -1,0 +1,57 @@
+How to Play The First Time                                       134
+
+Cook: Familiar with the preparation of various types of                considerably longer. It is therefore usual for expert hire-
+food, a good cook sometimes also knows a little of herb                lings to only be retained by player characters who have
+lore.                                                                  already established a stronghold or the equivalent. The
+Groom: Proficient in the care of horses, an attentive                  maintenance of a stronghold is assumed to include any
+groom can usually tell a good mount from a bad; also                   common hirelings necessary, but expert hirelings must
+known as an ostler or stable hand.                                     be accounted for separately.
+
+Labourer: Essentially unskilled, labourers are suitable for            Whilst some may certainly be found in small villages, the
+only the most menial sorts of work; this category includes             probability of finding expert hirelings willing to take ser-
+bearers and porters, each of which is able to carry up to              vice with a player character is considerably higher in larger
+fifty pounds or twice that if a pole or other contrivance              settlements, such as towns and cities, where suitable can-
+is utilised.                                                           didates exist in greater numbers. Exactly where individual
+                                                                       hirelings may be located varies, but craftsmen are typically
+Leatherer: Capable of producing a wide range of leather                found in or near their respective artisan quarters, whilst
+goods, such as packs, belts or riding gear; a leatherer is in-         mercenaries may be sought at inns and taverns. Successful
+dispensible for the making of scabbards, sheathes, shields             recruitment depends on the terms offered relative to the
+and the other leather components of arms and armour.                   difficulties and risks involved in the proposal.
+Limner: Adept in the painting of signs and the illumina-               The below listed monthly costs encompass wages, cloth-
+tion of heraldic devices, amongst other similar tasks.                 ing, lodgings and provisions, as well as any basic equip-
+Linkboy: Usually hired to bear a lantern or torch, a linkboy           ment, but not such expenses as the arms and armour due
+is typically a youth, but older individuals are not unknown.           to a man at arms, which must be provided separately.
+Mason: Expert in the working of stone or plaster, masons               Furthermore, as with standard hirelings, additional mon-
+are essential for the construction of many significant build-          ies must be paid to cover the costs of materials and tools
+ings and fortifications.                                               in order for craftsmen to produce items, or in the case of
+                                                                       certain other special instances. The monthly costs assume
+Pack Handler: Practiced in the burdening, handling and                 that the hirelings in question are quartered in or near the
+unburdening of various pack animals.                                   stronghold of a player character and may not suffice in
+Servant: Typically serving as valets, butlers, maids, mes-             other circumstances. Moreover, a higher rate of pay or oth-
+sengers or simple lackeys, servants are expected to look               erwise favourable treatment will be required to improve
+to the needs of their master.                                          the morale and loyalty of a hireling.
+Tailor: Accomplished in the repair and making of clothes
+or other cloth items, such as surcoats, capes or hats; the                        Hireling                 Monthly Wage
+services of a tailor are also required for the production of           Alchemist                                   6,000 sp
+various types of textile based armour and coverings.                   Armourer                                    2,000 sp
+Teamster: Experienced drivers of carts and wagons,                     Blacksmith                                   600 sp
+teamsters are usually experts at loading and unloading                 Engineer (Architect)                        2,000 sp
+their vehicles, as well as handling the animals with which             Engineer (Artillerist)                      3,000 sp
+they are familiar.                                                     Engineer (Miner or Sapper)                  3,000 sp
+                                                                       Jeweller (Gemcutter)                        2,000 sp
+EXPERT HIRELINGS                                                       Sage                                         Special
+Obtaining the services of very skilled craftsmen and other             Scribe                                       300 sp
+professional servitors typically involves the expenditure              Spy                                          Special
+of considerable time and resources. Whilst it is possible              Steward                                      Special
+to retain such hirelings for short periods, few will agree             Weaponer                                    2,000 sp
+to a term of less than a month and most expect to serve
+
+                                            Equipment            Movement                                                Range
+     Men at Arms         Monthly Wage          Cost                Rate            Armour Class      Damage            Increment
+Artillerist                    100 sp            25 gp               90                    7         1d6 or 1d4                  10
+Bowman, Long                    80 sp            79 gp               90                    7             1d6                    70
+Bowman, Short                   40 sp            34 gp               90                    7             1d6                    50
+Bowman (Mounted)               120 sp           196 gp            240 or 90                7             1d6                    50
+Captain                        Special          as type            as type              as type        as type                as type
+Crossbowman                     40 sp            31 gp               90                    7        1d4+1 or 1d6                60
+

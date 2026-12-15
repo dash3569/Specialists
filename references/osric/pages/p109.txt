@@ -1,0 +1,63 @@
+                                                               97                                                             Spells
+
+                                                                    Range:                     30 ft
+      d20                  Monster Summoned
+                                                                    Duration:                  6 turns + 1/level
+         13    Gorgon                                               Area of Effect:            Passage 5ft wide, 10ft high, and
+         14    Hydra, ten-headed                                                               10 ft long
+         15    Lizard, fire                                         Components:                V,S,M
+         16    Mummy                                                Casting Time:              5 segments
+         17    Night hag                                            Saving Throw:              None
+         18    Roper
+                                                                    By means of a passwall spell, the magic user creates an
+         19    Slug, giant                                          inter-dimensional opening through any non-metallic ma-
+         20    Spectre                                              terial, allowing him or her and any others to simply walk
+                                                                    directly into the hillside or through a wall. More than one
+Move Earth                                                          spell may be used in succession to create longer passages.
+Arcane Transmutation/ Alteration                                    The inside of the passageway is still a part of the material
+                                                                    plane; the inter-dimensional warping of space simply acts
+Level:                  Magic user 6                                to “remove” the material through which the passage is
+Range:                  10 ft/ level                                created.
+Duration:               Instantaneous
+Area of Effect:         See below                                   Permanency
+Components:             V,S,M                                       Arcane Transmutation/ Alteration
+Casting Time:           See below
+Saving Throw:           None                                        Level:                     Magic user 8
+                                                                    Range:                     See below
+By casting this spell, the magic user gains the ability to          Duration:                  Permanent
+move earth, sand, and clay in vast quantities by the mere           Area of Effect:            One object or creature
+gestures of his or her hands. The spell does not affect rock        Components:                V,S,M
+or stone. Unlike most spells, the area of effect does not           Casting Time:              2 rounds
+depend upon the caster’s level but upon the amount of               Saving Throw:              None
+time spent in casting. For every turn spent casting, the
+magic user can move a cube of earth 40x40x40 ft.                    The permanency spell makes the temporary effects of
+                                                                    other spells permanent. It is also used to lock the enchant-
+The spell is normally used to create walls, moats, etc., but        ments of a magic item permanently into the item. Certain
+can also be used to move an intact terrain feature from             spells can be made permanent upon the caster or another
+one place to another (although the spell cannot move                creature, and other spells can be made permanent only
+rock unless the rock is carried within the moved earth).            if cast upon an area or an object. Each use of this spell
+If an intact feature (such as a portion of a forest or the          reduces the caster’s constitution by 1 point.
+foundations under a cottage) is to be moved, an earth el-           Spells that can be made permanent upon a person or
+emental must also be summoned. Without the assistance               other creature include: Comprehend Languages, Detect Evil,
+of an elemental, the earth under a cottage could certainly          Detect Invisibility, Detect Magic, Infravision, Protection from
+be moved, but with the—presumably undesired—result                  Evil, Protection from Normal Missiles, Read Magic, Tongues,
+of destroying the cottage in the process.                           or Unseen Servant. Only a magic user of higher level than
+                                                                    the caster can dispel these spells.
+Part Water
+Arcane Transmutation/ Alteration                                    Spells that can be made permanent upon an area or object
+                                                                    include: Enlarge, Fear, Gust of Wind, Invisibility, Magic Mouth,
+Level:                  Magic user 6                                Prismatic Sphere, Stinking Cloud, Wall of Fire, Wall of Force, Web.
+Range:                  10 ft/ level
+Duration:               5 rounds/ level                             These spells may be dispelled by any caster subject to the
+Area of Effect:         See below                                   normal rules for dispel magic.
+Components:             V,S,M
+Casting Time:           1 turn                                      Phantasmal Force
+Saving Throw:           None                                        Arcane Illusion/ Phantasm
+                                                                    Level:                     Magic user 3
+Except as may be noted above, this spell is identical to the        Range:                     80 ft + 10 ft/ level
+clerical spell part water.                                          Duration:                  See below
+                                                                    Area of Effect:            80 square ft + 10 square ft/ level
+Passwall                                                            Components:                V,S,M
+Arcane Transmutation/ Alteration                                    Casting Time:              3 segments
+Level:                  Magic user 5                                Saving Throw:              See below
+

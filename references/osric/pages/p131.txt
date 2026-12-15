@@ -1,0 +1,58 @@
+                                                                     119                                                       Spells
+
+(B) +1 if the target is caught by surprise;                                Programmed Illusion
+(C) –1 if the target has previously been attacked by a phan-               Phantasmal Illusion
+tasmal killer.                                                             Level:                  Illusionist 6
+The wisdom bonus against mental attacks applies (sub-                      Range:                  10 ft / level
+tract the bonus from the die roll instead of adding it, of                 Duration:               See below
+course).                                                                   Area of Effect:         40 × 40 ft square + 10 × 10 ft
+Provided that the victim fails his or her saving throw, the                                        square/ level
+phantasmal killer proceeds to attack as a 4 HD monster. If it              Components:             V,S,M
+hits the target, he or she will automatically die from fright.             Casting Time:           6 segments
+The apparition is not vulnerable to damage and cannot be                   Saving Throw:           See below
+escaped. It disappears at the end of the spell’s duration,                 This spell specifies a particular trigger event (in the same
+or at any time the caster dismisses it, or when the caster is              manner as the magic user spell magic mouth). When the
+killed or rendered unconscious.                                            trigger event occurs, an illusion prepared in advance by
+                                                                           the caster, identical to a spectral force, comes into being.
+Prismatic Spray                                                            The illusion lasts 1 round/ caster level.
+Phantasmal Abjuration
+Level:                    Illusionist 7                                    Project Image
+Range:                    0                                                Phantasmal Illusion
+Duration:                 Instantaneous                                    Level:                  Illusionist 5
+Area of Effect:           70 ft × 15 ft × 5 ft spray                       Range:                  5 ft/ level
+Components:               V,S                                              Duration:               1 round/ level
+Casting Time:             7 segments                                       Area of Effect:         See below
+Saving Throw:             See below                                        Components:             V,S,M
+Holding out his or her hand, fingers fanned out, the caster                Casting Time:           5 segments
+evokes a spray of colours identical to those of the prismatic              Saving Throw:           None
+wall. All creatures in the path of the spell will be struck by             Other than as may be noted above, this spell is identical to
+one of the rays, determined randomly.                                      the magic user spell of the same name.
+
+     Colour                      Effect of Colour                          Rope Trick
+1 Red           Deals 20 points of damage (saving throw for half           Phantasmal Transmutation/ Alteration
+                damage).                                                   Level:                  Illusionist 3
+2 Orange        Deals 40 points of damage (saving throw for half).         Range:                  Touch
+3 Yellow        Deals 80 points of damage (saving throw for half).         Duration:               2 turns/ level
+4 Green         Poison (saving throw or die).                              Area of Effect:         One piece of rope
+5 Blue          Turns to stone (saving throw negates).                     Components:             V,S,M
+6 Indigo        Causes insanity (saving throw negates)                     Casting Time:           3 segments
+7 Violet        Creatures sent to another plane (saving throw              Saving Throw:           None
+                negates).
+                                                                           Except as may be noted above, this spell is identical to the
+8 Two colours   Roll twice, ignoring this result
+                                                                           magic user spell of the same name.
+
+Prismatic Wall                                                             Shades
+Phantasmal Abjuration                                                      Phantasmal Illusion
+Level:                    Illusionist 7                                    Level:                  Illusionist 6
+Range:                    10 ft                                            Range:                  30 ft
+Duration:                 1 turn/ level                                    Duration:               1 round/ level
+Area of Effect:           See below                                        Area of Effect:         20 × 20 ft
+Components:               V,S,M                                            Components:             V,S
+Casting Time:             7 segments                                       Casting Time:           6 segments
+Saving Throw:             None                                             Saving Throw:           See below
+
+This spell is similar to the magic user spell prismatic sphere,            This spell creates partially-real illusory monsters in the
+but it creates a wall rather than a sphere, up to 40 ft/ caster            same manner as the spell shadow monsters, but shades
+level in length and 20 ft/ caster level in height.                         have 60% of normal hit points rather than 20%. If they
+

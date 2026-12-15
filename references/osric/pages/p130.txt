@@ -1,0 +1,64 @@
+Spells                                                          118
+
+Mirror Image                                                          cannot move. The caster can affect creatures with a total
+Phantasmal Illusion                                                   number of hit dice equal to twice his caster level. Each
+                                                                      creature is entitled to a saving throw against the spell. The
+Level:                  Illusionist 2                                 illusionist can end the paralysis at any time; otherwise a
+Range:                  Caster                                        dispel magic (or dispel illusion) spell is the only way to re-
+Duration:               3 rounds/ level                               move the paralysis.
+Area of Effect:         6 ft radius
+Components:             V,S                                           Permanent Illusion
+Casting Time:           2 segments
+                                                                      Phantasmal Illusion
+Saving Throw:           None
+                                                                      Level:                    Illusionist 6
+Except for the duration and number of images (1d4+1), this            Range:                    30 ft
+spell is identical to the magic user spell of the same name.          Duration:                 Permanent
+                                                                      Area of Effect:           40 × 40 ft square + 10 × 10 ft
+Misdirection                                                                                    square/ level
+Phantasmal Illusion                                                   Components:               V,S,M
+Level:                  Illusionist 2                                 Casting Time:             6 segments
+Range:                  30 ft                                         Saving Throw:             See below
+Duration:               1 round/ level                                Except as noted otherwise above, this spell functions as a
+Area of Effect:         One object or creature                        spectral force spell requiring no concentration to maintain.
+Components:             V,S
+Casting Time:           2 segments                                    Phantasmal Force
+Saving Throw:           Negates
+                                                                      Phantasmal Illusion
+This spell is cast upon an object or creature to mislead              Level:                    Illusionist 1
+any form of divination spells. If the caster or user of the           Range:                    60 ft + 10 ft/ level
+divination magic fails a saving throw, he or she will obtain          Duration:                 See below
+a false result from the divination; a lie will be detected as         Area of Effect:           40 × 40 ft square + 10 × 10 ft
+truth, the wrong alignment perceived, the wrong location                                        square/ level
+divined, etc.                                                         Components:               V,S,M
+                                                                      Casting Time:             1 segment
+Non-Detection                                                         Saving Throw:             See below
+Phantasmal Abjuration
+                                                                      Except as noted above, this spell is identical to the magic
+Level:                  Illusionist 3                                 user spell phantasmal force.
+Range:                  Caster
+Duration:               1 turn/ level                                 Phantasmal Killer
+Area of Effect:         5 ft radius
+                                                                      Phantasmal Illusion
+Components:             V,S,M
+Casting Time:           3 segments                                    Level:                    Illusionist 4
+Saving Throw:           None                                          Range:                    5 ft/ level
+                                                                      Duration:                 1 round/ level
+This spell shields the caster from the prying eyes of scrying         Area of Effect:           One creature
+magics, making him or her invisible to divination spells              Components:               V,S
+and other means of magical spying such as crystal balls               Casting Time:             4 segments
+and thought detection.                                                Saving Throw:             See below
+
+Paralysation                                                          The caster creates a personal nightmare creature for the
+Phantasmal Illusion                                                   spell’s victim, drawn from the victim’s own worst fears.
+                                                                      The creature is visible only to the victim and the caster.
+Level:                  Illusionist 3                                 When the phantasmal killer takes shape, the victim is en-
+Range:                  10 ft/ level                                  titled to roll 3d6 and compare the result to his or her intel-
+Duration:               Permanent                                     ligence ability score. If the die roll is less than the victim’s
+Area of Effect:         20 × 20 ft                                    intelligence, the victim realizes that the killer is actually
+Components:             V,S                                           an illusion and cannot be harmed by it. Certain modifiers
+Casting Time:           3 segments                                    apply to this roll (note that a negative modifier increases
+Saving Throw:           Negates                                       the chance for successfully disbelieving the apparition):
+A certain number of creatures within the spell’s area of              (A) –2 if the target is an illusionist;
+effect are frozen in place, magically convinced that they
+

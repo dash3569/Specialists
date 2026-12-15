@@ -1,0 +1,64 @@
+Dungeons, Towns and Wildernesses                                   162
+
+
+    d%                                  Result                            d%                                   Result
+   23-24     elevator room, deactivates for 24 hours                     73-74     portcullis drops in front of players
+   25-26     elevator room, one way                                      75-76     rolling stone ball, height and width of corridor
+   27-28     falling door                                                77-78     scything blade, ankle-high
+   29-30     flame jets                                                  79-80     scything blade, neck-high
+   31-32     flooding room                                               81-82     sliding room changes facing or location
+   33-34     gas, blinding                                               83-84     spear, ballista
+   35-36     gas, fear                                                   85-86     spiked log trap
+   37-38     gas, flammable                                              87-88     spiked pit
+   39-40     gas, sleep                                                  89-90     spring-loaded pile-driver disguised as a door
+   41-42     gas, slowing                                                91-92     stairs fold flat into a sliding chute
+   43-44     greased chute                                               93-94     stairs collapse
+   45-46     lightning bolt                                              95-96     teleporter
+   47-48     log trap, swinging                                          97-98     trip wire
+   49-50     obscuring fog                                               99-00     wire, neck high
+
+
+TRICKS
+Tricks make something harmless appear dangerous, or                       d%             Feature               d%               Feature
+make something dangerous appear harmless. Create an                        3     anti-Magic                     53   increases Strength
+expectation but fulfil it in an entirely extraordinary man-
+                                                                           4     appearing                      54   increases Wisdom
+ner: an expensive diamond ring resting in a sturdy lead
+                                                                           5     asks                           55   intelligent
+coffer, or is it? The ring is a well made but worthless trinket,
+the box is solid gold painted to appear as lead. This is the               6     attacks                        56   invisible
+essence of the trick. Use the two tables below to generate                 7     changes class                  57   laughs
+random tricks. The first table will generate a mundane ob-                 8     changes minds from one         58   magnetic
+ject commonly found in most dungeons, and the second                             body to another
+will provide an unexpected attribute.                                      9     changes sex                    59   makes younger
+                                                                          10     collapsing                     60   moves
+Features Table (d%)                                                       11     combination                    61   null gravity
+   d%             Feature               d%             Feature            12     dances                         62   one way
+   1-3 altar                          51-53 monster                       13     decreases charisma             63   opposite alignment
+   4-6 arch                           54-56 mosaic                        14     decreases constitution         64   pivots
+   7-10 ceiling                       57-60 painting                      15     decreases dexterity            65   plays games
+  11-13 container*                    61-63 passage                       16     decreases intelligence         66   points
+  14-16 dome                          64-66 pedestal                      17     decreases strength             67   poison
+  17-20 door**                        67-70 pillar/Column                 18     decreases wisdom               68   polymorphing
+  21-23 fire                          71-73 pit                           19     directs                        69   random alignment
+  24-26 fireplace                     74-76 pool                          20     disappearing                   70   randomly acts
+  27-30 force field                   77-80 room                          21     disintegrates                  71   reduces
+  31-33 fountain                      81-83 stairway                      22     dispenses coins                72   repellent/repulses
+  34-36 furnishing                    83-86 statue                        23     dispenses counterfeit coins    73   resists magic
+  37-40 idol                          87-90 tapestry                      24     dispenses counterfeit          74   reverse gravity
+                                                                                 gems
+  41-43 illusion                      91-93 vegetation
+                                                                          25     dispenses counterfeit          75 reverse wish fulfilment
+  44-46 machine                       94-96 wall
+                                                                                 jewellery
+  47-50 mirror                        97-00 well
+                                                                          26     dispenses counterfeit          76 riddles
+*Any: jar, box, coffer, chest, barrel, vase, casket, etc.                        magic item
+**Any door: secret, concealed, valve, arch, etc.                          27     dispenses counterfeit          77 rising
+                                                                                 map
+Attributes (d%)
+                                                                          28     dispenses gems                 78   rolls
+  d%              Feature              d%              Feature            29     dispenses jewellery            79   shifting
+   1     ages                          51 increases Dexterity             30     dispenses magic item           80   shoots
+   2     animated                      52 increases Intelligence          31     dispenses map                  81   sings
+

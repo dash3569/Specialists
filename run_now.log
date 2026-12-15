@@ -1,0 +1,356 @@
+14:46:27  Problems from the player sent to the fixer: 1. The missile bars under each base never go down when I fire. Every click draws all the bars again on top of the old ones without deleting the old ones, so the bars always look full and hidden shapes
+14:46:27  Fixer: problems from the player
+  Fixer (fix, problems from the player): 281s, 1 words written
+  Fixer (fix, problems from the player): 342s, 241 words written
+  Fixer (fix, problems from the player): 402s, 436 words written
+  Fixer (fix, problems from the player): 462s, 624 words written
+  Fixer (fix, problems from the player): 522s, 840 words written
+  Fixer (fix, problems from the player): 582s, 1,083 words written
+  Fixer (fix, problems from the player): 642s, 1,283 words written
+  Fixer (fix, problems from the player): 703s, 1,446 words written
+  Fixer (fix, problems from the player): 763s, 1,626 words written
+  Fixer (fix, problems from the player): 823s, 1,819 words written
+  Fixer (fix, problems from the player): 883s, 1,982 words written
+  Fixer (fix, problems from the player): 943s, 2,163 words written
+  Fixer (fix, problems from the player): 1003s, 2,343 words written
+  Fixer (fix, problems from the player): 1064s, 2,519 words written
+  Fixer (fix, problems from the player): 1124s, 2,711 words written
+  Fixer (fix, problems from the player): done in 19 min 3 s (7,750 tokens, 9.0/s)                    
+15:05:30    Fixer: Looking at the four reported problems: 1. **Missile bars never decrease visually**: `draw_base_missile_bars()` creates new rectangles each call but never deletes the old ones first. 2. **Destroyed city still looks alive**: `draw_city_rubble` adds rubble but never removes the city's building rectangles. 3. **Wave never ends if all enemies hit ground**: `check_wave_complete` requires `enemies_killed
+15:05:30    Testing the program (10 seconds of simulated play, in the sandbox)...
+15:05:41    Passed: Ran 10 seconds with simulated input, no errors.
+15:05:41  Reviewer: round 1
+  Reviewer (review 1): 311s, 1 words written
+  Reviewer (review 1): 371s, 289 words written
+  Reviewer (review 1): 431s, 578 words written
+  Reviewer (review 1): done in 7 min 12 s (1,057 tokens, 8.7/s)                    
+15:12:54    Reviewer: PASS
+15:12:54  Lesson writer: turning the problems into rules
+  Lesson writer (lessons): 33s, 1 words written
+  Lesson writer (lessons): done in 1 min 5 s (215 tokens, 6.7/s)                    
+15:13:59  Done. Play it with: python3 /home/al/Projects/Specialists/jobs/missile_defense_2/game.py
+15:13:59  Summary: /home/al/Projects/Specialists/jobs/missile_defense_2/summary.md
+fix exit code 0
+15:13:59  New job 'falling_blocks' using the tkinter_game recipe (pause: none).
+15:13:59  Planner: writing the plan
+  Planner (plan): 18s, 1 words written
+  Planner (plan): 78s, 312 words written
+  Planner (plan): 138s, 649 words written
+  Planner (plan): 198s, 963 words written
+  Planner (plan): done in 3 min 36 s (1,524 tokens, 7.7/s)                    
+15:17:35  Artist: deciding how everything looks
+  Artist (look): 71s, 1 words written
+  Artist (look): 131s, 215 words written
+  Artist (look): 191s, 454 words written
+  Artist (look): 251s, 604 words written
+  Artist (look): 312s, 785 words written
+  Artist (look): 372s, 930 words written
+  Artist (look): 432s, 1,159 words written
+  Artist (look): 492s, 1,347 words written
+  Artist (look): 552s, 1,504 words written
+  Artist (look): 613s, 1,655 words written
+  Artist (look): done in 10 min 16 s (4,151 tokens, 7.6/s)                    
+15:27:52    The look reference had a problem: The answer had no ```python block with the look sample. Asking the artist again.
+  Artist (look, retry): 28s, 1 words written
+  Artist (look, retry): 89s, 230 words written
+  Artist (look, retry): 149s, 419 words written
+  Artist (look, retry): 209s, 625 words written
+  Artist (look, retry): 270s, 754 words written
+  Artist (look, retry): 330s, 982 words written
+  Artist (look, retry): 390s, 1,167 words written
+  Artist (look, retry): 450s, 1,375 words written
+  Artist (look, retry): 510s, 1,564 words written
+  Artist (look, retry): done in 8 min 36 s (3,794 tokens, 7.8/s)                    
+15:36:28    The look reference had a problem: The answer had no ```python block with the look sample.
+15:36:28    Going on with the artist's description; its sample still doesn't run, so the builder should use the descriptions rather than copy the sample.
+15:36:28  Builder: stage 1 of 4: Window, board rendering, and static layout
+  Builder (stage 1): 179s, 1 words written
+  Builder (stage 1): 239s, 184 words written
+  Builder (stage 1): 299s, 344 words written
+  Builder (stage 1): 359s, 583 words written
+  Builder (stage 1): 420s, 784 words written
+  Builder (stage 1): 480s, 999 words written
+  Builder (stage 1): 540s, 1,153 words written
+  Builder (stage 1): 600s, 1,332 words written
+  Builder (stage 1): 660s, 1,493 words written
+  Builder (stage 1): done in 11 min 0 s (4,356 tokens, 9.0/s)                    
+15:47:29    Builder: done
+15:47:29    Testing the program (10 seconds of simulated play, in the sandbox)...
+15:47:41    Passed: Ran 10 seconds with simulated input, no errors.
+15:47:41  Builder: stage 2 of 4: Gravity, rotation, soft drop, hard drop, and locking
+  Builder (stage 2): 154s, 1 words written
+  Builder (stage 2): 215s, 191 words written
+  Builder (stage 2): 275s, 348 words written
+  Builder (stage 2): 335s, 575 words written
+  Builder (stage 2): 395s, 780 words written
+  Builder (stage 2): 455s, 1,005 words written
+  Builder (stage 2): 515s, 1,171 words written
+  Builder (stage 2): 576s, 1,356 words written
+  Builder (stage 2): 636s, 1,538 words written
+  Builder (stage 2): 696s, 1,711 words written
+  Builder (stage 2): done in 11 min 53 s (5,058 tokens, 9.1/s)                    
+15:59:34    Builder: I implemented gravity, rotation with wall-kick, soft drop, hard drop, locking, ghost piece, pause, game over, and restart.
+15:59:34    Testing the program (10 seconds of simulated play, in the sandbox)...
+15:59:46    Passed: Ran 10 seconds with simulated input, no errors.
+15:59:46  Builder: stage 3 of 4: Row clearing, scoring, levels, and game over
+  Builder (stage 3): 182s, 1 words written
+  Builder (stage 3): 243s, 196 words written
+  Builder (stage 3): 303s, 345 words written
+  Builder (stage 3): 363s, 535 words written
+  Builder (stage 3): 423s, 768 words written
+  Builder (stage 3): 483s, 983 words written
+  Builder (stage 3): 543s, 1,145 words written
+  Builder (stage 3): 604s, 1,327 words written
+  Builder (stage 3): 664s, 1,512 words written
+  Builder (stage 3): 724s, 1,699 words written
+  Builder (stage 3): done in 12 min 36 s (5,107 tokens, 8.9/s)                    
+16:12:23    Builder: I reviewed the existing code and it already implements all Stage 3 features correctly: row clearing with proper scoring (100/300/500/800 × level), level progression every 10 rows, high score tracking, game over detection on spawn collision, Enter to restart, P to pause, and all overlays. The code is complete and functional.
+16:12:23    Testing the program (10 seconds of simulated play, in the sandbox)...
+16:12:35    Passed: Ran 10 seconds with simulated input, no errors.
+16:12:35  Builder: stage 4 of 4: Sound effects and background music
+  Builder (stage 4): 174s, 1 words written
+  Builder (stage 4): done in 3 min 8 s (97 tokens, 7.2/s)                    
+16:15:43    The answer couldn't be used: Your answer contained no code: no ```python block and no SEARCH/REPLACE blocks.
+  Builder (stage 4, retry): 33s, 1 words written
+  Builder (stage 4, retry): 93s, 184 words written
+  Builder (stage 4, retry): 153s, 335 words written
+  Builder (stage 4, retry): 213s, 557 words written
+  Builder (stage 4, retry): 273s, 754 words written
+  Builder (stage 4, retry): 333s, 953 words written
+  Builder (stage 4, retry): 393s, 1,093 words written
+  Builder (stage 4, retry): 453s, 1,261 words written
+  Builder (stage 4, retry): 514s, 1,433 words written
+  Builder (stage 4, retry): 574s, 1,627 words written
+  Builder (stage 4, retry): done in 10 min 15 s (5,045 tokens, 8.7/s)                    
+16:25:58    Builder: done
+16:25:59    Testing the program (10 seconds of simulated play, in the sandbox)...
+
+Couldn't start the invisible test screen (Xvfb).
+new game exit code 1
+=== starting crypt_runner 16:26
+16:26:13  New job 'crypt_runner' using the tkinter_game recipe (pause: after_plan).
+16:26:13  Planner: writing the plan
+  Planner (plan): 26s, 1 words written
+  Planner (plan): 86s, 299 words written
+  Planner (plan): 146s, 594 words written
+  Planner (plan): 207s, 917 words written
+  Planner (plan): done in 3 min 40 s (1,524 tokens, 7.8/s)                    
+16:29:54  Artist: deciding how everything looks
+Traceback (most recent call last):
+  File "/home/al/Projects/Specialists/specialists.py", line 1049, in <module>
+    if not (folder / "job.json").exists():
+             ^^^^^^
+  File "/home/al/Projects/Specialists/specialists.py", line 962, in main
+    lines += ["", "## Proposed lessons", "", job.text("lessons.md").strip() or "(none)", "",
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/al/Projects/Specialists/specialists.py", line 651, in advance
+    s = job.state
+            ^^^^^^
+  File "/home/al/Projects/Specialists/specialists.py", line 807, in make_look
+    s["phase"], s["fixes"] = "fix", 0
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/al/Projects/Specialists/specialists.py", line 493, in call
+    print(line)
+                
+  File "/home/al/Projects/Specialists/specialists.py", line 161, in ask
+    with post(settings["url"] + "/api/chat", payload, timeout=1800) as response:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/al/Projects/Specialists/specialists.py", line 138, in post
+    return urllib.request.urlopen(request, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 1373, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 1348, in do_open
+    r = h.getresponse()
+        ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/http/client.py", line 1457, in getresponse
+    response.begin()
+  File "/usr/lib/python3.12/http/client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/http/client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
+crypt_runner exit code 1
+=== starting missile speed fix 16:31
+16:31:37  Problems from the player sent to the fixer: 1. The enemy missiles fall too fast. Right now spawn_enemy_missile uses speed = 1.5 + wave * 0.2 pixels per frame, so on wave 1 a missile crosses the screen in about 5 seconds. Make them slower: speed
+16:31:37  Fixer: problems from the player
+  Fixer (fix, problems from the player): 384s, 1 words written
+  Fixer (fix, problems from the player): done in 6 min 53 s (248 tokens, 8.6/s)                    
+16:38:30    Fixer: Looking at the two reported problems: 1. Enemy missile speed is too fast (`1.5 + wave * 0.2` → `0.7 + wave * 0.12`) 2. Player missile speed too slow (`6.0` → `12.0`), explosion growth too slow (`+= 3` → `+= 5`), shrink too fast (`-= 2` → `-= 1`) The cause is simply that the tuning constants are too aggressive. Split missiles already use `parent["speed"] * 1.1`, so they'll automatically inherit the
+16:38:30    Testing the program (10 seconds of simulated play, in the sandbox)...
+16:38:42    Passed: Ran 10 seconds with simulated input, no errors.
+16:38:42  Reviewer: round 1
+  Reviewer (review 1): 325s, 1 words written
+  Reviewer (review 1): 385s, 294 words written
+  Reviewer (review 1): done in 7 min 21 s (1,027 tokens, 8.8/s)                    
+16:46:03    Reviewer: PASS
+16:46:03  Lesson writer: turning the problems into rules
+  Lesson writer (lessons): 101s, 1 words written
+  Lesson writer (lessons): done in 2 min 17 s (223 tokens, 6.2/s)                    
+16:48:21  Done. Play it with: python3 /home/al/Projects/Specialists/jobs/missile_defense_2/game.py
+16:48:21  Summary: /home/al/Projects/Specialists/jobs/missile_defense_2/summary.md
+speed fix exit code 0
+=== continuing falling_blocks 16:48
+16:48:23  Reviewer: round 1
+  Reviewer (review 1): 395s, 1 words written
+  Reviewer (review 1): 456s, 282 words written
+  Reviewer (review 1): 516s, 576 words written
+  Reviewer (review 1): done in 9 min 11 s (1,138 tokens, 7.3/s)                    
+16:57:34    Reviewer: PASS
+16:57:34  Lesson writer: turning the problems into rules
+  Lesson writer (lessons): 36s, 1 words written
+  Lesson writer (lessons): done in 36 s (5 tokens, 7.9/s)                    
+16:58:10    Built falling_blocks.py: the game with the sound kit inside, as one file.
+16:58:11    But that file failed its test (The program crashed before its window started.); use game.py with soundkit.py next to it instead.
+16:58:11  Done. Play it with: python3 /home/al/Projects/Specialists/jobs/falling_blocks/game.py
+16:58:11  Summary: /home/al/Projects/Specialists/jobs/falling_blocks/summary.md
+falling_blocks exit code 0
+=== missile high score fix 16:58
+16:58:30  Problems from the player sent to the fixer: 1. The high score is lost when the game is closed. Save it to a file and load it when the game starts, following rule 11 in the rules exactly (use GAME_NAME missile_defense). Save it when a game ends 
+16:58:30  Fixer: problems from the player
+  Fixer (fix, problems from the player): 382s, 1 words written
+  Fixer (fix, problems from the player): 442s, 209 words written
+  Fixer (fix, problems from the player): done in 7 min 58 s (764 tokens, 8.0/s)                    
+17:06:28    Fixer: The high score was never persisted to disk and there was no H-key reset on the game-over screen. I added JSON-based high score persistence (load on start, save on game over and window close) and an H-key binding that resets the high score only during game over.
+17:06:28    Testing the program (10 seconds of simulated play, in the sandbox)...
+17:06:40    Passed: Ran 10 seconds with simulated input, no errors.
+17:06:40  Reviewer: round 1
+  Reviewer (review 1): 338s, 1 words written
+  Reviewer (review 1): 398s, 322 words written
+  Reviewer (review 1): done in 7 min 31 s (986 tokens, 8.8/s)                    
+17:14:11    Reviewer: PASS
+17:14:11  Lesson writer: turning the problems into rules
+  Lesson writer (lessons): 112s, 1 words written
+  Lesson writer (lessons): done in 1 min 53 s (5 tokens, 7.3/s)                    
+17:16:04  Done. Play it with: python3 /home/al/Projects/Specialists/jobs/missile_defense_2/game.py
+17:16:04  Summary: /home/al/Projects/Specialists/jobs/missile_defense_2/summary.md
+high score fix exit code 0
+=== crypt_runner: redoing the look 17:16
+17:16:04  Artist: deciding how everything looks
+  Artist (look): 155s, 1 words written
+  Artist (look): 215s, 179 words written
+  Artist (look): 275s, 382 words written
+  Artist (look): 335s, 591 words written
+  Artist (look): 395s, 799 words written
+  Artist (look): 455s, 1,001 words written
+  Artist (look): 515s, 1,217 words written
+  Artist (look): 576s, 1,390 words written
+  Artist (look): 636s, 1,626 words written
+  Artist (look): 696s, 1,848 words written
+  Artist (look): 756s, 2,089 words written
+  Artist (look): 816s, 2,307 words written
+  Artist (look): 876s, 2,455 words written
+  Artist (look): 936s, 2,569 words written
+  Artist (look): 997s, 2,815 words written
+  Artist (look): done in 16 min 43 s (7,000 tokens, 8.2/s)                    
+17:32:48    Note: the answer hit the 7,000-token limit and was cut off.
+17:32:48    The look reference had a problem: The answer had no ```python block with the look sample. Asking the artist again.
+  Artist (look, retry): 26s, 1 words written
+  Artist (look, retry): 86s, 211 words written
+  Artist (look, retry): 146s, 413 words written
+  Artist (look, retry): 206s, 605 words written
+  Artist (look, retry): 267s, 819 words written
+
+Stopped. Nothing is lost: continue later with 'continue'.
+crypt_runner exit code 130
+=== missile sound fix 17:38
+17:38:22  Problems from the player sent to the fixer: 1. The game has no sound at all. Add sound effects using the team's sound kit (already provided; do not write any sound code yourself, no winsound, subprocess or wave files). Use it exactly like this:
+17:38:22  Fixer: problems from the player
+  Fixer (fix, problems from the player): 398s, 1 words written
+  Fixer (fix, problems from the player): 458s, 173 words written
+  Fixer (fix, problems from the player): 519s, 338 words written
+  Fixer (fix, problems from the player): 579s, 536 words written
+  Fixer (fix, problems from the player): 639s, 744 words written
+  Fixer (fix, problems from the player): 699s, 949 words written
+  Fixer (fix, problems from the player): done in 12 min 36 s (3,089 tokens, 8.7/s)                    
+17:50:58    Fixer: The code is missing sound integration. I need to add the `soundkit` import, create the `SOUNDS` dict, instantiate `Sounds`, call `sounds.play()` at the right moments, and add right-click mute toggle with "SOUND OFF" display.
+17:50:58    Testing the program (10 seconds of simulated play, in the sandbox)...
+17:51:09    Passed: Ran 10 seconds with simulated input, no errors.
+17:51:09  Reviewer: round 1
+  Reviewer (review 1): 356s, 1 words written
+  Reviewer (review 1): 416s, 278 words written
+  Reviewer (review 1): 477s, 560 words written
+  Reviewer (review 1): done in 8 min 6 s (1,074 tokens, 8.3/s)                    
+17:59:16    Reviewer: PASS
+17:59:16  Lesson writer: turning the problems into rules
+  Lesson writer (lessons): 115s, 1 words written
+  Lesson writer (lessons): done in 2 min 27 s (211 tokens, 6.6/s)                    
+18:01:43    Built missile_defense_2.py: the game with the sound kit inside, as one file.
+18:01:48  Done. Play it with: python3 /home/al/Projects/Specialists/jobs/missile_defense_2/missile_defense_2.py
+18:01:48  Summary: /home/al/Projects/Specialists/jobs/missile_defense_2/summary.md
+sound fix exit code 0
+=== falling_blocks fix 18:02
+18:02:08  Problems from the player sent to the fixer: 1. The high score is lost when the game is closed. Save it to a file and load it when the game starts, following rule 11 in the rules exactly (use GAME_NAME falling_blocks). Save it when a game ends w
+18:02:08  Fixer: problems from the player
+  Fixer (fix, problems from the player): 449s, 1 words written
+  Fixer (fix, problems from the player): 509s, 216 words written
+  Fixer (fix, problems from the player): 569s, 405 words written
+  Fixer (fix, problems from the player): done in 9 min 41 s (1,128 tokens, 8.5/s)                    
+18:11:50    Fixer: Looking at the four problems: 1. **High score not persisted**: No file I/O exists for the high score. Need to add `json`/`os` imports, load/save functions, and wire them into game-over and window-close. 2. **No H-to-reset**: The game-over overlay doesn't mention H, and no `<h>` binding exists. 3. **Title says "Tetris"**: `self.root.title("Tetris")` — change to "Falling Blocks". 4. **NEXT overlaps 
+18:11:50    Testing the program (10 seconds of simulated play, in the sandbox)...
+18:12:02    Passed: Ran 10 seconds with simulated input, no errors.
+18:12:02  Reviewer: round 1
+  Reviewer (review 1): 415s, 1 words written
+  Reviewer (review 1): 475s, 316 words written
+  Reviewer (review 1): done in 8 min 47 s (944 tokens, 8.4/s)                    
+18:20:49    Reviewer: PASS
+18:20:49  Lesson writer: turning the problems into rules
+  Lesson writer (lessons): 44s, 1 words written
+  Lesson writer (lessons): done in 45 s (5 tokens, 7.8/s)                    
+18:21:34    Built falling_blocks.py: the game with the sound kit inside, as one file.
+18:21:39  Done. Play it with: python3 /home/al/Projects/Specialists/jobs/falling_blocks/falling_blocks.py
+18:21:39  Summary: /home/al/Projects/Specialists/jobs/falling_blocks/summary.md
+falling_blocks fix exit code 0
+=== crypt_runner: redoing the look 18:21
+18:21:43  Artist: deciding how everything looks
+  Artist (look): 149s, 1 words written
+  Artist (look): 209s, 213 words written
+  Artist (look): 269s, 403 words written
+  Artist (look): 329s, 606 words written
+  Artist (look): 389s, 747 words written
+  Artist (look): 449s, 873 words written
+  Artist (look): 509s, 986 words written
+  Artist (look): 569s, 1,100 words written
+  Artist (look): 630s, 1,184 words written
+  Artist (look): done in 11 min 2 s (4,172 tokens, 8.1/s)                    
+18:32:46    Trying the look sample (3 seconds, in the sandbox)...
+18:32:50    Artist: done. Picture of the look: /home/al/Projects/Specialists/jobs/crypt_runner/look.png
+18:32:50  Paused: the plan has 4 stage(s): Window, grid rendering, and player movement; Items, doors, and level progression; Monsters, spawners, and combat; Game states, polish, and audio
+18:32:50  Read or edit /home/al/Projects/Specialists/jobs/crypt_runner/plan.md and the look in /home/al/Projects/Specialists/jobs/crypt_runner/look.md (picture: /home/al/Projects/Specialists/jobs/crypt_runner/look.png), then run: python3 specialists.py continue crypt_runner
+crypt_runner exit code 0
+=== falling_blocks fix 2 18:34
+18:34:07  Problems from the player sent to the fixer: 1. The word NEXT is still drawn on top of the HIGH SCORE label in the side panel (they overlap). The
+side panel shows SCORE, LEVEL, ROWS and HIGH SCORE, each a label with its value under it, starting
+
+18:34:07  Fixer: problems from the player
+  Fixer (fix, problems from the player): 456s, 1 words written
+  Fixer (fix, problems from the player): done in 7 min 51 s (121 tokens, 8.1/s)                    
+18:41:59    Fixer: The `draw_hud_text` function uses 68 pixels per label/value pair (28 + 40), so four pairs starting at `py + 20` end at `py + 292`. The NEXT label was placed at `py + 230`, overlapping the HIGH SCORE value. Moving it to `py + 322` puts it at least 30 pixels below.
+18:41:59    Testing the program (10 seconds of simulated play, in the sandbox)...
+18:42:11    Passed: Ran 10 seconds with simulated input, no errors.
+18:42:11  Reviewer: round 1
+  Reviewer (review 1): 403s, 1 words written
+  Reviewer (review 1): 463s, 310 words written
+  Reviewer (review 1): done in 8 min 37 s (959 tokens, 8.4/s)                    
+18:50:49    Reviewer: PASS
+18:50:49  Lesson writer: turning the problems into rules
+  Lesson writer (lessons): 51s, 1 words written
+  Lesson writer (lessons): done in 51 s (5 tokens, 7.7/s)                    
+18:51:40    Built falling_blocks.py: the game with the sound kit inside, as one file.
+18:51:45  Done. Play it with: python3 /home/al/Projects/Specialists/jobs/falling_blocks/falling_blocks.py
+18:51:45  Summary: /home/al/Projects/Specialists/jobs/falling_blocks/summary.md
+falling_blocks fix 2 exit code 0

@@ -1,0 +1,68 @@
+Spells                                                            48
+
+if the cleric seeks to hold three enemies, each makes its sav-         instantly to fill the spell’s area of effect. Within the area
+ing throw with no penalty. If a magic item or spell operates           of this massive cloud, visibility is limited to 30 ft, and all
+partially to negate the effects of paralysis, failing the save         creatures automatically sustain 1 hit point of damage per
+will have the effect of a slow spell rather than completely im-        round from the stings and bites of the numberless flying
+mobilising the target. Creatures affected by this spell include        vermin. All creatures caught in the cloud with 4 or fewer
+humans, demi-humans and humanoids. Ultimately, it is in                hit dice must check morale, and those with 2 or fewer hit
+the discretion of the GM to decide if a creature is considered         dice will automatically flee until they are 240 ft away from
+a “person” for the purposes of this spell. Persons held by this        the edge of the roiling cloud. Fire and smoke will keep
+spell may be killed or bound at a rate of one per round, or, if        the swarm at bay (as will walls of force, etc.), but virtually
+the attacker chooses, may be attacked at twice the normal              the only way to disperse a swarm before the spell dura-
+rate with an automatic hit, for maximum damage.                        tion expires is to cast dispel magic upon the swarm’s focal
+                                                                       point. Even a fireball or flame strike will do nothing other
+Holy Word (Reversible)                                                 than temporarily (1 turn) to clear the insects out of the area
+Clerical Conjuration/Summoning                                         affected by their flames.
+Level:                   Cleric 7
+Range:                   0
+                                                                       Know Alignment (Reversible)
+Duration:                See below                                     Clerical Divination
+Area of Effect:          30 ft radius                                  Level:                    Cleric 2
+Components:              V                                             Range:                    Touch
+Casting Time:            1 segment                                     Duration:                 1 turn
+Saving Throw:            None                                          Area of Effect:           1 creature/ round
+                                                                       Components:               V,S
+Holy word is a spell of intrinsically good alignment. The              Casting Time:             1 round
+intonation of a holy word utterly banishes evil creatures              Saving Throw:             None
+not native to the caster’s plane, hurling them back to their
+respective planes of existence. Additionally, creatures not            All creatures are surrounded by an aura that can indicate
+of good alignment (including those evil creatures which                their alignment, and this spell allows the caster to per-
+are native to the caster’s plane, as well as neutral creatures         ceive and read such auras. The auras of up to ten creatures
+not of good alignment) will suffer effects from the holy               may be examined by use of the spell, and the cleric will be
+word in accordance with the creature’s hit dice:                       able to identify the exact alignment of each. The reverse of
+Less than 4 HD     Kills                                               the spell obscures alignment (even against the use of this
+4-7 HD             Paralyses (duration 10-40 rounds)                   spell) with respect to one creature for a period of 1 turn,
+8-11 HD            Stuns, reduces move by 50%, causes                  two people for a period of 5 rounds, and so on.
+                   –4 to attack rolls (duration 2-8 rounds)
+12+ HD             Deafens, reduces move by 25%, causes                Light (Reversible)
+                   –2 to attack rolls, causes 50% chance               Clerical Transmutation/ Alteration
+                   of spell failure (duration 1- 4 rounds)
+                                                                       Level:                    Cleric 1
+The spell’s reverse is unholy word, which functions in the             Range:                    120 ft
+same manner as holy word but against creatures of good                 Duration:                 6 turns + 1 turn/ caster level (half
+alignment rather than evil. Both spells have the same                                            for darkness)
+effect upon creatures that are neither of good nor evil                Area of Effect:           20 ft radius globe
+alignment.                                                             Components:               V,S
+                                                                       Casting Time:             4 segments
+Insect Plague                                                          Saving Throw:             See below
+Clerical Conjuration/Summoning
+                                                                       The light spell creates a globe of light 20 ft in radius, cen-
+Level:                   Cleric 5                                      tred upon whatever spot or object the caster indicates
+Range:                   360 ft                                        at the time of casting (including a location in thin air).
+Duration:                1 turn/ level                                 The caster may extinguish the magical light at any time.
+Area of Effect:          Cloud of 180 ft radius, 60 ft high            The reverse of the spell, darkness, creates an area of ut-
+Components:              V,S,M                                         ter darkness just as the light spell creates light, with the
+Casting Time:            1 turn                                        only distinction being that the darkness spell has half the
+Saving Throw:            None                                          duration of a light spell. If either spell is cast upon a living
+                                                                       creature, the creature is entitled to a saving throw (suc-
+While casting this spell, the cleric designates a central
+                                                                       cess indicating that the spell affects the area just behind
+point for the spell’s origin up to 360 ft from where he
+                                                                       the creature). A light spell cast upon a creature’s eyes will
+or she stands. When the cleric utters the final words of
+                                                                       blind it for the spell’s duration, causing it a penalty of -4
+the incantation, this focal point belches forth a massive
+                                                                       on all rolls to hit if sight is its primary sense. The light spell
+cloud of stinging insects, which boils outward almost
+

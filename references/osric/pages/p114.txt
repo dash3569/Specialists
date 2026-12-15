@@ -1,0 +1,63 @@
+Spells                                                              102
+
+Components:               V,S                                             Components:               V,S,M
+Casting Time:             4 segments                                      Casting Time:             6 segments
+Saving Throw:             See below                                       Saving Throw:             None
+
+Other than as noted above, this spell is identical to the                 All living creatures in the spell’s path will move away from
+clerical spell remove curse.                                              the caster at their normal movement rates for the spell’s
+                                                                          duration, as if by choice.
+Reincarnation
+Arcane Necromancy                                                         Reverse Gravity
+Level:                    Magic user 6                                    Arcane Transmutation/ Alteration
+Range:                    Touch                                           Level:                    Magic user 7
+Duration:                 Instantaneous                                   Range:                    5 ft/ level
+Area of Effect:           Person touched                                  Duration:                 1 second (1/6 segment)
+Components:               V,S,M                                           Area of Effect:           30 ft × 30 ft × 1 mile
+Casting Time:             1 turn                                          Components:               V,S,M
+Saving Throw:             None                                            Casting Time:             7 segments
+                                                                          Saving Throw:             None
+Provided that a body has been dead for no more than one
+day per caster level, a powerful magic user can recall its spirit         The caster momentarily reverses gravity in the area of ef-
+from the dead, investing it into another body. The form of                fect, which is thirty by thirty ft square, extending a mile
+the new body is not subject to the magic user’s control and is            into the air. Any object or creature in this area will “fall”
+determined by means of the table below. The new body will                 upwards for a distance of 20 ft, striking intervening objects
+appear within 1d6 turns near the soul’s former body. Elves                as per a normal, downward fall. When the duration ends,
+may be brought back to life by reincarnation.                             of course, they will fall downward again.
+The new incarnation will retain the original character’s ex-
+perience points, but will have new physical (Str, Dex, Con)               Rope Trick
+ability scores randomly rolled and adjusted for the new                   Arcane Transmutation/ Alteration
+race. The character will retain his or her original mental                Level:                    Magic user 2
+ability scores (Int, Wis, Cha).                                           Range:                    Touch
+                                                                          Duration:                 2 turns/ level
+Arcane Reincarnation Table
+                                                                          Area of Effect:           One piece of rope
+                                                                          Components:               V,S,M
+            Die Roll                   New Incarnation                    Casting Time:             2 segments
+             01-03                          Bugbear                       Saving Throw:             None
+             04-06                           Dwarf
+                                                                          This spell enchants a rope to become a portal into an extra-
+             07-14                             Elf
+                                                                          dimensional pocket of unreality opened by the spell. The
+             15-17                            Gnoll                       rope rises in the air and then hangs, suspended by its connec-
+             18-25                          Gnome                         tion to the extra-dimensional hideaway. Up to six medium-
+             26-28                           Goblin                       size people can hide in the space (five, if the rope is to be
+             29-36                          Half-elf                      pulled up and into the space as well). At the spell’s expiration,
+             37-39                          Halfling                      the inhabitants or contents of the space will fall into normal
+             40-42                          Half-orc                      reality if they have not already departed. True reality is vis-
+             43-45                         Hobgoblin                      ible through the portal, but cannot be affected from within.
+             46-85                          Human
+             86-88                           Kobold                       Scare
+             89-91                             Orc                        Arcane Enchantment/ Charm
+             92-94                            Ogre                        Level:                    Magic user 2
+             95-97                         Ogre Mage                      Range:                    10 ft
+             98-00                            Troll                       Duration:                 3d4 rounds
+                                                                          Area of Effect:           One creature
+                                                                          Components:               V,S,M
+Repulsion                                                                 Casting Time:             2 segments
+Arcane Abjuration                                                         Saving Throw:             Negates
+Level:                    Magic user 6
+Range:                    10 ft/ level                                    This spell causes terror in creatures of less than 6th level or
+Duration:                 1 round/ 2 levels                               6 HD. Such creatures are entitled to a saving throw, which,
+Area of Effect:           10 ft wide path                                 if successful, allows them to shake off the spell’s effect
+

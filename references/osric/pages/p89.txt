@@ -1,0 +1,63 @@
+                                                                     77                                                           Spells
+
+This spell creates an area of utter lightlessness, a magical              detects evil, not danger, so it will be useless to discover
+darkness that prevents all natural vision, even infravision.              such things as a mindless trap or a poisoned wineglass.
+The spell’s effect is neutralised by (and neutralises) the                Neither will it detect a cursed item unless the nature of the
+counteracting effect of a light or continual light spell.                 curse is such that the cursed item becomes inherently evil.
+
+Death Spell                                                               Detect Invisibility
+Arcane Necromancy                                                         Arcane Divination
+Level:                    Magic user 6                                    Level:                    Magic user 2
+Range:                    10 ft/ level                                    Range:                    Caster
+Duration:                 Instantaneous                                   Duration:                 5 rounds/ level
+Area of Effect:           5 × 5 ft/ level                                 Area of Effect:           Path 10 ft wide, 10 ft long/ level
+Components:               V,S,M                                           Components:               V,S,M
+Casting Time:             6 segments                                      Casting Time:             2 segments
+Saving Throw:             None                                            Saving Throw:             None
+
+Within its limit as to hit dice, this spell slays living creatures        This spell allows the caster to see that which is invisible
+in the area of effect. Creatures of 9 or higher hit dice are not          or hidden, and also to perceive the astral and æthereal
+affected. The spell kills 4d20 “points” worth of creatures,               planes.
+where (for the purposes of this spell) any creature of fewer              The spell’s sight is limited to the stated range of 10 ft/ caster
+than 2 HD counts as one point, creatures of 2 to less than 4              level.
+HD count as 4 points, creatures of 4 to less than 7 HD count
+as 8 points, and creatures from 7 to less than 9 HD count as              Detect Magic
+10 points. Creatures of the lowest hit dice die first, and frac-
+                                                                          Arcane Divination
+tional “kills” (where insufficient points remain completely
+to slay the creature) have no effect. Material components                 Level:                    Magic user 1
+for the spell cost 1,000 gp.                                              Range:                    Caster
+                                                                          Duration:                 2 rounds/ caster level
+Delayed Blast Fireball                                                    Area of Effect:           Path 10 ft wide, 60 ft long
+Arcane Evocation                                                          Components:               V,S
+                                                                          Casting Time:             1 segment
+Level:                    Magic user 7                                    Saving Throw:             None
+Range:                    100 ft + 10 ft/ level
+Duration:                 See below                                       Other than as noted above, this spell functions in the same
+Area of Effect:           20 ft radius sphere                             manner as the clerical spell detect magic.
+Components:               V,S,M
+Casting Time:             7 segments                                      Dig
+Saving Throw:             Half                                            Arcane Evocation
+A delayed blast fireball is somewhat more powerful than                   Level:                    Magic user 4
+a normal fireball (+1 damage on each die). At the time of                 Range:                    30 ft
+casting, the magic user states an amount of time, from 1                  Duration:                 1 round/ level
+segment (6 seconds) to 5 rounds (5 minutes), and the fire-                Area of Effect:           5 ft cube/ level
+ball will not explode until that time is reached. Otherwise,              Components:               V,S,M
+except as noted above, the spell functions as per the de-                 Casting Time:             4 segments
+scription of the fireball spell.                                          Saving Throw:             None
+
+                                                                          This spell causes dirt to begin piling out from the ground,
+Detect Evil (Reversible)                                                  digging a hole with tremendous speed. The excavation
+Arcane Divination                                                         proceeds at a rate of one 5 × 5 ft cube per round, as earth
+Level:                    Magic user 2                                    boils out of the area the caster directs, landing to the edges
+Range:                    Caster                                          of the pit. If the spell is cast directly beneath a creature,
+Duration:                 5 rounds/ level                                 the creature will fall in without any possibility of a saving
+Area of Effect:           Path 10 ft wide, 60 ft long                     throw. Creatures at the edge of the pit have some likeli-
+Components:               V,S                                             hood of falling in; they must roll lower than their dexterity
+Casting Time:             2 segments                                      score on a d20 to avoid sliding into the sudden maelstrom
+Saving Throw:             None                                            of moving earth. A creature moving toward the pit dur-
+                                                                          ing the first round in which digging begins must make
+This spell allows the magic user to detect emanations                     a saving throw vs spells (unlisted categories) or fall into
+of evil (or good, in the case of the spell’s reverse) within              the hole. The spell can be used to excavate in dirt, sand,
+the spell’s area of effect, a beam-like pathway. The spell                or mud. Note that if the pit is taken deeper than 5 ft, there
+

@@ -1,0 +1,70 @@
+                                                                   105                                                          Spells
+
+Casting Time:             1 segment                                      Range:                    Touch
+Saving Throw:             None                                           Duration:                 6 turns/ level
+                                                                         Area of Effect:           Creature touched
+When the magic user casts this spell, the recipient’s bare               Components:               V,S,M
+hands and feet become sticky enough to allow him or her                  Casting Time:             7 segments
+to climb walls and even crawl along a ceiling. The move-                 Saving Throw:             See below
+ment rate for such climbing is 30 ft per round. The subject
+of this spell will find it difficult to employ tools or handle           The statue spell allows the caster or other recipient of the
+small objects with precision while the spell is in effect.               spell to turn, apparently, into a statue made of stone. The
+                                                                         creature can still utilize all of its senses, although the sense
+Spirit-Rack                                                              of touch is dulled, and only actual damage to the stone is felt.
+Arcane Abjuration                                                        The ensorcelled creature can shift in and out of the statue-
+                                                                         form in one second and is not limited to one such shift in
+Level:                    Magic user 6
+                                                                         a single round. During the initial transformation, the crea-
+Range:                    10 ft + 1 ft/ level
+                                                                         ture must make a special system shock roll with a flat 82%
+Duration:                 See below
+                                                                         chance of success, with a +1 for every point of constitution
+Area of Effect:           One fiend
+                                                                         the creature possesses (100% chance at Con 18). Failing this
+Components:               V,M
+                                                                         roll means that the creature dies. The statue does radiate
+Casting Time:             8d6 hours
+                                                                         magic slightly and can be detected in this manner as well
+Saving Throw:             None
+                                                                         as with other similar divination spells or items. The initial
+This spell is used to utterly banish a particular demon, devil,          transformation requires a full round. Damage that actually
+or the like to its home plane of existence for a number of               manages to hurt the stone statue will be incurred by the
+years equal to the caster’s level. To cast the spell, the magic          creature, but the stone is as hard and durable as granite and
+user must know the fiendish creature’s name, and inscribe it             not easy to chip or break.
+into a scroll, the preparation of which requires 8d6 hours and
+the expenditure of at least 5,000 gp. Once the spell is cast, if         Stinking Cloud
+the scroll is read aloud by the caster in the fiend’s presence           Arcane Evocation
+it will have the effects described below. A caster can create            Level:                    Magic user 2
+no more than one scroll for any particular fiend and can only            Range:                    30 ft
+keep three such scrolls in existence at any one time; the magic          Duration:                 1 round/ level
+of one will fade if a fourth is created.                                 Area of Effect:           20 ft radius spherical cloud
+When the caster speaks the first words of the scroll in the              Components:               V,S,M
+fiend’s presence, the demon is immediately held in place                 Casting Time:             2 segments
+(unless its innate magic resistance allows it to escape this             Saving Throw:             See below
+effect). Even if the fiend’s magic resistance protects it, the
+words of the scroll cause considerable agony, and if the                 This spell creates a nauseating cloud of vapours to bil-
+creature has the ability to escape it is only 10% likely to              low forth in a location chosen by the caster. All creatures
+remain and try to stop the final reading (0% likelihood if               caught within (or later entering) the noxious cloud must
+it has no means of attacking the magic user, gaining pos-                make saving throws. Any creature failing to save will be
+session of the scroll, or otherwise influencing events in its            completely unable to act for 1d4+1 rounds, falling to the
+favour). After one full minute of reading the scroll (i.e., in           ground retching and gagging (treated as stunned). A
+the second round), the fiend loses 1 hp/ hit die from pain.              creature that succeeds in making the saving throw may
+In the third round, the fiend loses 50% of its remaining hit             move from within the cloud and be free of the effects after
+points from the agony caused by the words of the scroll.                 only one round of gasping fresh air (again, being treated
+After the third round of reading, the fiend is banished to               as stunned for this round). Even creatures that succeed
+its home plane, where it writhes in agony for a period of                in making a saving throw cannot do anything within the
+years equal to the caster’s level.                                       cloud other than to leave as fast as possible.
+
+Obviously, any fiend caught with this ritual will seek to                Stone Shape
+negotiate its way out; the GM will determine probabilities
+                                                                         Arcane Transmutation/ Alteration
+based on the fiend’s goals and personality, but the base
+likelihood will be roughly 25% per round that the fiend                  Level:                    Magic user 5
+will agree to perform a task for the caster in exchange for              Range:                    Touch
+nothing more than the cessation of the ritual.                           Duration:                 Instantaneous
+                                                                         Area of Effect:           1 cubic ft/ level
+Statue                                                                   Components:               V,S,M
+Arcane Transmutation/ Alteration                                         Casting Time:             1 round
+                                                                         Saving Throw:             None
+Level:                    Magic user 7
+

@@ -1,0 +1,217 @@
+{
+  "recipe": "tkinter_game",
+  "pause": "none",
+  "phase": "done",
+  "stages": [
+    {
+      "title": "Window, board rendering, and static layout",
+      "text": "- Create the tkinter window with a canvas large enough for the 10\u00d720 grid plus a side panel.\n- Define the 7 piece shapes as lists of (row, col) offsets and assign each a distinct colour.\n- Draw the board grid (faint grid lines or cell borders) and the side panel showing score, level, cleared rows, high score, and a preview box for the next piece.\n- Implement the game loop using `root.after()` that redraws the board and side panel each tick.\n- Spawn a random piece at the top-center of the board and draw it.\n- Bind Left/Right arrows to move the piece one cell sideways (with wall/boundary checking).\n- The program runs: piece is visible, can be moved left and right, board and HUD are drawn."
+    },
+    {
+      "title": "Gravity, rotation, soft drop, hard drop, and locking",
+      "text": "- Add a gravity timer: every tick (interval based on level), move the piece down one cell. If it cannot move down, lock it into the board grid and spawn the next piece.\n- Bind Up arrow to rotate the piece clockwise. Implement wall-kick: if rotated position overlaps walls or filled cells, try shifting one cell left, then one cell right; if neither fits, cancel rotation.\n- Bind Down arrow for soft drop: move piece down one cell immediately, award 1 point per cell moved.\n- Bind Space for hard drop: move piece to lowest valid position, award 2 points per cell dropped, then lock immediately.\n- Draw the ghost piece (faint outline) at the landing position each frame.\n- The program runs: full piece movement, gravity, locking, and scoring for drops work."
+    },
+    {
+      "title": "Row clearing, scoring, levels, and game over",
+      "text": "- After locking a piece, scan the board for completely filled rows. Clear them, shift everything above down, and award points (100/300/500/800 \u00d7 level for 1/2/3/4 rows).\n- Increment cleared-rows counter; when it reaches a multiple of 10, increase level by one and reduce the fall timer interval.\n- Update high score whenever score exceeds it.\n- Detect game over: when spawning a new piece, if any of its cells overlap a filled board cell, set state to GAME OVER. Draw \"GAME OVER\" and \"Press Enter to play again\" overlay.\n- Bind Enter to restart: reset board, score, level, cleared rows, and start fresh (high score persists).\n- Bind P to toggle pause: freeze gravity and input; draw \"PAUSED\" overlay.\n- The program runs: complete game logic with win/lose conditions."
+    },
+    {
+      "title": "Sound effects and background music",
+      "text": "- Use `winsound` on Windows to play short beep-based sound effects (piece lock, row clear, game over) and a simple looping background melody.\n- On non-Windows platforms, provide a graceful fallback (try `playsound` or `simpleaudio` if available, otherwise silent).\n- Trigger sound effects at appropriate moments: lock piece, clear rows (longer sound for more rows), game over.\n- Start background music on first game start; stop on game over; restart on new game.\n- The program runs: polished with audio."
+    }
+  ],
+  "stage": 4,
+  "fixes": 0,
+  "fix_for": "review",
+  "review_round": 1,
+  "step": 14,
+  "problems": [
+    {
+      "stage": "review",
+      "found_by": "player",
+      "problem": "1. The high score is lost when the game is closed. Save it to a file and load it when the game starts, following rule 11 in the rules exactly (use GAME_NAME falling_blocks). Save it when a game ends with a new high score and when the window is closed."
+    },
+    {
+      "stage": "review",
+      "found_by": "player",
+      "problem": "2. Let me reset the high score: on the game over screen show \"Press H to reset the high score\" under \"Press Enter to play again\". Pressing H there sets the high score to 0, saves it, updates the HIGH SCORE display and shows \"High score reset\" until the next game starts. H does nothing during play."
+    },
+    {
+      "stage": "review",
+      "found_by": "player",
+      "problem": "3. The window title says \"Tetris\". Change it to \"Falling Blocks\", and don't use the word Tetris anywhere the player can see it."
+    },
+    {
+      "stage": "review",
+      "found_by": "player",
+      "problem": "4. In the side panel, the \"NEXT\" label and the next-piece preview overlap the \"HIGH SCORE\" label and value. Move the NEXT label and preview lower so nothing overlaps.",
+      "fixes": [
+        "Looking at the four problems: 1. **High score not persisted**: No file I/O exists for the high score. Need to add `json`/`os` imports, load/save functions, and wire them into game-over and window-close. 2. **No H-to-reset**: The game-over overlay doesn't mention H, and no `<h>` binding exists. 3. **Title says \"Tetris\"**: `self.root.title(\"Tetris\")` \u2014 change to \"Falling Blocks\". 4. **NEXT overlaps "
+      ]
+    },
+    {
+      "stage": "review",
+      "found_by": "player",
+      "problem": "1. The word NEXT is still drawn on top of the HIGH SCORE label in the side panel (they overlap). The"
+    },
+    {
+      "stage": "review",
+      "found_by": "player",
+      "problem": "side panel shows SCORE, LEVEL, ROWS and HIGH SCORE, each a label with its value under it, starting"
+    },
+    {
+      "stage": "review",
+      "found_by": "player",
+      "problem": "near the top. Move the NEXT label and the next-piece preview further down so the NEXT label starts"
+    },
+    {
+      "stage": "review",
+      "found_by": "player",
+      "problem": "at least 30 pixels below the HIGH SCORE value, and nothing in the panel overlaps anything else."
+    },
+    {
+      "stage": "review",
+      "found_by": "player",
+      "problem": "Check the y positions in the drawing code (next_label_y) against the height the four labels and"
+    },
+    {
+      "stage": "review",
+      "found_by": "player",
+      "problem": "values use.",
+      "fixes": [
+        "The `draw_hud_text` function uses 68 pixels per label/value pair (28 + 40), so four pairs starting at `py + 20` end at `py + 292`. The NEXT label was placed at `py + 230`, overlapping the HIGH SCORE value. Moving it to `py + 322` puts it at least 30 pixels below."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "who": "Planner",
+      "what": "plan",
+      "seconds": 216,
+      "prompt_tokens": 803,
+      "answer_tokens": 1524,
+      "cut_off": false
+    },
+    {
+      "step": 2,
+      "who": "Artist",
+      "what": "look",
+      "seconds": 616,
+      "prompt_tokens": 3062,
+      "answer_tokens": 4151,
+      "cut_off": false
+    },
+    {
+      "step": 3,
+      "who": "Artist",
+      "what": "look, retry",
+      "seconds": 516,
+      "prompt_tokens": 3099,
+      "answer_tokens": 3794,
+      "cut_off": false
+    },
+    {
+      "step": 4,
+      "who": "Builder",
+      "what": "stage 1",
+      "seconds": 661,
+      "prompt_tokens": 7068,
+      "answer_tokens": 4356,
+      "cut_off": false
+    },
+    {
+      "step": 5,
+      "who": "Builder",
+      "what": "stage 2",
+      "seconds": 713,
+      "prompt_tokens": 11421,
+      "answer_tokens": 5058,
+      "cut_off": false
+    },
+    {
+      "step": 6,
+      "who": "Builder",
+      "what": "stage 3",
+      "seconds": 756,
+      "prompt_tokens": 12117,
+      "answer_tokens": 5107,
+      "cut_off": false
+    },
+    {
+      "step": 7,
+      "who": "Reviewer",
+      "what": "review 1",
+      "seconds": 551,
+      "prompt_tokens": 14337,
+      "answer_tokens": 1138,
+      "cut_off": false
+    },
+    {
+      "step": 8,
+      "who": "Lesson writer",
+      "what": "lessons",
+      "seconds": 37,
+      "prompt_tokens": 1588,
+      "answer_tokens": 5,
+      "cut_off": false
+    },
+    {
+      "step": 9,
+      "who": "Fixer",
+      "what": "fix, problems from the player",
+      "seconds": 582,
+      "prompt_tokens": 13679,
+      "answer_tokens": 1128,
+      "cut_off": false
+    },
+    {
+      "step": 10,
+      "who": "Reviewer",
+      "what": "review 1",
+      "seconds": 527,
+      "prompt_tokens": 14790,
+      "answer_tokens": 944,
+      "cut_off": false
+    },
+    {
+      "step": 11,
+      "who": "Lesson writer",
+      "what": "lessons",
+      "seconds": 46,
+      "prompt_tokens": 1945,
+      "answer_tokens": 5,
+      "cut_off": false
+    },
+    {
+      "step": 12,
+      "who": "Fixer",
+      "what": "fix, problems from the player",
+      "seconds": 471,
+      "prompt_tokens": 14096,
+      "answer_tokens": 121,
+      "cut_off": false
+    },
+    {
+      "step": 13,
+      "who": "Reviewer",
+      "what": "review 1",
+      "seconds": 518,
+      "prompt_tokens": 14607,
+      "answer_tokens": 959,
+      "cut_off": false
+    },
+    {
+      "step": 14,
+      "who": "Lesson writer",
+      "what": "lessons",
+      "seconds": 52,
+      "prompt_tokens": 2236,
+      "answer_tokens": 5,
+      "cut_off": false
+    }
+  ],
+  "created": "2026-12-14 15:13",
+  "runs": 6,
+  "play_file": "/home/al/Projects/Specialists/jobs/falling_blocks/falling_blocks.py"
+}

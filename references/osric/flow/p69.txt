@@ -1,0 +1,171 @@
+Spells
+
+57
+
+Components:
+Casting Time:
+Saving Throw:
+
+V,S,M
+8 segments
+None
+
+This spell is similar to animal summoning I, but is more
+powerful. The spell will summon up to 4 animals of no
+more than 16 HD each, or 16 animals of no more than 4
+HD each.
+
+Animate Rock
+Druidic Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 7
+40 ft
+1 round/ caster level
+2 ft cube/ caster level
+V,S,M
+9 segments
+None
+
+This spell allows the druid to animate and command a
+stone object in the same way that a cleric commands an
+animated object with the animate object spell. The object
+to be animated cannot be part of a larger stone structure.
+
+Anti-Animal Shell
+Druidic Abjuration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 6
+0
+1 turn/ caster level
+10 ft radius sphere (or
+hemisphere)
+V,S,M
+1 round
+None
+
+This spell creates an immobile field of force that hedges
+out all animal matter. Note that undead and beings not of
+the material plane are not considered animal matter. The
+druid’s allies must, of course, be within the field at the time
+it is conjured forth, for they themselves are presumably of
+animal matter.
+
+Anti-Plant Shell
+Druidic Abjuration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 5
+0
+1 turn/ caster level
+80 ft radius sphere (or
+hemisphere)
+V,S,M
+7 segments
+None
+
+When the druid finishes casting this spell, an invisible barrier
+forms in an 80 ft radius around the caster and is immobile
+thereafter. No vegetable matter (including missiles formed
+of vegetable matter, such as wooden arrows) can penetrate
+the barrier.
+
+Barkskin
+Druidic Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 2
+Touch
+4 rounds + 1 round/ caster level
+Creature touched
+V,S,M
+3 segments
+None
+
+The barkskin spell magically toughens a creature’s skin,
+making it as strong as tree bark. The recipient of the spell
+improves his or her armour class by one point and also
+gains a +1 bonus on all saving throws, with the exception
+of saving throws against Spells (unlisted categories).
+
+Call Lightning
+Druidic Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 3
+0
+1 turn/ caster level
+360 ft radius
+V,S,M
+1 turn
+Half
+
+Provided that there is already significant cloud cover in the
+area, the druid may use this spell to call down a shattering barrage of lightning bolts from the sky to the ground.
+One bolt may be called every turn (10 minutes). The bolts
+inflict 2d8 points of damage, plus another d8 per level of
+the caster. Any creature within 10 ft of a bolt’s impact (or
+along its downward path) will sustain damage. The spell
+may only be cast outdoors.
+
+Call Woodland Beings
+Druidic Conjuration/ Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 4
+360 ft + 30 ft/ caster level
+See below
+See below
+V,S,M
+See below
+Negates
+
+This summoning calls certain woodland creatures to aid
+the druid, provided that they are nearby. The druid casts
+the spell by means of a sonorous chant, which he or she
+must continue for 2 turns or until the summoned creatures appear. The GM will determine if creatures that will
+respond to such a call are in the area. The creatures are
+entitled to a saving throw vs Spells (unlisted categories) at
+a penalty of –4. If the creatures fail the saving throw and
+are summoned to the druid’s aid, they will provide whatever aid they are capable of, although their willingness to
+engage in combat is subject to their overall reactions to
+the druid him- or herself.
+
+

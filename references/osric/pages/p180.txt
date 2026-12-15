@@ -1,0 +1,69 @@
+Dungeons, Towns and Wildernesses                         168
+
+Monster Sub-Table Matrix (d12)
+                                                               Monster Level
+  Level Beneath
+   the Surface        1        2         3        4             5          6           7       8          9       10
+        1-2          1-8      9-11       12       -             -          -           -        -          -       -
+         3           1-5      6-8       9-10     11            12          -           -        -          -       -
+         4           1-4      5-7       8-9      10            11         12           -        -          -       -
+         5           1-3      4-5       6-7      8-9           10         11          12        -          -       -
+         6           1-2      3-4       5-6      7-8            9         10          11       12          -       -
+         7            1       2-3       4-5      6-7            8          9          10       11         12       -
+         8            1        2        3-4      5-6            7          8           9       10         11      12
+         9            1        2          3      4-5           6-7         8           9       10         11      12
+       10-11          1        2          3       4            5-6        7-8          9       10         11      12
+       12-13          1        2          3       4             5         6-7         8-9      10         11      12
+       14-15          1        2          3       4             5          6          7-8     9-10        11      12
+        16+           1        2          3       4             5          6           7      8-9        10-11    12
+
+CREATING UNIQUE ENCOUNTER TABLES
+Instructions: If the GM wants to include new monsters               d%             Monster Encountered             #
+on their encounter tables, the GM should make cross-            12-15 Rat, Giant                                 1d10x5
+reference monsters by level and frequency when filling
+                                                                16-20 Vulchling                                   1d4
+each frequency slot with an appropriate monster using
+                                                                21-25 Bat                                         5d10
+the template provided.
+                                                                26-30 Goblin                                      2d10
+Level Template                                                  31-40 Men, Bandit                                 2d4
+                                                                41-50 Orc                                         3d10
+  d%              Monster Encountered            #
+                                                                51-60 Frog, Giant                                 1d8
+ 01-02 Very Rare                                  2             61-70 Beetle, Giant Fire                          1d4
+ 03-04 Very Rare                                  2             71-75 Kobold                                      4d10
+ 05-07 Very Rare or Rare                          3             76-80 Dog, Wild                                   1d4
+ 08-11 Rare                                       4             81-85 Bat, Giant                                  1d6
+ 12-15 Rare                                       4             86-89 Skeleton                                    1d10
+ 16-20 Uncommon                                   5             90-93 Rot Grub                                    5d4
+ 21-25 Uncommon                                   5             94-96 Vilstrak                                    1d6
+ 26-30 Uncommon or Common                         5             97-98 Gnome                                       4d6
+ 31-40 Common                                    10             99-00 Men, Berserker                              1d6
+ 41-50 Common                                    10
+ 51-60 Common                                    10            Monster Level Two
+ 61-70 Common                                    10                 d%             Monster Encountered             #
+ 71-75 Uncommon or Common                         5
+                                                                01-02 NPC Party                                   varies
+ 76-80 Uncommon                                   5
+                                                                03-04 Giant Ant, Worker                           2d10
+ 81-85 Uncommon                                   5
+                                                                05-07 Poltergeist                                   1
+ 86-89 Rare                                       4
+                                                                08-11 Flind                                       1d12
+ 90-93 Rare                                       4
+                                                                12-15 Toad, Giant                                  1d4
+ 94-96 Very Rare or Rare                          3
+                                                                16-20 Grimlock                                    2d10
+ 97-98 Very Rare                                  2
+                                                                21-25 Hobgoblin                                   2d10
+ 99-00 Very Rare                                  2
+                                                                26-30 Dakon                                       1d10
+                                                                31-40 Piercer                                      3d6
+Monster Level One
+                                                                41-50 Troglodyte                                  1d10
+  d%              Monster Encountered            #              51-60 Badger, Giant                                1d2
+ 01-02 Devil, Asaggim                          1d10             61-70 Spider, Large                                1d8
+ 03-04 Halfling                                 3d6             71-75 Bugbear                                      1d6
+ 05-07 NPC Party                               varies           76-80 Gnoll                                       2d10
+ 08-11 Demon, Soul Worm                          1              81-85 Stirge                                     1d10+5
+

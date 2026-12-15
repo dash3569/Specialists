@@ -1,0 +1,4 @@
+1. The high score is lost when the game is closed. Save it to a file and load it when the game starts, following rule 11 in the rules exactly (use GAME_NAME falling_blocks). Save it when a game ends with a new high score and when the window is closed.
+2. Let me reset the high score: on the game over screen show "Press H to reset the high score" under "Press Enter to play again". Pressing H there sets the high score to 0, saves it, updates the HIGH SCORE display and shows "High score reset" until the next game starts. H does nothing during play.
+3. The window title says "Tetris". Change it to "Falling Blocks", and don't use the word Tetris anywhere the player can see it.
+4. In the side panel, the "NEXT" label and the next-piece preview overlap the "HIGH SCORE" label and value. Move the NEXT label and preview lower so nothing overlaps.

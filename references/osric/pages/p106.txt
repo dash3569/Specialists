@@ -1,0 +1,61 @@
+Spells                                                             94
+
+determines the amount of time required to find the way                  Components:               V,S
+out and emerge back into the material plane.                            Casting Time:             9 segments
+                                                                        Saving Throw:             None or Half (see below)
+         Intelligence              Time Required to Escape
+                                                                        Meteor-like chunks of magical fire streak from the magic
+            2 or less              2d4 turns (20-80 minutes)            user’s outstretched hand, exploding into an inferno of
+              3-5                  1d4 turns (10-40 minutes)            flame when they strike the intended targets. The caster
+              6-8                  5d4 rounds (5-20 minutes)            may hurl four large meteors or eight small meteors. These
+              9-11                 4d4 rounds (4-16 minutes)            missiles strike the first creature in their straight-line trajec-
+             12-14                 3d4 rounds (3-12 minutes)            tories automatically, granting no saving throw and inflict-
+             15-17                 2d4 rounds (2-8 minutes)             ing full damage. When the meteor strikes its target, the
+              18+                   d4 rounds (1-4 minutes)             explosion of fire may catch other creatures in its radius.
+                                                                        These creatures receive saving throws for half damage.
+                                                                        Large meteors inflict 10d4 hp damage and explode in a
+Mending                                                                 radius of 15 ft. Small meteors inflict 5d4 hp damage and
+Arcane Transmutation/ Alteration                                        explode in a radius of 7½ ft. If the explosions overlap, a
+Level:                    Magic user 1                                  creature in this area is subject to damage from all the ex-
+Range:                    30 ft                                         plosions, but is entitled to a separate saving throw (halving
+Duration:                 Instantaneous                                 damage) for each.
+Area of Effect:           One object
+Components:               V,S,M                                         Mind Blank
+Casting Time:             1 segment                                     Arcane Abjuration
+Saving Throw:             None                                          Level:                    Magic user 8
+This spell repairs small breaks or tears in an object. It can           Range:                    30 ft
+weld together broken metallic objects, such as a chain                  Duration:                 24 hours
+link or a broken dagger, rejoin a broken bottle, and repair             Area of Effect:           One creature
+holes in leather or cloth, for example. The spell does not              Components:               V,S
+repair magic items in any way that would restore or affect              Casting Time:             1 segment
+their magical qualities.                                                Saving Throw:             None
+
+                                                                        By means of this spell, the person upon whom it is cast
+Message                                                                 becomes completely protected from all divination and
+Arcane Transmutation/ Alteration                                        scrying magic. His or her thoughts cannot be detected in
+Level:                    Magic user 1                                  any way, he or she cannot be magically overheard when
+Range:                    60 ft + 10 ft/ level                          speaking, his or her soul cannot be trapped or affected, etc.
+Duration:                 5 segments + 1 segment/ level
+Area of Effect:           See below                                     Minor Globe of Invulnerability
+Components:               V,S,M                                         Arcane Abjuration
+Casting Time:             1 segment                                     Level:                    Magic user 4
+Saving Throw:             None                                          Range:                    0
+Once this spell is cast, the magic user may point to any                Duration:                 1 round/ level
+creature in range and whisper a message that the other                  Area of Effect:           5 ft radius sphere
+creature will hear. If there is time remaining, the recipient           Components:               V,S,M
+may whisper a message in reply. Only one creature may                   Casting Time:             4 segments
+be in contact with the caster at a time, but if time allows,            Saving Throw:             None
+the caster may make contact with more than one possible                 A globe of eldritch power forms around the magic user,
+recipient. The gestures of this spell are subtle, and it is easy        hedging out all spells of third or lower level. Spells may
+to conceal that the enchantment is being cast. Note that                be cast from within the globe. Dispel magic, if cast upon
+the path between the magic user and the recipient must                  the globe, will destroy it.
+be a straight line and not completely blocked.
+                                                                        Mirror Image
+Meteor Swarm                                                            Arcane Illusion/Phantasm
+Arcane Evocation
+                                                                        Level:                    Magic user 2
+Level:                    Magic user 9                                  Range:                    Caster
+Range:                    40 ft + 10 ft/ level                          Duration:                 2 rounds/ level
+Duration:                 Instantaneous                                 Area of Effect:           6 ft radius
+Area of Effect:           See below                                     Components:               V,S
+

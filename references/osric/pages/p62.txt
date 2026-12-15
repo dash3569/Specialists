@@ -1,0 +1,64 @@
+Spells                                                              50
+
+casting of a plane shift spell provides one-way travel to the            Casting Time:            4 segments
+other plane; a second casting of the spell (or a similar spell of        Saving Throw:            None
+planar travel) is required in order to make the return journey.
+The cleric must possess a metal tuning fork attuned specifi-             This spell surrounds the recipient with an invisible aura of
+cally to the plane of destination in order to cast the spell.            divine protection, emanating from the recipient to a dis-
+                                                                         tance of one foot. The aura is not invulnerable, but it af-
+Prayer                                                                   fords considerable protection against evil and summoned
+                                                                         creatures, much as a powerful magic circle would. The
+Clerical Conjuration/Summoning
+                                                                         power of the aura is such that, regardless of alignment,
+Level:                    Cleric 3                                       neither summoned nor conjured creatures, nor those not
+Range:                    0                                              native to the material planes (such as demons or genies),
+Duration:                 1 round/ caster level                          can reach through it. It is possible, of course, for a weapon
+Area of Effect:           60 ft radius                                   wielded by such a creature to breach the magical barrier,
+Components:               V,S,M                                          but the creature’s physical presence is completely hedged
+Casting Time:             6 segments                                     out. Moreover, the attacks of evil creatures (with or without
+Saving Throw:             None                                           a weapon) incur a penalty of –2 to hit, and saving throws
+                                                                         caused by such creatures will be made at a bonus of +2. The
+                                                                         spell may be reversed into protection from good, and in this
+                                                                         form it will still hedge out summoned, conjured, and extra-
+                                                                         planar creatures regardless of alignment. To cast either form
+                                                                         of the spell, the caster speaks the ritual words of the spell
+                                                                         while describing a circle around the being to be warded,
+                                                                         using holy water or incense (blood or smouldering dung
+                                                                         for the reverse of the spell).
+
+                                                                         Protection from Evil, 10 ft Radius
+                                                                         (Reversible)
+                                                                         Clerical Abjuration
+                                                                         Level:                   Cleric 4
+                                                                         Range:                   Touch
+                                                                         Duration:                1 turn/ caster level
+                                                                         Area of Effect:          10 ft radius sphere around
+                                                                                                  creature touched
+                                                                         Components:              V,S
+                                                                         Casting Time:            7 segments
+                                                                         Saving Throw:            None
+
+                                                                         This spell has effects and limitations identical to protec-
+                                                                         tion from evil, but the radius of divine protection extends
+                                                                         a full ten ft around the spell’s recipient, allowing allies to
+                                                                         shelter within the protective ambience. The duration of
+                                                                         the spell is also longer.
+Casting prayer is a matter of intoning an invocation to the
+cleric’s god(s), following which any of the cleric’s allies who
+were in the spell’s area of effect will gain, for the duration
+                                                                         Purify Food and Drink (Reversible)
+of the spell, the same benefits as if they were affected by              Clerical Transmutation/ Alteration
+an ongoing chant spell. Note that the cleric is able to move             Level:                   Cleric 1
+and take other actions while the prayer spell is in effect,              Range:                   30 ft
+which is not the case with the more restricted chant spell.              Duration:                Instantaneous (permanent)
+                                                                         Area of Effect:          1 cubic ft/ level
+Protection from Evil (Reversible)                                        Components:              V,S
+Clerical Abjuration                                                      Casting Time:            1 round
+                                                                         Saving Throw:            None
+Level:                    Cleric 1
+Range:                    Touch                                          This spell removes poison, rot, and other contaminants
+Duration:                 3 rounds/ caster level                         from all food and water within the spell’s area of effect,
+Area of Effect:           Creature touched                               also destroying the malignant properties of unholy water.
+Components:               V,S,M                                          The reverse of the spell contaminates food and water and
+                                                                         will spoil holy water.
+

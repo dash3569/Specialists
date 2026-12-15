@@ -1,0 +1,1018 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<link href="https://fonts.googleapis.com/css?family=Noto+Sans&display=swap" rel="stylesheet">
+	<style>
+<!--
+
+@font-face {
+	font-family: 'Main';
+	src: url('../fonts/Main.eot');
+	src: url('../fonts/Main.eot?#iefix') format('embedded-opentype'),
+		url('../fonts/Main.otf') format('embedded-opentype'),
+		url('../fonts/Main.woff') format('woff'),
+		url('../fonts/Main.ttf')  format('truetype'),
+		url('../fonts/Main.svg') format('svg');
+}
+
+@font-face {
+	font-family: 'Mage';
+	src: url('../fonts/Mage.eot');
+	src: url('../fonts/Mage.eot?#iefix') format('embedded-opentype'),
+		url('../fonts/Mage.woff') format('woff'),
+		url('../fonts/Mage.ttf')  format('truetype'),
+		url('../fonts/Mage.svg') format('svg');
+}
+
+body {
+	background-color: #000000;
+	font-family: 'Noto Sans', sans-serif;
+	font-size: 16px;
+	color: #F3DFAD;
+	text-align: justify;
+			background-repeat:repeat;
+		background-attachment:fixed;
+		background-position:center top;
+		background-size: auto;
+		background-image: url( '../imgs/bground_2.jpg' )
+	}
+
+#slogan {
+	font-size: 20px;
+	visibility: visible;
+}
+
+#div_main {
+    width: 1400px;
+    height: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: #000000;
+    top: -10;
+    position: relative;
+	padding: 10px 20px 10px 10px;
+}
+
+#div_credits {
+    width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: #000000;
+    top: -10;
+    position: relative;
+	padding: 10px 10px 10px 10px;
+}
+
+.div_title {
+	display: table;
+	width: 100%; 
+	border-collapse: collapse;
+	padding: 3px; 
+	vertical-align: top;
+	font-size: 30px;
+}
+
+.div_paragraph {
+	text-align: justify; 
+	padding: 3px; 
+	vertical-align: top;
+}
+
+.div_table {
+	display: table;
+	width: 100%; 
+	border-collapse: collapse;
+}
+
+.div_table_fixed {
+	display: table; 
+	width: 100%; 
+	table-layout: fixed; 
+	border-collapse: collapse;
+}
+
+.row {
+	display: table-row;
+}
+
+.cell {
+	display: table-cell; 
+	padding: 3px;
+	vertical-align: middle;
+}
+
+.cell_message {
+	display: table-cell; 
+	padding: 3px;
+	vertical-align: middle;
+	color: #EFBE0D;
+}
+
+.cell_product {
+	display: table-cell; 
+	padding: 3px; 
+	width: 250px;
+	min-width: 250px;
+	vertical-align: top;
+	text-align: right;
+}
+
+.cell_center {
+	display: table-cell; 
+	padding: 3px;
+	text-align: center;
+}
+
+.cell_left {
+	display: table-cell; 
+	padding: 3px; 
+	vertical-align: top;
+}
+
+.cell_right {
+	display: table-cell; 
+	padding: 3px; 
+	vertical-align: top;
+	text-align: right;
+}
+
+.cell_left_middle {
+	display: table-cell; 
+	padding: 3px; 
+	vertical-align: middle;
+}
+
+.cell_right_middle {
+	display: table-cell; 
+	padding: 3px; 
+	vertical-align: middle;
+	text-align: right;
+}
+
+.cell_white_space {
+	display: table-cell; 
+	padding: 3px; 
+	white-space: pre; 
+	vertical-align: top;
+}
+
+.cell_justify {
+	display: table-cell; 
+	text-align: justify; 
+	padding: 3px; 
+	vertical-align: top;
+}
+
+.cell_icon {
+	display: table-cell; 
+	padding: 10px;
+	width: 64px;
+	vertical-align: top;
+}
+
+.cell_line {
+	display: table-cell; 
+	padding: 0px;
+	vertical-align: middle;
+}
+
+#product_info {
+	color: #F3DFAD;
+}
+
+#product_line {
+	color: #C39A26;
+	padding: 5px; 
+}
+
+.product_title {
+	font-size: 30px;
+	text-align: left;
+}
+
+.product_search_option {
+	margin-right: 30px;
+	white-space: nowrap;
+}
+
+#product_searching {
+	text-align: left; 
+}
+
+a img {border: 0;}
+
+a {
+	color: #D85656;
+}
+
+a:link, a:visited, a:active {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: none;
+	color: #BF1919;
+}
+
+.ImgZero {
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-right: 0px;
+    margin-left: 0px;
+}
+
+.ImgHeader {
+	min-height: 138px;
+}
+
+.ImgContainer {
+	position: relative;
+	white-space: nowrap;
+}
+
+.ImgLogo {
+	position: absolute;
+	top: -10px;
+	left: -10px;
+}
+
+.ImgLogoTools {
+	position: absolute;
+	top: 0px;
+	left: 0px;
+}
+
+.ImgLine {
+	margin: 10px 0px 10px 0px;
+	max-height: 1px;
+	min-height: 1px;
+	background-color: #EFBE0D;
+}
+
+.PicLine {
+	margin: 0px 0px 0px 0px;
+	max-height: 1px;
+	min-height: 1px;
+	width: 100%;
+}
+
+.ImgLineThick {
+	margin: 10px 0px 10px 0px;
+	max-height: 3px;
+	min-height: 3px;
+	background-color: #EFBE0D;
+}
+
+.ImgSpace {
+	margin: 10px 0px 10px 0px;
+	max-height: 1px;
+	min-height: 1px;
+}
+
+.ImgCover {
+	padding: 20px;
+}
+
+#DivHidden {
+	visibility: hidden;
+	height: 0px;
+}
+
+#DivVisible {
+	visibility: visible;
+}
+
+.DivVisible {
+	visibility: visible;
+}
+
+img {
+    padding: 5px;
+	max-width:100%;
+	max-height:100%;
+}
+
+img.productLarge {
+    padding: 5px;
+	max-height:300px;
+	min-height:300px;
+}
+
+img.creatorLarge {
+    padding: 5px;
+	max-height:200px;
+	min-height:200px;
+}
+
+img.mediaLarge {
+    padding: 5px;
+	max-height:200px;
+	min-height:200px;
+	max-width:200px;
+	min-width:200px;
+}
+
+#menu_bar {
+	width: 160px;
+}
+
+#menu {
+	background-color: #2E2A1F;
+	color: #F3DFAD;
+	padding: 5px 5px 5px 10px;
+	margin: 0px 5px 20px 0px;
+	font-size: 20px;
+	font-weight: bold;
+	width: 130px;
+	display: block;
+}
+
+#menu:hover {
+	background-color: #C39A26;
+	color: #2E2A1F;
+	cursor: pointer;
+}
+
+.tutorial_img {
+	border-radius: 20px;
+}
+
+#rss_image {
+	height: 50px;
+	max-height: 50px;
+	margin-top: 0px;
+	margin-bottom: 0px;
+	margin-right: 0px;
+	margin-left: 0px;
+	float: left;
+	display: inline-block;
+	border-radius: 20px;
+}
+
+#rss {
+	background-color: #2E2A1F;
+	display: block;
+}
+
+#rss:hover {
+	cursor: pointer;
+}
+
+#post_container {
+	display: block;
+}
+
+#post_title {
+	text-align: left; 
+	font-size: 32px;
+}
+
+#post_author {
+	padding: 10px;
+	font-style: italic;
+	color: #EFBE0D;
+}
+
+#post_content {
+	text-align: justify; 
+	display: inline-block;
+}
+
+.aligncenter {
+	display: block;
+	margin-left: auto;
+	margin-right: auto;
+	padding: 20px;
+}
+
+.alignleft {
+	float: left;
+	padding: 20px;
+}
+
+.alignright {
+	float: right;
+	padding: 20px;
+}
+
+hr {
+	border: 1px solid #EFBE0D;
+}
+
+#submit_container {
+	display: block;
+}
+
+#submit_title {
+	font-size: 32px;
+	color: #F3DFAD;
+}
+
+#submit_instruct {
+	padding: 10px;
+	font-style: italic;
+	color: #EFBE0D;
+	text-align: justify;
+}
+
+#submit_field {
+	color: #F3DFAD;
+}
+
+#submit_button {
+	background-color: #BF1919;
+	color: #FFFFFF;
+	padding: 5px 10px 5px 10px;
+	margin: 5px 5px 5px 5px;
+	font-size: 20px;
+	font-weight: bold;
+	float: right;
+	font-style: normal;
+}
+
+#submit_button:hover {
+	background-color: #D85656;
+	color: #FFFFFF;
+	cursor: pointer;
+}
+
+#app_button {
+	background-color: #BF1919;
+	color: #FFFFFF;
+	padding: 5px 10px 5px 10px;
+	margin: 5px 5px 5px 5px;
+	font-size: 20px;
+	font-weight: bold;
+	float: left;
+	font-style: normal;
+}
+
+#app_button:hover {
+	background-color: #D85656;
+	color: #FFFFFF;
+	cursor: pointer;
+}
+
+#regular_button {
+	background-color: #BF1919;
+	color: #FFFFFF;
+	padding: 5px 10px 5px 10px;
+	margin: 5px 5px 5px 5px;
+	font-size: 20px;
+	font-weight: bold;
+	float: right;
+	font-style: normal;
+}
+
+#regular_button:hover {
+	background-color: #D85656;
+	color: #FFFFFF;
+	cursor: pointer;
+}
+
+#omit_button {
+	background-color: #D85656;
+	color: #FFFFFF;
+	padding: 5px 10px 5px 10px;
+	margin: 5px 5px 5px 5px;
+	font-size: 20px;
+	font-weight: bold;
+	float: right;
+	font-style: normal;
+}
+
+#omit_button:hover {
+	background-color: #BF1919;
+	color: #FFFFFF;
+	cursor: pointer;
+}
+
+#get_rules {
+	background-color: #BF1919;
+	color: #FFFFFF;
+	padding: 5px 10px 5px 10px;
+	margin: 5px 5px 5px 5px;
+	font-size: 20px;
+	font-weight: bold;
+	display: inline-block; *display: inline;
+}
+
+#get_rules:hover {
+	background-color: #D85656;
+	color: #FFFFFF;
+	cursor: pointer;
+}
+
+.GetRules {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+}
+
+.GetSearch {
+	position: absolute;
+	top: 150px;
+	right: 10px;
+}
+
+#blog_title, #blog_title.visited, #blog_title.hover, #blog_title.active {
+	color: #F3DFAD;
+	font-size: 24px;
+}
+
+#blog_date {
+	color: #EFBE0D;
+}
+
+.DropOption {
+	border-color: #C39A26;
+	background-color: #2E2A1F;
+	color: #C39A26;
+	font-size: 14px;
+	margin: 3px;
+	padding: 2px;
+	border-width: 1px;
+	border-style: solid; 
+}
+
+.InputOption {
+	border-color: #C39A26;
+	background-color: #2E2A1F;
+	color: #C39A26;
+	font-size: 14px;
+	margin: 3px;
+	padding: 3px;
+	border-width: 1px;
+	border-style: solid; 
+}
+
+.SearchOption {
+	position: absolute;
+	top: 5px;
+	right: 50px;
+	border-color: #544B33;
+	background-color: #544B33;
+	color: #C39A26;
+	font-size: 14px;
+	margin: 3px;
+	padding: 3px;
+	border-width: 1px;
+	border-style: solid; 
+}
+
+.search_entry {
+	cursor: pointer;
+}
+
+#searching_title {
+	font-size: 32px;
+	color: #F3DFAD;
+	text-align: left;
+}
+
+#searching_author {
+	padding: 5px;
+	font-style: italic;
+	color: #EFBE0D;
+	text-align: left;
+}
+
+#searching_image {
+	height: 80px;
+	max-height: 80px;
+	float: left;
+	display: inline-block;
+	border-radius: 20px;
+}
+
+#searching_category {
+	font-size: 24px;
+	color: #EFBE0D;
+	float: right;
+	display: inline-block;
+}
+
+.SearchResults {
+	font-size: 20px;
+	color: #C39A26;
+	font-style: italic;
+}
+
+.SearchImage {
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-right: 0px;
+    margin-left: 0px;
+	cursor: pointer;
+	border-radius: 10px;
+}
+
+#search_top {
+	height: 60px;
+	max-height: 60px;
+	min-height: 60px;
+}
+
+.rollup_entry {
+	cursor: pointer;
+	height: 110px;
+	max-height: 110px;
+	min-height: 110px;
+}
+
+#rollup_image {
+	height: 100px;
+	max-height: 100px;
+	float: right;
+	display: inline-block;
+	margin-left: 20px;
+}
+
+#rollup_title {
+	font-size: 26px;
+	color: #F3DFAD;
+	text-align: left;
+}
+
+#rollup_category {
+	font-size: 20px;
+	color: #EFBE0D;
+	float: right;
+	display: inline-block;
+}
+
+#rollup_author {
+	padding: 5px;
+	font-style: italic;
+	color: #EFBE0D;
+	text-align: left;
+	font-size: 16px;
+}
+
+#rollup_text {
+	padding: 5px;
+	color: #F3DFAD;
+	text-align: left;
+	font-size: 16px;
+}
+
+div.pagination {
+	padding: 3px;
+	margin: 3px;
+	background-color: #000000;
+}
+
+div.pagination a {
+	padding: 2px 5px 2px 5px;
+	margin: 2px;
+	border: 1px solid #F3DFAD;
+	text-decoration: none;
+	color: #D85656;
+}
+
+div.pagination a:hover, div.pagination a:active {
+	background-color: #D85656;
+	border: 1px solid #F3DFAD;
+	color: #000000;
+}
+
+div.pagination span.current {
+	padding: 2px 5px 2px 5px;
+	margin: 2px;
+		border: 1px solid #F3DFAD;
+		
+		font-weight: bold;
+		background-color: #2E2A1F;
+		color: #F3DFAD;
+	}
+
+div.pagination span.disabled {
+	padding: 2px 5px 2px 5px;
+	margin: 2px;
+	border: 1px solid #D85656;
+	color: #D85656;
+}
+	
+@media screen and (max-width:1400px){
+	body {
+		background-color: #000000;
+		background-size: 0 0;
+	}
+	#slogan {
+		font-size: 14px;
+	}
+	#div_main {
+		max-width:100%;
+	}
+	#div_credits {
+		max-width:100%;
+	}
+	.cell_product {
+		width: 125px;
+	}
+	.GetSearch {
+		top: 90px;
+	}
+	#searching_title {
+		font-size: 22px;
+	}
+	#searching_image {
+		height: 60px;
+		max-height: 60px;
+	}
+	#search_top {
+		height: 80px;
+		max-height: 80px;
+		min-height: 80px;
+	}
+	#rollup_image {
+		height: 80px;
+		max-height: 80px;
+		display: inline-block;
+	}
+	.rollup_entry {
+		height: 100px;
+		max-height: 100px;
+		min-height: 100px;
+	}
+	#rollup_title {
+		font-size: 16px;
+	}
+	#rollup_author {
+		font-size: 14px;
+		padding: 0px;
+	}
+	#rollup_text {
+		font-size: 12px;
+		padding: 0px;
+	}
+}
+
+@media screen and (max-width:860px){
+	.ImgHeader {
+		min-height: 0px;
+	}
+	#slogan {
+		visibility: hidden;
+	}
+	.productLarge {
+		visibility: hidden;
+	}
+	.cell_product {
+		width: 0px;
+	}
+	#DivHidden {
+		visibility: visible;
+		height: 100%;
+	}
+	#DivVisible {
+		visibility: hidden;
+	}
+	.DivVisible {
+		visibility: hidden;
+	}
+	.GetSearch {
+		top: 70px;
+	}
+	.div_title {
+		font-size: 20px;
+	}
+	.product_title {
+		font-size: 20px;
+	}
+	#post_title {
+		font-size: 22px;
+	}
+	#submit_title {
+		font-size: 22px;
+	}
+	#blog_title, #blog_title.visited, #blog_title.hover, #blog_title.active {
+		font-size: 18px;
+	}
+	#searching_title {
+		font-size: 18px;
+	}
+	#searching_image {
+		height: 50px;
+		max-height: 60px;
+	}
+	#searching_category {
+		font-size: 18px;
+	}
+	.SearchResults {
+		font-size: 16px;
+	}
+	#search_top {
+		height: 150px;
+		max-height: 160px;
+		min-height: 160px;
+	}
+	#rollup_image {
+		height: 70px;
+		max-height: 70px;
+		display: inline-block;
+	}
+	.rollup_entry {
+		height: 90px;
+		max-height: 90px;
+		min-height: 90px;
+	}
+	#rollup_title {
+		font-size: 14px;
+	}
+	#rollup_category {
+		font-size: 12px;
+	}
+	#rollup_author {
+		font-size: 12px;
+		padding: 0px;
+	}
+	#rollup_text {
+		font-size: 10px;
+		padding: 0px;
+	}
+}
+
+@media screen and (max-width:640px){
+	.ImgHead {
+		visibility: hidden;
+	}
+	#slogan {
+		visibility: hidden;
+	}
+	.GetRules {
+		visibility: hidden;
+	}
+	.GetSearch {
+		visibility: hidden;
+	}
+	#rollup_text {
+		visibility: hidden;
+	}
+}
+
+-->
+</style>	<script type="text/javascript" src="includes/jquery-3.4.0.min.js"></script>
+	<LINK REL="SHORTCUT ICON" HREF="../imgs/bfavicon.ico">
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<script>
+		$("#srch_text").keyup(function(event) {
+			if (event.keyCode === 13) {
+				document.getElementById('search_form').submit();
+			}
+		});
+	</script>
+</head>
+
+<title>OSRIC - First Edition Fantasy Roleplaying Game</title>
+
+<body>
+
+<div id="div_main">
+	<div class="ImgContainer">
+		<div class="ImgHead"><img id="ImgHeader" class="ImgZero" src="../imgs/btopimg_3.jpg"/></div>
+		<div class="ImgLogo">
+			<img src="../imgs/blogo_site.png" />
+			<div id="slogan">
+				&nbsp;&nbsp;&nbsp;&nbsp;First Edition Fantasy Roleplaying Game
+			</div>
+		</div>
+		<div class="GetRules">
+			<span id="get_rules" onclick="window.location.href='get.php'">Get The Game</span>
+		</div>
+		<div class="GetSearch">
+			<form autocomplete="off" method="POST" action="search.php" id="search_form">
+				<input type="text" class="SearchOption" id="srch_text" name="srch_text" value="">
+				<img class="SearchImage" onclick="document.getElementById('search_form').submit();" src="../imgs/bsearch.png" />
+			</form>
+		</div>
+	</div>
+	<div class="ImgLine">&nbsp;</div>
+
+	<div class="div_table">
+		<div class="row">
+			<span class="cell_left" id="menu_bar"><span id="menu" onclick="location.href='index.php';">Home</span>
+<span id="menu" onclick="location.href='products.php';">Products</span>
+<span id="menu" onclick="location.href='articles.php';">Articles</span>
+<span id="menu" onclick="location.href='creators.php';">Creators</span>
+<span id="menu" onclick="location.href='medias.php';">Media</span>
+<span id="menu" onclick="location.href='news.php';">News</span>
+<span id="menu" onclick="location.href='submit.php';">Submission</span>
+<span id="menu" onclick="location.href='tools/';">Tools</span>
+<span id="menu" onclick="location.href='https://osricwiki.presgas.name/doku.php?id=osric:index';">Wiki</span>
+<span id="menu" onclick="location.href='resources.php';">Resources</span>
+<span id="menu" onclick="location.href='help.php';">Help</span>
+<span id="menu" style="color: #2E2A1F; background-color: #C39A26;" onclick="location.href='license.php';">License</span>
+<span id="rss" onclick="window.open( 'rss.php', '_blank' );"><img id="rss_image" src="../imgs/brss.png" /></span></span>
+			<span class="cell_left"><div id="submit_title">OSRIC&trade; Open License</div>OSRIC&trade; Open License:
+<br><br>
+Terms used herein are as defined in the OPEN GAME LICENSE Version 1.0a promulgated by Wizards of the Coast, Inc. Open Game Content may only be Used under and in terms of the Open Game License.
+<br><br>
+Subject to the other terms of this license, you may do the following:
+<br><br>
+1) Distribute this document for free or for profit, provided that no change or addition is made other than adding your name as publisher if the product is distributed in print, other than by print on demand.
+<br><br>
+2) Refer in your own products to the name of this document, and indicate compatibility with the OSRIC&trade; system.
+<br><br>
+3) Produce content that is derivative of the "Licensed IP" material in this document, provided that your product is not a complete game.
+<br><br>
+4) Include quotations from the rules set forth in the OSRIC&trade; system, provided that such quotes do not individually exceed 100 words or collectively comprise more than 10% of your product.
+<br><br>
+5) Identify parts of your Product Identity as "OSRIC&trade; Open Content" that may be used by other OSRIC&trade; publishers, but only OSRIC&trade; publishers, as if it were Open Game Content. Note that Open Game Content may not be limited to OSRIC&trade; publishers, only Product Identity.
+<br><br>
+6) Identify parts of your Product Identity as "OSRIC&trade; Reference Content," in which case other publishers may refer to the OSRIC&trade; Reference Content provided that they identify the source of the reference (your work) and note on the cover of their product that your product is required in order to use their product.
+<br><br>
+7) If a publisher fails to identify OSRIC&trade; Open or Reference content, that content will be considered Product Identity, assuming that it is valid Product Identity under the OGL.
+<br><br>
+If you do any of the foregoing, you must:
+<br><br>
+1) Comply with the terms of the Wizards of the Coast (WOTC) Open Game License with respect to any use of Open Game Content
+<br><br>
+2) Not violate or infringe upon any trademark of WOTC (moreover, note that the OGL currently prohibits any indication of compatibility with a trademark without written permission).
+<br><br>
+3) Include the following text prominently on the cover or cover page of your product:
+<br><br>
+This product uses the OSRIC&trade; System (Oldschool System Reference and Index Compilation&trade;). The OSRIC&trade; system text may be found at http://www.knights-n-knaves.com/osric. The OSRIC&trade; text is copyright of Stuart Marshall. "OSRIC&trade;" and "Oldschool System Reference and Index Compilation&trade;" are trademarks of Stuart Marshall and Matthew Finch and may be used only in accordance with the OSRIC&trade; license.
+<br><br>
+Complimentary copies of OSRIC&trade; material need not be sent to the authors, but it would be nice.
+<br><br>
+"Licensed IP" means: all of the material herein, with the exception of the artwork, trademarks, and title.
+<br><br>
+Under no circumstance should this license be construed to violate the terms of the Open Game License, and any term that violates the Open Game License is to be construed as closely as possible to the original intent within the terms of the Open Game License.<br><br><div class="ImgLine" style="width: 100%;">&nbsp;</div><br><div id="submit_title">OPEN GAME LICENSE Version 1.0a</div>OPEN GAME LICENSE Version 1.0a: The following text is the property of Wizards of the Coast, Inc. and is Copyright 2000 Wizards of the Coast, Inc ("Wizards"). All Rights Reserved.
+<br><br>
+1. Definitions:
+<br><br>
+(a) "Contributors" means the copyright and/or trademark owners who have contributed Open Game Content;
+<br><br>
+(b) "Derivative Material" means copyrighted material including derivative works and translations (including into other computer languages), potation, modification, correction, addition, extension, upgrade, improvement, compilation, abridgment or other form in which an existing work may be recast, transformed or adapted;
+<br><br>
+(c) "Distribute" means to reproduce, license, rent, lease, sell, broadcast, publicly display, transmit or otherwise distribute;
+<br><br>
+(d) "Open Game Content" means the game mechanic and includes the methods, procedures, processes and routines to the extent such content does not embody the Product Identity and is an enhancement over the prior art and any additional content clearly identified as Open Game Content by the Contributor, and means any work covered by this License, including translations and derivative works under copyright law, but specifically excludes Product Identity.
+<br><br>
+(e) "Product Identity" means product and product line names, logos and identifying marks including trade dress; artifacts; creatures characters; stories, storylines, plots, thematic elements, dialogue, incidents, language, artwork, symbols, designs, depictions, likenesses, formats, poses, concepts, themes and graphic, photographic and other visual or audio representations; names and descriptions of characters, spells, enchantments, personalities, teams, personas, likenesses and special abilities; places, locations, environments, creatures, equipment, magical or supernatural abilities or effects, logos, symbols, or graphic designs; and any other trademark or registered trademark clearly identified as Product identity by the owner of the Product Identity, and which specifically excludes the Open Game Content;
+<br><br>
+(f) "Trademark" means the logos, names, mark, sign, motto, designs that are used by a Contributor to identify itself or its products or the associated products contributed to the Open Game License by the Contributor;
+<br><br>
+(g) "Use", "Used" or "Using" means to use, Distribute, copy, edit, format, modify, translate and otherwise create Derivative Material of Open Game Content;
+<br><br>
+(h) "You" or "Your" means the licensee in terms of this agreement.
+<br><br>
+2. The License: This License applies to any Open Game Content that contains a notice indicating that the Open Game Content may only be Used under and in terms of this License. You must affix such a notice to any Open Game Content that you Use. No terms may be added to or subtracted from this License except as described by the License itself. No other terms or conditions may be applied to any Open Game Content distributed using this License.
+<br><br>
+3. Offer and Acceptance: By Using the Open Game Content You indicate Your acceptance of the terms of this License.
+<br><br>
+4. Grant and Consideration: In consideration for agreeing to use this License, the Contributors grant You a perpetual, worldwide, royalty-free, non-exclusive license with the exact terms of this License to Use, the Open Game Content.
+<br><br>
+5. Representation of Authority to Contribute: If You are contributing original material as Open Game Content, You represent that Your Contributions are Your original creation and/or You have sufficient rights to grant the rights conveyed by this License.
+<br><br>
+6. Notice of License Copyright: You must update the COPYRIGHT NOTICE portion of this License to include the exact text of the COPYRIGHT NOTICE of any Open Game Content You are copying, modifying or distributing, and You must add the title, the copyright date, and the copyright holder’s name to the COPYRIGHT NOTICE of any original Open Game Content you Distribute.
+<br><br>
+7. Use of Product Identity: You agree not to Use any Product Identity, including as an indication as to compatibility, except as expressly licensed in another, independent Agreement with the owner of each element of that Product Identity. You agree not to indicate compatibility or co-adaptability with any Trademark or Registered Trademark in conjunction with a work containing Open Game Content except as expressly licensed in another, independent Agreement with the owner of such Trademark or Registered Trademark. The use of any Product Identity in Open Game Content does not constitute a challenge to the ownership of that Product Identity. The owner of any Product Identity used in Open Game Content shall retain all rights, title and interest in and to that Product Identity.
+<br><br>
+8. Identification: If you distribute Open Game Content You must clearly indicate which portions of the work that you are distributing are Open Game Content.
+<br><br>
+9. Updating the License: Wizards or its designated Agents may publish updated versions of this License. You may use any authorized version of this License to copy, modify and distribute any Open Game Content originally distributed under any version of this License.
+<br><br>
+10. Copy of this License: You MUST include a copy of this License with every copy of the Open Game Content You Distribute.
+<br><br>
+11. Use of Contributor Credits: You may not market or advertise the Open Game Content using the name of any Contributor unless You have written permission from the Contributor to do so.
+<br><br>
+12. Inability to Comply: If it is impossible for You to comply with any of the terms of this License with respect to some or all of the Open Game Content due to statute, judicial order, or governmental regulation then You may not Use any Open Game Material so affected.
+<br><br>
+13. Termination: This License will terminate automatically if You fail to comply with all terms herein and fail to cure such breach within 30 days of becoming aware of the breach. All sublicenses shall survive the termination of this License.
+<br><br>
+14. Reformation: If any provision of this License is held to be unenforceable, such provision shall be reformed only to the extent necessary to make it enforceable.
+<br><br>
+15. COPYRIGHT NOTICE Open Game License v 1.0 Copyright 2000, Wizards of the Coast, Inc. System Reference Document Copyright 2000, Wizards of the Coast, Inc; Authors Jonathan Tweet, Monte Cook, Skip Williams, based on original material by E. Gary Gygax and Dave Arneson.			</span>
+		</div>
+	</div>
+</div>
+
+<div id="div_credits" align="center">
+	<span style="width: 80%; font-size: 12px;">
+		<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+		"OSRIC", "Osric" and "O.S.R.I.C." are trademarks of Matthew Finch and Stuart Marshall
+		<br><br>
+		This site is not affiliated with any of the trademark holders presented here.
+		<br>
+		The contents of this site is either copyrighted (&copy; 2017 - 2026) or indicated otherwise.
+		<br><br><br><br>
+	<span>
+
+	<div class="div" style="width: 300px;">
+		<img src="imgs/designer.gif" style="float: left; border-radius: 15px;">
+		<span style="font-size: 14px; text-align: left; width: 100%; display: block; padding: 10px 0px 0px 0px;">
+			&nbsp;&nbsp;Site Designed by the
+		</span>
+		<span style="font-family: 'Mage'; font-size: 30px;">
+			Mage in Black
+		</span>
+	</div>
+
+</div>
+
+</body>
+
+</html>

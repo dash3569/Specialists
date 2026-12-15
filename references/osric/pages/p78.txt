@@ -1,0 +1,64 @@
+Spells                                                            66
+
+On casting this spell, the druid’s hand ignites with an el-            This spell removes all impurities from water, making it clear
+dritch fire that causes no harm to the druid but is otherwise          and drinkable. The reverse of the spell contaminates water,
+equivalent to the flame of a torch. It can be used to set fires        making it impossible to drink, and will negate the proper-
+and may also be thrown as a missile. The throwing range                ties of holy and unholy water.
+of the flame is 40 ft, and when the flame hits an object it
+will explode, igniting all combustible material in a radius of         Pyrotechnics
+15 ft. (Materials are entitled to saving throws against nor-           Druidic Transmutation/ Alteration
+mal fire.) The druid may banish the magical flame at will,
+                                                                       Level:                   Druid 3
+but fires set by it must be extinguished by normal means.
+                                                                       Range:                   160 ft
+                                                                       Duration:                See below
+Protection From Fire                                                   Area of Effect:          See below
+Druidic Abjuration                                                     Components:              V,S,M
+Level:                   Druid 3                                       Casting Time:            5 segments
+Range:                   Touch                                         Saving Throw:            None
+Duration:                See below
+Area of Effect:          One creature                                  The pyrotechnics spell may be used to produce two entirely
+Components:              V,S,M                                         different effects: a bright display of fiery light or a massive
+Casting Time:            5 segments                                    pall of smoke. Both possible uses of the spell require an
+Saving Throw:            None                                          existing fire source (which may be anywhere in the spell’s
+                                                                       range), and the spell’s area of effect depends on the size
+The druid may use this spell to confer considerable protec-            of the originating fire.
+tion from fire upon another creature, but if he or she casts           If the spell is used to produce fireworks, the flashing dis-
+it upon him- or herself the effects are far greater, confer-           play will temporarily blind (for 1d4+1 rounds) all creatures
+ring temporary invulnerability even to fires of magical na-            in the area of effect and 120 ft beyond—provided that the
+ture, such as dragon’s breath. If the spell is cast upon an-           display is not obstructed from view, of course. The fire-
+other creature, the recipient gains immunity to normal fire            works fill an area ten times the volume of the original fire
+and a saving throw bonus of +4 against fire based attacks.             source and persist for 1 segment/ caster level.
+Any damage incurred by fire attacks will also reduced by
+half. If the spell is cast upon the druid, he or she becomes           If the spell is used to produce smoke, a billowing cloud
+completely invulnerable to normal fire and also ignores                will emanate from the fire source, obscuring vision beyond
+all damage from magical fire (dragon breath, fireball, etc.)           20 ft in an area 100 times the volume of the fire source.
+until a total of 12 hp/caster level has been absorbed by the           Whatever fire is used as the spell’s source is extinguished
+spell, at which time the spell will be dissipated.                     immediately as the spell is cast.
+
+Protection From Lightning                                              Reincarnate
+Druidic Abjuration                                                     Druidic Necromancy
+Level:                   Druid 4                                       Level:                   Druid 7
+Range:                   Touch                                         Range:                   Touch
+Duration:                See below                                     Duration:                Instantaneous
+Area of Effect:          One creature                                  Area of Effect:          Creature touched
+Components:              V,S,M                                         Components:              V,S,M
+Casting Time:            6 segments                                    Casting Time:            1 turn
+Saving Throw:            None                                          Saving Throw:            None
+
+This spell lends the recipient the same protection against             Provided that a body has been dead for no more than a
+lightning and electricity as the third level spell protection          week, a powerful druid can recall its spirit from the dead—
+from fire affords against fire.                                        but into another body. The form of the new body is not
+                                                                       subject to the druid’s control, and is determined by means
+Purify Water (Reversible)                                              of the tables below. The new body will appear within 1d6
+                                                                       turns near the soul’s former body. Elves may be brought
+Druidic Transmutation/ Alteration
+                                                                       back to life by reincarnation. There is a 35% chance that
+Level:                   Druid 1                                       the new incarnation will be from the “humanoid” table and
+Range:                   40 ft                                         a 65% chance that the new incarnation will be from the
+Duration:                Instantaneous                                 animal table. The new incarnation (if sapient) will retain the
+Area of Effect:          1 cubic ft/ caster level                      original character’s experience points, but will have new
+Components:              V,S                                           physical (Str, Dex, Con) ability scores randomly rolled and
+Casting Time:            1 round                                       adjusted for the new race. The character will retain his or
+Saving Throw:            None                                          her original mental ability scores (Int, Wis, Cha).
+

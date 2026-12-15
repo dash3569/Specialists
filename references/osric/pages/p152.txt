@@ -1,0 +1,61 @@
+How to Play The First Time                                      140
+
+of magic, for instance, would indicate arcane spell ability.          Thereafter, each 1% increase will cost the employer a fur-
+On the other hand a sage with extensive knowledge of                  ther 4,000 gp. This is to simulate the increasingly difficult
+trees would have druidic spell ability. Phantasmal magic              acquisition of rare books and equipment. The proper
+might be associated with psychology and divine ability                setting and materials for the sage to operate at 100% ef-
+with astronomy.                                                       ficiency cost a total of 100,000 gp.
+Roll 1d4+2 to determine the maximum level of the spells               The employer can spend still more money to increase the
+the sage knows and 1d4 to generate the maximum num-                   sage ability in both general and specific fields of study. For
+ber of spells known for each level. Spells memorised by the           5,000 gp and 1 month of uninterrupted study, the sage
+sage will normally be of utility to a non-adventuring type            can increase ability outside of his or her field 1%, up to a
+person, for example: unseen servant, read magic, locate ob-           maximum gain of 5%. For 10,000 gp and 1 month uninter-
+ject, or tongues. The sage will cast the spell at the minimum         rupted study time the sage can increase expertise in his
+level required for a member of that class to cast the spell.          or her minor fields of study by 1% up to a maximum gain
+Tongues, to take an instance from the above list, would               of 5%. A minor field can be added, up to three maximum,
+be cast by the sage as a 5th level magic user. A sage will            for 100,000 gp and 2 years of study. A major field of study
+regard his or her spell knowledge as a closely-kept secret            requires 200,000 gp and also requires an uninterrupted 2
+and will not divulge this ability lightly.                            years of study time.
+Hiring A Sage: Only fighters, rangers, paladins, thieves,             Payment for such additional studies must be made in ad-
+and assassins may hire a sage; though other classes may               vance and if the sage is asked a question during that time
+consult with sages as need dictates. Hiring a sage will               the money is lost and effort wasted.
+require the PC have a stronghold outfitted with space
+for the sage as indicated above. Sages will only accept a             Information Discovery
+permanent offer of lifetime service.                                  Use the table below for determining fees and time re-
+Location of a Sage: Sages are located in larger towns and             quired for information discovery. This table assumes
+in cities, particularly near universities, museums, librar-           research under the optimal condition of the sage having
+ies, and the like. Sages also have a somewhat informal                a well-stocked workshop with library and being located
+brotherhood but there is nothing such as a guild house                near a large town or city.
+where one might inquire about hiring a sage. Any sage                 Location is important because the sage may need ad-
+will have a general knowledge as to the whereabouts of                ditional equipment or materials for additional research
+most sages in the area. Likewise, the employment of any               which simply would not be available in more rural settings.
+sage will quickly become common knowledge throughout                  A sage located far from large population centres will prob-
+the general area.                                                     ably require double the regular fee schedule and allotted
+Short Term Employment — Consulting a Sage: Players                    time for research. In such a situation, after rolling on the
+do not need to hire a sage before asking questions of one.            Chance of Knowing the Answer to a Question table, roll
+Consultations last no more than 1 week, after which the               d% again. For all categories except Special, if the second
+sage will not be available to the players for the period of           roll is 20% or less of the first percentage generated the
+1 month. Consultation fees run to 100 gp per day plus the             sage knows the answer without having to conduct the
+amount shown on the tables in Information Discovery                   research at the more expensive double rate, since the
+section below.                                                        information he or she already has at hand is sufficient to
+                                                                      answer the query.
+Long Term Employment: As with most types of hirelings,
+sages agreeing to employment will show up with only the               For example: a sage in a remote location is asked specific
+clothes on their backs and the shoes on their feet. Unlike            question in an Out of Fields category. The GM rolls a 10 on
+other hirelings, however, the initial outlay of money and             a 1d10 and the table yields a result of 20%. The GM rolls
+materials involved with employing a sage is considerable.             d% again and if the result is 1 (20% of 20) the sage will be
+                                                                      able to provide an answer at the regular cost; otherwise
+Support and salary,     200 gp to 1,200 gp (2d6 × 100)                research time and cost will be doubled. For questions
+per month:                                                            in the sage’s special category of knowledge the spread
+Research grants,        200 gp to 1,200 gp (2d6 × 100)                increases to 80%. Fees for secondary questions based
+per month:                                                            upon answers to a previous question are subject to the
+Initial material        20,000 gp minimum                             sage’s reaction to the players; the GM must decide whether
+expenditure:                                                          the fee is charged again, or partial, or waived. Unknown
+                                                                      information will take from 50%-100% of allotted time to
+This minimum initial material expenditure will allow the              determine whether sage can answer the question, but will
+sage to operate at about 50% efficiency in performing re-             cost only half the standard rate.
+search and providing information. Each extra 1,000 gp will
+                                                                      The abbreviation “r” means “rounds”, “h” means “hours”,
+increase efficiency by 1% until 90% is reached (60,000 gp).
+                                                                      and “d” means “days”.
+

@@ -1,0 +1,164 @@
+Spells
+
+43
+
+Conjure Animals
+Clerical Conjuration/Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 6
+30 ft
+2 rounds/ caster level
+Conjured creatures
+V,S
+9 segments
+None
+
+A cleric may use this spell to conjure animal allies from thin
+air and order them into combat. The total hit dice of summoned animals cannot exceed the cleric’s level, and the
+animals must all be of the same type. This spell will only
+summon mammals, although giant or prehistoric forms
+of normal mammals may be conjured if these are present
+within a few miles of the caster. The GM determines the
+specific type of animal that appears.
+
+Continual Light (Reversible)
+Clerical Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 3
+120 ft
+Permanent
+60 ft radius globe
+V,S
+6 segments
+See below
+
+This spell brings into being a bright, magical illumination
+almost sufficient to rival the light of day. In some respects
+the spell is identical to the first level cleric spell light, but its
+effects are permanent until dispelled. The light cast is greater
+than that produced by a light spell, extending 60 ft into the
+darkness. The reverse of the spell, continual darkness, produces an ink-like darkness in the same 60 ft area and negates
+the illumination of a continual light spell if one is present.
+By casting the spell upon an enemy’s eyes or other organs
+of sight, the caster may blind the spell’s subject, causing
+the same penalties as if the creature were blinded by a light
+spell. In this instance, a saving throw is permitted, and if
+it is successful the spell’s effect will centre upon the area
+immediately behind the targeted creature.
+
+Control Weather
+Clerical Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 7
+0
+4d12 hours
+4d4 square miles
+V,S,M
+1 turn
+None
+
+The control weather spell brings about a rapid change
+in the weather for several square miles surrounding the
+point where the spell is cast. It requires no more than 10-40
+
+minutes for the spell to take its full effect across the vast
+area it covers. The spell affects precipitation, temperature,
+and wind speed. Existing weather conditions cannot be
+utterly changed by the force of this spell; a clear day cannot
+be made cloudy, for instance, but it can be made partly
+cloudy. Hot weather can be made merely warm, and only
+a light breeze can be raised from calm weather.
+This spell may be cast successively to bring about a dramatic change, moving, for example, from a calm to a light
+breeze, from the breeze to a strong wind, and on the third
+casting to transform the strong wind into a gale.
+
+Create Food and Water
+Clerical Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 3
+10 ft
+Instantaneous (permanent)
+A day’s ration per caster level
+V,S
+1 turn
+None
+
+Upon completion of the ritual words of this spell, food and/
+or water will appear from thin air. A caster of fifth level can
+conjure up enough food and water to sustain a person or
+even a horse for five full days. The volume of food and
+water produced by the spell is approximately one cubic ft
+per level of the caster.
+
+Create Water (Reversible)
+Clerical Transmutation/Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 1
+10 ft
+Instantaneous (permanent)
+Up to 30 cubic ft
+V,S,M
+1 round
+None
+
+This spell creates potable water, four gallons per level of
+the caster. The water may be created in a receptacle or in
+thin air (whence it will, of course, fall). Water cannot be created inside a creature, nor can it be created in any place the
+caster cannot see. The reverse of the spell destroys water
+(including fog, steam, mist, etc.) in the same quantities
+as create water.
+
+Cure Blindness (Reversible)
+Clerical Abjuration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 3
+Touch
+Instantaneous (permanent)
+Creature touched
+V,S
+1 round
+None (Neg.)
+
+

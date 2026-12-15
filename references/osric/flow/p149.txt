@@ -1,0 +1,168 @@
+How to Play The First Time
+
+137
+
+d%
+
+Type
+
+1-40
+
+41-70
+
+71-90
+
+91-100
+
+46-49
+50-52
+53-57
+58-65
+66-77
+78-79
+80-81
+82
+83
+84-88
+89-90
+91-96
+97-99
+00
+
+Footman, Light (Mounted)
+Pikeman
+Horseman, Heavy
+Horseman, Medium
+Horseman, Light
+Artillerist
+Sapper
+Captain
+Lieutenant
+Sergeant
+Any Ranged
+Any Foot
+Any Horse
+Any
+
+1d6
+1d6
+1d3
+1d3
+1d6
+1
+1d2
+1
+1
+1
+as type
+as type
+as type
+as type
+
+2d6
+3d6
+1d6
+1d6
+2d6
+2
+2d2
+1
+1
+1
+as type
+as type
+as type
+as type
+
+3d6
+5d6
+2d6
+2d6
+3d6
+3
+3d2
+1
+1
+1d2
+as type
+as type
+as type
+as type
+
+4d6
+7d6
+3d6
+3d6
+5d6
+4
+4d2
+1
+1
+1d3
+as type
+as type
+as type
+as type
+
+The majority of regular men at arms are zero level characters with 1d4+3 hit points; if more experienced soldiers
+are desired, then the game master must decide with what
+frequency they are available and what payment they require in accordance with the campaign milieu. Similarly,
+the prospect of raising militias and levies is not addressed
+here, their quality depending on many factors, but in most
+cases being inferior to that of professional soldiery.
+As with most standard hirelings, very few men at arms will
+agree to serve for periods of less than a month and sergeants, lieutenants and captains will never agree to serve
+for such a limited duration. Mercenaries retained on a
+short term basis will rarely agree to perform dangerous duties unless paid considerably more than the standard sum;
+indeed, thirty times the daily wage is typically demanded.
+• Artillerist: Required for the operation of siege weapons
+and other engines of war; in desperate circumstances,
+artillerists will fight in the manner of light footmen.
+Typical equipment includes studded armour, short
+sword, and dagger.
+• Bowman, Long: Expert in the use of powerful bows,
+long bowmen also serve as light footmen when required. Typical equipment includes studded armour,
+long bow, quiver with twelve arrows, and hand axe.
+• Bowman, Short: Proficient in the use of bows, short
+bowmen can also fight as light footmen, but usually will
+not. Typical equipment includes studded armour, short
+bow, quiver with twelve arrows, and hand axe.
+• Bowman (Mounted): Skilled at shooting from the saddle,
+but generally unwilling to close to melee; mounted bowmen have a reputation for poor discipline. Typical equipment includes a light warhorse with gear, studded armour,
+short bow, quiver with twelve arrows, and hand axe.
+• Captain: Equivalent to a fifth to eighth level fighter,
+but incapable of conventional advancement by level. A
+captain may lead twenty men at arms and one lieutenant for every level of experience he possesses, as well as
+the necessary number of sergeants; the monthly wage
+
+demanded by a captain is equal to his level multiplied
+by 100 gold pieces.
+• Crossbowman: Practiced in the use of crossbows and
+willing to fight as light footmen when required. A heavy
+crossbowman will often require a light footman to shield
+him whilst reloading. Typical equipment includes studded armour, light crossbow, quiver with twelve light
+bolts, and hand axe.
+• Crossbowman (Mounted): Trained to shoot and reload
+light crossbows from horseback, mounted crossbowmen are also willing to fight hand to hand when necessary. Typical equipment includes a light warhorse with
+gear, studded leather, light crossbow, quiver with twelve
+light bolts, and light pick.
+• Footman, Heavy: Intended primarily for fighting and manoeuvring in close order on open ground, heavy footmen
+employ the appropriate arms and armour. Typical equipment includes scale armour, halberd, and short sword.
+• Footman, Heavy (Mounted): Familiar enough with
+horses to ride them, but not trained to fight from horseback, mounted heavy footmen dismount to fight. Horses
+need to be looked after during combat, which requires
+one man for every four mounts. Typical equipment includes a riding horse with gear, scale armour, halberd,
+and short sword.
+• Footman, Light: Accustomed to fighting in open order
+and traversing broken or rough terrain, light footmen are
+armed and armoured accordingly. Typical equipment includes studded armour, large shield, spear, and hand axe.
+• Footman, Light (Mounted): Familiar enough with horses to ride them, but not trained to fight from horseback,
+mounted light footmen dismount to fight. Horses need
+to be looked after during combat, which requires one
+man for every four mounts. Typical equipment includes
+a riding horse with gear, studded armour, large shield,
+spear, and hand axe.
+• Horseman, Heavy: Most effective when attacking in
+very close order on open terrain, heavy horsemen are
+
+

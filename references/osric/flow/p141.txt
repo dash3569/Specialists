@@ -1,0 +1,186 @@
+How to Play The First Time
+
+129
+
+the GM should use discretion in following this guideline;
+in cases where the monster clearly possesses the abilities
+of another class, consideration should be given to using
+that matrix instead. (A good example might be a goblin
+shaman, which could save as a cleric instead of a fighter.)
+In the case of powerful monsters that duplicate the abilities of several classes, the most favourable table should be
+used. (For example, a spell-casting dragon might save as
+a magic user or a fighter, whichever is better.) The level at
+which monsters cast spells is also normally determined by
+their hit dice unless the creature text indicates otherwise.
+For example, a magic-using dragon with 11 HD would cast
+spells as a 12th level spell-caster.
+Huge but unintelligent creatures may have their equivalent level reduced for the purposes of saving throws, subject to the GM’s discretion; creatures such as dinosaurs
+would be appropriate for this. On rarer occasions, it may
+also make sense to reduce the creature’s effective level
+for the purposes of attack tables also; this might apply to
+a herbivorous dinosaur, for example.
+Please note that certain creatures have a special bonus
+to their effective attack level. Stirges, for example, are
+creatures with 1+1 hit die that attack as equivalent level 5.
+Generally, the GM should take account of situations such as
+positional bonuses. For example, where a group of monsters is attacking the party from a height advantage using
+spears, the GM may well wish to increase their effective
+equivalent level by 1.
+
+movement rate. It will attack a creature that is directly
+blocking its escape route, but otherwise may not fight.
+The cleric or paladin must be holding his or her holy
+symbol to make a turning attempt. In most cases this will
+preclude attacking on the same round, and the cleric must
+sheathe or drop his or her weapon (or else set down his
+or her shield).
+To turn undead, roll a d20 on the Turning Undead Table.
+If the result is equal to or higher than the number shown,
+the attempt is successful.
+Exception: Certain religions exist where the cleric’s holy
+symbol is also his or her weapon (for example, some GMs
+may permit clerics of the god Thor to carry a hammer which
+doubles as a holy symbol). In this case, the cleric will be able
+to make a turn undead attempt with his or her weapon in
+hand, although even this situation does not empower the
+cleric to attack and attempt to turn undead in the same
+round. If the cleric is successful in a turning attempt, he or
+she may try again next round. If the cleric fails, no further
+turning attempt may be made during this encounter.
+Optional Rule: An evil cleric may control no more Hit
+Dice worth of undead than his or her level of experience;
+thus a 9th level evil cleric could control no more than two
+wights, for example.
+
+TURNING THE UNDEAD
+Clerics and paladins can turn undead, causing them to flee
+or even turning them to dust by the power of religious
+faith. An evil cleric can also turn a paladin, but cannot
+destroy the paladin by turning. Evil clerics may choose to
+control the undead instead of turning them. If an evil cleric
+gains a result of “D” on the table, the undead creature falls
+under the cleric’s control for 24 hours. Normally 2d6 creatures are affected by Turn Undead. Exceptions are paladins
+and Type 13 creatures, of which only 1d2 are affected, and
+results of “D”, which affect 1d6+6 creatures.
+Turning lasts for 3d4 rounds. While turned, the creature
+must move away from the cleric at its fastest possible
+Turning Undead Table
+Cleric Level
+Type of Undead
+
+Example
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9-13
+
+14-18
+
+19+
+
+Type 1
+Type 2
+Type 3
+Type 4
+Type 5
+Type 6
+
+Skeleton
+Zombie
+Ghoul
+Shadow
+Wight
+Ghast
+
+10
+13
+16
+19
+20
+-
+
+7
+10
+13
+16
+19
+20
+
+4
+7
+10
+13
+16
+19
+
+T
+T
+4
+7
+10
+13
+
+T
+T
+T
+4
+7
+10
+
+D
+D
+T
+T
+4
+7
+
+D
+D
+D
+T
+T
+4
+
+D
+D
+D
+D
+T
+T
+
+D
+D
+D
+D
+D
+T
+
+D
+D
+D
+D
+D
+D
+
+D
+D
+D
+D
+D
+D
+
+

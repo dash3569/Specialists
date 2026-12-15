@@ -1,0 +1,274 @@
+How to Play The First Time
+
+135
+
+Men at Arms
+
+Monthly Wage
+
+Equipment
+Cost
+
+Movement
+Rate
+
+Armour Class
+
+Damage
+
+Range
+Increment
+
+Crossbowman (Mounted)
+Footman, Heavy
+Footman, Heavy (Mounted)
+Footman, Light
+Footman, Light (Mounted)
+Horseman, Heavy
+Horseman, Medium
+Horseman, Light
+Lieutenant
+Pikeman
+Sapper
+Sergeant
+Slinger
+
+80 sp
+40 sp
+60 sp
+20 sp
+40 sp
+120 sp
+80 sp
+60 sp
+Special
+60 sp
+80 sp
+Special
+60 sp
+
+197 gp
+62 gp
+99 gp
+32 gp
+69 gp
+675 gp
+465 gp
+294 gp
+as type
+59 gp
+25 gp
+as type
+28 gp
+
+240 or 90
+60
+240 or 60
+90
+240 or 90
+150 or 90
+180 or 60
+240 or 90
+as type
+60
+90
+as type
+90
+
+7
+6
+6
+6
+6
+4
+5
+6
+as type
+6
+7
+as type
+6
+
+1d4+1 or 1d6
+1d10 or 1d6
+1d10 or 1d6
+1d6
+1d6
+2d4+1 or 1d8
+2d4+1 or 2d4
+2d4+1 or 1d6
+as type
+1d6+1 or 1d6
+1d6 or 1d4
+as type
+1d4+1 or 1d6
+
+60
+n/a
+n/a
+15
+15
+n/a
+n/a
+10
+as type
+n/a
+10
+as type
+35
+
+Equipment Cost Movement Rate
+
+Armour Class
+
+Damage
+
+Range Increment
+
+as type
+5
+as type
+as type
+6
+9
+
+as type
+1d6
+as type
+as type
+1d6 or 1d4
+1d6 or 1d4
+
+as type
+15 or 10
+as type
+as type
+10
+10
+
+Ship Crew
+
+Monthly Wage
+
+Lieutenant
+Marine
+Master
+Mate
+Oarsman
+Sailor
+
+Special
+60 sp
+Special
+600 sp
+100 sp
+40 sp
+
+as type
+70 gp
+as type
+as type
+35 gp
+20 gp
+
+as type
+60
+as type
+as type
+90
+120
+
+Alchemist: Learned in the admixture and creation of
+the various powders, elixirs, unguents, salves, ointments,
+oils, essences, and other arcane ingredients. A level seven
+magic user requires the aid of an alchemist to create magical potions; by level eleven such assistance is no longer
+needed, but will reduce the cost and time involved by half
+if available. In general, alchemists must be sought in cities.
+It is very unlikely that they will take service with a player
+character unless retained for a year or more, provided with
+a well stock laboratory and an initial fiscal incentive of up
+to one hundred gold pieces.
+
+Armourer: Required for the production and maintenance
+of armour and shields; for every sixty men at arms or barded warhorses present, there must be at least one armourer
+available. Each must be provided with a workroom and
+forge at an additional cost, but sufficient apprentices and
+assistants are assumed to be accounted for as part of his
+monthly wage. Whilst otherwise unoccupied, and given an
+initial week in which to prepare, an armourer of sufficient
+skill may produce items in accordance with the table below; the GM should determine the additional cost involved
+and what level of skill an individual armourer has reached.
+
+Armour Type
+
+Days to Produce
+
+Skill Level
+
+Required Hirelings
+
+Helmet, Small
+Helmet, Great
+Padded Armour
+Leather Armour
+Ring Armour
+Studded Armour
+Scale Armour
+Mail Armour
+Splint Armour
+Banded Armour
+Plate Armour
+
+2 days
+10 days
+30 days
+10 days
+20 days
+15 days
+30 days
+45 days
+20 days
+30 days
+90 days
+
+High
+High
+Low
+Low
+Low
+Low
+Low
+Average
+Low
+High
+High
+
+Armourer
+Armourer
+Tailor
+Armourer, Leatherer
+Armourer, Leatherer, Tailor
+Armourer, Leatherer, Tailor
+Armourer, Leatherer, Tailor
+Armourer
+Armourer, Blacksmith, Leatherer
+Armourer
+Armourer
+
+Shield, Large
+
+2 days
+
+High
+
+Armourer, Carpenter
+
+Shield, Small
+
+1 day
+
+High
+
+Armourer, Carpenter
+
+

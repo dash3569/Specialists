@@ -1,0 +1,161 @@
+How to Play The First Time
+
+134
+
+Cook: Familiar with the preparation of various types of
+food, a good cook sometimes also knows a little of herb
+lore.
+Groom: Proficient in the care of horses, an attentive
+groom can usually tell a good mount from a bad; also
+known as an ostler or stable hand.
+Labourer: Essentially unskilled, labourers are suitable for
+only the most menial sorts of work; this category includes
+bearers and porters, each of which is able to carry up to
+fifty pounds or twice that if a pole or other contrivance
+is utilised.
+Leatherer: Capable of producing a wide range of leather
+goods, such as packs, belts or riding gear; a leatherer is indispensible for the making of scabbards, sheathes, shields
+and the other leather components of arms and armour.
+Limner: Adept in the painting of signs and the illumination of heraldic devices, amongst other similar tasks.
+Linkboy: Usually hired to bear a lantern or torch, a linkboy
+is typically a youth, but older individuals are not unknown.
+Mason: Expert in the working of stone or plaster, masons
+are essential for the construction of many significant buildings and fortifications.
+Pack Handler: Practiced in the burdening, handling and
+unburdening of various pack animals.
+Servant: Typically serving as valets, butlers, maids, messengers or simple lackeys, servants are expected to look
+to the needs of their master.
+Tailor: Accomplished in the repair and making of clothes
+or other cloth items, such as surcoats, capes or hats; the
+services of a tailor are also required for the production of
+various types of textile based armour and coverings.
+Teamster: Experienced drivers of carts and wagons,
+teamsters are usually experts at loading and unloading
+their vehicles, as well as handling the animals with which
+they are familiar.
+
+EXPERT HIRELINGS
+Obtaining the services of very skilled craftsmen and other
+professional servitors typically involves the expenditure
+of considerable time and resources. Whilst it is possible
+to retain such hirelings for short periods, few will agree
+to a term of less than a month and most expect to serve
+
+Men at Arms
+Artillerist
+Bowman, Long
+Bowman, Short
+Bowman (Mounted)
+Captain
+Crossbowman
+
+considerably longer. It is therefore usual for expert hirelings to only be retained by player characters who have
+already established a stronghold or the equivalent. The
+maintenance of a stronghold is assumed to include any
+common hirelings necessary, but expert hirelings must
+be accounted for separately.
+Whilst some may certainly be found in small villages, the
+probability of finding expert hirelings willing to take service with a player character is considerably higher in larger
+settlements, such as towns and cities, where suitable candidates exist in greater numbers. Exactly where individual
+hirelings may be located varies, but craftsmen are typically
+found in or near their respective artisan quarters, whilst
+mercenaries may be sought at inns and taverns. Successful
+recruitment depends on the terms offered relative to the
+difficulties and risks involved in the proposal.
+The below listed monthly costs encompass wages, clothing, lodgings and provisions, as well as any basic equipment, but not such expenses as the arms and armour due
+to a man at arms, which must be provided separately.
+Furthermore, as with standard hirelings, additional monies must be paid to cover the costs of materials and tools
+in order for craftsmen to produce items, or in the case of
+certain other special instances. The monthly costs assume
+that the hirelings in question are quartered in or near the
+stronghold of a player character and may not suffice in
+other circumstances. Moreover, a higher rate of pay or otherwise favourable treatment will be required to improve
+the morale and loyalty of a hireling.
+Hireling
+
+Monthly Wage
+
+Alchemist
+Armourer
+Blacksmith
+Engineer (Architect)
+Engineer (Artillerist)
+Engineer (Miner or Sapper)
+Jeweller (Gemcutter)
+Sage
+Scribe
+Spy
+Steward
+Weaponer
+
+6,000 sp
+2,000 sp
+600 sp
+2,000 sp
+3,000 sp
+3,000 sp
+2,000 sp
+Special
+300 sp
+Special
+Special
+2,000 sp
+
+Monthly Wage
+
+Equipment
+Cost
+
+Movement
+Rate
+
+Armour Class
+
+Damage
+
+Range
+Increment
+
+100 sp
+80 sp
+40 sp
+120 sp
+Special
+40 sp
+
+25 gp
+79 gp
+34 gp
+196 gp
+as type
+31 gp
+
+90
+90
+90
+240 or 90
+as type
+90
+
+7
+7
+7
+7
+as type
+7
+
+1d6 or 1d4
+1d6
+1d6
+1d6
+as type
+1d4+1 or 1d6
+
+10
+70
+50
+50
+as type
+60
+
+

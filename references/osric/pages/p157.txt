@@ -1,0 +1,62 @@
+                                                                145                               How to Play The First Time
+
+General Note: The acquisition of henchmen and hire-                   after the GM is comfortable with the basic procedures. The
+lings is key to long term success for player characters in            order of events in a game turn is as follows:
+the ongoing campaign. They provide a support structure                 1. Wandering Monster Check: Every third turn the GM
+that can help to minimise the worst misfortunes of defeat                 rolls to see if any wandering monsters are encoun-
+and reinforce the achievements of victory. Henchmen may                   tered (typically 1 in 6 — consult specific level key
+even become prominent themselves, perhaps even be-                        for non-standard frequency of check or likelihood of
+coming independent upon the death or retirement of the                    encounter)
+player character. However, non-player characters should
+not be treated lightly nor taken for granted; they should              2. Statement of Action: Party caller or individual player
+react in believable ways and pursue their own ambitions                   describes the activity of the various party members,
+and interests when such seems reasonable. It is the re-                   which are resolved as appropriate by the GM:
+sponsibility of the game master to ensure that they are                   A. Move: Up to full move rate per turn for cautious
+portrayed in a manner that keeps the game challenging                        movement (including mapping); 5x normal rate
+for the players.                                                             when passing through familiar areas (no mapping
+                                                                             allowed)
+
+ADVENTURE AND EXPLORATION                                                  B. Listen for noise: 1 round per attempt, 10% standard
+                                                                              chance for success (adjusted for class (thieves, assas-
+OSRIC is a game of adventure, and the primary activity in                     sins) and race (elves, gnomes, halflings, half-orcs),
+adventures is exploration. Even though the rules for combat                   only 3 attempts allowed per situation (e.g. door)
+take up more space in this rulebook, play tends to focus                  C. Open a stuck or locked door: 1 round per at-
+more on exploration than combat. Whether the party is                        tempt, 2 in 6 standard chance for success (adjusted
+investigating an old ruined shrine, delving into an aban-                    for strength) for stuck door, locked door requires
+doned dwarfish mine, traversing an unknown wilderness,                       key, knock spell, exceptional strength, lock picking,
+sailing uncharted waters, or venturing beyond the physical                   or breaking down door, unlimited retries allowed
+world into the planes of existence, exploration is central to                but no surprise possible after failed attempt
+adventure and thus to the game.
+                                                                          D. Search for traps: 1-4 rounds per attempt (cover-
+While exploration tends to be resolved in a looser, more                     ing one object or location), chance of success de-
+free-form manner than combat, where description and                          termined by race (dwarf or gnome), class (thief or
+negotiation are central and pre-defined rules take a                         assassin) or free-form verbal negotiation (at GM’s
+background role, there are nonetheless some standard                         discretion)
+procedures that will help the GM resolve these activities
+efficiently.                                                               E. Casually examine (and map) a room or area:
+                                                                              1 turn per 20 × 20 ft room or area
+If you are new to OSRIC-compatible rule sets, please re-
+read the section on “Time Measurement” at the begin-                       F. Thoroughly examine and search for secret
+ning of Chapter III and ensure that you understand it fully                   doors: 1 turn per 10 × 10 ft area, 1 in 6 standard
+before reading further. When exploring dungeons time is                       chance for success (2 in 6 for elves and half-elves)
+measured in turns. In the wilderness or at sea time is typi-              G. Cast a spell: See specific spell descriptions in
+cally measured in days. The planes are a special case and                    Chapter II for casting times and effects.
+can conform to either, or neither, of the above.                          H. Rest: Typically 1 turn in every 6, plus 1 turn after
+                                                                             every combat, must be spent resting (i.e. no move-
+SEARCHING THE DUNGEON                                                        ment or any other strenuous activity)
+Many OSRIC adventures will involve the characters explor-                  I. Other activities: Duration of attempt and likeli-
+ing some enclosed area, be it the dungeons beneath a                          hood of success determined and resolved on ad-
+castle or temple, a system of natural caves and caverns,                      hoc basis by GM
+an abandoned mine, the sewers beneath a city, an enemy
+fortress, a wizard’s tower, or a shrine to some dark god.              3. Encounters: If an encounter (either with a wandering
+For convenience, and by tradition, these enclosed loca-                   monster or a planned encounter) occurs, the GM de-
+tions are collectively called “dungeons”, which thus refers               termines surprise, distance, reactions, and resolves the
+not just to a set of man-made tunnels but to any indoor                   encounter normally (through negotiation, evasion, or
+adventure location. Indoor/dungeon adventures tend to                     combat)
+have similar characteristics and thus the same set of pro-             4. Book-keeping: The GM records that a turn has
+cedures and suggested resolution mechanics applies to                     elapsed and deducts any resources that the party has
+most “dungeon” adventures.                                                used (lost hit points, spell durations expiring, torches
+Order of Play: While exploring in a dungeon, each turn is                 burning out, and so on).
+resolved separately. Experienced GMs sometimes will allow             Since each turn represents ten minutes of time, characters
+the turns to run together, but this is only recommended               may combine several actions in the same turn if each is
+

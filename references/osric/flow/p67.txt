@@ -1,0 +1,153 @@
+Spells
+
+55
+
+Components:
+Casting Time:
+Saving Throw:
+
+V,S,M
+1 turn
+None
+
+This spell causes stone to hear and speak. Rock and stones
+in the area of effect will answer any of the cleric’s questions
+about what has transpired in their immediate vicinity, or
+what lies behind them.
+
+Symbol
+Clerical Conjuration/Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 7
+Touch
+1 turn/ level
+See below
+V,S,M
+3 segments
+Negates
+
+To cast this spell, the cleric shapes a glowing symbol in
+the air. Any creature seeing the symbol closely enough to
+discern its shape (approximately 100 ft) will be affected by
+it. The clerical casting of this spell allows for three different
+symbols: Hopelessness, Pain, and Persuasion.
+Hopelessness: The symbol of hopelessness causes despair.
+Any creature (other than those with no intelligence) failing
+the saving throw will wander sadly away or surrender in
+the face of a challenge such as a combat. The despair will
+persist for 3d4 turns.
+Pain: The symbol of pain inflicts terrible, shooting pains
+for a duration of 2-20 turns. Any creature so affected will
+suffer a –4 penalty on attack rolls and a temporary loss of
+2 dexterity points.
+Persuasion: Those viewing the symbol of persuasion
+and failing their saving throw will undergo a temporary
+change of alignment to the caster’s alignment and become
+friendly to the caster for 1d20 turns.
+
+Tongues (Reversible)
+Clerical Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 4
+0
+1 turn
+30 ft radius
+V,S
+7 segments
+None
+
+Within the radius established by this spell, the caster, and
+the caster alone, will be able to speak and understand any
+
+verbal language. Note that the spell’s area of effect does
+not move with the caster. The reverse of the spell makes
+verbal communication impossible for any person (not just
+the caster) in the spell’s area, or may be used to cancel out
+the effects of the tongues spell.
+
+True Seeing (Reversible)
+Clerical Divination
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 5
+Touch
+1 round/ level
+Creature touched
+V,S,M
+8 segments
+None
+
+This spell imbues the recipient with the ability to see things
+as they truly are within a range of 120 ft. Illusions, displacements, astral or æthereal objects and beings, and secret
+doors are examples of the kinds of deception and unreality
+that the spell reveals. Alignment auras become visible so
+that the cleric can discern good from evil, law from chaos.
+Polymorphed items and creatures are seen in their true
+shape. The reverse of the spell, false seeing, is in the nature
+of a curse, making the subject’s perception untrustworthy
+and contrary in what it reveals.
+
+Wind Walk
+Clerical Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 7
+Caster
+6 turns/ caster level
+See below
+V,S,M
+1 round
+None
+
+Upon completing the wording of this spell, the caster’s
+body becomes insubstantial, resembling the misty substance of water vapour. Indeed, if the caster wears white
+garments, he or she is likely (80% chance) to be mistaken
+for a cloud of vapour or steam. Carried upon a magical
+wind controlled by the caster, the wind walker(s) may
+travel as rapidly as 600 ft per turn or as slowly as 60 ft
+per turn. The caster may carry another person for every 8
+caster levels, transforming them into cloudlike wind walkers by his touch. The spell ends when the cleric cancels it
+or the duration expires.
+
+Word of Recall
+Clerical Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+
+Cleric 6
+Caster
+See below
+Caster and additional weight (see
+below)
+V
+
+

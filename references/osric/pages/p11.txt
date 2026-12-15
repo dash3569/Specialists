@@ -1,0 +1,60 @@
+                                                                 ix	﻿
+
+
+  EXPLANATORY NOTES AND DEFINITIONS OF TERMS
+The authors envisage that OSRIC will be used primarily                  that at the GM’s discretion, any earned experience may be
+by people who are already familiar with 1e-compatible                   multiplied by up to 1.1.
+systems, so we have not burdened the following text with                GM; The Game Master (“GM”) does not normally have a
+long passages of explanation concerning matters prob-                   particular character of his or her own. Instead, he or she
+ably already familiar to our target audience. Nevertheless,             is responsible for controlling the remainder of the game
+we cannot assume that everyone who uses OSRIC will al-                  universe apart from the player characters. The GM has ul-
+ready be familiar with every term that we use, so we have               timate power over the game, including the ability to waive
+provided brief explanations of some of the terminology                  or rewrite the rules, and also controls all the Non-Player
+here.                                                                   Characters (“NPCs”—see below) in the game universe. The
+Readers who are familiar with 1e-compatible systems will                GM’s job is to ensure that the game is entertaining, yet dif-
+probably not need to refer to this section and should skip              ficult and demanding, for the players.
+on ahead to the next.                                                   Humanoid; Humanoids are human-like creatures gener-
+Attribute; (also called: Ability Score; Characteristic)—de-             ally of evil alignment or ill-disposed towards humankind,
+fined in paragraph 1, page 1.                                           for example, orcs, goblins or hobgoblins.
+
+Character; A character is an individual featuring in the                Level; This term has a wide variety of meanings in OSRIC-
+game. Each player controls one character, save the GM,                  compatible games. It can refer to a character’s progression
+who controls all the characters not controlled by a player.             on his or her experience chart, to a monster’s power rela-
+                                                                        tive to character level, to the relative power of a spell, or
+Class; Characters in OSRIC-compatible games frequently                  to a particular depth into a dungeon.
+have special skills and talents. (This is always the case with
+PCs.) These special skills and talents are summarised by                Monster; “Monster” is sometimes used interchangeably
+describing the individual as a member of a particular char-             with “NPC”—thus, a wandering “monster” table might
+acter class—”class” for short. See Chapter I for a detailed             include helpful creatures and humans or humanoids.
+explanation of character classes.                                       Generally, “NPC” means a human or humanoid character
+                                                                        while “monster” could mean any creature the players
+Demi-Human; Demi-humans are human-like creatures                        might encounter.
+generally of good alignment or well-disposed towards hu-
+mankind. They include elves, dwarfs, gnomes, halflings,                 Player; In an OSRIC-compatible game, one participant
+and other similar creatures.                                            must be the Game Master (see below). All the others are
+                                                                        referred to as “players”. This term is sometimes used to
+Dice and Notation; Game and hobby stores often sell dice
+with varying numbers of sides. If there is no such game                 distinguish between a player and his or her character.
+or hobby store near you, you can also order them from                   “PC” and “NPC”; “PC” is an abbreviation for “Player
+distributors such as Chessex (http://www.chessex.com).                  Character” and refers to a character controlled by a player.
+You will need a set of such dice in order to play OSRIC.                “NPC” is an abbreviation for “Non-Player Character” and
+The abbreviation “d” means “die” or “dice”, always printed              refers to a character controlled by the GM.
+in conjunction with a subsequent number indicating the                  Prime Requisite; The Prime Requisites for a character
+number of sides (hence, a traditional cube-shaped dice                  class are those Attributes which affect its experience point
+with six sides is called a d6). A number appearing before               bonus, e.g. strength for fighters, intelligence for magic
+the “d” indicates how many dice are to be rolled (and                   users, and so on. Classes such as assassin which have no
+if there is no number, it should be assumed to be 1)—                   experience point bonus use the most logical attribute. (In
+hence, “3d8” means “roll three eight-sided dice and sum                 the case of assassins, this would be dexterity.)
+the total.”                                                             Race; This refers to a character’s species (rather than his or
+You will need at least one d4, d6, d8, d10, d12 and d20                 her ethnic origin, which is irrelevant to OSRIC-compatible
+to play OSRIC, and the authors recommend at least one                   games except in very unusual circumstances). OSRIC-
+complete set per player. The special notation “d%” means                compatible games feature a wide variety of non-human
+“roll 2d10 and treat the first number as tens and the sec-              races, some of which (such as elves or dwarfs) can be PCs,
+ond number as units”, thus generating a random number                   but the majority of which (such as dragons) are confined
+from 1 to 100. (If both dice show “0”, this is interpreted as           to NPCs only. See Chapter I for a detailed description of the
+a roll of “100”.)                                                       various nonhuman PC races.
+Experience bonus: Single-classed characters may receive                 To Hit and Saving Throw Tables; The numbers indicated
+an experience bonus for having a high attribute; see the                on the to hit and saving throw tables are the scores re-
+character class description for details. Where an experi-               quired (or greater) on a d20 for the creature to hit its target
+ence bonus for a high attribute is mentioned, this means                or save against an attack of the type indicated.
+

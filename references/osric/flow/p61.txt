@@ -1,0 +1,158 @@
+Spells
+
+49
+
+remains stationary if it was not originally cast upon a movable object or creature (in which case the target will bring
+the illumination with it as it moves).
+
+Locate Object (Reversible)
+Clerical Divination
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 3
+60 ft + 10 ft/ caster level
+1 round/ caster level
+See below
+V,S,M
+1 turn
+None
+
+Any object (not creature) known or familiar to the caster
+may be located within the spell’s range. It is not necessary
+for the caster to have seen the precise object that the spell
+will locate: if the caster is familiar with ladders in general, he
+or she may cast the spell successfully to locate any ladder
+within the spell’s range. The spell is directional, requiring
+the cleric to turn in different directions in order to sense an
+object in his or her path. The cleric may move after casting the spell to search a broader area, and need not be
+in actual line of sight of the object. (In other words, the
+spell’s effect is not hindered by walls or other such obstacles.) The reverse of the spell may be used to obscure one
+object from magical detection of virtually all kinds (including such means as a crystal ball as well as divination spells).
+
+Lower Water (Reversible)
+Clerical Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 4
+120 ft
+1 turn/ caster level
+See below
+V,S,M
+1 turn
+None
+
+With a majestic gesture, the cleric forces an area of water to
+sink downward by 5% of its original depth per caster level.
+Despite its name, the spell’s power is not limited to water; it can affect other non-living fluid substances as well,
+including gases and materials slightly more viscous than
+water. The GM may adjust the amount by which the spell
+affects other substances based upon the difference of their
+material properties from those of water. The spell’s area of
+effect is a square with sides measuring 10 ft per level of the
+cleric. For example, a cleric of 7th level can affect a square
+area up to 70 × 70 ft. The reverse of the spell raises water
+in an area of effect similar to that of lower water, but not to
+the same degree of height, returning water to its natural
+level plus one foot per caster level.
+
+Neutralise Poison (Reversible)
+Clerical Transmutation/ Alteration
+Level:
+Range:
+
+Cleric 4
+Touch
+
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Instantaneous (permanent)
+1 ft cube/ 2 caster levels or 1
+creature
+V,S
+7 segments
+None (neg.)
+
+This spell detoxifies any sort of venom in a creature or
+object touched by the cleric. An opponent (a venomous
+spider, for example) must be successfully touched by the
+cleric, but is not entitled to a saving throw if the attack
+succeeds. Note that if the venomous creature produces
+new venom (normally a process that takes time), the new
+venom will be toxic, but any venom that is stored up in the
+creature will be affected and detoxified. The spell may also
+be used to prevent a poisoned character from suffering the
+poison’s effects. The reverse of the spell allows the cleric to
+deliver a lethally poisonous touch, requiring a successful
+roll to hit, and allowing a saving throw against the poison.
+
+Part Water
+Clerical Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 6
+20 ft/ caster level
+1 turn/ caster level
+See below
+V,S,M
+1 turn
+None
+
+This spell causes water to draw apart, forming a trench.
+The depth and length of the water displacement is determined by the cleric’s level. For each caster level, the cleric
+may displace an area of water 30 ft deep and 20 ft wide.
+The spell can affect other liquids besides water, but the
+more different the physical properties of the other liquid,
+the less the cleric may be capable of displacing.
+
+Plane Shift
+Clerical Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 5
+Touch
+Instantaneous (permanent)
+See below
+V,S,M
+8 segments
+See below
+
+Up to seven people, in addition to the cleric, can travel from
+one plane of existence to another by means of a plane shift
+spell. All persons to make the journey must link hands in a
+circle, and when the cleric finishes the spell and completes
+the circle, the caster and his or her companions will be
+drawn beyond the boundaries of the material plane and
+into the supernatural regions beyond, the home realms of
+gods, demons, and elementals. An unwilling victim must be
+touched by the cleric in order for the cleric to send him or her
+to another plane, and a saving throw is also applicable. The
+
+

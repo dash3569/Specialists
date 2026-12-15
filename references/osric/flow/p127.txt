@@ -1,0 +1,168 @@
+Spells
+
+115
+
+Except as may be noted above, this spell is identical to the
+clerical spell of the same name.
+
+Dispel Exhaustion
+Phantasmal Illusion
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 4
+Touch
+3 turns/ level
+Up to 4 creatures
+V,S
+4 segments
+None
+
+This spell creates a powerful illusion of physical health.
+Recipients “gain” 50% of any hit points that have been
+lost, and function for all intents and purposes as if these hit
+points are real. The illusory hit points are the first to be subtracted if the character sustains damage. At the end of the
+spell’s duration, the remaining illusory hit points are lost.
+Additionally, any character under the influence of this spell
+can move (but not attack) at double the normal speed.
+
+Dispel Illusion
+Phantasmal Abjuration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 3
+10 ft/ level
+Instantaneous
+One illusion
+V,S
+3 segments
+None
+
+This spell automatically dispels phantasmal forces cast by
+non-illusionists. All other illusion spells are treated as if
+this spell were a dispel magic (i.e., with a 50% base chance
+to dispel, adjusted up or down by 2% or 5% respectively,
+based on relative caster levels).
+
+Rage: Creatures affected by rage attack at +1, gain a
+damage bonus of +3, and gain a bonus of 5 temporary hit
+points. Temporary hit points are lost first if the creature
+incurs damage. The affected creature will not willingly
+retreat from any combat or any opponent.
+
+Fear
+Phantasmal Illusion
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 3
+0
+See below
+5 ft × 30 ft × 60 ft cone
+V,S
+3 segments
+Negates
+
+Except as may be noted above, this spell is identical to the
+magic user spell of the same name.
+
+Fog Cloud
+Phantasmal Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 2
+10 ft
+4 rounds + 1 round/ level
+40 × 20 × 20 ft cloud
+V,S
+2 segments
+None
+
+This spell creates a roiling mass of gas and vapour, similar
+in appearance to a cloudkill spell. The fog cloud moves
+away from the caster at 10 ft/round. Vision into the fog
+is limited to 2 ft.
+
+Gaze Reflection
+
+Emotion
+Phantasmal Enchantment/ Charm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Hopelessness: The illusionist causes despair in the target
+creatures, who will wander sadly away or surrender in the
+face of a challenge such as a combat.
+
+Illusionist 4
+10 ft/ level
+Until concentration ceases
+Up to 40 × 40 ft
+V,S
+4 segments
+Negates
+
+By casting this spell, the illusionist is able to instil others
+with one of four powerful emotions, each with a different
+effect, as described below:
+Fear: If the illusionist chooses to instil fear, the spell’s effect is similar to that of the fear spell, but with a –2 penalty
+applied to saving throws.
+Hate: If the illusionist instils hate, the targets gain a +2 to
+saving throws, attacks, and damage.
+
+Phantasmal Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 1
+0
+1 round
+Air in front of caster
+V,S
+1 segment
+None
+
+The air immediately in front of the caster takes on a mirror’s ability to reflect gaze attacks back upon the attacker.
+The area does not create a reflective surface to normal
+sight, and it can be seen through by the caster and by other
+observers, except those using gaze attacks.
+
+Hallucinatory Terrain
+Phantasmal Illusion
+Level:
+
+Illusionist 3
+
+

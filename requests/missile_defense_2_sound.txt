@@ -1,0 +1,17 @@
+1. The game has no sound at all. Add sound effects using the team's sound kit (already provided; do not write any sound code yourself, no winsound, subprocess or wave files). Use it exactly like this:
+   - At the top with the other imports: from soundkit import Sounds
+   - Add this SOUNDS dict exactly as written:
+     SOUNDS = {
+         "fire": [("volume", 0.35), ("sweep", 900, 250, 0.22)],
+         "boom": [("volume", 0.6), ("noise", 0.7, "low")],
+         "pop": [("volume", 0.4), ("noise", 0.35, "mid")],
+         "city_hit": [("volume", 0.8), ("noise", 1.2, "low")],
+         "split": [("volume", 0.25), ("sweep", 1500, 2400, 0.12, "sine")],
+         "empty": [("volume", 0.25), ("sweep", 160, 120, 0.09)],
+         "wave": [("volume", 0.3), ("sweep", 620, 830, 0.14), ("sweep", 830, 620, 0.14), ("sweep", 620, 830, 0.14), ("sweep", 830, 620, 0.14)],
+         "bonus": [("volume", 0.3), ("notes", "C5 E5 G5 C6", 0.1, "triangle")],
+         "game_over": [("volume", 0.35), ("notes", "A4 G4 E4 C4", 0.28, "triangle")],
+     }
+   - Right after root = tk.Tk(): sounds = Sounds(root, SOUNDS)   (no try/except around it)
+   - Call sounds.play(NAME) at these moments: "fire" when the player fires a missile; "empty" when the player clicks but no base can fire; "pop" when a player missile explodes; "boom" when an enemy missile is destroyed by an explosion; "city_hit" when an enemy missile destroys a city or a base; "split" when an enemy missile splits; "wave" when a new wave starts; "bonus" when the wave bonus is added; "game_over" when the game ends.
+   - Right-click toggles the sound on and off: canvas.bind("<Button-3>", lambda e: sounds.toggle_mute()). Show "SOUND OFF" in small text under the high score while it is muted.

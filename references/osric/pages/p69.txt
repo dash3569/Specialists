@@ -1,0 +1,66 @@
+                                                                   57                                                          Spells
+
+Components:               V,S,M                                         Barkskin
+Casting Time:             8 segments                                    Druidic Transmutation/ Alteration
+Saving Throw:             None
+                                                                        Level:                  Druid 2
+This spell is similar to animal summoning I, but is more                Range:                  Touch
+powerful. The spell will summon up to 4 animals of no                   Duration:               4 rounds + 1 round/ caster level
+more than 16 HD each, or 16 animals of no more than 4                   Area of Effect:         Creature touched
+HD each.                                                                Components:             V,S,M
+                                                                        Casting Time:           3 segments
+Animate Rock                                                            Saving Throw:           None
+Druidic Transmutation/ Alteration
+                                                                        The barkskin spell magically toughens a creature’s skin,
+Level:                    Druid 7                                       making it as strong as tree bark. The recipient of the spell
+Range:                    40 ft                                         improves his or her armour class by one point and also
+Duration:                 1 round/ caster level                         gains a +1 bonus on all saving throws, with the exception
+Area of Effect:           2 ft cube/ caster level                       of saving throws against Spells (unlisted categories).
+Components:               V,S,M
+Casting Time:             9 segments                                    Call Lightning
+Saving Throw:             None                                          Druidic Transmutation/ Alteration
+This spell allows the druid to animate and command a                    Level:                  Druid 3
+stone object in the same way that a cleric commands an                  Range:                  0
+animated object with the animate object spell. The object               Duration:               1 turn/ caster level
+to be animated cannot be part of a larger stone structure.              Area of Effect:         360 ft radius
+                                                                        Components:             V,S,M
+Anti-Animal Shell                                                       Casting Time:           1 turn
+Druidic Abjuration                                                      Saving Throw:           Half
+Level:                    Druid 6                                       Provided that there is already significant cloud cover in the
+Range:                    0                                             area, the druid may use this spell to call down a shatter-
+Duration:                 1 turn/ caster level                          ing barrage of lightning bolts from the sky to the ground.
+Area of Effect:           10 ft radius sphere (or                       One bolt may be called every turn (10 minutes). The bolts
+                          hemisphere)                                   inflict 2d8 points of damage, plus another d8 per level of
+Components:               V,S,M                                         the caster. Any creature within 10 ft of a bolt’s impact (or
+Casting Time:             1 round                                       along its downward path) will sustain damage. The spell
+Saving Throw:             None                                          may only be cast outdoors.
+This spell creates an immobile field of force that hedges
+out all animal matter. Note that undead and beings not of
+                                                                        Call Woodland Beings
+the material plane are not considered animal matter. The                Druidic Conjuration/ Summoning
+druid’s allies must, of course, be within the field at the time         Level:                  Druid 4
+it is conjured forth, for they themselves are presumably of             Range:                  360 ft + 30 ft/ caster level
+animal matter.                                                          Duration:               See below
+                                                                        Area of Effect:         See below
+Anti-Plant Shell                                                        Components:             V,S,M
+Druidic Abjuration                                                      Casting Time:           See below
+                                                                        Saving Throw:           Negates
+Level:                    Druid 5
+Range:                    0                                             This summoning calls certain woodland creatures to aid
+Duration:                 1 turn/ caster level                          the druid, provided that they are nearby. The druid casts
+Area of Effect:           80 ft radius sphere (or                       the spell by means of a sonorous chant, which he or she
+                          hemisphere)                                   must continue for 2 turns or until the summoned crea-
+Components:               V,S,M                                         tures appear. The GM will determine if creatures that will
+Casting Time:             7 segments                                    respond to such a call are in the area. The creatures are
+Saving Throw:             None                                          entitled to a saving throw vs Spells (unlisted categories) at
+                                                                        a penalty of –4. If the creatures fail the saving throw and
+When the druid finishes casting this spell, an invisible barrier
+                                                                        are summoned to the druid’s aid, they will provide what-
+forms in an 80 ft radius around the caster and is immobile
+                                                                        ever aid they are capable of, although their willingness to
+thereafter. No vegetable matter (including missiles formed
+                                                                        engage in combat is subject to their overall reactions to
+of vegetable matter, such as wooden arrows) can penetrate
+                                                                        the druid him- or herself.
+the barrier.
+

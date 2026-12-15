@@ -1,0 +1,64 @@
+Spells                                                              98
+
+This extremely flexible spell allows the magic user to craft             Polymorph Object
+a visual illusion of virtually anything that can fit within the          Arcane Transmutation/ Alteration
+spell’s area of effect. The spell creates no sound whatsoever.
+The caster must maintain his or her concentration upon the               Level:                         Magic user 8
+illusion, or it will evaporate, but while concentrating the cast-        Range:                         5 ft/ level
+er is able to make the illusion move and respond to events.              Duration:                      See below
+                                                                         Area of Effect:                One object or creature
+The illusion is dispelled if it is struck with a blow, a falling         Components:                    V,S,M
+person, etc. There is no saving throw against the illusion if            Casting Time:                  1 round
+the observer believes it, and the illusion can actually cause            Saving Throw:                  See below
+damage to such a deceived victim. A demon wielding a
+sword can attack and do damage, and the appearance of                    This spell allows the magic user to transform one thing,
+a pit full of spikes can be fatal even though it is not real. If         living or not, into another sort of thing. If the spell is used
+the observer doubts the reality of the illusion, he or she will          simply to duplicate the effects of a polymorph other spell
+be permitted a saving throw to see the illusion for what                 or a stone to flesh spell, it will function in the same manner
+it really is. If one observer disbelieves the illusion and this          as these spells but with a –4 penalty to the victim’s saving
+disbelief is communicated to others, the others will also                throw. Otherwise, the spell’s duration depends upon the
+gain a saving throw at a bonus of +4.                                    degree of change involved in the transformation. The cal-
+Note that the spell relies purely on a visual effect; it                 culation is made using a “duration factor” found on table
+will have no effect upon a creature that does not see it.                1, and the explanation of the resulting duration factor is
+Furthermore, the lack of any audible component can make                  found on table 2.
+certain illusions completely non-credible. An explosion,                                                                             Increase to
+for example, is not likely to be believed by anyone if it cre-                         Changed Subject Is:                         Duration Factor
+ates no sound. Various methods may be used by the GM
+to determine if an NPC or monster believes the effect of                 Same kingdom (animal, vegetable, mineral)                        +5
+a phantasmal force, common sense being the first thing                   Same class (mammals, fungi, metals, etc.)                        +2
+to consider. A player who takes care to craft a believable               Same size                                                        +2
+illusion should be rewarded for skilful use of the spell, not            Related (twig is to tree, wolf fur is to wolf, etc.)             +2
+forced into a table of random results.                                   Same or lower intelligence                                       +2
+
+Phase Door                                                               Add all that apply. Look up the total on the next table.
+Arcane Transmutation/ Alteration                                           Duration Factor                Duration                    Example
+Level:                    Magic user 7
+                                                                                     0                   20 rounds                 Pebble to human
+Range:                    Touch
+                                                                                     2                     1 hour                Marionette to human
+Duration:                 See below
+Area of Effect:           See below                                                  4                     3 hours               Human to marionette
+Components:               V                                                          5                    12 hours                Lizard to manticore
+Casting Time:             7 segments                                                 6                    48 hours              Sheep to woollen cloak
+Saving Throw:             None                                                       7                     1 week                 Shrew to manticore
+                                                                                    9+                   Permanent                Manticore to shrew
+The caster opens, by means of this spell, a dimensional
+pathway through a solid object, 10 ft in depth. It is a path-            This spell can be dispelled.
+way that only the caster may use, and it remains until the
+caster has traversed it twice. In other respects, the spell is           Polymorph Other
+similar to a passwall.                                                   Arcane Transmutation/ Alteration
+Plant Growth                                                             Level:                         Magic user 4
+                                                                         Range:                         5 ft/ level
+Arcane Transmutation/ Alteration
+                                                                         Duration:                      Permanent
+Level:                    Magic user 4                                   Area of Effect:                One creature
+Range:                    10 ft/ level                                   Components:                    V,S,M
+Duration:                 Permanent                                      Casting Time:                  4 segments
+Area of Effect:           10 × 10 ft square/ level                       Saving Throw:                  Negates
+Components:               V,S
+Casting Time:             4 segments                                     This spell transforms the victim into another type of crea-
+Saving Throw:             None                                           ture; a person might be changed into a newt, or a newt
+                                                                         into a dragon, for example. Such a transformation can,
+Except as noted above, this spell is identical to the druidic            in rare cases, be fatal. If the spell’s target is successfully
+spell plant growth.                                                      transformed, it must make a system shock test against its
+

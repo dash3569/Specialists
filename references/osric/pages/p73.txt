@@ -1,0 +1,61 @@
+                                                                 61                                                        Spells
+
+Cure Serious Wounds (Reversible)                                      Range:                   80 ft
+Druidic Necromancy                                                    Duration:                1 turn
+                                                                      Area of Effect:          20 ft radius
+Level:                   Druid 4                                      Components:              V,S,M
+Range:                   Touch                                        Casting Time:            3 segments
+Duration:                Instantaneous (permanent)                    Saving Throw:            Half (see below)
+Area of Effect:          Creature touched
+Components:              V,S,M                                        The druid casts this spell upon a particular spot, where-
+Casting Time:            6 segments                                   upon all plants in a 20 ft radius of the enchanted location
+Saving Throw:            None (neg.)                                  immediately begin to writhe violently about, whipping
+                                                                      around and entangling any creature in the area. Creatures
+Except as may be noted above, this spell is identical to the          threatened in this manner are entitled to a saving throw. If
+clerical spell of the same name.                                      the saving throw succeeds, the creature’s movement rate is
+                                                                      slowed to half normal; if the saving throw fails, the creature
+Detect Magic                                                          is so securely held in the plants that it cannot move, attack,
+Druidic Divination                                                    or cast spells for the duration of the spell.
+Level:                   Druid 1
+Range:                   Caster                                       Faerie Fire
+Duration:                12 rounds                                    Druidic Transmutation/ Alteration
+Area of Effect:          Path 10 ft wide, 40 ft long                  Level:                   Druid 1
+Components:              V,S,M                                        Range:                   80 ft
+Casting Time:            3 segments                                   Duration:                4 rounds/ caster level
+Saving Throw:            None                                         Area of Effect:          1 size M or 2 size S creatures/
+Other than as described above, this spell is identical to the                                  caster level
+first level clerical spell detect magic.                              Components:              V
+                                                                      Casting Time:            3 segments
+Detect Pits and Snares                                                Saving Throw:            None
+Druidic Divination                                                    The druid uses this spell to ignite a fiery-looking aura of
+Level:                   Druid 1                                      bright light around his or her enemies. The aura is visible
+Range:                   Caster                                       at a range of 80 ft if the observer stands in darkness, and
+Duration:                4 rounds/ level                              at 40 ft if he or she stands near another light source. The
+Area of Effect:          Path 10 ft wide, 40 ft long                  light itself is harmless, but a creature limned with faerie
+Components:              V,S,M                                        fire is easier to hit; any attacks against it are made with
+Casting Time:            3 segments                                   a bonus of +2.
+Saving Throw:            None
+                                                                      Feeblemind
+The druid may cast this spell upon herself, imbuing her               Druidic Enchantment/ Charm
+eyes with divinatory power. The druid can instantly discern
+virtually any form of trap if outdoors, and even indoors or           Level:                   Druid 6
+underground she will detect the presence of pits.                     Range:                   40 ft
+                                                                      Duration:                Permanent
+Dispel Magic                                                          Area of Effect:          One creature
+Druidic Abjuration                                                    Components:              V,S
+                                                                      Casting Time:            8 segments
+Level:                   Druid 4                                      Saving Throw:            Negates
+Range:                   80 ft
+Duration:                Instantaneous                                The insidious feeblemind spell affects only those who can
+Area of Effect:          40 ft cube/ caster level                     cast spells, tracing and poisoning the mystical channels of
+Components:              V,S,M                                        their arcane power like a viral infection. The spell reduces
+Casting Time:            6 segments                                   a victim into a state of extreme mental retardation, which
+Saving Throw:            None                                         condition persists until the victim is magically restored by
+                                                                      means of a heal, wish, or restoration spell. The different
+This spell is identical in effect to the clerical spell of the        types of spell casting ability are not equally vulnerable to
+same name, with any exceptions being noted above.                     the feeblemind spell. Practitioners of clerical magic gain
+                                                                      a bonus of +1 to saving throws; druids save at –1; magic
+Entangle                                                              users and illusionists save at –4. (Those who can use more
+Druidic Transmutation/ Alteration                                     than one type of magic must save using the average of
+Level:                   Druid 1                                      their modifiers.)
+

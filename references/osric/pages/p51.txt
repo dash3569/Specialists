@@ -1,0 +1,52 @@
+                                                           39                                                      Spells
+
+
+          Level One                    Level Two                         Level Three                  Level Four
+ 22 Push                     22 Strength                        22 Tiny Hut                 22 Wall of Fire
+ 23 Read Magic               23 Web                             23 Tongues                  23 Wall of Ice
+ 24 Shield                   24 Wizard Lock                     24 Water Breathing          24 Wizard Eye
+ 25 Shocking Grasp
+ 26 Sleep
+ 27 Spider Climb
+ 28 Unseen Servant
+ 29 Ventriloquism
+ 30 Write
+          Level Five                    Level Six                       Level Seven                  Level Eight
+  1 Airy Water                1 Anti-Magic Shell                 1 Cacodemon                 1 Antipathy/ Sympathy
+  2 Animal Growth             2 Control Weather                  2 Charm Plants              2 Clenched Fist
+  3 Animate Dead              3 Death Spell                      3 Delayed Blast Fireball    3 Clone
+  4 Cloudkill                 4 Disintegrate                     4 Duo-Dimension             4 Glass-steel
+  5 Cone of Cold              5 Enchant an Item                  5 Grasping Hand             5 Incendiary Cloud
+  6 Conjure Elemental         6 Extension III                    6 Instant Summons           6 Irresistible Dance
+  7 Contact Other Plane       7 Forceful Hand                    7 Limited Wish              7 Mass Charm
+  8 Distance Distortion       8 Freezing Sphere                  8 Mage’s Sword              8 Maze
+  9 Extension II              9 Geas                             9 Mass Invisibility         9 Mind Blank
+ 10 Feeblemind               10 Glasseye                        10 Monster Summoning V      10 Monster Summoning VI
+ 11 Hold Monster             11 Globe of Invulnerability        11 Phase Door               11 Permanency
+ 12 Interposing Hand         12 Guards and Wards                12 Power Word Stun          12 Polymorph Object
+ 13 Mage’s Faithful Hound    13 Invisible Stalker               13 Reverse Gravity          13 Power Word Blind
+ 14 Magic Jar                14 Legend Lore                     14 Simulacrum               14 Spell Immunity
+ 15 Monster Summoning III    15 Lower Water                     15 Statue                   15 Symbol
+ 16 Passwall                 16 Monster Summoning IV            16 Vanish                   16 Trap the Soul
+ 17 Secret Chest             17 Move Earth
+ 18 Stone Shape              18 Part Water
+ 19 Telekinesis              19 Project Image
+ 20 Teleport                 20 Reincarnation
+ 21 Transmute Rock to Mud    21 Repulsion
+ 22 Wall of Force            22 Spirit-rack
+ 23 Wall of Iron             23 Stone to Flesh
+ 24 Wall of Stone            24 Transformation
+           Level Nine
+1    Astral Spell
+2    Crushing Hand
+3    Gate
+4    Imprisonment
+5    Meteor Swarm
+6    Monster Summoning VII
+7    Power Word Kill
+8    Prismatic Sphere
+9    Shape Change
+10   Temporal Stasis
+11   Time Stop
+12   Wish
+

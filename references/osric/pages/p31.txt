@@ -1,0 +1,55 @@
+                                                                                 19                                                    Creating a Character
+
+
+                                                                                                                                      SPELLS BY LEVEL
+                       Base Experience
+   Level               Points Required            Hit Dice (d4)                            Notes                1        2        3     4   5     6        7         8   9
+        7                   60,000                      7               Eldritch Craft                          4        3        2     1   -     -        -         -    -
+        8                   80,000                      8                                                       4        3        3     2   -     -        -         -    -
+        9                  140,000                      9                                                       4        4        3     2   1     -        -         -    -
+       10                  250,000                     10                                                       4        4        3     2   2     -        -         -    -
+       11                  375,000                     11               Wizard                                  4        4        4     3   3     -        -         -    -
+       12                  750,000                   11+1*              Eldritch Power                          5        4        4     3   3     1        -         -    -
+       13                 1,125,000                  11+2*                                                      5        5        4     3   3     2        -         -    -
+       14                 1,500,000                  11+3*                                                      5        5        5     4   4     2        1         -    -
+       15                 1,875,000                 11+4*                                                       5        5        5     4   4     3        2         -    -
+       16                 2,250,000                  11+5*              Mage                                    5        5        5     4   4     3        2         1    -
+       17                 2,625,000                 11+6*                                                       5        5        5     5   5     4        3         2    -
+       18                 3,000,000                  11+7*              Archmage                                5        5        5     5   5     4        3         2    1
+       19                 3,375,000                 11+8*                                                       5        5        5     5   5     5        4         3    1
+       20                 3,750,000                 11+9*                                                       5        5        5     5   5     5        4         3    2
+       21                 4,125,000                 11+10*                                                      6        6        5     5   5     5        4         4    2
+       22                 4,500,000                 11+11*                                                      6        6        6     6   5     5        5         4    2
+       23                 4,875,000                 11+12*                                                      6        6        6     6   6     6        5         4    3
+       24                 5,250,000                 11+13*                                                      6        6        6     6   6     6        6         5    3
+* Constitution-based hp adjustments no longer apply.
+Each level gained thereafter requires 375,000 experience points and grants +1 hit point.
+
+Magic User Saving Throw Table
+                                                                         TYPE OF SAVING THROW
+                   Aimed Magic Items                                         Death, Paralysis,                 Petrifaction,                 Spells for unlisted
+   Level         (e.g., rod, staff, wand)     Breath Weapons                     Poison                         Polymorph                       categories
+    1-5                       11                        15                                 14                            13                                12
+    6-10                       9                        13                                 13                            11                                10
+   11-15                       7                        11                                 11                             9                                 8
+   16-20                       5                         9                                 10                             7                                 6
+    21+                        3                         7                                  8                             5                                 4
+
+Magic User To Hit Table
+                                                             Roll required to hit Armour Class
+Level -10         -9     -8        -7   -6   -5    -4         -3   -2       -1        0         1    2    3         4         5         6    7        8         9        10
+ 1-5        26    25     24        23   22   21    20        20    20       20        20        20   19   18        17        16       15    14       13        12       11
+6-10 24           23     22        21   20   20    20        20    20       20        19        18   17   16        15        14       13    12       11        10       9
+11-15 22          21     20        20   20   20    20        20    19       18        17        16   15   14        13        12       11    10       9         8        7
+16-20 20          20     20        20   20   20    19        18    17       16        15        14   13   12        11        10        9    8        7         6        5
+ 21+ 20           20     20        20   19   18    17        16    15       14        13        12   11   10        9         8         7    6        5         4        3
+
+PALADIN
+A paladin is a paragon of righteousness sworn to be,                                  is in all respects a fighter, with no special powers, for the
+and always to remain, Lawful Good. If this vow is ever                                remainder of his or her career.
+breached, the paladin must atone and perform penance                                  The Paladin class in OSRIC superficially resembles such
+to be decided by a powerful NPC cleric of the same align-                             legendary warriors as Sir Galahad or Sir Gawaine of the
+ment—unless the breach was intentional, in which case                                 Arthurian cycle, but is more closely similar to characters
+the paladin instantly loses his or her enhanced status as                             described in the works of Poul Anderson. His “Three Hearts
+a paladin and may never regain it. Such a “fallen paladin”                            and Three Lions” is particularly highly recommended.
+

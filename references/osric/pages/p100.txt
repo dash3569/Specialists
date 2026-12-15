@@ -1,0 +1,65 @@
+Spells                                                             88
+
+enchantment. Insights include magical effects (and the                  pyrotechnics spell. The cloud has a radius of 20 ft and is 10
+corresponding command word) and number of charges                       ft high. On the third round of the cloud’s existence, it bursts
+(plus or minus 25% of the actual number). The exact bonus               into hot, magical flame. A saving throw for half damage is
+(or penalty) of a weapon is not revealed to the player, unless          permitted to every creature in the cloud for each round of
+the GM chooses to do so for convenience; the character, of              exposure to the flames.
+course, would not think of a magic sword as being “+1” or               In the first round of the flare, the blazing cloud inflicts one
+“+3,” just as “enchanted” or “powerfully enchanted,” and                hit point of damage for every two levels of the caster. In the
+the spell reveals information in these terms. The spell must            second round of the flare, the heat increases to inflict 1 hit
+be cast within 1 hour/ caster level of the time a magic item            point per caster level, and in the third round of the blaze,
+first comes near the caster, or the magic user’s own aura will          damage falls again to one point per two levels. After three
+have blended too much into the item’s aura, contaminating               rounds, the cloud burns out, and for any further duration it
+his ability to read it. Upon casting the spell, the magic user          retains only the properties of pyrotechnic smoke.
+temporarily loses 8 points of constitution, and regains them
+by resting for one hour per recovered point. The material               Infravision
+component for the spell is a pearl worth 100 gp.
+                                                                        Arcane Transmutation/ Alteration
+Imprisonment (Reversible)                                               Level:                   Magic user 3
+Arcane Abjuration                                                       Range:                   Touch
+                                                                        Duration:                12 turns + 6 turns/ level
+Level:                    Magic user 9                                  Area of Effect:          One creature
+Range:                    Touch                                         Components:              V,S,M
+Duration:                 Permanent                                     Casting Time:            1 round
+Area of Effect:           One creature                                  Saving Throw:            None
+Components:               V,S
+Casting Time:             9 segments                                    This spell allows the magic user to confer the ability to
+Saving Throw:             None                                          see in the dark, perceiving variations of heat in the infra-
+                                                                        red spectrum. The range of this vision is 60 ft. Lamps and
+The power of this spell hurls the victim deep beneath the               other light sources tend to spoil the effects of infravision.
+earth, placing it into a state of suspended animation for               Infravision does not perceive invisibility any more than
+eternity, entombed within a cyst of rock. The only way                  normal vision.
+to free an imprisoned creature is with the reverse of the
+spell, and the caster must know the name of the prisoner                Instant Summons
+together with enough detail to clearly identify him or her.
+                                                                        Arcane Conjuration/ Summoning
+A creature freed from imprisonment appears at the exact
+spot where the imprisonment took place. When casting                    Level:                   Magic user 7
+the spell’s reverse, if the caster is not specific enough about         Range:                   See below
+the imprisoned creature’s identity the spell will normally              Duration:                Instantaneous
+fail; but there is also a chance it will free the intended crea-        Area of Effect:          One object
+ture together with several other imprisoned victims from                Components:              V,S,M
+other places in the ground—some far, some (perhaps)                     Casting Time:            1 segment
+near. Some of these freed victims might be from ancient                 Saving Throw:            None
+ages and may have been imprisoned for a very good rea-
+                                                                        This spell calls a specific, desired object into the caster’s
+son. The chance of freeing unintended recipients is 1 in 10,
+                                                                        hand from wherever it might be. The object must be pre-
+and their number can vary considerably (d%).
+                                                                        pared ahead of time, with the first part of the spell being
+                                                                        cast upon it at that time—all but the final word of the
+Incendiary Cloud                                                        incantation. The item is then touched with another item,
+Arcane Evocation                                                        the spell’s focus, which must be of at least 5,000 gp in value
+Level:                    Magic user 8                                  (usually a gem). When the caster seeks to summon the
+Range:                    30 ft                                         item by means of this spell, he must hold the focus item
+Duration:                 1d6+4 rounds                                  in his hand and speak the final word of the spell. The focus
+Area of Effect:           Cloud, 10 ft high, 20 ft radius               item will disappear and the summoned item will appear
+Components:               V,S,M                                         in its place. The summoned item cannot be heavier than
+Casting Time:             2 segments                                    8 lbs or the spell will not function. Moreover, if the item is
+Saving Throw:             Half                                          in the possession (not necessarily in the hand) of another
+                                                                        creature, the spell will fail. However, in this instance, the
+The incendiary cloud begins as a choking cloud of thick                 caster will learn the item’s location, and some details about
+smoke, with the attributes of a pyrotechnics spell’s smoke              the owner, as determined by the GM. The spell will func-
+cloud, billowing from an existing fire source as per the                tion across the planes.
+

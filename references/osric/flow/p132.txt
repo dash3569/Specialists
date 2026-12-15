@@ -1,0 +1,127 @@
+Spells
+
+120
+
+are detected as only quasi-real, they inflict 60% of normal
+damage and are AC 6.
+
+Shadow Door
+Phantasmal Illusion
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 5
+10 ft
+1 round/ level
+Magic door
+S
+2 segments
+None
+
+With a mystical gesture, the illusionist creates an illusory
+door (either in a wall or free-standing). If the illusionist
+steps through, he or she disappears from sight and may
+go where he or she pleases. If anyone else opens the door,
+they will perceive a small empty room. The caster’s invisibility after passing through the shadow door is particularly
+powerful and cannot be seen by use of detect invisibility,
+although he or she can be seen with more powerful divination magic.
+
+existence. This sort of magic is the hallmark of the truly
+powerful illusionist, for by tapping the power of the shadow planes an illusionist can weave quasi-reality into his or
+her phantasms. At this level of power, the illusionist can
+begin to reshape reality by the power of his or her mind.
+The shadow monsters created by the spell are selected by
+the caster (subject to the GM’s discretion). The total hit dice
+of the monsters cannot exceed the caster’s level, and all
+of them must be the same kind of monster. Shadow monsters have only 20% of normal hit dice (multiply by .2 and
+round up). Anyone seeing a shadow monster is entitled to
+a saving throw to realize that the creature is only partially
+real. If shadow creatures attack someone who fails the
+saving throw, they strike and inflict damage as the type
+of creature they appear to be (excluding magical attacks
+such as breath weapons). If they attack someone who has
+succeeded in making a saving throw, they are treated as
+AC 10 and inflict only 20% (multiply by .2 and round up)
+of normal damage for that sort of creature.
+
+Shadow Magic
+Phantasmal Illusion
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 5
+50 ft + 10 ft/ level
+See below
+See below
+V,S
+5 segments
+See below
+
+The caster employs his or her ability to draw upon the
+shadow planes, adding an element of quasi-reality to an
+illusory spell. The “spell” may be one of a limited group:
+cone of cold, fireball, lightning bolt, or magic missile. The
+illusory spell will inflict normal damage upon creatures
+in the area of effect for that spell unless a saving throw
+is successful (note that the targets only receive a saving
+throw against the illusion, and do not obtain an additional
+saving throw for the illusory spell’s effect). If the saving
+throw against the illusion is successful, the target will take
+only 1 hit point of damage per caster level.
+
+Shadow Monsters
+Phantasmal Illusion
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 4
+30 ft
+1 round/ level
+20 × 20 ft
+V,S
+4 segments
+See below
+
+This is the first spell an illusionist can learn that draws upon
+the power of shadow planes behind the material plane of
+
+Spectral Force
+Phantasmal Illusion
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 3
+60 ft + 10 ft/ level
+See below
+40 × 40 ft square + 10 × 10 ft
+square/ level
+V,S,M
+3 segments
+See below
+
+This spell functions in the same manner as improved phantasmal force, but it is a more powerful evocation of the
+same magic. The illusionist can include sounds, smells, and
+heat (or cold) into the illusion, making it very believable.
+The spectral force can linger for 3 rounds after the illusionist ceases to concentrate upon it.
+
+

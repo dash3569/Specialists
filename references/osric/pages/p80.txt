@@ -1,0 +1,79 @@
+Spells                                                           68
+
+This spell allows the druid to speak with all animals of a            a 70% chance that the swarm will be composed of flying
+particular type or species that are within 40 ft of him or her        insects, 30% chance that the insects will be ants or other
+when the spell’s casting is complete. In all other respects,          non-airborne biting vermin. A flying swarm can move tre-
+except as denoted above, the spell is identical to the sec-           mendously fast, but a crawling swarm is limited to move-
+ond level cleric spell speak with animals.                            ment of 12 ft/ round. In either case, the insects automati-
+                                                                      cally inflict 2 hp damage per round against their target,
+Speak With Plants                                                     and the unfortunate victim will be so thickly covered as to
+Druidic Transmutation/ Alteration                                     be incapable of any action, including movement. The druid
+                                                                      may redirect the swarm to attack another opponent, but
+Level:                   Druid 4
+                                                                      the command will cause 1 round of confusion within the
+Range:                   Caster
+                                                                      swarm as it reorients itself toward the new target.
+Duration:                2 rounds/ caster level
+Area of Effect:          40 ft radius around caster
+Components:              V,S,M
+                                                                      Transmute Metal to Wood
+Casting Time:            1 turn                                       Druidic Transmutation/ Alteration
+Saving Throw:            None                                         Level:                   Druid 7
+                                                                      Range:                   80 ft
+Other than as noted above, this spell is identical to the             Duration:                Instantaneous (permanent)
+clerical spell speak with plants.                                     Area of Effect:          One metal object
+                                                                      Components:              V,S,M
+Sticks to Snakes (Reversible)                                         Casting Time:            9 segments
+Druidic Transmutation/ Alteration                                     Saving Throw:            See below
+Level:                   Druid 5
+                                                                      Using this spell, the druid may select a single object of
+Range:                   40 ft
+                                                                      metal and change its substance to wood. The spell affects
+Duration:                2 rounds/ caster level
+                                                                      up to 8 lbs of metal per caster level. The item is not entitled
+Area of Effect:          5 ft radius
+                                                                      to a saving throw, but magic items have a flat 90% chance
+Components:              V,S,M
+                                                                      of being unaffected by the spell.
+Casting Time:            7 segments
+Saving Throw:            None
+                                                                      Transmute Rock to Mud (Reversible)
+Except as may be noted above, this spell is identical to the          Druidic Transmutation/ Alteration
+clerical spell of the same name.                                      Level:                   Druid 5
+                                                                      Range:                   160 ft
+Stone Shape                                                           Duration:                See below
+Druidic Transmutation/ Alteration                                     Area of Effect:          20 ft cube/ caster level
+Level:                   Druid 3                                      Components:              V,S,M
+Range:                   Touch                                        Casting Time:            7 segments
+Duration:                Instantaneous                                Saving Throw:            None
+Area of Effect:          3 cubic ft + 1/ caster level
+                                                                      This spell transforms solid rock into mud, the volume trans-
+Components:              V,S,M
+                                                                      formed being proportionate to the caster’s level. Any vol-
+Casting Time:            1 round
+                                                                      ume of mud will sink until its depth is equal to about one
+Saving Throw:            None
+                                                                      half the pool’s diameter. If this spell is cast upon a ceiling,
+This spell is identical to the magic user spell of the same           the resulting volume of mud will immediately collapse,
+name, except as noted above.                                          possibly trapping or suffocating those caught beneath.
+                                                                      Similarly, if a floor is turned to mud, creatures standing in
+Summon Insects                                                        the area will sink and may be trapped. If dispel magic is cast
+Druidic Conjuration/ Summoning                                        upon the mud before it eventually dries into dirt, the mud
+                                                                      will return to stone, but in the shape and location of the
+Level:                   Druid 3
+                                                                      mud (i.e., a collapsed ceiling will not return to its original
+Range:                   30 ft
+                                                                      place; it will be frozen back into stone where it collapsed).
+Duration:                1 round/ caster level
+                                                                      The spell’s reverse transforms mud into sandstone or a
+Area of Effect:          See below
+                                                                      similar sedimentary rock.
+Components:              V,S,M
+Casting Time:            1 round
+                                                                      Transport via Plants
+Saving Throw:            None
+                                                                      Druidic Transmutation/ Alteration
+When the druid completes the intonations and gestures                 Level:                   Druid 6
+of this spell, a swarm of insects appears from nearby or              Range:                   Touch
+from the thin air to attack the druid’s enemies. There is             Duration:                See below
+

@@ -1,0 +1,160 @@
+Spells
+
+101
+
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+One creature
+V,S,M
+3 segments
+None
+
+The subject of this spell becomes completely invulnerable
+to the effects of projectiles. The spell’s power is not sufficient completely to ward off the larger missiles hurled by
+siege engines such as catapults and ballistae, nor the enchantment of a magic arrow or bolt, but does reduce any
+damage caused by such weapons by 1 hit point per die
+of damage. The spell conveys no protection whatsoever
+against spells, including spells with missile-like qualities
+such as fireball or ray of enfeeblement.
+
+Push
+Arcane Conjuration/ Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 1
+10 ft + 3 ft/ level
+Instantaneous
+See below
+V,S,M
+1 segment
+None
+
+The magic user casts this spell and points toward the desired
+target, which is instantly pushed away from the caster. The
+supernatural force exerted by the spell is only about one
+lb per level of the caster, but the spell can be used to move
+small objects or to throw enemies off balance. A small object
+can be moved at a rate of 10 ft/ round (directly away from the
+caster), and if the object is a weapon held by a creature, the
+creature will suffer a penalty to hit equal to the caster’s level.
+For example, a tenth level magic user could exert so much
+eldritch force against an attacking orc’s axe that the orc
+would suffer a –10 to hit with it. Moving an actual creature
+or a heavier object is only possible if the creature’s weight in
+lbs is not more than 50 times the caster’s level.
+
+Pyrotechnics
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 2
+120 ft
+See below
+See below
+V,S
+2 segments
+None
+
+With any exceptions noted above, this spell is identical to
+the druidic spell pyrotechnics.
+
+Ray of Enfeeblement
+Arcane Enchantment/ Charm
+Level:
+Range:
+Duration:
+Area of Effect:
+
+Magic user 2
+10 ft + 3 ft/ level
+1 round/ level
+One creature
+
+Components:
+Casting Time:
+Saving Throw:
+
+V,S
+2 segments
+Negates
+
+As this spell is cast, a ray of unpleasant and indescribable
+colour arcs from the caster’s hand to strike the chosen target. No attack roll is required to hit. If the target fails a saving throw, its strength and the effect of all attacks which
+are dependent upon strength are reduced by 25%. The
+amount of reduction is increased by 1%/ caster level (to be
+rounded off in the case of lower-level magic users simply
+as a matter of convenience). Thus, if an orc is struck with
+the ray by a level one magic user, the orc would lose 26%
+(rounded to 25%, at the option of the GM) of its strength.
+Its to-hit rolls are not affected, but any damage it inflicts
+is reduced to 75% (or 74%) of the damage rolled (a good
+GM avoids minuscule calculations that might bog down
+the game). A ray of enfeeblement may technically reduce
+the target’s strength below the required minimum to
+qualify for a class, but its effects are too temporary to affect
+class choices (so an enfeebled paladin with a temporary
+strength of 8 retains his or her paladinhood). Any further
+effects of the reduced strength are determined by the GM.
+
+Read Magic (Reversible)
+Arcane Divination
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 1
+Caster
+2 rounds/ level
+Caster (see below)
+V,S,M
+1 round
+None
+
+Read magic is normally the first spell in every magic user’s
+spell book, and its mastery is the first task of every apprentice. The spell allows the caster to read magical writings
+(other than his or her own, of course, which are always
+intelligible to the original author).
+Unless the writings are cursed, reading magical script
+does not normally activate the magic formulae described
+therein—reviewing a scroll prior to casting from it does
+not, for instance, actually cast whatever spell is written
+upon the scroll. Once the magic user has read a particular
+set of magical inscriptions by use of this spell, the spell is
+no longer needed to re-read the writing at a later time.
+The reverse of the spell allows the magic user to make
+magical writings indecipherable for the spell’s duration,
+and is cast upon the writing rather than upon the caster
+him- or herself.
+
+Remove Curse (Reversible)
+Arcane Abjuration
+Level:
+Range:
+Duration:
+Area of Effect:
+
+Magic user 4
+Touch
+Instantaneous (permanent)
+See below
+
+

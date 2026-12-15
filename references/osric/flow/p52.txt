@@ -1,0 +1,171 @@
+Spells
+
+40
+
+ILLUSIONIST SPELLS BY LEVEL
+Level One
+
+Level Two
+
+1 Audible Glamour
+2 Change Self
+3 Colour Spray
+4 Dancing Lights
+5 Darkness
+6 Detect Illusion
+7 Detect Invisibility
+8 Gaze Reflection
+9 Hypnotism
+10 Light
+11 Phantasmal Force
+12 Wall of Fog
+1
+2
+3
+4
+5
+6
+7
+8
+
+Level Three
+
+1 Blindness
+2 Blur
+3 Deafness
+4 Detect Magic
+5 Fog Cloud
+6 Hypnotic Pattern
+7 Improved Phantasmal Force
+8 Invisibility
+9 Magic Mouth
+10 Mirror Image
+11 Misdirection
+12 Ventriloquism
+
+Level Four
+
+Level Five
+
+Confusion
+Dispel Exhaustion
+Emotion
+Improved Invisibility
+Massmorph
+Minor Creation
+Phantasmal Killer
+Shadow Monsters
+
+1 Chaos
+2 Demi-Shadow Monsters
+3 Major Creation
+4 Maze
+5 Project Image
+6 Shadow Door
+7 Shadow Magic
+8 Summon Shadow
+
+1 Continual Darkness
+2 Continual Light
+3 Dispel Illusion
+4 Fear
+5 Hallucinatory Terrain
+6 Illusory Script
+7 Invisibility 10 ft Radius
+8 Non-Detection
+9 Paralysation
+10 Rope Trick
+11 Spectral Force
+12 Suggestion
+Level Six
+
+1 Conjure Animals
+2 Demi-Shadow Magic
+3 Mass Suggestion
+4 Permanent Illusion
+5 Programmed Illusion
+6 Shades
+7 True Sight
+8 Veil
+
+Level Seven
+1 Alter Reality
+2 Astral Spell
+3 Prismatic Spray
+4 Prismatic Wall
+5 Vision
+6 Arcane Spells level 1
+
+CLERIC SPELLS
+Clerical spells draw upon divine power, channelling unearthly forces through the cleric’s words and gestures.
+Any clerical spell with a material component requires (at
+a minimum) the use of the cleric’s holy symbol unless the
+spell description states otherwise.
+
+Aerial Servant
+Clerical Conjuration/Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 6
+10 ft
+1 day/ caster level
+See below
+V,S
+9 segments
+None
+
+By casting this spell, the cleric summons an aerial servant
+to do his or her bidding. The aerial servant will not fight,
+but will find and bring to the caster whatever creature or
+object the caster describes (provided the task is within the
+aerial servant’s capacity to complete). The aerial servant
+will return to its native plane of existence at the end of the
+spell’s duration, and earlier if the cleric who summoned it
+is slain, if the cleric releases the creature from its bondage,
+or if the servant is banished. When summoning an aerial
+servant, the cleric must be protected by a protection from
+evil spell or a holy symbol, or must stand within a magic
+
+circle. If the summoner does not take these precautions, the
+aerial servant will not be subject to any sort of control and
+will immediately attack the one who called it forth.
+When fetching forth a living subject, the aerial servant always
+gains the benefit of surprise on its first attack for 4 surprise
+segments (unless it is detected). When the aerial servant
+scores a hit, it has successfully grabbed hold of its target and
+may bring it back to the cleric if the aerial servant is stronger
+than its victim. To determine the result of this test of strength,
+both the aerial servant and its victim roll their hit dice (using
+the proper die type), and the higher number wins.
+
+Animate Dead
+Clerical Necromancy
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 3
+10 ft
+Permanent
+See below
+V,S,M
+1 round
+None
+
+By casting this spell, the cleric calls the bones or bodies
+of dead humans or humanoids to rise and become lesser
+undead (skeletons or zombies). The undead will obey
+their creator’s simple commands, following him or her, or
+perhaps guarding a location he or she designates against
+
+

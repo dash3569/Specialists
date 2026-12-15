@@ -1,0 +1,173 @@
+Spells
+
+100
+
+Prismatic Sphere
+Arcane Conjuration/ Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 9
+0
+1 turn/ level
+10 ft radius sphere
+V
+9 segments
+See below
+
+Prismatic sphere creates a shimmering, multicoloured
+globe of light that protects those within it from all forms
+of attack (it will normally appear as a hemisphere, with its
+lower half below ground). The sphere flashes with seven
+colours, each of which has a distinct power and purpose.
+It is immobile, but the caster can pass through and remain
+near it without harm. However, any other creature with
+fewer than 8 HD within 20 ft of the sphere will be blinded
+
+for 2d4 rounds by the colours if it looks at them. The sphere
+can be destroyed, colour by colour, in consecutive order,
+by various magical effects; however, the first colour must
+be brought down before the second can be affected, and
+so on. A rod of cancellation destroys a prismatic sphere, but
+an antimagic field fails to penetrate it. Dispel magic cannot
+dispel the sphere or anything beyond it (unless the first six
+colours have already been brought down). Magic resistance is effective against a prismatic sphere, but the check
+must be repeated for each colour present.
+Each colour in the sphere has a different effect. The accompanying table shows the seven colours, the order in which
+they appear, their effects on creatures trying to attack the
+caster or pass through the sphere, and the magic needed
+to negate each colour.
+
+Colour
+
+Order
+
+Effect
+
+Negated by
+
+Red
+Orange
+Yellow
+Green
+Blue
+Indigo
+Violet
+
+1st
+2nd
+3rd
+4th
+5th
+6th
+7th
+
+Stops nonmagical ranged weapons. Deals 20 points of damage (saving throw for half damage).
+Stops magical ranged weapons. Deals 40 points of damage (saving throw for half).
+Stops poisons, gases, and petrifaction. Deals 80 points of damage (saving throw for half).
+Stops breath weapons. Poison (saving throw or die).
+Stops divination and mental attacks. Turns to stone (saving throw negates).
+Stops all spells. Causes insanity (saving throw negates)
+Force shield (as per wall of force). Creatures sent to another plane (saving throw negates).
+
+Cone of cold
+Gust of wind
+Disintegrate
+Passwall
+Magic missile
+Continual light
+Dispel magic
+
+Project Image
+Arcane Illusion/ Phantasm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 6
+10 ft/ level
+1 round/ level
+See below
+V,S,M
+6 segments
+None
+
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+One creature
+V,S,M
+1 segment
+None
+
+Other than as noted above, this spell is identical to the
+clerical spell protection from evil.
+
+Protection From Evil 10 ft Radius
+(Reversible)
+
+This spell creates an illusory duplicate of the magic user in another place within the spell’s range. The image must remain
+visible to the caster or the spell will end. Much like a mirror
+image, the projected image mimics all the caster’s movements, but it is not affected by attacks of any kind. The image
+possesses an arcane link to the caster; if desired, the magic
+user can cast spells that originate at the image rather than
+at the caster, as if the image, rather than the magic user, cast
+the spell. Thus, the effective range of an attack spell can be
+increased, or a spell that would ordinarily centre on the caster
+could be brought into effect around the projected image.
+
+Arcane Abjuration
+
+Protection From Evil (Reversible)
+
+Protection From Normal Missiles
+
+Arcane Abjuration
+Level:
+Range:
+Duration:
+
+Magic user 1
+Touch
+2 rounds/ level
+
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 3
+Touch
+2 rounds/ level
+One creature
+V,S,M
+3 segments
+None
+
+This spell, except as noted above, is similar to the clerical
+spell protection from evil 10 ft radius.
+
+Arcane Abjuration
+Level:
+Range:
+Duration:
+
+Magic user 3
+Touch
+1 turn/ level
+
+

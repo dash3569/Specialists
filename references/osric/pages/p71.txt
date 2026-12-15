@@ -1,0 +1,62 @@
+                                                                   59                                                           Spells
+
+
+    d%                             Action                               Components:               V,S,M
+                                                                        Casting Time:             6 rounds
+   01-10   Attacks the druid or his or her allies                       Saving Throw:             None
+   11-20   Acts normally
+   21-50   Babbles incoherently                                         It is within the power of a high-level druid to summon forth
+   51-70   Meanders away from caster for a full turn                    an elemental being from the plane of fire. The elemental
+   71-00   Attacks nearest creature                                     will ordinarily be of 16 HD, but there is a 5% chance that
+                                                                        it will be of 24 HD and a 1% chance that an afreet, rather
+Note: a creature that meanders away is not entitled to                  than an elemental, will appear. The elemental will act as
+further saving throws, but will be freed from the spell’s               the druid’s ally, remaining for the spell’s duration to as-
+effects after taking a full turn of movement (at normal                 sist him or her however possible, including engaging in
+speed) away from the caster.                                            combat with his or her enemies. Druids need no protective
+                                                                        circle to summon fire elementals and need not concentrate
+Conjure Earth Elemental (Reversible)                                    upon the elemental in any way.
+Druidic Conjuration/ Summoning
+                                                                        Control Temperature 10 ft Radius
+Level:                    Druid 7                                       Druidic Transmutation/ Alteration
+Range:                    40 ft
+Duration:                 1 turn/ level                                 Level:                    Druid 4
+Area of Effect:           See below                                     Range:                    Caster
+Components:               V,S,M                                         Duration:                 4 turns + 1 turn/ caster level
+Casting Time:             1 turn                                        Area of Effect:           10 ft radius
+Saving Throw:             None                                          Components:               V,S,M
+                                                                        Casting Time:             6 segments
+                                                                        Saving Throw:             None
+
+                                                                        By casting this spell, the druid magically controls the tem-
+                                                                        perature of his or her immediate surroundings, to a radius
+                                                                        of 10 ft. The temperature may be raised or lowered by 9°
+                                                                        Fahrenheit (4° Celsius) per caster level.
+
+                                                                        Control Weather
+                                                                        Druidic Transmutation/ Alteration
+                                                                        Level:                    Druid 7
+                                                                        Range:                    0
+                                                                        Duration:                 8d12 hours
+                                                                        Area of Effect:           4d8 square miles
+                                                                        Components:               V,S,M
+                                                                        Casting Time:             1 turn
+                                                                        Saving Throw:             None
+
+
+
+By means of this spell, the druid summons a 16 HD elemental
+from the plane of earth. The spell is otherwise identical to the
+druidic spell conjure fire elemental, but there is no chance to
+summon a more powerful elemental, as exists when a druid
+summons fire elementals. As with conjuring fire elementals,
+the earth elemental will be the druid’s ally by its own will;
+the druid requires no magical wards against it and need not
+concentrate upon it after the summoning is complete.
+
+Conjure Fire Elemental (Reversible)
+Druidic Conjuration/ Summoning
+Level:                    Druid 6                                       The control weather spell brings about a rapid change in the
+Range:                    80 ft                                         weather of several square miles surrounding the point where
+Duration:                 1 turn/ caster level                          the spell is cast. It requires no more than 10-40 minutes for
+Area of Effect:           See below                                     the spell to take its full effect across the vast area it covers.
+

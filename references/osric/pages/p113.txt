@@ -1,0 +1,73 @@
+                                                                     101                                                            Spells
+
+Area of Effect:           One creature                                     Components:               V,S
+Components:               V,S,M                                            Casting Time:             2 segments
+Casting Time:             3 segments                                       Saving Throw:             Negates
+Saving Throw:             None
+                                                                           As this spell is cast, a ray of unpleasant and indescribable
+The subject of this spell becomes completely invulnerable                  colour arcs from the caster’s hand to strike the chosen tar-
+to the effects of projectiles. The spell’s power is not suf-               get. No attack roll is required to hit. If the target fails a sav-
+ficient completely to ward off the larger missiles hurled by               ing throw, its strength and the effect of all attacks which
+siege engines such as catapults and ballistae, nor the en-                 are dependent upon strength are reduced by 25%. The
+chantment of a magic arrow or bolt, but does reduce any                    amount of reduction is increased by 1%/ caster level (to be
+damage caused by such weapons by 1 hit point per die                       rounded off in the case of lower-level magic users simply
+of damage. The spell conveys no protection whatsoever                      as a matter of convenience). Thus, if an orc is struck with
+against spells, including spells with missile-like qualities               the ray by a level one magic user, the orc would lose 26%
+such as fireball or ray of enfeeblement.                                   (rounded to 25%, at the option of the GM) of its strength.
+                                                                           Its to-hit rolls are not affected, but any damage it inflicts
+Push                                                                       is reduced to 75% (or 74%) of the damage rolled (a good
+Arcane Conjuration/ Summoning                                              GM avoids minuscule calculations that might bog down
+                                                                           the game). A ray of enfeeblement may technically reduce
+Level:                    Magic user 1
+                                                                           the target’s strength below the required minimum to
+Range:                    10 ft + 3 ft/ level
+                                                                           qualify for a class, but its effects are too temporary to affect
+Duration:                 Instantaneous
+                                                                           class choices (so an enfeebled paladin with a temporary
+Area of Effect:           See below
+                                                                           strength of 8 retains his or her paladinhood). Any further
+Components:               V,S,M
+                                                                           effects of the reduced strength are determined by the GM.
+Casting Time:             1 segment
+Saving Throw:             None
+                                                                           Read Magic (Reversible)
+The magic user casts this spell and points toward the desired              Arcane Divination
+target, which is instantly pushed away from the caster. The                Level:                    Magic user 1
+supernatural force exerted by the spell is only about one                  Range:                    Caster
+lb per level of the caster, but the spell can be used to move              Duration:                 2 rounds/ level
+small objects or to throw enemies off balance. A small object              Area of Effect:           Caster (see below)
+can be moved at a rate of 10 ft/ round (directly away from the             Components:               V,S,M
+caster), and if the object is a weapon held by a creature, the             Casting Time:             1 round
+creature will suffer a penalty to hit equal to the caster’s level.         Saving Throw:             None
+For example, a tenth level magic user could exert so much
+eldritch force against an attacking orc’s axe that the orc                 Read magic is normally the first spell in every magic user’s
+would suffer a –10 to hit with it. Moving an actual creature               spell book, and its mastery is the first task of every appren-
+or a heavier object is only possible if the creature’s weight in           tice. The spell allows the caster to read magical writings
+lbs is not more than 50 times the caster’s level.                          (other than his or her own, of course, which are always
+                                                                           intelligible to the original author).
+Pyrotechnics                                                               Unless the writings are cursed, reading magical script
+Arcane Transmutation/ Alteration                                           does not normally activate the magic formulae described
+Level:                    Magic user 2                                     therein—reviewing a scroll prior to casting from it does
+Range:                    120 ft                                           not, for instance, actually cast whatever spell is written
+Duration:                 See below                                        upon the scroll. Once the magic user has read a particular
+Area of Effect:           See below                                        set of magical inscriptions by use of this spell, the spell is
+Components:               V,S                                              no longer needed to re-read the writing at a later time.
+Casting Time:             2 segments                                       The reverse of the spell allows the magic user to make
+Saving Throw:             None                                             magical writings indecipherable for the spell’s duration,
+                                                                           and is cast upon the writing rather than upon the caster
+With any exceptions noted above, this spell is identical to
+                                                                           him- or herself.
+the druidic spell pyrotechnics.
+
+Ray of Enfeeblement                                                        Remove Curse (Reversible)
+                                                                           Arcane Abjuration
+Arcane Enchantment/ Charm
+                                                                           Level:                    Magic user 4
+Level:                    Magic user 2
+                                                                           Range:                    Touch
+Range:                    10 ft + 3 ft/ level
+                                                                           Duration:                 Instantaneous (permanent)
+Duration:                 1 round/ level
+                                                                           Area of Effect:           See below
+Area of Effect:           One creature
+

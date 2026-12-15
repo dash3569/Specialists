@@ -1,0 +1,115 @@
+Spells
+
+37
+
+The precise nature of the material component for most
+spells has been left as a matter for the GM to determine, if
+relevant. Where such components are costly, an approximate cost is provided. Otherwise, the components should
+not usually be rare or difficult to acquire.
+As typical examples, the spell fireball might require explosive materials such as charcoal or saltpetre, while the
+spell sleep might require a pinch of sand thrown towards
+the targets at the culmination of the spell.
+It is possible for high level magic users and illusionists
+to research new spells. Such spells should be assigned a
+level by the GM which should be commensurate with the
+approximate power of the spell. The GM should always
+ensure that such spell research is difficult, demanding,
+dangerous and very, very expensive!
+The spell names provided are generic, and may (or
+should) be adjusted for additional flavour and relevance
+to the particular campaign in question. Thus, for example, Animate Dead might be re-named Jaxon’s Fearsome
+Marching Corpse after the name of the mage who originally
+
+researched it in that particular campaign—or perhaps, after the spell’s most famous (or infamous) victim.
+
+CLERIC SPELLS BY LEVEL
+Level One
+1 Bless
+2 Command
+3 Create Water
+4 Cure Light Wounds
+5 Detect Evil
+6 Detect Magic
+7 Light
+8 Protection From Evil
+9 Purify Food and Drink
+10 Remove Fear
+11 Resist Cold
+12 Sanctuary
+Level Four
+1 Cure Serious Wounds
+2 Detect Lie
+3 Divination
+4 Exorcise
+5 Lower Water
+6 Neutralise Poison
+7 Protection From Evil 10 ft r.
+8 Speak With Plants
+9 Sticks to Snakes
+10 Tongues
+
+Level Two
+
+Level Three
+
+1 Augury
+2 Chant
+3 Detect Charm
+4 Find Traps
+5 Hold Person
+6 Know Alignment
+7 Resist Fire
+8 Silence 15’ Radius
+9 Slow Poison
+10 Snake Charm
+11 Speak With Animals
+12 Spiritual Weapon
+Level Five
+1 Atonement
+2 Commune
+3 Cure Critical Wounds
+4 Dispel Evil
+5 Flame Strike
+6 Insect Plague
+7 Plane Shift
+8 Quest
+9 Raise Dead
+10 True Seeing
+
+1 Animate Dead
+2 Continual Light
+3 Create Food and Water
+4 Cure Blindness
+5 Cure Disease
+6 Dispel Magic
+7 Feign Death
+8 Glyph of Warding
+9 Locate Object
+10 Prayer
+11 Remove Curse
+12 Speak with Dead
+Level Six
+1 Aerial Servant
+2 Animate Object
+3 Blade Barrier
+4 Conjure Animals
+5 Find the Path
+6 Heal
+7 Part Water
+8 Speak With Monsters
+9 Stone Tell
+10 Word of Recall
+
+Level Seven
+1 Astral Spell
+2 Control Weather
+3 Earthquake
+4 Gate
+5 Holy Word
+6 Regenerate
+7 Restoration
+8 Resurrection
+9 Symbol
+10 Wind Walk
+
+

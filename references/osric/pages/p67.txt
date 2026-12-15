@@ -1,0 +1,62 @@
+                                                                    55                                                          Spells
+
+Components:               V,S,M                                          verbal language. Note that the spell’s area of effect does
+Casting Time:             1 turn                                         not move with the caster. The reverse of the spell makes
+Saving Throw:             None                                           verbal communication impossible for any person (not just
+                                                                         the caster) in the spell’s area, or may be used to cancel out
+This spell causes stone to hear and speak. Rock and stones               the effects of the tongues spell.
+in the area of effect will answer any of the cleric’s questions
+about what has transpired in their immediate vicinity, or                True Seeing (Reversible)
+what lies behind them.
+                                                                         Clerical Divination
+Symbol                                                                   Level:                    Cleric 5
+Clerical Conjuration/Summoning                                           Range:                    Touch
+                                                                         Duration:                 1 round/ level
+Level:                    Cleric 7                                       Area of Effect:           Creature touched
+Range:                    Touch                                          Components:               V,S,M
+Duration:                 1 turn/ level                                  Casting Time:             8 segments
+Area of Effect:           See below                                      Saving Throw:             None
+Components:               V,S,M
+Casting Time:             3 segments                                     This spell imbues the recipient with the ability to see things
+Saving Throw:             Negates                                        as they truly are within a range of 120 ft. Illusions, displace-
+                                                                         ments, astral or æthereal objects and beings, and secret
+                                                                         doors are examples of the kinds of deception and unreality
+                                                                         that the spell reveals. Alignment auras become visible so
+                                                                         that the cleric can discern good from evil, law from chaos.
+                                                                         Polymorphed items and creatures are seen in their true
+                                                                         shape. The reverse of the spell, false seeing, is in the nature
+                                                                         of a curse, making the subject’s perception untrustworthy
+To cast this spell, the cleric shapes a glowing symbol in                and contrary in what it reveals.
+the air. Any creature seeing the symbol closely enough to
+discern its shape (approximately 100 ft) will be affected by             Wind Walk
+it. The clerical casting of this spell allows for three different        Clerical Transmutation/ Alteration
+symbols: Hopelessness, Pain, and Persuasion.                             Level:                    Cleric 7
+Hopelessness: The symbol of hopelessness causes despair.                 Range:                    Caster
+Any creature (other than those with no intelligence) failing             Duration:                 6 turns/ caster level
+the saving throw will wander sadly away or surrender in                  Area of Effect:           See below
+the face of a challenge such as a combat. The despair will               Components:               V,S,M
+persist for 3d4 turns.                                                   Casting Time:             1 round
+Pain: The symbol of pain inflicts terrible, shooting pains               Saving Throw:             None
+for a duration of 2-20 turns. Any creature so affected will              Upon completing the wording of this spell, the caster’s
+suffer a –4 penalty on attack rolls and a temporary loss of              body becomes insubstantial, resembling the misty sub-
+2 dexterity points.                                                      stance of water vapour. Indeed, if the caster wears white
+Persuasion: Those viewing the symbol of persuasion                       garments, he or she is likely (80% chance) to be mistaken
+and failing their saving throw will undergo a temporary                  for a cloud of vapour or steam. Carried upon a magical
+change of alignment to the caster’s alignment and become                 wind controlled by the caster, the wind walker(s) may
+friendly to the caster for 1d20 turns.                                   travel as rapidly as 600 ft per turn or as slowly as 60 ft
+                                                                         per turn. The caster may carry another person for every 8
+Tongues (Reversible)                                                     caster levels, transforming them into cloudlike wind walk-
+Clerical Transmutation/ Alteration                                       ers by his touch. The spell ends when the cleric cancels it
+                                                                         or the duration expires.
+Level:                    Cleric 4
+Range:                    0
+Duration:                 1 turn
+                                                                         Word of Recall
+Area of Effect:           30 ft radius                                   Clerical Transmutation/ Alteration
+Components:               V,S                                            Level:                    Cleric 6
+Casting Time:             7 segments                                     Range:                    Caster
+Saving Throw:             None                                           Duration:                 See below
+                                                                         Area of Effect:           Caster and additional weight (see
+Within the radius established by this spell, the caster, and                                       below)
+the caster alone, will be able to speak and understand any               Components:               V
+

@@ -1,0 +1,66 @@
+                                                                   81                                                           Spells
+
+Fear                                                                    Feign Death
+Arcane Illusion/ Phantasm                                               Arcane Necromancy
+Level:                    Magic user 4                                  Level:                    Magic user 3
+Range:                    0                                             Range:                    Touch
+Duration:                 See below                                     Duration:                 6 rounds + 1 round/ level
+Area of Effect:           Cone, 60 ft long, 5 ft at origin, 30          Area of Effect:           One creature
+                          ft diameter at terminus                       Components:               V,S
+Components:               V,S,M                                         Casting Time:             1 segment
+Casting Time:             4 segments                                    Saving Throw:             None; willing recipient only
+Saving Throw:             Negates
+                                                                        This spell magically slows the recipient’s metabolism into
+This spell causes utter panic in the creatures exposed to               a state so close to death that it is impossible to distinguish
+the cone-shaped emanation of phantasmal terror the                      the enspelled person from a corpse by any means other
+caster hurls forth. If any creature, of any level or hit dice,          than magical. The recipient can hear, smell, and think; the
+fails its saving throw against the spell, it will bolt away             senses of touch and sight no longer function. Damage
+from the caster as fast as possible for as many rounds as               caused to the pseudo-corpse is reduced by one half, and
+the caster’s level. There is a base 60% chance for a creature           the spell’s recipient will not even know that the damage
+to drop whatever it is holding (immediately upon failing                has been caused—potentially a dangerous situation. A
+the saving throw), reduced by 5% per HD or level of the                 person under the influence of this spell is not subject to
+panicked creature.                                                      level draining by the undead and will not be affected by
+                                                                        poisons until the spell wears off or is otherwise removed;
+Feather Fall                                                            the caster can remove the catalepsy at will, and the spell
+Arcane Transmutation/ Alteration                                        is subject to being dispelled.
+Level:                    Magic user 1
+Range:                    10 ft/ caster level
+                                                                        Find Familiar
+Duration:                 1 segment/ caster level                       Arcane Conjuration/ Summoning
+Area of Effect:           10 cubic ft                                   Level:                    Magic user 1
+Components:               V,M                                           Range:                    0
+Casting Time:             Less than 1 segment                           Duration:                 See below
+Saving Throw:             None                                          Area of Effect:           1 mile radius/ caster level
+                                                                        Components:               V,S,M
+This spell causes creatures or objects in the area of effect            Casting Time:             2d12 hours
+to fall as slowly and lightly as feathers, at a rate of about 10        Saving Throw:             See below
+ft in six seconds (1 segment). No damage is taken from the
+distance spent falling under the influence of the spell, but            Magic users of higher level often summon familiars to assist
+it is worthy of note that if the spell’s target has not landed          them with various tasks. Indeed, a familiar can also be of con-
+by the time the spell expires, the fall will resume at normal           siderable benefit to a lower level magic user (even increasing
+speed and damage will be taken for the remaining distance.              others’ estimation of his or her power), but the risks inherent
+The magic user can affect a weight of up to 200 lbs plus                in losing a familiar can be daunting to a weaker spell caster. To
+another 200 lbs/ caster level. The spell may be used to slow            summon a familiar, the magic user must intone the words of
+propelled objects such as arrows, but will not affect sword             the spell over a well-stocked fire source, sprinkling the flames
+blows or other non-propelled forces.                                    with expensive incense and powders (100 gp in total value).
+                                                                        The caster must maintain his or her casting for as long as nec-
+Feeblemind                                                              essary (2d12 hours) until a familiar arrives (or the casting time
+Arcane Enchantment/ Charm                                               expires without success). The spell may be attempted only
+                                                                        once per year, and the caster has no control over the type
+Level:                    Magic user 5
+                                                                        of animal that will respond. When it arrives, the familiar is a
+Range:                    10 ft/ level
+                                                                        faithful servant and ally to the caster. Normal familiars have
+Duration:                 Permanent
+                                                                        1d3+1 hit points, are AC 7, and are as intelligent as a lower-
+Area of Effect:           One creature
+                                                                        than-average human. When the familiar is within 120 ft of the
+Components:               V,S,M
+                                                                        magic user, the magic user gains additional hit points equal
+Casting Time:             5 segments
+                                                                        to the familiar’s. However, if the familiar is ever killed, the
+Saving Throw:             Negates
+                                                                        magic user permanently loses twice the familiar’s hit points.
+Except as may be noted above, this spell is identical to the
+druidic spell feeblemind.
+

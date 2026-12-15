@@ -1,0 +1,64 @@
+                                                                  143                                How to Play The First Time
+
+Class: Use the table below to randomly determine class                  does not exceed this chance, then the non-player charac-
+of applicants. Once characteristics are known, and given                ter accepts service as a henchmen.
+that the prospective character qualifies, there is a 1 in 10            Exceptional Henchmen: In certain circumstances, a
+chance that a fighter will actually be a ranger, and the same           player character may have a relatively high level non-player
+that he will be a paladin. There is similarly a 1 in 6 chance           character in his power, which may then lead to an offer of
+that a magic user will be an illusionist, that a cleric will be         henchman status. In general, if such a character is more
+a druid, or that a thief will be an assassin, given that the            than two levels higher than the player character he will
+candidate meets the requirements for such a class. Demi-                accept only associate status for one or two adventures. No
+humans may have two or three classes, if they have two                  inducement will cause him to willingly accept a longer pe-
+scores greater than 13 in the relevant characteristics, and             riod of service. However, if the player character is more than
+always assuming that they otherwise qualify.                            two levels higher than the non-player character then an
+                                                                        offer may be made normally in accordance with the above
+              d%                            Class                       guidelines. In any other circumstances, the non-player
+             01-40                         Fighter                      character will agree to accept associate status for only 1d4
+             41-60                        Magic User                    weeks or adventures. If an offer is accepted under threat,
+             61-80                          Cleric                      then the character will likely be of questionable loyalty.
+             91-00                          Thief                       Associates: Typically, an associate non-player character
+                                                                        regards himself as being the equal of any player characters,
+Level: Newly recruited henchmen are generally first level               or perhaps their better; he may have been coerced, hired,
+characters. The exceptions to this are if the player charac-            or joined the party of his own free will and for his own
+ter himself is higher than sixth level or higher than twelfth           ends. Regardless such characters expect to be treated as
+level. In the former case, his reputation is such that 1 in 10          a true member of the group, taking their fair share of the
+henchmen are second level; whilst in the latter case he                 risks, and receiving a full share of any treasure or magic
+has achieved such renown that 1 in 4 are second level, and              items gained. Associates rarely function in this capacity
+another 1 in 4 are third level.                                         for any great length of time, usually one or two adventures.
+Cost: Once a potential henchmen is selected, there are
+still costs to be paid and negotiations to be completed.                LOYALTY OF HIRELINGS AND HENCHMEN
+The minimum offer a henchmen will consider is 100 gp per                Sooner or later the loyalty of a non-player character will
+level; this yields a 30% chance of the offer being accepted,            be put to the test. Initial loyalty is 50%, and is adjusted
+which increases by 1% for each additional 10 gp offered                 according to the charisma modifier of the player character
+above the minimum, up to a maximum of 60%.                              in whose service they are. The following are guidelines
+Equipment: Prospective henchmen arrive with nothing                     for adjusting hireling and henchmen loyalty to corre-
+but the clothes they are wearing and perhaps a few cop-                 spond with prevailing circumstances, but they may also
+pers in their pockets. This apparent lack of success as an              be applied more widely to help determine the reaction
+independent adventurer is the main reason he is seeking                 of other non-player characters and monsters. An expe-
+the position of henchman, and the offer must therefore                  rienced game master is not expected to have to refer to
+include complete equipment in accordance with his                       these tables, as his own judgement will generally suffice.
+class(es). Any magic items useful to the character will typi-
+                                                                        Alignment of Player Character
+cally increase the chance of acceptance by 15%, magical
+ammunition counting only in groups of six.                                         Alignment                        Modifier
+Room and Board: The potential henchman always ex-                                        Chaotic                     −10%
+pects this. Not including an offer of free room and board                                  Evil                      −5%
+decreases the chance of acceptance by 25%.
+                                                                                         Neutral                     +0%
+Treasure: The player character must explain to the pro-                                   Good                       +5%
+spective henchman his specific duties and what is more                                   Lawful                      +10%
+generally expected. The henchman will want to know
+what percentage of treasure will be apportioned, and what
+                                                                        Alignment of Hireling or Henchmen
+to expect with regards to magic items. In addition to living
+expenses, henchmen typically receive a half-share of the                           Player
+treasure gained on a given expedition; they will also ex-               Alignment Character Allies                   Example
+pect healing and other restorative spells as needs dictate.
+                                                                        Similar              +0%    +0% Lawful Neutral to Neutral
+The Offer: If the player character tenders an offer the                 Different            -10%    -5% Chaotic Neutral to Neutral Good
+game master must tally up all the percentage modifiers
+                                                                        Opposed              -20%   -10% Neutral Good to Chaotic Evil
+listed above and add any charisma adjustment indicated.
+                                                                        Irreconcilable       -30%   -15% Lawful Good to Chaotic Evil
+This is the offer acceptance chance; if the number rolled
+

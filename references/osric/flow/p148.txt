@@ -1,0 +1,168 @@
+How to Play The First Time
+
+136
+
+A dwarf armourer is more likely to have a higher level
+of skill and is twice as efficient, but also demands three
+times the standard wage; furthermore, a dwarf is unlikely
+to serve for more than a year at a time. A gnome armourer
+is slightly more likely to have a higher level of skill and
+increases efficiency by half, but requires twice the ordinary
+wage. The services of an elf armourer can only be obtained
+for five times the usual wage, but will produce mail of the
+highest quality and reduce the production time by half.
+
+this specialist demands higher pay, perhaps as much as
+sixty percent above the standard wage.
+Engineer (Miner and Sapper): Indispensable for the
+overseeing of any mining operations, underground construction, or siege and counter siege works that involve
+trenches, fortifications, assault towers and other similar
+siege devices. A dwarf engineer of this sort is required if
+dwarf miners are employed; he will demand twice the
+standard wage, but increase the productivity of any human miners by one fifth.
+
+Blacksmith: Essential for the maintenance of a stronghold and any resident soldiery; for every blacksmith retained the needs of up to one hundred and twenty men or
+horses can be met, but there must be at least one in every
+stronghold and a workroom and forge must be provided
+for each. If sufficient time is available, a blacksmith can
+produce simple weaponry at the following rates and at a
+cost determined by the game master.
+Weapon Type
+
+Jeweller and Gemcutter: Able to speedily and accurately
+appraise the value of most gems, jewellery and other
+precious objects, a jeweller is also capable of repairing,
+enhancing or newly creating ornamented items and jewellery. Simple tasks, such as setting a stone in the hilt of a
+sword or the forging of a plain ring, might take only a few
+days to a week, whilst more complex undertakings, such
+as producing a gem studded bracelet, could take up to a
+month; of course, truly opulent and intricate items might
+take a year or more.
+
+Days to Produce
+
+Arrow Head
+Quarrel Tip
+Spear
+Morning Star
+Flail
+Pole Arm
+
+1
+1
+2
+2
+5
+5
+
+Often a jeweller is also skilled at cutting gems; just as in
+their former capacity they may increase the value of an
+item through their craft, as a gemcutter they may increase
+the value of poorly cut stones, usually those worth less
+than five thousand gold pieces. However, the level of
+proficiency an individual possesses with regard to each
+skill varies and must be determined by the game master.
+A dwarf of this profession often possesses a greater degree
+of general ability than a human, but commands twice the
+pay. A gnome may be no better a jeweller than a human,
+but they are typically of even greater skill than a dwarf
+when it comes to gemcutting, and can also ask for twice
+the standard wage.
+
+A dwarf blacksmith is three times as efficient as a human,
+but will demand ten times the ordinary pay. A gnome
+blacksmith is twice as efficient as a human, but will demand four times the usual wage.
+Engineer (Architect): Necessary for the successful construction of any but the most simple of surface structures. An architect requires payment by the month, even
+for short projects, and expects to receive an additional
+sum equal to one tenth of the building costs. Unless the
+construction site was approved by an architect, there is a
+three in four chance that any structure will collapse within
+a month to a few years of completion.
+
+Mercenaries: The numbers, type and frequency of men at
+arms available in a given settlement are at the discretion of
+the game master, but a chart is provided below with suggested probability distributions. In general, when a group
+of six to ten mercenaries of the same type is encountered
+they will be led by a sergeant; larger groups will be led by a
+lieutenant or captain, as appropriate, and include sufficient
+sergeants to keep the regular soldiers in order. There must
+be an officer, such as a captain, for each body of mercenaries that a player character wishes to retain.
+
+Engineer (Artillerist): Mandatory for the construction
+and correct operation of siege weapons, such as the
+trebuchet or ballista. Any attempt to build or use such
+weapons correctly without the aid of such an engineer
+will surely fail. If retained for only a few months at a time,
+d%
+
+Type
+
+1-40
+
+41-70
+
+71-90
+
+91-100
+
+01-04
+05-10
+11
+12-17
+18-21
+22-24
+25-35
+36-38
+39-45
+
+Bowman, Long
+Bowman, Short
+Bowman, Short (Mounted)
+Crossbowman
+Crossbowman (Mounted)
+Slingman
+Footman, Heavy
+Footman, Heavy (Mounted)
+Footman, Light
+
+1d6
+2d6
+1d3
+2d6
+1d6
+1d3
+1d6
+1d3
+1d6
+
+2d6
+3d6
+1d6
+3d6
+2d6
+1d6
+3d6
+1d6
+2d6
+
+3d6
+4d6
+2d6
+4d6
+3d6
+2d6
+5d6
+2d6
+3d6
+
+4d6
+5d6
+3d6
+5d6
+4d6
+3d6
+10d6
+3d6
+4d6
+
+

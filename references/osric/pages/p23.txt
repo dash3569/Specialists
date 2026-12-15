@@ -1,0 +1,67 @@
+                                                                   11                                       Creating a Character
+
+The Cleric Character                                                    minions). Because paladins are also capable of turning
+                                                                        undead (though not with the same power as a cleric), rules
+Minimum Scores:          Str 6, Dex 3, Con 6, Int 6,
+                                                                        for turning the undead are found later in this book rather
+                         Wis 9, Cha 6
+                                                                        than repeating them in the descriptions of both the pala-
+Hit Die Type:            d8 (max 9)
+                                                                        din and cleric classes.
+Alignment:               Any
+Experience bonus:        Wisdom 16+                                     Bonus spells: These are awarded to clerics with high wis-
+Armour/Shield Permitted: Any                                            dom. They are not cumulative and are awarded by level;
+Weapons Permitted:       Blunt only—club, flail,                        hence “2/2/1/1” means the cleric is granted 2—1st level,
+                         hammer, mace, oil, staff;                      2—2nd level, 1—3rd level, and 1—4th level bonus spells.
+                         clerics may hurl hammers,
+                         clubs, or oil, but may not                                                                Chance of Spell
+                         employ other missile
+                                                                           Wisdom Score         Bonus Spells        Failure (d%)
+                         weapons
+Weapon Proficiencies:    2 + 1 every 3 levels                                    9                     0                 15
+Penalty to hit for       -3                                                     10                     0                 10
+non-proficiency:                                                                11                     0                  5
+Weapon Specialisation:   N/A                                                    12                     0                  1
+Cleric Class Abilities                                                          13                     1                  0
+                                                                                14                     2                  0
+Spell Casting: Clerics may memorise and cast clerical
+spells in accordance with the tables provided hereafter.                        15                    2/1                 0
+                                                                                16                    2/2                 0
+Turning Undead: Clerics can “turn” the undead, mak-
+                                                                                17                   2/2/1                0
+ing them flee from the cleric’s holiness (or, in the case
+                                                                                18                  2/2/1/1               0
+of an evil cleric, bringing them to heel as servants and
+                                                                                19                  3/2/1/1               0
+
+Cleric Level Advancement
+                                                                                                       SPELLS BY LEVEL
+               Base Experience
+   Level       Points Required         Hit Dice (d8)                 Notes                  1   2       3      4    5     6     7
+     1                  0                    1                                              1   -       -      -    -     -     -
+     2                1,550                  2                                              2   -       -      -    -     -     -
+     3                2,900                  3                                              2   1       -      -    -     -     -
+     4               6,000                   4                                              3   2       -      -    -     -     -
+     5               13,250                  5                                              3   3       1      -    -     -     -
+     6               27,000                  6                                              3   3       2      -    -     -     -
+     7               55,000                  7                                              3   3       2      1    -     -     -
+     8              110,000                  8                                              3   3       3      2    -     -     -
+     9              220,000                  9          High Priest(ess)                    4   4       3      2    1     -     -
+    10              450,000                 9+2*                                            4   4       3      3    2     -     -
+    11              675,000                9+4*                                             5   4       4      3    2     1     -
+    12              900,000                9+6*                                             6   5       5      3    2     2     -
+    13             1,125,000               9+8*                                             6   6       6      4    2     2     -
+    14             1,350,000               9+10*                                            6   6       6      5    3     2     -
+    15             1,575,000               9+12*                                            7   7       7      5    4     2     -
+    16             1,800,000               9+14*                                            7   7       7      6    5     3     1
+    17             2,025,000               9+16*                                            8   8       8      6    5     3     1
+    18             2,250,000               9+18*                                            8   8       8      7    6     4     1
+    19             2,475,000               9+20*                                            9   9       9      7    6     4     2
+    20             2,700,000               9+22*                                            9   9       9      8    7     5     2
+    21             2,925,000               9+24*                                            9   9       9      9    8     6     2
+    22             3,150,000               9+26*                                            9   9       9      9    9     6     3
+    23             3,375,000               9+28*                                            9   9       9      9    9     7     3
+    24             3,600,000               9+30*                                            9   9       9      9    9     8     3
+* Constitution hp adjustments no longer apply
+Each level gained thereafter requires 225,000 experience points and grants +2 hit points.
+

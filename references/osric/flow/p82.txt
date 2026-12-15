@@ -1,0 +1,157 @@
+Spells
+
+70
+
+druid manifests the spell as a wall, the effect is stationary.
+The ring-shaped wall moves with the caster.
+
+Wall of Thorns
+Druidic Conjuration/ Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 6
+80 ft
+1 turn/ level
+100 ft cube/ caster level
+V,S
+8 segments
+None
+
+When the druid casts this spell, a tangled wall of briar
+vines erupts from the ground, bristling with sharp, deadly
+thorns. Running into or attempting to force a way through
+the thorns will cause 8 hp damage, plus 1 hp for every point
+of armour class. A creature may be caught within the wall
+of thorns when the spell is cast, and if this is the case it will
+take damage immediately and must fight through (taking
+damage a second time) to gain enough freedom of motion
+to chop at the thorns. It takes four turns to cut through a 40
+ft thickness of a wall of thorns.
+Normal fire has no effect upon a wall of thorns, but magical fire can ignite the entire growth, creating a wall of fire
+(as per the spell) that burns away to nothing in two turns.
+
+Warp Wood
+Druidic Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 2
+10 ft/ caster level
+Instantaneous (permanent)
+See below
+V,S,M
+4 segments
+None
+
+This spell permanently warps wood and may be used to
+destroy arrows, spears, doors, etc. The druid may affect a
+volume of wood roughly fifteen inches long by one inch
+thick per caster level, about the volume of an axe handle.
+Multiple items may be affected; four arrows have about
+the same volume as an axe handle. A fifth-level druid could
+effectively destroy a normal door with this spell.
+
+Water Breathing (Reversible)
+Druidic Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 3
+Touch
+6 turns/ level
+One creature
+V,S,M
+5 segments
+None
+
+This spell grants the ability to breathe underwater while
+the spell lasts. The reverse of the spell allows a waterbreathing creature to breathe in the air.
+
+Weather Summoning
+Druidic Conjuration/ Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 6
+0
+See below
+See below
+V,S,M
+1 turn
+None
+
+The area of effect of this spell is d% square miles, but except as noted above, the spell is similar to the clerical spell
+control weather, allowing the druid to affect, but not direct,
+existing weather conditions.
+
+MAGIC USER SPELLS
+Unlike clerical and druidic spells, magic user spells (also
+known as Arcane spells in the OSRIC system) do not require
+a holy symbol or mistletoe as material components.
+
+Affect Normal Fires
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 1
+5 ft/ caster level
+1 round/ caster level
+1½ ft radius fire
+V,S
+1 segment
+None
+
+With arcane words and gestures, the magic user may command small fires, up to a limit of 1½ ft in radius, to grow
+
+smaller or larger. Any fire within the spell’s size limitations
+may be made as small as a candle flame or turned into a
+bonfire up to 3 ft in diameter. An affected fire only consumes fuel appropriate to its new size, but will continue to
+radiate the same heat as a fire of its original size.
+
+Airy Water
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 5
+Caster
+1 turn/ level
+10 ft radius sphere or 20 ft radius
+hemisphere
+V,S,M
+5 segments
+None
+
+

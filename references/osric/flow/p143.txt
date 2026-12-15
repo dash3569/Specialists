@@ -1,0 +1,109 @@
+How to Play The First Time
+
+131
+
+should be checked when it becomes clear that the monsters are losing the fight, or taking unacceptable losses. No
+more than two morale checks should be made per battle,
+however; if the monsters pass a second morale check, they
+are assumed to be fanatical and will fight to the death.
+The base morale for most monsters is 50%, plus 5% per
+hit die of the monster. (Thus for example a monster with
+8+1 hit dice gets [8x5%=] +40%, for a total base morale
+of 90%.) The GM should adjust this according to how cowardly or heroic the monster might be, and also according to
+the prevailing circumstances. For example, if the monster
+is very cowardly and fighting opponents who are inflicting
+serious damage on its fellows without taking any casualties, then the GM might impose a -30% penalty to its
+morale check. If it is elite and fighting close to its battle
+standard, the GM might allow a bonus of +10%.
+Player characters do not need to check morale. However,
+hirelings, henchmen, and men-at-arms should be checked
+for normally. In this case the NPC’s morale may be affected
+by his or her liege’s charisma score and/or former conduct towards the NPC; the henchman’s alignment may also be taken
+into account. (As a rule, Chaotic Evil henchmen are much
+more likely to betray their masters than Lawful Good ones.)
+Effects of Morale Check Failure: Creatures that fail their
+morale check by a margin of 25% or less will generally seek
+to make a fighting withdrawal. If they fail by 26% to 50%,
+they will generally turn and flee; a failure by 51% or higher
+indicates that the creature surrenders. However, the GM
+should use logic in conjunction with this guideline, taking
+into account the creature’s intelligence and what it knows.
+A cornered creature that cannot flee, for example, or a monster that knows that its opponents move faster than it does,
+will surrender rather than make a futile attempt at flight.
+
+No Quarter: Any creature subject to morale that sees
+surrender is not accepted, sees a prisoner being slain by
+the other side, or has some reason to believe it will be
+executed if it surrenders, will never surrender, regardless
+of other considerations. Such a creature will fight to the
+death if it cannot flee.
+Table of Common Morale Check Modifiers
+(all cumulative)
+Situation
+Per friend killed, surrendered or fled
+Own side taken 25% casualties
+Numerical inferiority
+
+Modifier
++5%
++5%
++10%
+
+Situation
+
+Modifier
+
+Own side taken 50% casualties
+Own side greatly outnumbered (2-1 or more)
+Own leader hors de combat
+Per foe killed, surrendered or fled
+Own side inflicted 25% casualties
+Numerical superiority
+Own side inflicted 50% casualties
+
++15%
++20%
++25%
+-5%
+-5%
+-10%
+-15%
+
+POISON, DISEASE AND INSANITY
+Poisons commonly encountered in OSRIC-compatible
+games include animal venoms (such as snake and spider
+bites), vegetable toxins (often used to coat poison needles or similar devices on traps), and essentially magical
+poisons such as clouds of poisonous gas. Generally, when
+a player character ingests or inhales the poison, or it otherwise enters his or her bloodstream, he or she must roll
+a saving throw against poison (sometimes with a modifier—up to +2 for a relatively weak toxin such as that of a
+Large Spider, down to -4 for a particularly lethal one). If
+the saving throw is failed, the character dies.
+In practice death from such cases is not instantaneous,
+although the character is typically incapacitated immediately. There is time for slow poison or neutralise poison
+to be cast on the character, if this is done reasonably soon
+(say, within about 15 minutes depending on the strength
+of the venom or toxin involved).
+If the character dies as a result of poison, the poison must
+somehow be flushed from his or her bloodstream before
+any kind of raise dead or resurrection can succeed.
+The general rule is that characters cannot employ poisons
+as easily as monsters. Venom taken from a creature’s poison glands will, for game purposes, typically begin to lose
+effectiveness immediately and have become completely
+denatured within a few hours. Some characters—often
+assassins—may learn how to create vegetable-based toxins that can last longer if kept in the correct way, but lethal
+toxins will still need to be handled with great care. The
+GM should determine whether any given activity involving the poison runs a risk of the handler receiving a tiny
+cut, scratch or nick (requiring an immediate poison save).
+Certain good aligned character classes, such as paladins,
+may not use poison and will object to their companions
+using it.
+Finally, some creatures—particularly powerful ones such
+as dragons—are so large, and their body chemistries are
+so different, that poisons will not normally work against
+them.
+The principle is that poisons in the hands of player characters change the balance of the game in undesirable ways,
+so players should be discouraged from using them.
+Diseases in OSRIC-compatible games often come from
+monsters, such as mummies or giant rats, in which case
+
+

@@ -1,0 +1,15 @@
+PASSED: Ran 10 seconds with simulated input, no errors.
+
+HARNESS: mainloop
+HARNESS: watch 1s: 404 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #ffd66b x82, #cfe3ff x46, #8fb0d8 x39, #ffffff x35, #8fd3ff x30, #22406a x24 ...; disappeared: 0; text: "SCORE 0 | WAVE 1 | HI 0 | mouse aim click fire from nearest base"
+HARNESS: watch 2s: 407 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #9dff9d x5, #ff4d4d x2, #fff2c2 x1; disappeared: 5; text: "SCORE 0 | WAVE 1 | HI 0 | mouse aim click fire from nearest base"
+HARNESS: watch 3s: 407 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #9dff9d x5, #ff4d4d x2, #fff2c2 x1; disappeared: 8; text: "SCORE 0 | WAVE 1 | HI 0 | mouse aim click fire from nearest base"
+HARNESS: watch 4s: 410 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #9dff9d x5, #ff4d4d x4, #fff2c2 x2; disappeared: 8; text: "SCORE 0 | WAVE 1 | HI 0 | mouse aim click fire from nearest base"
+HARNESS: watch 5s: 413 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #ff4d4d x6, #9dff9d x5, #fff2c2 x3, #8fd3ff x1; disappeared: 12; text: "SCORE 0 | WAVE 1 | HI 0 | mouse aim click fire from nearest base"; sounds: fire x1
+HARNESS: watch 6s: 424 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #ff6a00 x5, #ffae00 x5, #ffe680 x5, #ffffff x5, #9dff9d x5, #ff4d4d x2 ...; disappeared: 19; text: "SCORE 200 | WAVE 1 | HI 200 | mouse aim click fire from nearest base"; sounds: pop x3, fire x2, boom x1
+HARNESS: watch 7s: 410 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #9dff9d x5, #ff4d4d x4, #fff2c2 x2, #ff6a00 x1, #ffae00 x1, #ffe680 x1 ...; disappeared: 29; text: "SCORE 200 | WAVE 1 | HI 200 | mouse aim click fire from nearest base"; sounds: fire x1, pop x1
+HARNESS: watch 8s: 413 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #9dff9d x5, #ff4d4d x4, #fff2c2 x2, #ff6a00 x2, #ffae00 x2, #ffe680 x2 ...; disappeared: 18; text: "SCORE 300 | WAVE 1 | HI 300 | mouse aim click fire from nearest base"; sounds: fire x1, pop x1, boom x1
+HARNESS: watch 9s: 408 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #9dff9d x5, #ff4d4d x4, #fff2c2 x2, #ff6a00 x1, #ffae00 x1, #ffe680 x1 ...; disappeared: 20; text: "SCORE 300 | WAVE 1 | HI 300 | mouse aim click fire from nearest base"; sounds: fire x1, pop x1
+HARNESS: sounds played: fire x7, pop x7, boom x4
+HARNESS: finishing, 0 error(s)
+HARNESS: ended

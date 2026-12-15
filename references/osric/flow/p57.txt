@@ -1,0 +1,158 @@
+Spells
+
+45
+
+area of effect, a beam-like pathway. The spell detects evil,
+not danger, so it will be useless to discover such things as
+a mindless trap or a poisoned wineglass. Neither will it
+detect a cursed item unless the nature of the curse is such
+that the cursed item becomes inherently evil.
+
+Detect Lie (Reversible)
+Clerical Divination
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 4
+30 ft
+1 round/ caster level
+One person
+V,S,M
+7 segments
+None
+
+The subject of this spell (not necessarily the caster) gains
+the ability to discern whether the truth is being told, for
+the duration of the spell. The reverse of the spell allows the
+spell recipient’s most brazen falsehoods to seem logical
+and believable. The spell’s reverse may also be used to
+ward against the effects of a detect lie spell.
+
+Detect Magic
+Clerical Divination
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 1
+Caster
+1 turn
+Path 10 ft wide, 30 ft long
+V,S,M
+1 round
+None
+
+Detect magic creates a tunnel of magical vision in a path
+ten ft wide and thirty ft long, in which the cleric sees the
+aura of any magic item as a glowing blue nimbus. The
+spell’s effect is blocked by solid wood 3 ft thick, by stone
+1 ft thick, and by solid metal 1 inch thick. The cleric can
+only scan a 60° arc during the course of a round: turning
+more quickly does not allow magic auras enough time to
+form in the cleric’s vision.
+
+Dispel Evil (Reversible)
+Clerical Abjuration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 5
+Touch
+1 round/ caster level
+Creature touched
+V,S,M
+8 segments
+See below
+
+This spell banishes summoned creatures of evil, or those
+summoned for evil purposes, to their home planes of existence. Although a saving throw negates the spell’s banishing effect, any creature that would otherwise have been
+banished will suffer a penalty of –7 to hit the caster for the
+extent of the spell’s duration.
+
+Creatures affected by this spell include, but are certainly
+not limited to, afreets, demons, devils, genies (either evil or
+working toward evil purposes under duress), and elementals
+summoned for evil purposes. The reverse of the spell has
+the same effects, but upon summoned creatures of good
+alignment or those summoned for the purposes of good.
+
+Dispel Magic
+Clerical Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 3
+60 ft
+Instantaneous
+30 ft radius sphere
+V,S
+6 segments
+None
+
+Dispel magic has a base chance of 50% permanently to
+negate magic—both the magical properties of potions
+and the ongoing effects of certain spells. All spell effects
+and relevant items within the stated area of effect are
+subject to dispelling. Permanent magical items are not
+disenchanted by the spell, with the exception of potions,
+which are treated as 12th level for purposes of resolution.
+However, even a permanently enchanted item must make
+a saving throw or become non-operational for one round.
+Any spells in the process of being cast in the spell’s area of
+effect will be lost, and any ongoing spell effects (such as
+invisibility) will be dispelled.
+With respect to each potion, casting, or ongoing spell effect, the base chance of successful dispelling is increased
+5% for every level by which the caster’s level exceeds the
+caster level of the potion, the casting, or the spell effect.
+The base chance is conversely reduced by 2% per level of
+difference if the caster is lower level than the caster of the
+magic to be dispelled. The spell will automatically negate
+the caster’s own spells if it is used for this purpose or if
+the caster has previously cast a spell into the same area.
+
+Divination
+Clerical Divination
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 4
+Caster
+See below
+Caster
+V,S,M
+1 turn
+None
+
+A divination spell gives the caster divine insight about a
+particular place, examples being a ruined castle, a particular region in a dungeon, or a small vale. The location
+of the place must be known to the cleric (e.g., the “Red
+Mausoleum,” if a legendary location, cannot be the focus of the spell, but if the cleric has seen the doorway of
+the tomb, the spell will be effective). The spell yields rich
+information compared to an augury, although it may be
+couched in rather vague and approximate terms.
+
+

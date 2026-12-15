@@ -1,0 +1,67 @@
+                                                                        9                                         Creating a Character
+
+Weapons Permitted:                   Any                                    the opposite gender. An assassin can even disguise him- or
+Weapon Proficiencies:                3 + 1 every 4 levels                   herself as a member of another race (again, within reason).
+Penalty to hit for                   -3                                     Any person observing the disguised assassin has a base 2%
+non-proficiency:                                                            chance to see through the disguise, with one chance per
+Weapon Specialisation:               N/A                                    day to do so. The base chance of seeing through a disguise
+Assassin Class Abilities:                                                   increases another 2% if the assassin is posing as another
+                                                                            class, race or gender (max 8% chance). The GM may as-
+Assassination: If an assassin gains surprise (see “Combat”)                 sign additional penalties and bonuses to this check if the
+he or she may elect to assassinate the victim. The assassin                 observer is unusually wise or intelligent (or particularly
+need not roll to hit for an assassination attempt, which is a               stupid), and common sense, of course, applies at all times.
+special attack resulting in a chance to kill the victim instantly
+                                                                            Poison: Assassins are not inherently better at using poi-
+and ensure damage even if the victim is not successfully
+                                                                            son than any other character class capable of using poison,
+killed. The percentage chance to kill a victim is 50%, with a
+                                                                            but generally have more opportunities to gain knowledge
+bonus of 5% per level of the assassin and a penalty of 5% for
+                                                                            of poisons and their effects.
+every two levels of the target (rounding down; in the case of
+monsters, substitute “hit dice” for “level”). These numbers                 Thief Abilities: The assassin has thief abilities as a thief
+are approximate, for the GM should modify the assassin’s                    two levels below the assassin’s level. At first level, the as-
+chances slightly upward or downward according to the                        sassin has the thieving abilities of a first level thief, but
+circumstances—guarded or wary targets are less likely to                    does not gain the abilities of a second level thief until
+be killed, and unwary victims are more likely to die. If the as-            reaching fourth level.
+sassination attempt does not succeed, the attack still inflicts
+                                                                            Advanced Abilities
+normal damage, together with any applicable bonuses. The
+assassin does not gain backstab multiple damage on a failed                 Languages (9th): Ninth and higher-level assassins with
+assassination attempt, even if the assassination attempt was                Int 15+ may learn languages that it would be impossible
+made from behind.                                                           for a non-assassin to learn. An assassin can learn an align-
+Backstab: An assassin may backstab with any of the me-                      ment tongue other than his or her own, druids’ cant, and
+lee weapons permissible to the thief class. Backstabbing                    thieves’ cant as additional languages, but can only learn
+doubles the weapon’s damage at levels 1-4, triple at levels                 a maximum of four such special languages, one for each
+5-8, quadruple at level 9-12, and so on. Also, an assassin                  point of intelligence above 14. Only one such language
+attacks from behind with a bonus to hit of +4 rather than                   can be learned per level above eighth. Such languages
+the ordinary +2.                                                            are over and above any limits imposed by the assassin’s
+                                                                            race and intelligence.
+Disguise: Assassins are masters of disguise. Within rea-
+sonable limits, an assassin can make him- or herself appear                 Read Scrolls (12th): When an assassin reaches 12th level,
+slightly shorter or considerably taller, fatter or thinner, or of           he or she has received sufficient training to cast spells from
+                                                                            an arcane scroll (magic user or illusionist).
+
+Assassin Level Advancement
+
+                  Base Experience
+   Level          Points Required          Hit Dice (d6)                                          Notes
+      1                    0                      1
+      2                  1,600                    2
+      3                  3,000                    3
+      4                  5,750                    4        The assassin may recruit assassins as henchmen
+      5                 12,250                    5
+      6                 24,750                    6
+      7                 50,000                    7
+      8                 99,000                    8        The assassin may recruit thieves as henchmen
+      9                200,500                    9        Master Assassin
+    10                 300,000                   10
+     11                400,000                   11
+     12                600,000                   12        The assassin may recruit henchmen of any class
+     13                750,000                   13
+    14                1,000,000                  14        Guildmaster
+    15*               1,500,000                  15        Grandmaster Assassin
+
+*Level 15 at 1,500,000 experience points is the ceiling for assassins. Any further experience points gained by a character of this level are
+simply lost.
+

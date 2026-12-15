@@ -1,0 +1,219 @@
+Creating a Character
+
+34
+
+Armour Table 2
+Type of Armour
+
+AC Rating
+
+None
+Shield only
+Leather or padded armour
+Studded leather or ring
+Scale or lamellar
+Mail hauberk or byrnie
+Banded armour
+Plate
+
+10
+9
+8
+7
+6
+5
+4
+3
+
+The AC rating of a character employing a shield is improved by 1, so a character wearing leather armour and
+carrying a shield would be AC 7, while a character with
+plate armour and shield would be AC 2. Magic armour
+with a rating of +1 reduces AC by 1, +2 reduces by 2, and
+so forth; the principle is that a positive rating for a magic
+item shows that it is beneficial, but AC is rated on a descending scale whereby the lower the figure, the better
+the protection.
+Shields do NOT affect armour class where the target is
+being attacked from the rear. Likewise, a figure attacked
+by several opponents may only employ the shield against
+one (in the case of a small shield), two (in the case of a
+medium shield) or three (for a large shield) attacks in any
+one given round; thus AC against multiple opponents will
+tend to deteriorate.
+This table should not be used to extrapolate monster
+armour types. These are assigned rather than calculated. For example, most hobgoblins are AC 5, but this
+does not mean that the hobgoblin will automatically be
+wearing chain mail armour worth 75gp! More than likely,
+
+the creature is wearing a mishmash of assorted pieces of
+armour of negligible value, but its armour class is considered to be 5 owing to its combat skill and the needs of
+the game system.
+Elfin mail counts as normal (chain) mail except for the purposes of weight calculation and encumbrance. It is rarely
+sold, but suits are occasionally fashioned by elven master
+craftsmen as gifts for those who have performed some
+great service for the elven race. 99% of them are awarded
+to elves, the majority of the remainder to humans or halfelves. Dwarf-sized or smaller suits are prohibitively rare.
+Field plate is optional, and rather anachronistic (and hence
+not listed on the standard tables). It means the Gothic and
+Milanese plate of the fifteenth century or later. If field
+plate is used in a campaign, it should be treated as having
+an AC modifier of -8 (i.e. field plate plus shield would be
+equivalent to AC 1) and a maximum movement rate of 90 ft.
+Some GMs may also wish to permit full plate, representing
+the jousting or tourney plate of the same period and later,
+which should be treated as having an AC modifier of -9 and
+a maximum movement rate of 60 ft.
+Druids are restricted to armour that does not contain metal. They are permitted leather (optionally studded leather
+at the GM’s discretion) and shields not bound with metal.
+A wooden shield bound with rawhide costs the same, and
+has the same characteristics, as a small shield.
+Thieves are restricted to leather or padded armour. Some
+kindly GMs permit thieves to use studded leather or elfin
+mail.
+Normally, plate gauntlets and helms must be removed
+before missile weapons such as bows can be employed.
+
+HEIGHT AND WEIGHT (OPTIONAL RULE)
+Some GMs and/or players like to assign their character’s height and weight from the character’s ability scores and
+background, and others do not bother with them. These are perfectly acceptable approaches. Some groups prefer to
+use random tables for these things, and for these groups, the following tables are provided.
+Dwarf Male
+d%
+Description
+01-10
+11-25
+26-55
+56-85
+86-95
+96-00
+
+Small
+Slim
+Normal
+Stout
+Tall
+Outsize
+
+Dwarf Female
+d%
+Description
+01-15
+16-30
+31-65
+66-85
+86-95
+96-00
+
+Petite
+Svelte
+Normal
+Curvy
+Tall
+Outsize
+
+Height
+
+Weight
+
+3 ft 9 in + 1d4 in
+4 ft 1 in + 1d4 in
+4 ft 2 in + 1d4 in
+4 ft 2 in + 1d4 in
+4 ft 6 in + 1d4 in
+4 ft 9 in + 1d4 in
+
+130 lbs + 1d20 lbs
+140 lbs + 1d20 lbs
+150 lbs + 1d20 lbs
+160 lbs + 1d20 lbs
+160 lbs + 1d20 lbs
+170 lbs + 1d20 lbs
+
+Height
+
+Weight
+
+3 ft 7 in + 1d4 in
+3 ft 11 in + 1d4 in
+4 ft 0 in + 1d4 in
+4 ft 0 in + 1d4 in
+4 ft 4 in + 1d4 in
+4 ft 7 in + 1d4 in
+
+100 lbs + 1d20 lbs
+110 lbs + 1d20 lbs
+120 lbs + 1d20 lbs
+130 lbs + 1d20 lbs
+130 lbs + 1d20 lbs
+140 lbs + 1d20 lbs
+
+Elf Male
+d%
+Description
+01-15
+16-45
+46-75
+76-80
+81-95
+96-00
+
+Small
+Slim
+Normal
+Stout
+Tall
+Outsize
+
+Elf Female
+d%
+Description
+01-15
+16-45
+46-75
+76-80
+81-95
+96-00
+
+Petite
+Svelte
+Normal
+Curvy
+Tall
+Outsize
+
+Height
+
+Weight
+
+4 ft 7 in + 1d4 in
+4 ft 11 in + 1d4 in
+5 ft 0 in + 1d4 in
+5 ft 0 in + 1d4 in
+5 ft 4 in + 1d4 in
+5 ft 7 in + 1d4 in
+
+70 lbs + 1d20 lbs
+80 lbs + 1d20 lbs
+90 lbs + 1d20 lbs
+95 lbs + 1d20 lbs
+95 lbs + 1d20 lbs
+100 lbs + 1d20 lbs
+
+Height
+
+Weight
+
+4 ft 3 in + 1d4 in
+4 ft 7 in + 1d4 in
+4 ft 8 in + 1d4 in
+4 ft 8 in + 1d4 in
+5 ft 0 in + 1d4 in
+5 ft 3 in + 1d4 in
+
+64 lbs + 1d20 lbs
+72 lbs + 1d20 lbs
+80 lbs + 1d20 lbs
+85 lbs + 1d20 lbs
+85 lbs + 1d20 lbs
+90 lbs + 1d20 lbs
+
+

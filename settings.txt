@@ -1,0 +1,5 @@
+# Which model every specialist uses (unless a specialist file names its own)
+model: qwen3:30b-a3b
+ollama_url: http://127.0.0.1:11434
+# How much the model can hold at once, in tokens (request + plan + code + answer)
+context_size: 32768

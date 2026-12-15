@@ -1,0 +1,61 @@
+Creating a Character                                            2
+
+Except in surprise situations, dexterity does not modify                                           Survive       Survive
+the initiative roll in melee combat. However, it may modify                                     Resurrection/ System Shock
+initiative in missile combat (see “Combat”).                         Constitution   Hit Point    Raise Dead (Minor Test)
+                                                                        Score     Bonus per Die     (d%)          (d%)
+  Dexterity                     Missile Bonus
+    Score      Surprise Bonus       to Hit    AC Adjustment               17            +2 (+3 for        98              97
+                                                                                         Fighters,
+       3             -3              -3            +4                                  Paladins, and
+       4             -2              -2            +3                                    Rangers)
+       5             -1              -1            +2                     18            +2 (+4 for        100             99
+       6              0               0            +1                                    Fighters,
+       7              0               0             0                                  Paladins, and
+       8              0               0             0                                    Rangers)
+       9              0               0             0                     19            +2 (+5 for        100             99
+      10              0               0             0                                    Fighters,
+      11              0               0             0                                  Paladins and
+      12              0               0             0                                    Rangers)
+      13              0               0             0
+      14              0               0             0               INTELLIGENCE
+      15              0               0            -1
+                                                                    Intelligence (“Int”) is a measure of a character’s raw men-
+      16             +1              +1            -2
+                                                                    tal power—his or her ability to calculate, recall facts, and
+      17             +2              +2            -3
+                                                                    solve abstract problems. It is the most important attribute
+      18             +3              +3            -4               for magic users and illusionists. Intelligence also deter-
+      19             +3              +3            -4               mines how many additional languages the character may
+                                                                    learn beyond those he or she knows at the start of play.
+CONSTITUTION                                                        Characters with intelligence higher than 18 are not af-
+Constitution (“Con”) is a measure of the character’s overall        fected by certain spells of the illusion type (whether cast
+health and vitality. A high constitution score can give the         by a magic user, cleric, illusionist, etc.). A character with
+character bonus hit points (“hp”), so it is a desirable score       intelligence 19 is immune to the effects of first level illusion
+for any character class. Constitution is also important in          spells. If a character were somehow to attain the godly in-
+two other regards, for it determines both a character’s             telligence of 20, he or she would also be immune to second
+ability to survive being raised from the dead (Survive              level illusion spells, and so on.
+Resurrection/Raise Dead) and to survive a traumatic magi-
+cal change in form, such as that caused by a polymorph                                                  Maximum Additional
+spell (Survive System Shock).                                             Intelligence Score                Languages
+                                                                                   3                               0
+                               Survive       Survive                               4                               0
+                            Resurrection/ System Shock                             5                               0
+ Constitution   Hit Point    Raise Dead (Minor Test)                               6                               0
+    Score     Bonus per Die     (d%)          (d%)
+                                                                                   7                               0
+       3             -2              40             35                             8                               1
+       4             -1              45             40                             9                               1
+       5             -1              50             45                            10                               2
+       6             -1              55             50                            11                               2
+       7              0              60             55                            12                               3
+       8              0              65             60                            13                               3
+       9              0              70             65                            14                               4
+      10              0              75             70                            15                               4
+      11              0              80             75                            16                               5
+      12              0              85             80                            17                               6
+      13              0              90             85                            18                               7
+      14              0              92             88                            19                               8
+      15             +1              94             91
+      16             +2              96             95
+

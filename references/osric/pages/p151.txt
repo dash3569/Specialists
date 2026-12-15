@@ -1,0 +1,63 @@
+                                                          139                                 How to Play The First Time
+
+Sage Fields of Study (d%)                                        Question is:       General        Specific        Exacting
+Humankind (01-30)                                                  In Special         90%            75%             50%
+Art                            Law                                 Category
+Biology                        Politics
+Demography                     Psychology                       Examples of the different types of questions:
+History                        Religion                         General: Do humanoids inhabit the region north of the
+Languages                      Sociology                        Great Mountains?
+Demi-Humankind (31-40)                                          Specific: Do hobgoblins of the Three Skulls tribe live in
+Art                            Law                              the region north of the Great Mountains?
+Biology                        Politics                         Exacting: Do the hobgoblins of the Three Skulls tribe
+Demography                     Psychology                       living in the region north of the Great Mountain possess
+History                        Religion                         the dread artifact known as “The Great Spear of Kaliban”?
+Languages                      Sociology                        A sage does not carry all his or her knowledge within his
+Humanoids (41-50)                                               or her head. Picture the modern attorney and the con-
+                                                                siderable size of the libraries in his offices. This may give
+Art                            Law
+                                                                one an idea of the sheer volume of stored information a
+Biology                        Politics                         sage will wish to be able to access on demand. Sages are
+Demography                     Psychology                       scholarly, eccentric types and a PC offering to hire one will
+History                        Religion                         be expected to provide private living spaces far away from
+Languages                      Sociology                        noise and the bustle of activity. The minimum quarters a
+Natural Philosophy (51-65)                                      sage would accept would consist of four separate rooms
+Alchemy                        Mathematics                      of no less than 200 sq ft each: living quarters, study, library,
+                                                                and workroom. Depending upon the field of speciality, the
+Architecture                   Meteorology
+                                                                sage may also request various other areas, such as a zoo
+Astronomy                      Metallurgy
+                                                                for housing living creatures for study, or a greenhouse for
+Chemistry                      Oceanography                     the study of plants. The average sage will see the player as
+Geography                      Physics                          the opportunity for acquisition of additional materials for
+Geology                        Topography                       study and categorisation and will, in all likelihood, demand
+Fauna (66-75)                                                   far more for his or her work than he or she will actually
+Amphibians                     Insects                          need. At any rate, the busier the sage is kept and the more
+Arachnids                      Mammals                          often his or her studies are interrupted, the more materials
+                                                                and money he or she will likely demand.
+Avians                         Marsupials
+Crustaceans & Molluscs         Reptiles                         Sage Characteristics: If a sage is to be hired for a long
+Fish                                                            period of time, his or her abilities and alignment should
+                                                                be determined as follows.
+Flora (76-85)
+Bushes & Shrubs              Herbs                              Strength:     1d8+6                   Intelligence: 1d4+14
+Flowers                      Mosses & Ferns                     Dexterity:    3d6                     Wisdom:       1d6+12
+Fungi                        Trees                              Constitution: 2d6+3                   Charisma:     2d6+3
+Grasses & Grains             Weeds                              Alignment: see table below            Hit Points: 4d6
+Supernatural & Unusual (86-00)
+                                                                    d%             Result           d%            Result
+Astrology & Numerology         Magic
+Cryptography                   Medicine                            01-05    Chaotic Evil           41-60   Lawful Neutral
+Divination                     Metaphysics                         06-10    Chaotic Good           61-80   Neutral
+Heraldry, Signs, & Sigils      Planes                              11-20    Chaotic Neutral        81-90   Neutral Evil
+                                                                   21-30    Lawful Evil            91-00   Neutral Good
+Chance of Knowing the Answer to a Question: Roll the               31-40    Lawful Good
+generated number or less to determine if the sage knows
+the answer to the query.                                        Special Skills: Sages have limited ability in spell-casting
+                                                                granted to them by the sheer volume of knowledge they
+ Question is:        General      Specific    Exacting          have accumulated and the type of spell is usually related to
+                                                                their field of speciality. The GM should determine whether
+  Out of Fields          35%        10%          1%             the sage’s spell-casting ability is arcane, phantasmal, di-
+ In Minor Field          50%        35%         15%             vine or druidic when the sage is created, based on a judge-
+ In Major Field          70%        60%         35%             ment call rather than a random roll. Expertise in the field
+

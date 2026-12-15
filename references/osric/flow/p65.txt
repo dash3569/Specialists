@@ -1,0 +1,156 @@
+Spells
+
+53
+
+4 segments
+None
+
+Snake Charm
+
+A sanctuary spell makes the cleric seem an irrelevant, nonhostile target, one that his or her enemies will ignore. In
+order for any foe to attack the caster of the spell, the enemy must make a successful saving throw against magic.
+Failing the saving throw permits the enemy to attack
+another target, but the cleric will be completely ignored.
+The spell does not prevent an enemy from including the
+cleric within the area of effect of a hostile spell, provided
+that the cleric is not the intended target. The cleric may
+not undertake any hostile actions while protected by a
+sanctuary, or the spell’s power will be dissipated and end.
+However, the cleric may cast spells and otherwise act in
+ways that are not directly hostile, such as curing wounds,
+casting a spell such as bless, or even stealing an item if faith
+and alignment permit.
+
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Casting Time:
+Saving Throw:
+
+Silence, 15 ft Radius
+Clerical Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 2
+120 ft
+2 rounds/ caster level
+30 ft diameter sphere
+V,S
+5 segments
+See below
+
+Casting this spell brings into being an area of complete and
+utter magical silence in which no sound can be heard. The
+spell may be cast upon a location in the air, upon a physical
+object (in which case it will move with the object), or upon
+a creature (in which case a saving throw is applicable). If
+the creature makes a saving throw, the area of silence will
+centre upon the space just behind the intended victim.
+
+Slow Poison
+Clerical Necromancy
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 2
+Touch
+6 turns/level
+Creature touched
+V,S,M
+1 segment
+None
+
+This spell is used to slow the progress of poison through
+the body. Even a person who has died from poison may be
+revived if he succumbed to the poison within a number of
+turns less than or equal to the caster’s level of experience.
+The spell does not eliminate or neutralise poison; it merely
+slows it. A poisoned creature will lose 1 hit point per turn
+(but will not fall below 1) during the spell’s duration; once
+the spell’s protection expires, the victim will suffer the full
+potency of the poison. The spell is generally used to keep
+someone alive until the poison can be neutralised completely by other means, such as a neutralise poison spell.
+
+Clerical Enchantment/ Charm
+Cleric 2
+30 ft
+See below
+See below
+V,S
+5 segments
+None
+
+A pattern of gestures made by the cleric in the course of
+casting this spell creates a hypnotic effect on snakes. Any
+snake affected by the spell will rise up and begin swaying back and forth, otherwise remaining motionless. A
+cleric can affect multiple serpents with the spell, up to a
+total number of hit points equal to the cleric’s own. The
+spell’s duration depends upon the existing emotions of
+the snake at the time the spell is cast. If the snake was
+asleep, the duration of the charm is 1d4+2 turns; if the
+snake was awake but not angry, the duration will be 1-3
+turns; and if the snake was angry (or attacking), the spell
+will last 1d4+4 rounds.
+
+Speak with Animals
+Clerical Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 2
+0
+2 rounds/ caster level
+One creature within 30 ft of the
+caster
+V,S
+5 segments
+None
+
+When the caster invokes this spell, he or she becomes able
+to communicate with and understand the “speech” of normal animals (with the exception of mindless creatures).
+While the spell lasts, the animal (and any other animals of
+the same type in its company) will refrain from attacking,
+even if they were initially hostile. Depending upon the nature of the conversation, if the animal’s alignment is neutral
+or of the same tendency as the cleric’s, the animal may be
+disposed to help the cleric in some manner. It is important
+to note that the spell does not permit speech with animals
+of monstrous or unnatural nature; communication with a
+monster such as a cockatrice, for example, is beyond the
+spell’s power. Neither does the spell suddenly imbue an animal with intelligence; the observations and opinions of an
+animal such as a badger will be appropriate to the animal’s
+own experiences, motives, and intellectual limitations.
+
+Speak with Dead
+Clerical Necromancy
+Level:
+Range:
+Duration:
+Area of Effect:
+
+Cleric 3
+10 ft
+See below
+One dead creature
+
+

@@ -1,0 +1,62 @@
+Spells                                                              108
+
+Area of Effect:           15 ft radius sphere                             Area of Effect:          30 ft radius
+Components:               V                                               Components:              V,M
+Casting Time:             9 segments                                      Casting Time:            3 segments
+Saving Throw:             None                                            Saving Throw:            None
+This spell allows the caster to act between two moments of                Within the radius established by this spell, the caster, and
+time, in a bubble where the outside is frozen in place, not               the caster alone, will be able to speak and understand any
+moving in the flow of time’s passage. The spell’s common                  verbal language, including alignment tongues. Note that
+name is a misnomer, for time does not actually stop; rather               the spell’s area of effect does not move with the caster.
+the caster simply gains a few “extra” moments, captured in                The reverse of the spell makes any verbal communica-
+between the points of time’s normal passage. Effectively,                 tion impossible for any person (not just the caster) in the
+the caster simply gains the duration of the spell as extra                spell’s area, or may be used to cancel out the effects of
+time in which he or she may perform whatever actions he                   the tongues spell.
+or she wishes, while the rest of the universe is effectively
+frozen relative to the caster.                                            Transformation
+                                                                          Arcane Transmutation/ Alteration
+Tiny Hut                                                                  Level:                   Magic user 6
+Arcane Transmutation/ Alteration                                          Range:                   Caster
+Level:                    Magic user 3                                    Duration:                1 round/ level
+Range:                    0                                               Area of Effect:          Caster
+Duration:                 6 turns/ level                                  Components:              V,S,M
+Area of Effect:           5 ft radius sphere                              Casting Time:            6 segments
+Components:               V,S,M                                           Saving Throw:            None
+Casting Time:             3 segments
+Saving Throw:             None                                            Upon the completion of this spell, the caster’s form and
+                                                                          mind alter as he or she takes on the spirit and attributes of
+This spell causes a bubble of magical force to form around                a powerful berserker warrior. The caster’s existing hit points
+the caster. The field will extend through solid substances if             are doubled, and any damage sustained is first deducted
+necessary, providing a complete sphere of protection even                 from the “additional” hit points with no deduction from
+against burrowing creatures. When the caster stands on the                the “true” hit points until the additional hit points are gone.
+ground, the sphere will thus appear to be a hemisphere,                   Once the additional hit points are gone, however, the caster
+with half of it beneath the ground. The field’s outside sur-              sustains twice normal damage from attacks. The caster’s
+face is not transparent and is usually a dark amber colour,               armour class improves by four points, and he or she attacks
+but anyone inside the sphere can see through to the out-                  as a fighter of the same level. The transformed magic user
+side as if the force field did not exist. The spell provides pro-         may only use a dagger as a weapon while in this berserk
+tection against inclement winds and temperature within a                  state, but may attack twice per round, inflicting a +2 bonus
+certain range, but offers no protection against attacks from              on all damage. The magic user cannot cancel the effects of
+outside. Anyone can pass into and out of the hut, and up                  this spell, and will continue to attack until all enemies are
+to 6 medium-sized or 8 small creatures can shelter inside                 killed or the spell duration ends. In order to cast this spell,
+with the caster. If the caster leaves the hut, the spell ends.            the magic user must consume a potion of heroism.
+Inside the hut, the inhabitants will not feel winds of up
+to 50 mph, which are completely blocked by the bubble                     Transmute Rock to Mud
+of force, but if the wind reaches gale force of 50 mph the                Arcane Transmutation/ Alteration
+tiny hut will be shredded into oblivion. The temperature                  Level:                   Magic user 5
+inside the hut remains at a pleasant 70˚ Fahrenheit for so                Range:                   10 ft/ level
+long as the outside temperature remains in a range from 0˚                Duration:                See below
+to 100˚. For every degree of outside temperature beyond                   Area of Effect:          20 ft cube/ level
+this range, the temperature inside the hut will rise or fall              Components:              V,S,M
+accordingly from 70˚. The caster may illuminate the inside                Casting Time:            5 segments
+of the hut with a dim, ambient light that will not, of course,            Saving Throw:            None
+show to the outside.
+                                                                          Except as may be noted above, this spell is identical to the
+Tongues (Reversible)                                                      druidic spell of the same name.
+Arcane Transmutation/ Alteration
+                                                                          Trap the Soul
+Level:                    Magic user 3
+                                                                          Arcane Conjuration/ Summoning
+Range:                    0
+Duration:                 1 round/ level                                  Level:                   Magic user 8
+                                                                          Range:                   10 ft
+

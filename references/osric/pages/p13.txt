@@ -1,0 +1,56 @@
+                                                                1
+
+                                                         CHAPTER I:
+                                  CREATING A CHARACTER
+ABILITY SCORES
+A character’s basic attributes are represented in the               As well as eliminating or reducing the randomness of a
+game by six “ability scores.” These abilities are Strength          character’s strengths and weaknesses, the GM may also
+(Str), Dexterity (Dex), Constitution (Con), Intelligence            allow players a bit of a numerical advantage. Many GMs
+(Int), Wisdom (Wis), and Charisma (Cha). The first three            permit ability scores to be rolled using 4d6, dropping the
+represent the character’s physical qualities, and the sec-          result of the lowest die. This method, obviously, will tend
+ond three his or her mental ones. Each of these abilities is        to result in higher scores.
+represented by a number from 3-18, the higher the bet-
+ter. The Game Master (“GM”) will decide how you should              STRENGTH
+generate these scores. For a truly brutal game, characters          Strength (“Str”) is a measure of physical power, and is the
+are generated using 3d6 for each ability in order. Because          most important attribute for fighters. If a fighter, pala-
+these numbers will be relatively low (compared to other             din, or ranger character rolls an 18 strength, the player
+methods for generating scores, described hereafter) and             then rolls a d%, and that number is added as a decimal,
+cannot be switched around, the players will be forced to            or percentage, to the 18 strength. (See the table below
+use their utmost skill in creating a party of adventurers           for details.) A roll of 00 on the percentage die indicates
+from whatever raw material the dice hand to them.                   a strength score of 19. Members of other classes cannot
+Many GMs will allow the players to roll up six ability scores       naturally gain strength in excess of 18.
+and then decide which scores will go with which ability.            The following table summarises the bonuses and penalties
+This gives the players more flexibility to create a good            for strength scores. Note that an “Extraordinary Success”
+party and to decide among themselves who will be play-              indicates the possibility for extremely strong characters
+ing which class. A player may come to the table wanting to          to perform exceptional or normally impossible feats of
+play a particular type of character, and unless the gamers          strength, such as opening a door which is held closed by
+agree that they want to test their skills with a completely         some relatively minor magic rather than a lock.
+random challenge it is usually best to let the players take
+on the fantasy roles that satisfy them most.
+
+                             Bonus to       Encumbrance             Minor Tests, e.g. forcing Major Tests, e.g. bending bars and
+  Strength      Bonus to Hit Damage       Adjustment (in lbs)        doors (chance on d6)      lifting portcullis (chance on d%)
+       3            -3          -1                 -35                            1                           0
+      4-5           -2          -1                 -25                            1                           0
+      6-7           -1           0                 -15                            1                           0
+      8-9            0           0                  0                            1-2                          1
+     10-11           0           0                  0                            1-2                          2
+     12-13           0           0                +10                            1-2                          4
+     14-15           0           0                +20                            1-2                          7
+      16             0          +1                +35                            1-3                         10
+      17            +1          +1                +50                            1-3                         13
+      18            +1          +2                +75                            1-3                         16
+  18.01-18.50       +1          +3                +100                           1-3                         20
+  18.51-18.75       +2          +3                +125                           1-4                         25
+  18.76-18.90       +2          +4                +150                           1-4                         30
+  18.91-18.99       +2          +5                +200               1-4 (1 in 6 extraordinary               35
+                                                                              success)
+      19            +3          +6                +300               1-5 (1 in 6 extraordinary               40
+                                                                              success)
+
+
+DEXTERITY
+Dexterity (“Dex”) is a measure of the character’s speed,            dodge blows, so a high dexterity score can be extremely
+hand-eye coordination, and nimbleness of foot. It affects           useful to characters of any class. It is the most important
+the accuracy of missile fire and the character’s ability to         ability score for thieves.
+

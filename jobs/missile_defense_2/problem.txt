@@ -1,0 +1,31 @@
+The person who played the game found these problems. They are certain: they saw them happen. Find the cause of each one in the code and fix it.
+
+1. The game has no sound at all. Add sound effects using the team's sound kit (already provided; do not write any sound code yourself, no winsound, subprocess or wave files). Use it exactly like this:
+   - At the top with the other imports: from soundkit import Sounds
+   - Add this SOUNDS dict exactly as written:
+     SOUNDS = {
+         "fire": [("volume", 0.35), ("sweep", 900, 250, 0.22)],
+         "boom": [("volume", 0.6), ("noise", 0.7, "low")],
+         "pop": [("volume", 0.4), ("noise", 0.35, "mid")],
+         "city_hit": [("volume", 0.8), ("noise", 1.2, "low")],
+         "split": [("volume", 0.25), ("sweep", 1500, 2400, 0.12, "sine")],
+         "empty": [("volume", 0.25), ("sweep", 160, 120, 0.09)],
+         "wave": [("volume", 0.3), ("sweep", 620, 830, 0.14), ("sweep", 830, 620, 0.14), ("sweep", 620, 830, 0.14), ("sweep", 830, 620, 0.14)],
+         "bonus": [("volume", 0.3), ("notes", "C5 E5 G5 C6", 0.1, "triangle")],
+         "game_over": [("volume", 0.35), ("notes", "A4 G4 E4 C4", 0.28, "triangle")],
+     }
+   - Right after root = tk.Tk(): sounds = Sounds(root, SOUNDS)   (no try/except around it)
+   - Call sounds.play(NAME) at these moments: "fire" when the player fires a missile; "empty" when the player clicks but no base can fire; "pop" when a player missile explodes; "boom" when an enemy missile is destroyed by an explosion; "city_hit" when an enemy missile destroys a city or a base; "split" when an enemy missile splits; "wave" when a new wave starts; "bonus" when the wave bonus is added; "game_over" when the game ends.
+   - Right-click toggles the sound on and off: canvas.bind("<Button-3>", lambda e: sounds.toggle_mute()). Show "SOUND OFF" in small text under the high score while it is muted.
+
+# Play log of the last automatic test
+
+- 1s: 403 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #ffd66b x81, #cfe3ff x45, #ffffff x40, #8fb0d8 x35, #8fd3ff x30, #22406a x24 ...; disappeared: 0; text: "SCORE 0 | WAVE 1 | HI 0 | mouse aim click fire from nearest base"
+- 2s: 406 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #9dff9d x5, #ff4d4d x2, #fff2c2 x1; disappeared: 5; text: "SCORE 0 | WAVE 1 | HI 0 | mouse aim click fire from nearest base"
+- 3s: 406 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #9dff9d x5, #ff4d4d x2, #fff2c2 x1, #8fd3ff x1; disappeared: 9; text: "SCORE 0 | WAVE 1 | HI 0 | mouse aim click fire from nearest base"
+- 4s: 416 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #9dff9d x5, #ff6a00 x3, #ffae00 x3, #ffe680 x3, #ffffff x3, #ff4d4d x2 ...; disappeared: 12; text: "SCORE 100 | WAVE 1 | HI 100 | mouse aim click fire from nearest base"
+- 5s: 407 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #9dff9d x5, #ff4d4d x4, #fff2c2 x2, #8fd3ff x1; disappeared: 21; text: "SCORE 100 | WAVE 1 | HI 100 | mouse aim click fire from nearest base"
+- 6s: 407 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #9dff9d x5, #ff4d4d x2, #8fd3ff x2, #fff2c2 x1, #ff6a00 x1, #ffae00 x1 ...; disappeared: 16; text: "SCORE 200 | WAVE 1 | HI 200 | mouse aim click fire from nearest base"
+- 7s: 413 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #9dff9d x5, #ff6a00 x3, #ffae00 x3, #ffe680 x3, #ffffff x3, #ff4d4d x2 ...; disappeared: 18; text: "SCORE 300 | WAVE 1 | HI 300 | mouse aim click fire from nearest base"
+- 8s: 412 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #9dff9d x5, #ff4d4d x4, #ff6a00 x3, #ffae00 x3, #ffe680 x3, #ffffff x3 ...; disappeared: 24; text: "SCORE 300 | WAVE 1 | HI 300 | mouse aim click fire from nearest base"
+- 9s: 400 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #9dff9d x5, #ff4d4d x4, #fff2c2 x2; disappeared: 23; text: "SCORE 300 | WAVE 1 | HI 300 | mouse aim click fire from nearest base"

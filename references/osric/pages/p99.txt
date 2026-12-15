@@ -1,0 +1,67 @@
+                                                                 87                                                          Spells
+
+Components:              V,S,M                                        Range:                    20 ft/ caster level
+Casting Time:            5 segments                                   Duration:                 1 round/ caster level
+Saving Throw:            Negates                                      Area of Effect:           One portal up to 80 sq. ft / caster
+                                                                                                level
+A hold monster spell completely immobilises up to four                Components:               V
+creatures of any kind for the spell’s duration. The magic             Casting Time:             1 segment
+user decides how many creatures he or she will target with            Saving Throw:             None
+the spell: if there is only one target, the saving throw is
+made at –3; if two, each makes the saving throw at –1; and            This quickly-shouted spell holds fast a door or similar
+if the magic user seeks to hold three or four enemies, each           aperture as if it were securely locked. The portal must
+makes its saving throw with no penalty.                               be something that normally opens and closes, such as a
+If a magic item or spell operates partially to negate the             door, gate, valve, or portcullis, and it must be closed for the
+effects of paralysis, failure on the saving throw will have           spell to function. A magically held portal can be battered
+the effect of a slow spell rather than completely immobi-             apart, but will not open normally until the spell’s duration
+lising the target.                                                    expires. This is not a particularly powerful spell; any being
+                                                                      not native to the material planes (such as a demon) will
+Creatures held by this spell may be killed or bound at a              ignore its effects, as will a magic user four or more levels
+rate of one per round, or, if the attacker chooses, may be            higher than the caster. The spell may also be negated by
+attacked at twice the normal rate with an automatic hit,              means of a knock or dispel magic.
+for maximum damage.
+                                                                      Ice Storm
+Hold Person                                                           Arcane Evocation
+Arcane Enchantment/ Charm
+                                                                      Level:                    Magic user 4
+Level:                   Magic user 3                                 Range:                    10 ft/ level
+Range:                   120 ft                                       Duration:                 1 round
+Duration:                2 rounds/ level                              Area of Effect:           10 × 10 ft / level
+Area of Effect:          See below                                    Components:               V,S,M
+Components:              V                                            Casting Time:             4 segments
+Casting Time:            3 segments                                   Saving Throw:             None
+Saving Throw:            Negates
+                                                                      The caster may evoke one of two different forms of ice
+This spell has the same effect as the clerical spell hold per-        storm with this spell: a hailstorm or a sleet storm. The hail-
+son: to immobilise foes and render them helpless. However,            storm is a vicious barrage of huge hailstones that pound
+the magic user’s version of the spell is somewhat more flex-          into a 40 ft × 40 ft area, throwing up bits of shrapnel-like ice
+ible in terms of the caster’s options. A hold person spell            fragments as the hail shatters. Any creature within the area
+completely immobilises up to four man-sized or smaller                suffers 3d10 hit points of damage with no saving throw. The
+persons for the spell’s duration. The magic user decides              sleet storm is a maelstrom of frozen rain in an 80 ft × 80 ft
+how many of his or her foes he or she will target with the            area, blinding all creatures in the area of effect and making
+spell: if there is only one target, the saving throw is made          the footing so slippery that all movement is cut by 50%.
+at –3, if two, each makes the saving throw at –1, and if the          There is also a 50% probability that any creature attempt-
+magic user seeks to hold three or four enemies, each makes            ing to move while in the sleet storm will slip and fall prone.
+his or her saving throw with no penalty.
+Creatures affected by this spell would include humans,                Identify
+demi-humans and humanoids. Ultimately, it is in the dis-              Arcane Divination
+cretion of the GM to decide if a creature is considered a
+                                                                      Level:                    Magic user 1
+“person” for the purposes of this spell. If a magic item or
+                                                                      Range:                    Touch
+spell operates to partially negate the effects of paralysis,
+                                                                      Duration:                 1 segment/ caster level
+failure on the saving throw will have the effect of a slow
+                                                                      Area of Effect:           One item
+spell rather than completely immobilising the target.
+                                                                      Components:               V,S,M
+Persons held by this spell may be killed or bound at a rate           Casting Time:             1 turn
+of one per round, or, if the attacker chooses, may be at-             Saving Throw:             See below
+tacked at twice the normal rate with an automatic hit, for
+maximum damage.                                                       This expensive and unreliable spell allows the magic user to
+                                                                      discern the magical properties of an item. The magic user
+Hold Portal                                                           must hold or wear the item as intended for use (thereby
+Arcane Transmutation/ Alteration                                      placing himself at risk of a cursed item). For every segment
+                                                                      of the spell’s duration, the magic user has a 15% +5%/ cast-
+Level:                   Magic user 1                                 er level of gaining an insight into the nature of the item’s
+

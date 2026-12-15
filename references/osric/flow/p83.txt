@@ -1,0 +1,168 @@
+Spells
+
+71
+
+This spell transforms water or other non-magical liquids
+into a bubble of air in the area surrounding the caster. The
+bubble has the same density as water and will not support
+the magic user in the water; he or she will sink or float
+as normal, surrounded by the bubble’s atmosphere. The
+oxygen content of the air in the bubble does not run out
+until the spell expires.
+
+Antipathy/Sympathy
+
+Animal Growth (Reversible)
+
+Components:
+Casting Time:
+Saving Throw:
+
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 5
+60 ft
+1 round/ level
+Up to 8 animals in a 20 ft square
+area
+V,S
+5 segments
+None
+
+Other than as noted above, this spell is identical to the
+druidic spell animal growth.
+
+Animate Dead
+Arcane Necromancy
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 5
+10 ft
+Permanent
+See below
+V,S,M
+5 rounds
+None
+
+Arcane Enchantment/ Charm
+Level:
+Range:
+Duration:
+Area of Effect:
+
+This spell affects an area or an object with a magical aura
+that repels or attracts a certain, specified type of being.
+Either a race of creature or an alignment must be specified.
+Note that if the spell is cast upon an object rather than an
+area, the targeted type of creature will have a penalty of
+–2 on the saving throw. If the magic user creates an antipathy for the area or object, the targeted creature type will
+feel an intense desire to stay away from it. A saving throw
+applies, permitting the creature to remain, or to touch
+the object, but even if the saving throw is successful the
+creature will feel extremely uncomfortable in its presence.
+Creatures that are able to remain in the area or near the
+object will begin to lose 1 point of dexterity per round
+(maximum 4 points) from discomfort.
+If the magic user creates sympathy for an object or area,
+on the other hand, the targeted creature type will feel attracted to the area or object, pleased to remain in the vicinity, or covetous of the “precious” item. If the creature does
+not make a saving throw, it will do whatever is in its power
+to stay in contact with the area or the enchanted object.
+
+Other than as noted above, this spell is identical to the
+clerical spell animate dead.
+
+Astral Spell
+
+Anti-Magic Shell
+
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Arcane Abjuration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 6
+Caster
+1 turn/ level
+5 ft radius/ level globe
+V,S
+1 segment
+None
+
+An anti-magic shell is a bubble of space around the magic
+user that completely prevents all magic from operating
+within its confines. Spell effects do not enter or function
+within the shell, providing the caster with complete protection from gaze attacks, hostile spells, and even the
+entrance of conjured or summoned creatures into his
+or her vicinity. The drawback of an anti-magic shell, of
+course, is that the caster him- or herself cannot cast spells
+or avail him- or herself of magic items while inside. Magic
+weapons, armour, and the like do not gain their bonuses
+or abilities while inside the shell, but would still function
+as non-magical weapons or armour.
+
+Magic user 8
+30 ft
+12 turns/ level
+Area 10 ft cube/ level, or a single
+object.
+V,S,M
+6 turns
+See below
+
+Arcane Evocation
+Magic user 9
+Touch
+See below
+See below
+V,S
+9 segments
+None
+
+Other than as described above, this spell is identical to the
+clerical spell of the same name.
+
+Audible Glamour
+Arcane Illusion/Phantasm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 2
+60 ft + 10 ft/ level
+2 rounds/ level
+Hearing distance from targeted
+point
+V,M
+2 segments
+See below
+
+

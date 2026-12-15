@@ -1,0 +1,178 @@
+Creating a Character
+
+3
+
+WISDOM
+A character’s wisdom score (“Wis”) indicates how “in tune”
+the character is with his or her surroundings. This translates not only to general awareness, but also to mystical attunement and the ability to understand peoples’ motives.
+It is, in many ways, a measure of the “sixth sense.” Wisdom
+is the most important attribute for clerics and druids.
+Wisdom Score
+
+Mental Saving Throw Bonus
+
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+
+-3
+-2
+-1
+-1
+-1
+0
+0
+0
+0
+0
+0
+0
++1
++2
++3
++4
++5
+
+CHARISMA
+Charisma (“Cha”) determines the character’s maximum
+number of henchmen (see Chapter III), the henchmen’s
+loyalty (which is also applied as a modifier to the henchmen’s morale scores, see “Morale” in Chapter III) and a
+Reaction Bonus. The Reaction Bonus should be added to
+the d% roll which indicates how an NPC or creature reacts
+to negotiation approaches; scores under 30% will generally indicate hostility or attacks, while higher scores may
+indicate a willingness to negotiate or even make friends.
+Note that a character is not always permitted a Reaction
+roll, since some creatures will be hostile irrespective of the
+character’s charisma, and of course any negotiation approaches must be made in a language that the creature
+understands.
+Charisma does not determine the outcome of negotiations, although it will affect them. The GM may well wish
+to roleplay through the encounter and determine the
+creature or NPC’s reactions based on what the player says
+rather than the scores on the character sheet.
+For players who understand the importance of henchmen
+and use them intelligently, charisma is the most important
+attribute in OSRIC.
+
+Charisma
+Score
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+
+Maximum Loyalty Bonus Reaction
+Henchmen
+(d%)
+Bonus (d%)
+1
+1
+2
+2
+3
+3
+4
+4
+4
+5
+5
+6
+7
+8
+10
+15
+20
+
+-30
+-25
+-20
+-15
+-10
+-5
+0
+0
+0
+0
+0
++5
++15
++20
++30
++40
++50
+
+-25
+-20
+-15
+-10
+-5
+0
+0
+0
+0
+0
++5
++10
++15
++25
++30
++35
++40
+
+CHARACTER RACES
+A character’s race is a matter for the creating player’s
+choice, from all the races for which the character qualifies by virtue of his or her ability scores. It is possible for
+a player voluntarily to lower an ability score in order to
+qualify for a desired race, but not to raise it for the same
+reason unless the GM grants special permission.
+A note on starting ages and aging: It is a matter for the
+GM’s discretion whether to adjust a character’s ability
+scores based on the character’s age. Some GMs add to
+constitution, and sometimes strength, and subtract from
+wisdom for younger characters, and make the converse
+change for older ones.
+A note on racial languages: Demi-humans usually begin
+with several “free” languages. None may learn more than
+two additional languages over and above these, however,
+irrespective of their intelligence, save elves, who may learn
+three languages if their intelligence is 18.
+
+DWARFS
+Dwarfs are a short and burly race, living in mountain fastnesses underground. They are loyal friends and fierce
+adversaries, known for their steadfastness in all things.
+The dwarfs are inherently resistant to many spells and
+spell-like effects. Dwarfish characters gain bonuses
+against the use of most magic, including all spells, wands,
+rods, and staves. The amount of the bonus depends upon
+the dwarf’s constitution: every 3.5 points of constitution
+(rounding down fractions) grants a bonus of +1 against
+such magic. Moreover, the hardy dwarfish nature imparts
+a similar bonus on any saving throws against poison.
+
+

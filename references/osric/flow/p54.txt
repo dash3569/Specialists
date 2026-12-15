@@ -1,0 +1,156 @@
+Spells
+
+42
+
+derive omens from tea leaves, but a pearl worth 100 gp
+must be crushed into the infusion. The divination power
+of an augury is not strong; it will only gather omens from
+the pattern of the next 3 turns (30 minutes), and can only
+indicate whether a future action will result in weal or woe
+to the party. The base chance for correctly interpreting the
+omens is 70% plus an additional 1% per level of the caster.
+
+Blade Barrier
+Clerical Evocation
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 6
+30 ft
+3 rounds/ caster level
+Circular path 2-10 ft in radius
+V,S
+9 segments
+None
+
+This enchantment brings into being a whirling wall of
+steel blades that circle around a fixed point with blinding
+speed. Any creature stepping through the circle will suffer 8d8 points of damage. The cleric sets the focal point
+and the radius of the barrier at the time of casting, and
+these parameters cannot be changed thereafter (short of
+dismissing the spell entirely, of course).
+
+Bless (Reversible)
+Clerical Conjuration/Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 1
+60 ft
+6 rounds
+50 × 50 ft
+V,S,M
+1 round
+None
+
+This minor benison raises the morale and attack rolls of any
+creatures allied with the casting cleric by +1 or +5% as appropriate. Any creatures already engaged in melee combat
+will not gain the spell’s benefits. The spell is reversible,
+allowing the cleric to curse his or her enemies with—5%
+morale and –1 to hit.
+The spell’s area of effect is a circular area centred at the
+target point, which cannot be more than 60 ft from the
+cleric. Holy water is required to cast the spell (unholy water
+for the reverse).
+
+Chant
+Clerical Conjuration/ Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 2
+0
+Indefinite (duration of chant)
+30 ft radius centred on caster
+V,S
+1 turn
+None
+
+Once the spell is cast, the cleric must maintain a sonorous
+chanting of holy words and prayers, which not only lend
+divine favour to the cleric and his or her allies but also bring
+disfavour to their foes. For so long as the cleric remains stationary and continues to chant, his or her allies (within the
+area of effect) gain a bonus of +1 to all attack rolls, damage
+rolls, and saving throws. Enemies within the spell’s area
+of effect also suffer a –1 to all such die rolls. If the cleric
+sustains damage, is grappled, or is in some way silenced,
+the effect of the spell will end.
+
+Command
+Clerical Enchantment/Charm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 1
+10 ft
+1 round
+1 living creature
+V
+1 segment
+See below
+
+By speaking a single word of command with the force of
+divine power behind it, the cleric may force a creature to
+obey an order. The creature must be able to hear the cleric
+and understand the language in which he or she utters the
+command. The command may be only one word, must
+be a verb, and must be completely unambiguous. “Halt,”
+“Flee,” and “Sleep” are typical commands, but many others
+are possible. The effects may not extend beyond a single
+round, and the command “Die” has the same effect as the
+command to “Sleep”.
+Creatures with intelligence of 13+ and/or hit dice of 6+
+gain a saving throw against the spell’s influence.
+
+Commune
+Clerical Divination
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 5
+Caster
+3 rounds (limited number of
+questions)
+See below
+V,S,M
+1 turn
+None
+
+The commune spell establishes a mystical link between
+the cleric and his or her deity, permitting the cleric to ask
+one yes or no question per caster level. This extraordinarily
+powerful divination spell does not involve any chance of
+the cleric’s misinterpretation of omens, for the spiritual
+communion with the deity is direct and not conveyed
+through symbols or portents. It is likely that a cleric who
+resorts to this spell too frequently, or for matters not
+worthy of the god’s attention, may fall from divine favour
+enough that he or she loses the ability to cast the spell,
+at least for a time.
+
+

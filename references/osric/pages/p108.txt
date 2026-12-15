@@ -1,0 +1,73 @@
+Spells                                                    96
+
+
+     d10                      Monster Summoned                 Monster Summoning VI
+                                                               Arcane Conjuration/ Summoning
+       8      Spider, huge
+       9      Spider, large                                    Level:                  Magic user 8
+      10      Weasel, giant                                    Range:                  80 ft
+                                                               Duration:               7 rounds + 1 round/ level
+                                                               Area of Effect:         Summoned creatures
+Monster Summoning IV                                           Components:             V,S,M
+Arcane Conjuration/ Summoning                                  Casting Time:           8 segments
+Level:                     Magic user 6                        Saving Throw:           None
+Range:                     60 ft
+Duration:                  5 rounds + 1/ level                 This spell functions in the same manner as monster sum-
+Area of Effect:            Summoned creatures                  moning I, but calls 1d2 creatures as determined on the
+Components:                V,S,M                               following table, the monsters appearing in 1d3 rounds:
+Casting Time:              6 segments
+Saving Throw:              None                                       d10                   Monster Summoned
+                                                                       1         Devil, Erinyes
+This spell functions in the same manner as monster sum-
+                                                                       2         Hydra, 8 headed
+moning I, but calls 1d4 creatures as determined on the
+                                                                       3         Manticore
+following table:
+                                                                       4         Ogre Mage
+     d10                      Monster Summoned                         5         Rakshasa
+       1      Blink dog                                                6         Troll
+       2      Gargoyle                                                 7         Wight
+       3      Ghast                                                    8         Wraith
+       4      Hell hound                                               9         Wyvern
+       5      Hydra, five headed                                      10         Lycanthrope, weretiger
+       6      Lycanthrope, werewolf
+       7      Owlbear
+                                                               Monster Summoning VII
+       8      Shadow
+                                                               Arcane Conjuration/ Summoning
+       9      Snake, giant constrictor
+      10      Grey ooze                                        Level:                  Magic user 9
+                                                               Range:                  90 ft
+                                                               Duration:               8 rounds + 1 round/ level
+Monster Summoning V                                            Area of Effect:         Summoned creatures
+Arcane Conjuration/ Summoning                                  Components:             V,S,M
+Level:                     Magic user 7                        Casting Time:           9 segments
+Range:                     70 ft                               Saving Throw:           None
+Duration:                  6 rounds + 1 round/ level
+Area of Effect:            Summoned creatures                  This spell functions in the same manner as monster sum-
+Components:                V,S,M                               moning I, but calls 1d2 creatures as determined on the fol-
+Casting Time:              6 segments                          lowing table, the monsters appearing in 1 round:
+Saving Throw:              None
+                                                                    d20                    Monster Summoned
+This spell functions in the same manner as monster sum-
+                                                                      1       Chimæra
+moning I, but calls 1d2 creatures as determined on the
+                                                                      2       Demon (Class A)
+following table, the monsters appearing in 1d3 rounds:
+                                                                      3       Demon (Class B)
+      d6                      Monster Summoned                        4       Demon (Class C)
+                                                                      5       Demon, succubus
+       1          Cockatrice
+                                                                      6       Devil, barbed
+       2          Doppelgänger
+                                                                      7       Devil, bone
+       3          Hydra (7 heads)
+                                                                      8       Ettin
+       4          Lycanthrope (wereboar)
+                                                                      9       Giant, fire
+       5          Minotaur
+                                                                     10       Giant, frost
+       6          Snake, giant poisonous
+                                                                     11       Giant, hill
+                                                                     12       Giant, stone
+

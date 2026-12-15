@@ -1,0 +1,60 @@
+How to Play The First Time                                              130
+
+
+                                                                                           Cleric Level
+  Type of Undead             Example             1         2        3          4       5        6         7      8       9-13    14-18     19+
+        Type 7                 Wraith             -        -       20         16      13       10          7      4        T        T       D
+        Type 8                Mummy               -        -        -         19      16       13         10      7        4        T       D
+        Type 9                Spectre             -        -        -         20      19       16         13     10        7        T        T
+       Type 10                Vampire             -        -        -          -      20       19         16     13       10        7        4
+       Type 11                 Ghost              -        -        -          -       -       20         19     16       13       10        7
+       Type 12                  Lich              -        -        -          -       -        -         20     19       16       13       10
+       Type 13                 Fiend              -        -        -          -       -        -          -     20       19       16       13
+For the purposes of evil clerics turning paladins, paladins are treated as Type 8 if they are level 1-2, Type 9 if level 3-4, Type 10 if level
+5-6, Type 11 if level 7-8, Type 12 if level 9-10 and Type 13 if level 11 or higher. However, paladins cannot be destroyed by turning.
+If the number on the die is equal to or greater than the number shown on the table, the creature is turned and will flee.
+If the table indicates “T”, the undead creature is automatically turned, and will flee.
+It the table indicates “D”, the undead creature is automatically destroyed and will crumble to dust.
+For evil clerics, a result of “D” indicates that the undead are forced into the cleric’s command for a period of 24 hours.
+
+
+DAMAGE AND DEATH
+When a character or creature is hit, the amount of damage                     SUBDUAL DAMAGE
+is deducted from his or her hit points. When hit points                       A weapon may be used to beat down, rather than kill, an
+reach 0, the character is unconscious and will continue to                    opponent. When the player desires, damage inflicted can
+lose one hit point per round from blood loss until death                      be composed of half “real” damage and half “subdual”
+occurs at –10 hp. Note that any additional damage suffered                    damage that does not kill. Such subdual damage is re-
+by an unconscious character (aside from bleeding) will kill                   covered at a rate of 1 hp per hour.
+him or her instantly. The blood loss of 1 hit point per round
+may be stopped immediately in the same round that aid                         Not all monsters may be subdued. Generally only human-
+of some kind is administered to the wounded character.                        oids and special creatures such as dragons will be subject
+Being knocked unconscious is quite serious; even after re-                    to such attacks. Some creatures may voluntarily agree to
+turning to 1 or more hp (by means of a healing spell, po-                     accept defeat from subdual damage (this is common in
+tion, or natural rest) the character will remain in a coma for                knightly tourneys) but in this case, subdual must normally
+1-6 turns and must rest for a minimum of one week before                      be agreed with the foe in advance.
+he or she will be capable of resuming any sort of strenuous
+activity, mental or physical. If a character is reduced to –6                 LIFE ENERGY LEVELS AND LEVEL DRAIN
+hit points or below, the scars of the wound will likely be
+borne for the rest of the character’s life.                                   Certain monsters, magic items and spells have the power
+Characters who are slain may be raised from the dead if a                     to drain “life energy levels”, perform a “level drain”, or an
+cleric of sufficient level is available to perform the casting                “energy drain” (these phrases are used interchangeably
+(exception: elves do not have souls, and are unaffected by                    in the OSRIC rules). If a player character is drained of a life
+the spells raise dead or resurrection). If no such character is               energy level, he or she loses one complete level of experi-
+available in the party, as will be the case for most low-level                ence and is placed at the beginning point of the new level.
+parties, the group may choose to approach a NPC High Priest                   If the character is multi-classed or dual-classed, then the
+for assistance in raising a dead character. The NPC will always               highest level of experience attained by that character is
+charge a fee for such a casting, typically at least 1,000 gp.                 lost. If the character has two equal levels, then the level
+                                                                              lost should be determined randomly. A player character
+NATURAL HEALING                                                               drained below level 1 is slain (and may rise as some kind
+                                                                              of undead creature). Non-player characters lose a level or
+A character will recover 1 hit point per day of uninterrupted                 hit die, as applicable.
+rest. However, if the character has a constitution penalty to
+hp, before rest will begin to affect the character’s hp the
+character must rest for a number of days equal to the con-                    MORALE
+stitution penalty. A character with high constitution gains a
+commensurate benefit after resting for one week; the num-                     Certain monsters, such as trolls or most undead creatures,
+ber of hp regained during the second week will be increased                   are fearless and never need to check morale. The major-
+by the amount of the character’s hp bonus at the start of the                 ity, however, will not continue to fight a hopeless battle,
+week. Four weeks of rest will return any character to full hp                 seeking to retreat, surrender, or flee. The GM determines
+regardless of how many hp the character has lost.                             when morale checks should be made. Generally, morale
+

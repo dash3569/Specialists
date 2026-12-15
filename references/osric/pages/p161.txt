@@ -1,0 +1,60 @@
+                                                               149                               How to Play The First Time
+
+cracks, wall-sconces that may turn or pivot, etc. The same           Some OSRIC groups enjoy even more lethal traps—such
+approach can work for traps as well.                                 as those that cause death with no save. Placing these is a
+The GM must adjudicate these negotiated searches.                    matter for the GM’s judgement. Do you wish to encourage
+Perhaps they have no effect and the die roll alone decides           the players to raise zombies or call forth unseen servants
+success or failure—which certainly helps keep the game               or summoned monsters and send them ahead? Very lethal
+moving, but may strip away too much of the players’ ability          traps will probably lead to such behaviour, and in some
+to immerse themselves in the situation. Perhaps a careful            groups there is a place for this kind of play. Others prefer
+description can give a bonus to the standard check, or per-          to avoid it.
+haps the description might trump the die-roll entirely—if            Casting spells is detailed in Chapter II. Many spells, particu-
+the player is able to describe a search in such a manner             larly the various detection and divination-type spells, will
+that the GM feels would definitely find the objective. The           make the job of exploration easier. It is up to the players
+downside to this is if the player’s description is off-base          to decide the ideal balance between these “utility” spells
+(searching in the wrong place, via the wrong means, etc.)            and those oriented towards combat or healing. There are
+the GM might actually reduce the chance of success.                  circumstances in which a well-timed knock or locate object
+These detailed, negotiated searches generally take a long            spell may prove just as crucially life-saving as yet another
+time in-play (more than the standard times listed above)             sleep or cure light wounds.
+and may increase the odds of encountering a wandering                Rest periods are typically necessary one turn out of every
+monster. This is, of course, deliberate; without some incen-         six, one turn after each combat, and double-length (two
+tive to keep things moving players might tend to conduct             turns) after an evasion or pursuit. Parties that stay in the
+the most thorough searches possible, describing every                dungeon for several hours and are not able or willing to
+inch of every room in minute detail, and dragging the                return to the surface may spend an entire “night” holed up
+game to a grinding halt.                                             within the dungeon to recover spells. During these periods
+Disarming traps is normally a job for a thief or assassin            the party cannot move, nor may they perform any other
+(with chances of success as shown in Chapter I) and takes            strenuous action (though passive activities such as map-
+1-4 rounds per attempt for a simple trap. A complex trap             ping should be allowed). Players should be aware of when
+may take a full turn to disarm. Other characters usually             these rest periods are coming up, and make sure their sur-
+have little to no chance of success, though again careful            roundings are as inconspicuous, or at least defensible, as
+questioning and attention to detail may create exceptions.           possible. A small, out-of-the-way room with a single door
+For instance, a player may be able to surmise that wedging           that can be spiked shut could be a good location to rest
+a pressure plate to prevent it from depressing, or stopping          in for a single turn or an entire night; in the middle of an
+a vent with beeswax to prevent gas from issuing from it,             open corridor or near a stairway to a lower level is likely a
+could circumvent a trap.                                             bad place for even a short rest period, and often a suicidal
+                                                                     place to spend several hours.
+These sorts of “negotiation-based” solutions to traps
+are wholly at the GM’s discretion. Some GMs encourage                Occasionally, by accident or design, characters will not
+and reward this sort of play, but others will discourage             take these required rest periods and attempt to press
+it, perhaps feeling this slows down the game too much,               on regardless. If this happens, everyone in the party is
+or circumvents the intended role of the thief class. It is           fatigued. What this means, and what sort of impact it has
+important that the players and the GM discuss this issue             on the characters, is left to the GM’s discretion but likely
+to make sure everyone’s expectations align–that the play-            consequences are a reduced movement rate, penalties in
+ers aren’t expecting purely roll-based resolution of traps           combat, temporarily reduced ability scores, and morale
+when the GM is expecting them to play out each attempt,              reductions for any NPCs who are accompanying the party.
+or vice versa.                                                       The longer the party goes without resting, the worse these
+                                                                     effects become.
+Traps neither avoided nor disarmed will normally trigger
+50% of the time. When designing the dungeon, the GM                  Other actions are defined in several of the race and class
+should define each trap by its nature and effect (see the            descriptions in Chapter I. For instance, a dwarf can attempt
+preceding pages on “Traps”). In areas designed for first             to determine depth underground, a gnome can try to de-
+level characters, damage should not normally exceed                  termine direction, a paladin can detect evil, a ranger can
+1d6 or at worst 1d10 and “instant death” effects should              attempt to follow a set of tracks, and so on. Unless other-
+be avoided. Lower dungeon levels, on the other hand, are             wise specified, these actions take one round per attempt.
+designed for experienced players with high-level charac-             Beyond these sorts of pre-defined activities OSRIC has
+ters who should have many ways of dealing with traps, as             no specific system for resolving most other tasks. This is
+well as more hit points and better saving throws, so more            intentional—the player characters are heroes, and should
+dangerous and deadly traps may be in order. Even so, the             be able to do most mundane things without a roll.
+GM should typically allow some kind of saving throw or               Certainly the authors could have included a skill system
+other way of mitigating the trap’s effects.                          covering activities such as “horse riding” or “swimming”,
+

@@ -1,0 +1,157 @@
+Creating a Character
+
+20
+
+Penalty to hit for non-proficiency:-2
+Weapon Specialisation:
+Optional rule—as
+fighter
+Paladin Class Abilities
+Improved Saving Throws: The paladin uses a more favourable saving throw table than other classes (see table,
+below).
+Cure Disease: Paladins can cure disease (as the clerical
+spell) by touch, once per week. Paladins of higher than
+5th level may do so twice per week, and those higher than
+10th level thrice per week. Paladins themselves are completely immune to disease.
+Detect Evil: A paladin may detect evil at any range up to
+60 ft at will, provided he or she concentrates on doing so.
+
+Paladins suffer the following restrictions:
+
+Protection from Evil: A paladin radiates an aura within
+a 10 ft radius, equivalent to the clerical spell protection
+from evil.
+
+First, the paladin may never possess more than ten magic
+items, and no more than a single suit of magic armour with
+no more than one magic shield may be so owned.
+
+Lay on Hands: Once per day, the paladin may heal 2 hit
+points/ level to any creature touched (e.g. a third level
+paladin would heal 6hp with this ability)
+
+Second, the paladin must always give away a tenth of any
+money which he or she receives to some Lawful Good
+cause, and if he or she has any money remaining after
+paying his or her costs (such as maintaining equipment
+and paying servants’ wages) this surplus must be likewise
+donated.
+
+Advanced Abilities
+
+Third, paladins will not associate with characters who are
+not Good in alignment save under very exceptional circumstances (i.e., if approved by the GM).
+The Paladin Character
+Minimum Scores:
+Hit Die Type:
+Alignment:
+Experience bonus:
+Armour/Shield Permitted:
+Weapons Permitted:
+Weapon Proficiencies:
+
+Str 12, Dex 6, Con 9,
+Int 9, Wis 13, Cha 17
+d10 (max 9)
+Lawful Good only
+Str and Wis 16+
+Any
+Any
+3 + 1 every 2
+
+Turn Undead (3rd): Paladins of third level and higher gain
+the ability to turn undead as a good aligned cleric does,
+but as a cleric of two levels lower than the paladin’s level.
+Summon Warhorse (4th): At fourth level, the paladin may
+summon a special Paladin’s Warhorse, a heavy warhorse
+with enhanced hit points, intelligence and movement
+speed. Such a destrier may be called only once every ten
+years.
+Bonus Attacks (8th): Paladins gain additional attacks as
+fighters do, but less swiftly. A paladin has one attack at 1st
+to 7th level, 3/2 attacks at 8th to 14th level, and two attacks
+at 15th level and above. If the optional weapon specialisation rules are permitted by the GM, paladins may specialise
+as fighters do, save that they receive fewer proficiencies
+and gain extra attacks more slowly as described above.
+Clerical Spellcasting (9th): Paladins gain the ability to
+cast certain cleric spells at 9th level (see table, below).
+
+Paladin Level Advancement
+
+Level
+
+Base Experience
+Points Required
+
+Hit Dice (d10)
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+
+0
+2,550
+5,500
+12,500
+25,000
+45,000
+95,000
+175,000
+325,000
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+
+Notes
+
+Turn Undead
+Warhorse
+
+Bonus Attacks
+Knight
+
+SPELLS BY LEVEL
+
+Spell Casting
+Level
+
+1
+
+2
+
+3
+
+4
+
+0
+0
+0
+0
+0
+0
+0
+0
+1
+
+1
+
+-
+
+-
+
+-
+
+

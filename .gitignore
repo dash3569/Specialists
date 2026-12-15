@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# Over GitHub's 100 MB file limit; its text is kept in osric.txt and pages/
+references/osric/osric_core_rules.pdf

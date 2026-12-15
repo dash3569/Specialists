@@ -1,0 +1,324 @@
+Creating a Character
+
+11
+
+The Cleric Character
+Minimum Scores:
+
+Str 6, Dex 3, Con 6, Int 6,
+Wis 9, Cha 6
+Hit Die Type:
+d8 (max 9)
+Alignment:
+Any
+Experience bonus:
+Wisdom 16+
+Armour/Shield Permitted: Any
+Weapons Permitted:
+Blunt only—club, flail,
+hammer, mace, oil, staff;
+clerics may hurl hammers,
+clubs, or oil, but may not
+employ other missile
+weapons
+Weapon Proficiencies:
+2 + 1 every 3 levels
+Penalty to hit for
+-3
+non-proficiency:
+Weapon Specialisation:
+N/A
+
+minions). Because paladins are also capable of turning
+undead (though not with the same power as a cleric), rules
+for turning the undead are found later in this book rather
+than repeating them in the descriptions of both the paladin and cleric classes.
+Bonus spells: These are awarded to clerics with high wisdom. They are not cumulative and are awarded by level;
+hence “2/2/1/1” means the cleric is granted 2—1st level,
+2—2nd level, 1—3rd level, and 1—4th level bonus spells.
+Wisdom Score
+
+Bonus Spells
+
+Chance of Spell
+Failure (d%)
+
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+
+0
+0
+0
+0
+1
+2
+2/1
+2/2
+2/2/1
+2/2/1/1
+3/2/1/1
+
+15
+10
+5
+1
+0
+0
+0
+0
+0
+0
+0
+
+Cleric Class Abilities
+Spell Casting: Clerics may memorise and cast clerical
+spells in accordance with the tables provided hereafter.
+Turning Undead: Clerics can “turn” the undead, making them flee from the cleric’s holiness (or, in the case
+of an evil cleric, bringing them to heel as servants and
+Cleric Level Advancement
+
+SPELLS BY LEVEL
+
+Level
+
+Base Experience
+Points Required
+
+Hit Dice (d8)
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+
+0
+1,550
+2,900
+6,000
+13,250
+27,000
+55,000
+110,000
+220,000
+450,000
+675,000
+900,000
+1,125,000
+1,350,000
+1,575,000
+1,800,000
+2,025,000
+2,250,000
+2,475,000
+2,700,000
+2,925,000
+3,150,000
+3,375,000
+3,600,000
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+9+2*
+9+4*
+9+6*
+9+8*
+9+10*
+9+12*
+9+14*
+9+16*
+9+18*
+9+20*
+9+22*
+9+24*
+9+26*
+9+28*
+9+30*
+
+Notes
+
+High Priest(ess)
+
+* Constitution hp adjustments no longer apply
+Each level gained thereafter requires 225,000 experience points and grants +2 hit points.
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+1
+2
+2
+3
+3
+3
+3
+3
+4
+4
+5
+6
+6
+6
+7
+7
+8
+8
+9
+9
+9
+9
+9
+9
+
+1
+2
+3
+3
+3
+3
+4
+4
+4
+5
+6
+6
+7
+7
+8
+8
+9
+9
+9
+9
+9
+9
+
+1
+2
+2
+3
+3
+3
+4
+5
+6
+6
+7
+7
+8
+8
+9
+9
+9
+9
+9
+9
+
+1
+2
+2
+3
+3
+3
+4
+5
+5
+6
+6
+7
+7
+8
+9
+9
+9
+9
+
+1
+2
+2
+2
+2
+3
+4
+5
+5
+6
+6
+7
+8
+9
+9
+9
+
+1
+2
+2
+2
+2
+3
+3
+4
+4
+5
+6
+6
+7
+8
+
+1
+1
+1
+2
+2
+2
+3
+3
+3
+
+

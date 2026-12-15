@@ -1,0 +1,532 @@
+Creating a Character
+
+16
+
+ROLL REQUIRED TO HIT ARMOUR CLASS
+Level -10
+
+-9
+
+-8
+
+-7
+
+-6
+
+-5
+
+-4
+
+-3
+
+-2
+
+-1
+
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+13
+
+18
+
+17
+
+16
+
+15
+
+14
+
+13
+
+12
+
+11
+
+10
+
+9
+
+8
+
+7
+
+6
+
+5
+
+4
+
+3
+
+2
+
+1
+
+0
+
+-1
+
+10
+-2
+
+14
+
+17
+
+16
+
+15
+
+14
+
+13
+
+12
+
+11
+
+10
+
+9
+
+8
+
+7
+
+6
+
+5
+
+4
+
+3
+
+2
+
+1
+
+0
+
+-1
+
+-2
+
+-3
+-4
+
+15
+
+16
+
+15
+
+14
+
+13
+
+12
+
+11
+
+10
+
+9
+
+8
+
+7
+
+6
+
+5
+
+4
+
+3
+
+2
+
+1
+
+0
+
+-1
+
+-2
+
+-3
+
+16
+
+15
+
+14
+
+13
+
+12
+
+11
+
+10
+
+9
+
+8
+
+7
+
+6
+
+5
+
+4
+
+3
+
+2
+
+1
+
+0
+
+-1
+
+-2
+
+-3
+
+-4
+
+-5
+
+17
+
+14
+
+13
+
+12
+
+11
+
+10
+
+9
+
+8
+
+7
+
+6
+
+5
+
+4
+
+3
+
+2
+
+1
+
+0
+
+-1
+
+-2
+
+-3
+
+-4
+
+-5
+
+-6
+
+18
+
+13
+
+12
+
+11
+
+10
+
+9
+
+8
+
+7
+
+6
+
+5
+
+4
+
+3
+
+2
+
+1
+
+0
+
+-1
+
+-2
+
+-3
+
+-4
+
+-5
+
+-6
+
+-7
+
+19
+
+12
+
+11
+
+10
+
+9
+
+8
+
+7
+
+6
+
+5
+
+4
+
+3
+
+2
+
+1
+
+0
+
+-1
+
+-2
+
+-3
+
+-4
+
+-5
+
+-6
+
+-7
+
+-8
+
+20+ 11
+
+10
+
+9
+
+8
+
+7
+
+6
+
+5
+
+4
+
+3
+
+2
+
+1
+
+0
+
+-1
+
+-2
+
+-3
+
+-4
+
+-5
+
+-6
+
+-7
+
+-8
+
+-9
+
+Optional Rule: Where a fighter of extremely high level
+or with many bonuses “to hit” actually requires a negative score to hit his or her target, then at the GM’s option,
+the negative score may be converted to a positive and
+applied as additional damage to the automatic hit. Thus,
+
+for example, a 20th level fighter with 19 strength and a +5
+sword attacking an AC 2 dragon would require a roll of -8
+to hit it; the character would be allowed to modify his or
+her damage roll by +8.
+
+ILLUSIONIST
+Illusionists are practitioners of phantasmal magic, a type of
+spell casting that influences the minds and senses of other
+beings, and at higher levels becomes intertwined with the
+shadow-realities beyond the Prime Material Plane. They
+are often classed with magic users, since phantasmal magic operates in the same manner as arcane spells—indeed,
+some sages state that it represents a different means of
+tapping into the same source. Illusionists are dependent
+upon their spell books, and can only normally cast spells
+they have learned from these books (exception: spells may
+be cast from illusionist scrolls). Acquisition of new spells
+is difficult and demanding, and must normally be accomplished through adventuring, although illusionists will
+automatically receive one new spell of the highest spell
+level that he or she may cast upon completing training
+after acquiring a new level of experience. They are limited
+by their intelligence in what spells they can learn according
+to the same table as provided under magic users.
+At 10th level, an illusionist may establish a stronghold, usually a tower or small keep, as a fighter does.
+
+The Illusionist Character
+Minimum Scores:
+
+Str 6, Dex 16, Int 15, Wis 6,
+Cha 6
+Hit Die Type:
+d4 (max 10)
+Alignment:
+Any
+Experience bonus:
+None
+Armour/Shield Permitted: None
+Weapons Permitted:
+Dagger, dart, oil, staff
+Weapon Proficiencies:
+1 + 1 per 5 levels
+Penalty to hit for
+-5
+non-proficiency:
+Weapon Specialisation: N/A
+Illusionist Class Abilities
+Spellcasting: Illusionists may memorise and cast phantasmal spells in accordance with the tables provided below. A beginning illusionist character will know four spells.
+Two spells should be chosen by the player from the list of
+first level spells, and the other two should be determined
+randomly from the list of first level spells. Illusionist spells
+are written in phantasmal script, which can ordinarily only
+be deciphered by an illusionist. Illusionists do not employ
+(or require) the read magic spell.
+
+Illusionist Level Advancement
+SPELLS BY LEVEL
+
+Level
+
+Base Experience
+Points Required
+
+Hit Dice (d4)
+
+1
+2
+3
+4
+5
+6
+7
+
+0
+2,500
+4,750
+9,000
+18,000
+35,000
+60,250
+
+1
+2
+3
+4
+5
+6
+7
+
+Notes
+
+May hire followers
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+1
+2
+2
+3
+4
+4
+4
+
+1
+2
+3
+3
+3
+
+1
+2
+2
+
+1
+
+-
+
+-
+
+-
+
+

@@ -1,0 +1,187 @@
+Spells
+
+67
+
+Humanoid Table
+Die Roll
+
+New Incarnation
+
+01-02
+03-05
+06-16
+17-18
+19-31
+32-33
+34-36
+37-39
+40-42
+43-44
+45-88
+89-91
+92-93
+94-95
+96-98
+99-00
+
+Bugbear
+Dwarf
+Elf
+Gnoll
+Gnome
+Goblin
+Half-elf
+Halfling
+Half-orc
+Hobgoblin
+Human
+Kobold
+Ogre
+Ogre Mage
+Orc
+Troll
+
+Animal Table
+Die Roll
+
+New Incarnation
+
+01-05
+06-18
+19-24
+25-29
+30-35
+36-43
+44-46
+47-52
+53-57
+58-62
+63-68
+69-71
+72-76
+77-84
+85-92
+93-00
+
+Badger
+Bear
+Boar
+Centaur
+Dryad
+Eagle
+Fox
+Hawk
+Lynx
+Owl
+Pixie
+Raccoon
+Faun
+Stag
+Wolf
+Wolverine
+
+Repel Insects
+Druidic Abjuration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 4
+Caster
+1 turn/ caster level
+One creature
+V,S,M
+1 round
+See below
+
+An invisible barrier forms around the spell’s recipient as the
+caster completes the invocation, warding him or her from insects. Only true insects are affected by the spell, which does
+not repel spiders, scorpions, beetles or centipedes. Normal
+insects are completely hedged out by the spell, and giant
+varieties (2+ HD) must succeed in a saving throw against
+
+spells to pass the barrier. Even if a giant insect should manage to penetrate the barrier, it will sustain 1d6 hit points of
+damage from doing so.
+
+Shillelagh
+Druidic Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 1
+Touch
+1 round/ caster level
+1 oak club
+V,S,M
+1 segment
+None
+
+The druid imbues a club or billet of oak-wood with enchanted power, making it +1 to hit and capable of inflicting
+2d4 points of damage against small and medium-sized
+opponents, 1d4+1 against large opponents. The shillelagh
+must be wielded by the druid in order for it to possess
+these magical properties; in the hands of any other person
+it will be no more than an ordinary wooden club.
+
+Snare
+Druidic Enchantment/ Charm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 3
+Touch
+Permanent (until triggered)
+10 ft radius + 6 ft/ caster level
+V,S,M
+3 rounds
+None
+
+This spell is used to enchant a normal snare, making it hard
+to detect and supernaturally effective. The spell is cast upon
+a rope, vine, or cord, which then blends perfectly with the
+surroundings, becoming 90% undetectable to normal
+(unenchanted) vision. When any creature steps into the
+area bounded by the snare, the snare will whip closed and
+bind the victim tightly. Strength of 23 is required to break
+the snare for one hour after the spell is triggered, and the
+strength required falls by one point per hour until 12 hours
+have elapsed, at which time the spell ceases to have any
+effect. If the snare is attached to a suitably flexible tree, the
+spell will magically bend the tree so that when the trap is
+triggered it will snap the victim into the air for 1d6 points of
+damage and hold it suspended from the branches.
+
+Speak With Animals
+Druidic Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 1
+0
+2 rounds/ caster level
+One animal type within 40 ft of
+the caster
+V,S
+3 segments
+None
+
+

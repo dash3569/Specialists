@@ -1,0 +1,92 @@
+# Specialists
+
+Builds a program with your local Ollama model, one specialist at a time. Each
+specialist is a text file of instructions; the same model plays every part, so
+only one model is loaded. Everything each step produces is saved as plain files
+you can read or edit.
+
+## Use it
+
+    cd ~/Projects/Specialists
+    python3 specialists.py new my_game request.txt     # start; pauses after the plan
+    python3 specialists.py continue my_game            # carry on after reading plan.md
+    python3 specialists.py status                      # see all jobs
+    python3 specialists.py test my_game                # test the program again
+    python3 specialists.py fix my_game "the score never resets"   # problems you found while playing
+    python3 specialists.py accept-lessons my_game      # add the job's lessons to the rules
+
+The request can be a text file or the request itself in quotes. Add
+`--pause none` to run without stopping, or `--pause every_step` to stop after
+every specialist. Ctrl+C stops safely; `continue` picks up where it stopped.
+
+## The window
+
+Double-click **Specialists** on the desktop, or run `python3 specialists_window.py`.
+It lists your jobs with live progress, and has tabs for the plan, the artist's look
+picture, the sounds (click to listen), the latest test screenshot, the play log and
+the summary. Buttons: New game, Continue, Report problem, Stop, Play, Accept lessons,
+and Folder. It runs the same commands as the terminal, so you can use either.
+
+## How a job runs
+
+1. **Planner** writes `plan.md`: stages, everything that changes, and a checklist.
+   The job pauses after the plan and look, so you can read or edit them.
+   **Artist** then decides the look: style, colour palette, how every object is
+   drawn, and a sample program that draws a still picture of the game. The
+   sample is test-run and photographed as `look.png`, so you can see the style
+   before anything is built. The builder, fixer and reviewer all get this look
+   reference. The artist also picks the **sounds** (and music if it suits the
+   game) from the sound kit; each one is saved in `sounds/` as a .wav you can
+   listen to before the game is built. (Skipped when your request already
+   contains drawing code; to turn it off, delete the `artist:` line in the
+   recipe. To turn off just the sound, set `sound_kit: no`.)
+2. **Builder** writes one stage at a time, following the look.
+3. After every stage the program is **tested** in two ways:
+   - **Code check** (`tools/codecheck.py`): the code is read, not run, for
+     mistakes that only crash when a line is reached, such as a missing
+     `global` line or a name that is never defined.
+   - **Test run**: started in a sandbox on an invisible screen for 10 seconds,
+     with simulated mouse and keyboard input (some clicks aimed at things that
+     are moving). The sandbox can't see your files or the internet. Each second
+     is written to `play_log.txt`: the text on screen and the colours of what
+     appeared or moved.
+4. If the test fails, the **fixer** gets the exact error (up to 3 tries per stage).
+5. **Reviewer** reads the play log first (did the enemies ever appear? does the
+   score or level change sensibly?), then the code against the checklist.
+   Problems go back to the fixer (up to 2 rounds).
+6. **Lesson writer** proposes rules from what went wrong, in `lessons.md`.
+   Nothing is added to the rules until you run `accept-lessons`.
+
+## Big games (several files)
+
+For games too big for one file (role-playing games, adventures), use the
+`tkinter_big_game` recipe (or tick "Big game" in the window's New game dialog):
+
+    python3 specialists.py new my_rpg request.txt --recipe tkinter_big_game
+
+The planner lists the files, what each one is for and what it provides to the
+others, and which files each stage works on. The game lives in `jobs/NAME/game/`
+and starts with `main.py`. Each specialist sees the files it works on in full and
+an automatic outline (classes, functions, settings) of the rest; it can ask for
+more with `NEED FILES: name.py`. The code check also catches one file using
+something another file doesn't have.
+
+## Folders
+
+- `specialists/` one file per specialist: instructions, plus settings at the top
+  (temperature, answer length, thinking on/off, or a different model).
+- `recipes/` which specialist does which job, test length, limits, pauses.
+- `rules/` rules added to the builder, fixer and reviewer for that kind of program.
+- `jobs/` one folder per job: request, plan, program, reviews, lessons, summary,
+  screenshot of the last test, earlier versions, and `log/` with exactly what
+  each specialist was sent and answered (useful when tuning a specialist).
+- `settings.txt` which model to use and how much it can hold at once.
+- `tools/soundkit.py` the sound kit: makes retro sound effects and little tunes
+  from simple waves and plays them without freezing the game. Games import it,
+  and when a job finishes it is built into one file you can run
+  (`jobs/NAME/NAME.py`). You can also use it in any tkinter game of your own:
+  see the top of the file.
+- `tools/` also holds the test harness, the code checker, and the invisible screen (Xvfb, unpacked from the
+  official Ubuntu package because it wasn't installed).
+
+To add a specialist, add a file to `specialists/` and name it in a recipe.

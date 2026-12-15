@@ -1,0 +1,241 @@
+How to Play The First Time
+
+125
+
+Item Saving Throw Table
+
+Item Type
+
+Acid
+
+Bone/Ivory
+Ceramic
+Cloth
+Crystal
+Glass
+Leather or book
+Liquid
+Metal, hard
+Metal, soft
+Paper
+Stone or gem
+Wood/rope (thick)
+Wood/rope (thin)
+
+11
+4
+12
+6
+5
+10
+15
+7
+13
+16
+3
+8
+9
+
+Blow, Blow,
+Cold, Disint- Electric
+Fire,
+Fire,
+Crushing Normal Magical egrate Shock Fall (5ft) Fireball Magical Normal Lightning
+16
+18
+6
+19
+20
+4
+0
+6
+14
+11
+17
+10
+13
+
+10
+12
+3
+14
+15
+2
+0
+2
+9
+6
+7
+3
+6
+
+2
+4
+1
+7
+6
+3
+12
+1
+1
+2
+1
+1
+1
+
+20
+19
+20
+20
+20
+20
+20
+17
+19
+20
+18
+19
+20
+
+1
+1
+1
+5
+1
+1
+15
+1
+1
+1
+2
+1
+1
+
+6
+11
+2
+13
+14
+1
+0
+2
+4
+0
+4
+1
+2
+
+17
+5
+20
+10
+11
+13
+15
+6
+18
+25
+7
+11
+15
+
+9
+3
+16
+6
+7
+6
+14
+2
+13
+21
+3
+7
+11
+
+3
+2
+13
+3
+4
+4
+13
+1
+5
+18
+2
+5
+9
+
+8
+2
+18
+15
+17
+13
+18
+11
+16
+20
+14
+12
+10
+
+COMBAT
+When the party of adventurers comes into contact with
+enemies, game-time no longer follows a sequence of turns
+(representing 10 minutes), but is measured in rounds (representing 1 minute), subdivided into six-second long “segments.” The order of events is as follows:
+1. Determine Surprise (d6)
+2. Declare Spells and General Actions
+3. Determine Initiative (d6, highest result is the winner,
+each party acts in the segment indicated by the other
+party’s die roll)
+4. Party with initiative acts first (casting spells, attacking, etc.), and results take effect (other than spells, which
+have casting times to complete before they take effect).
+Note: Some actions may allow the other side to “interrupt” with an action such as a fleeing attack or attacking
+charging opponents with spears set against a charge.
+5. Party that lost initiative acts, and results take effect
+(other than spells, which take effect when casting time
+is completed)
+6. The round is complete; declare spells and general
+actions for the next round if the battle has not been
+resolved.
+1. Determine Surprise: If a group of combatants is surprised, its members are basically caught flat-footed and
+unable to act during the first few seconds of a battle.
+Surprise is checked only once per combat, at the beginning of an encounter. Each side rolls a d6. If the result is a
+1, the group is surprised for one segment. If the result is a
+2, the group is surprised for two segments. If the result is
+a 3-6, the group is not surprised. In some cases, monsters
+or particular character classes may have special rules for
+surprise (e.g. some monsters cannot be surprised, others
+
+are stealthy enough that the party may be surprised on a
+roll of higher than 2). If a party of adventurers has alerted
+monsters to its presence (by hammering away at a door
+for a round or two, for example), the monsters will not
+need to make a surprise roll at all; however, merely being
+alert to the possibility of danger is not enough to avoid
+making a surprise roll. If neither of the opposing forces
+is surprised, play moves on to the regular combat round,
+described below.
+If one side is surprised while another is not, the unsurprised party may act for a number of “surprise” segments.
+For example, if the party rolls a 1 and the monsters roll a
+2, the party is surprised for one segment, the monsters
+are surprised for two segments, and thus the party has
+one surprise segment in which to act. If the party rolls a 2
+and the monsters roll a 5, the party is surprised for 2 segments and the monsters (who, having rolled a 5 were not
+surprised at all) have both of those 2 surprise segments in
+which to act. Actions that would normally happen over
+the course of a round may be completed in one surprise
+segment: talking, attacking, charging, closing to melee,
+beginning a spell, etc., provided that it is possible for the
+action to take place during a single segment. In other
+words, a character cannot make a minute-long speech
+during that six seconds, nor can a spell be fully cast unless it is a one-segment spell.
+A character’s surprise bonus (see “Dexterity”) acts to negate surprise segments if the character is surprised (or to
+create them, if the number is a penalty). Thus, a character
+with a +2 surprise bonus whose side rolled a 2 for surprise (normally a situation in which the character would
+be surprised for two segments) is not surprised. This can
+lead to a situation in which a party of adventurers is surprised with the exception of one member. For example,
+
+

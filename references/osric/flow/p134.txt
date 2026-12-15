@@ -1,0 +1,91 @@
+122
+
+CHAPTER III:
+
+HOW TO PLAY
+The First Time
+After the players have created their characters, using character sheets to record ability scores and other information,
+the GM will describe the situation. Often, the characters
+are presumed to have already met and formed an adventuring party, but this is completely up to the GM. The GM’s
+description of the beginning of the game might include a
+few details about the world, or this knowledge might be
+reserved for the players to discover bit by bit. Regardless
+of the level of campaign information, the GM will also describe the characters’ immediate surroundings—a tavern,
+a wild moor, the top of a stairwell leading down into darkness, or whatever other situation the GM has chosen as the
+starting point for these adventurers’ careers. After setting
+the scene, the course and success of the party is down to
+the players’ judgment and creativity.
+The players tell the GM what their characters are doing,
+such as “Leofric climbs the slope, sword in hand, to see
+what’s at the crest,” or, “I light my torch and head down
+the stairs.” The GM responds by telling the players what
+the characters see, hear, taste, smell and feel. There will
+sometimes be peaceful encounters with non-player characters (NPCs), and the GM will play the roles of these, either
+playing the part or giving the players a summary of what
+the NPC says and does.
+
+TIME MEASUREMENT
+For the characters, time is not measured in the real time of
+the players around the gaming table. Time may pass faster
+or slower in the game world, even to the extent of the
+GM’s mentioning, for example, “a month passes.” Game
+time is measured in turns (10 minutes), rounds (1 minute)
+and segments (six seconds). Unless the party is engaged
+in combat, almost all game time in dungeons is measured
+in the 10-minute turn.
+The GM normally records the passage of time, but a few
+GMs delegate keeping track of time to a particularly trustworthy player.
+Measuring time can be important for many reasons; torches
+burn down to useless stubs, food is consumed, and wounded characters heal damage as they rest. In dangerous environments, such as wildernesses or dungeons, the GM will
+typically make periodic checks to see if any “wandering
+monsters” appear. These checks are normally carried out
+every so many turns, or hours, or days. Since wandering
+monsters rarely have treasure, the appearance of wandering monsters serves to reward characters who do not
+waste time (or more accurately, to punish those who do).
+See “Exploring the Dungeon” for more on this.
+
+MOVEMENT
+Movement rates represent the distance a character (or
+monster) can move in one minute (1 round). If a character is
+moving cautiously (e.g., stalking, mapping), this movement
+rate is divided by 10. A party of adventurers with a movement rate of 90 ft would move at 90 ft per turn through a
+dungeon (moving cautiously), and in combat (not moving
+cautiously) they would be moving 90 ft in a round. Running
+allows the character to double his or her movement rate.
+During combat, a flat-out run is not possible unless performing a charge or fleeing from combat.
+Dividing movement rate by 5 (e.g., 60 ft becomes 12) gives
+the number of miles the character can travel in a day at
+walking speed along fairly level terrain. Thus, a character
+with a movement rate of 120 ft can march 24 miles in one
+day. Mounted characters use their horse’s movement rate
+rather than their own, of course.
+
+ENCUMBRANCE AND BASE
+MOVEMENT RATE
+Having the right tool for the right task can mean the difference between life and death beneath the ground in an
+abandoned tomb or dungeon complex. Players may be
+tempted to load their characters up with too much gear,
+burdening movement and restricting their fighting capability. Naturally, there is a limit to what an adventurer can
+reasonably carry, and a character weighted down with
+every conceivable piece of equipment will soon find that
+it is best to be selective in choosing how much to carry. If
+for no other reason, those same sacks and backpacks need
+to be empty enough to carry out the vast troves of coins
+and other treasure the party expects to find! Moreover, if
+the party must flee from pursuers, it may not be important
+to be the fastest, but it is of crucial importance not to be
+the slowest!
+The most weight a character can carry is 150 lbs, plus
+whatever additional weight is allowed for the character’s
+strength. This additional weight allowance permitted by
+the character’s strength is simply subtracted from the
+weight on the table below to determine a character’s
+level of encumbrance. For instance, a character carrying 85 lbs of gear would normally be encumbered; the
+same character with a 50 lb weight bonus can carry 85 lbs
+without being encumbered, and between 86–120 lbs in
+the 90 ft/round movement category. The GM must apply
+common sense to determinations of encumbrance, taking
+into account the fact that an extraordinarily bulky item,
+even if it is quite light, will be so unwieldy as to encumber
+
+

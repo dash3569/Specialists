@@ -1,0 +1,54 @@
+                                                                              17                                                Creating a Character
+
+
+                                                                                                                                SPELLS BY LEVEL
+                   Base Experience
+   Level           Points Required           Hit Dice (d4)                              Notes                      1        2       3    4    5        6    7
+        8                95,000                       8                                                            4        3       2    2    -        -    -
+        9               144,500                       9                                                            5        3       3    2    -        -    -
+       10               220,000                      10           Master of Phantasms                              5        4       3    2    1        -    -
+       11               440,000                    10+1*                                                           5        4       3    3    2        -    -
+       12               660,000                   10+2*                                                            5        5       4    3    2        1    -
+       13               880,000                   10+3*                                                            5        5       4    3    2        2    -
+       14              1,100,000                  10+4*                                                            5        5       4    3    2        2    1
+       15              1,320,000                  10+5*                                                            5        5       4    4    2        2    2
+       16              1,540,000                  10+6*                                                            5        5       5    4    3        2    2
+       17              1,760,000                  10+7*                                                            6        5       5    4    3        3    2
+       18              1,980,000                  10+8*                                                            6        6       5    4    4        3    2
+       19              2,200,000                  10+9*                                                            6        6       5    5    5        3    2
+       20              2,420,000                  10+10*                                                           6        6       6    5    5        4    2
+       21              2,640,000                  10+11*                                                           6        6       6    6    5        4    3
+       22              2,860,000                  10+12*                                                           6        6       6    6    5        5    3
+       23              3,080,000                  10+13*                                                           6        6       6    6    6        5    4
+       24              3,300,000                  10+14*                                                           6        6       6    6    6        6    5
+* Constitution-based hp adjustments no longer apply.
+Each level gained thereafter requires 220,000 experience points and grants +1 hit point.
+
+Illusionist Saving Throw Table
+                                                                        TYPE OF SAVING THROW
+                   Aimed Magic Items                                      Death, Paralysis,                 Petrifaction,               Spells for unlisted
+   Level         (e.g., rod, staff, wand)     Breath Weapons                  Poison                         Polymorph                     categories
+    1-5                       11                        15                              14                         13                             12
+    6-10                       9                        13                              13                         11                             10
+   11-15                       7                        11                              11                          9                              8
+   16-20                       5                         9                              10                          7                              6
+    21+                        3                         7                               8                          5                              4
+
+Illusionist To Hit Table
+                                                             ROLL REQUIRED TO HIT ARMOUR CLASS
+Level -10         -9     -8        -7   -6   -5    -4        -3    -2    -1        0         1    2    3       4        5       6       7    8         9    10
+ 1-5        26    25    24         23   22   21    20        20   20     20        20        20   19   18     17        16      15      14   13        12   11
+6-10 24           23    22         21   20   20    20        20   20     20        19        18   17   16     15        14      13      12   11        10   9
+11-15 22          21    20         20   20   20    20        20   19     18        17        16   15   14     13        12      11      10   9         8    7
+16-20 20          20    20         20   20   20    19        18   17     16        15        14   13   12     11        10      9       8    7         6    5
+ 21+ 20           20    20         20   19   18    17        16   15     14        13        12   11   10      9        8       7       6    5         4    3
+
+MAGIC USER
+Magic users are a rare breed—practitioners of the mysteri-                         users (with illusionists) are the weakest character class in
+ous art of arcane spell casting. A lengthy apprenticeship of                       combat, this weakness is balanced by possessing the most
+study and practice allows these somewhat eerie individu-                           powerful and versatile spells in the game.
+als to store arcane energy within their minds and to release
+it in the form of spells. Magic users cast spells by speaking
+a few magic words, weaving complex gestures in the air,
+and employing rare and magical materials. While magic
+

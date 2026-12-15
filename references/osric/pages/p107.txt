@@ -1,0 +1,65 @@
+                                                                  95                                                          Spells
+
+Casting Time:            2 segments                                        d6                       Monster Summoned
+Saving Throw:            None
+                                                                            1       Rat, giant
+The mirror image spell creates 1d4 phantasmal images of                     2       Goblin (dwarf)
+the magic user, all mirroring his or her actions. The spell’s               3       Hobgoblin (elf)
+6ft radius also becomes slightly blurred to sight, like the                 4       Kobold (halfling)
+reflection of a slightly distorted mirror. The combination                  5       Orc (gnome)
+of these two magical phenomena makes it impossible to
+                                                                            6       Kullule (badger, giant)
+distinguish the images from the caster without aid of a
+magical nature, such as true seeing. When an opponent                  Evil casters may get the monsters in parentheses, at the
+makes a successful hit against one of the images, the im-              GM’s option.
+age breaks up and disappears (the others remain). If an
+opponent attempts to attack a magic user obscured by                   Monster Summoning II
+this spell, it is randomly determined whether the to-hit
+                                                                       Arcane Conjuration/ Summoning
+roll is directed toward the person or one of the images. At
+the end of the spell’s duration, the images fade from sight.           Level:                     Magic user 4
+                                                                       Range:                     40 ft
+Mnemonic Enhancement                                                   Duration:                  3 rounds + 1 round/ level
+Arcane Transmutation/ Alteration                                       Area of Effect:            Summoned creatures
+                                                                       Components:                V,S,M
+Level:                   Magic user 4                                  Casting Time:              4 segments
+Range:                   Caster                                        Saving Throw:              None
+Duration:                24 hours
+Area of Effect:          Caster                                        This spell functions in the same manner as monster sum-
+Components:              V,S,M                                         moning I, but calls 1d6 creatures as determined on the
+Casting Time:            1 turn                                        following table:
+Saving Throw:            None                                                d6                       Monster Summoned
+This spell enhances the magic user’s precision of mem-                          1      Centipede, giant
+ory, allowing him or her to retain up to three additional                       2      Devil, lemure
+spell levels in his or her mind (3 first level, 1 first and one                 3      Gnoll
+second level, or 1 third level). The spell may be used for                      4      Stirge
+memorisation, or may be used to hold onto the memory                            5      Toad, giant
+of a spell just cast. The spell components are expensive,
+                                                                                6      Troglodyte
+costing at least 100 gp, and might not be available in rural
+communities.
+                                                                       Monster Summoning III
+Monster Summoning I                                                    Arcane Conjuration/ Summoning
+Arcane Conjuration/Summoning                                           Level:                     Magic user 5
+Level:                   Magic user 3                                  Range:                     50 ft
+Range:                   30 ft                                         Duration:                  4 rounds + 1 round/ level
+Duration:                2 rounds + 1 round/ level                     Area of Effect:            Summoned creatures
+Area of Effect:          Summoned creatures                            Components:                V,S,M
+Components:              V,S,M                                         Casting Time:              5 segments
+Casting Time:            3 segments                                    Saving Throw:              None
+Saving Throw:            None                                          This spell functions in the same manner as monster sum-
+By casting this spell, the magic user conjures up 2-8 mon-             moning I, but calls 1d4 creatures as determined on the
+sters to serve him or her as allies in combat or to perform            following table:
+other services. The monsters appear from thin air within                    d10                       Monster Summoned
+1d4 rounds of the spell’s completed casting. If the caster
+                                                                                1      Beetle, giant boring
+is in combat, the monsters will fight on his or her behalf,
+                                                                                2      Bugbear
+attacking whatever foes he directs, or guarding him or
+                                                                                3      Gelatinous Cube
+her. For more complex tasks, the magic user must some-
+how have the ability to communicate these more spe-                             4      Ghoul
+cific commands. The GM has the ultimate discretion as to                        5      Lizard, giant
+what monsters will appear, but the general likelihood is                        6      Lycanthrope, wererat
+described in the following table:                                               7      Ogre
+

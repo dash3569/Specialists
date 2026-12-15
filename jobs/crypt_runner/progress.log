@@ -1,0 +1,25 @@
+16:26:13  New job 'crypt_runner' using the tkinter_game recipe (pause: after_plan).
+16:26:13  Planner: writing the plan
+16:29:54  Artist: deciding how everything looks
+17:16:04  Artist: deciding how everything looks
+17:32:48    Note: the answer hit the 7,000-token limit and was cut off.
+17:32:48    The look reference had a problem: The answer had no ```python block with the look sample. Asking the artist again.
+18:21:43  Artist: deciding how everything looks
+18:32:46    Trying the look sample (3 seconds, in the sandbox)...
+18:32:50    Artist: done. Picture of the look: /home/al/Projects/Specialists/jobs/crypt_runner/look.png
+18:32:50  Paused: the plan has 4 stage(s): Window, grid rendering, and player movement; Items, doors, and level progression; Monsters, spawners, and combat; Game states, polish, and audio
+18:32:50  Read or edit /home/al/Projects/Specialists/jobs/crypt_runner/plan.md and the look in /home/al/Projects/Specialists/jobs/crypt_runner/look.md (picture: /home/al/Projects/Specialists/jobs/crypt_runner/look.png), then run: python3 specialists.py continue crypt_runner
+19:34:57  Builder: stage 1 of 4: Window, grid rendering, and player movement
+19:48:57    Builder: done
+19:48:57    Testing the program (10 seconds of simulated play, in the sandbox)...
+19:49:09    Failed: Shapes keep piling up on the canvas: 36340 to 81761 in 6 seconds, of which 34822 to 80242 are exact copies stacked on top of an identical shape. Something is being drawn again (each frame, each click, or each update) without deleting the shapes drawn before, so old copies pile up underneath: the screen shows stale things and the game gets slower and slower. Delete the old shapes (canvas.delete with the saved ids or a tag) before drawing new ones, or move them with canvas.coords instead of drawing them again. Shapes on screen each second: 24228, 36340, 48453, 57537, 66621, 74191, 81761; stacked copies: 22710, 34822, 46934, 56018, 65102, 72672, 80242.
+19:49:09  Fixer: stage 1, attempt 1
+19:56:12    Fixer: The cause is that `draw_level()` and `draw_entities()` never tag the shapes they create, so `canvas.delete("level")` and `canvas.delete("entities")` delete nothing, and shapes pile up every frame. I added `tags="level"` to every shape in the drawing functions called from those methods.
+19:56:12    Testing the program (10 seconds of simulated play, in the sandbox)...
+19:56:23    Passed: Ran 10 seconds with simulated input, no errors.
+19:56:23  Builder: stage 2 of 4: Items, doors, and level progression
+20:11:00    Builder: I built stage 2: added item rendering/pickup (food, treasure, keys, bomb potions), locked door mechanics, exit tile progression, and 3 level maps with proper layout. Items are drawn each frame and collected on player contact. Doors consume keys when walked into. Exit advances to next level, looping with speed multiplier after the last level.
+20:11:00    Testing the program (10 seconds of simulated play, in the sandbox)...
+20:11:11    Passed: Ran 10 seconds with simulated input, no errors.
+20:11:11  Builder: stage 3 of 4: Monsters, spawners, and combat
+21:17:05  Builder: stage 3 of 4: Monsters, spawners, and combat

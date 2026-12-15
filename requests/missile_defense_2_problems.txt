@@ -1,0 +1,4 @@
+1. The missile bars under each base never go down when I fire. Every click draws all the bars again on top of the old ones without deleting the old ones, so the bars always look full and hidden shapes pile up and slow the game down.
+2. When an enemy missile hits a city, rubble is drawn but the city's buildings are never erased, so a destroyed city still looks almost alive.
+3. The game gets stuck: if every enemy in a wave hits the ground and I shoot none of them down, the next wave never starts and no more enemies come. A wave should end when all its enemies have been spawned and none are left flying, whether I shot any or not.
+4. When an enemy missile reaches the ground it should explode there (use create_explosion), and a destroyed base should look destroyed (dark rubble colour instead of its normal colours).

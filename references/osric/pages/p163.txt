@@ -1,0 +1,61 @@
+                                                                    151                                How to Play The First Time
+
+    go somewhere within a 60° arc in front of them, but                   Except for very large creatures, such as dragons, riding a fly-
+    if the roll is particularly bad, the GM may adjust this to            ing monster reduces its aerial agility by one step.
+    120°. Only in exceptional circumstances will the party                The levels enumerated below represent stops along a
+    get completely turned around.                                         spectrum of ability, so the GM may assume a small amount
+  3. Wandering Monsters: Normally the GM should                           of variance within each level. Turning capacity assumes
+     make two checks each day, with a 1 in 12 chance of                   full movement rate; creatures moving at half-speed turn
+     encounter per day, and a third check at night (see be-               as one class higher. Level II, III, and IV creatures must be
+     low). As always, GM discretion is critical—adjust this               moving at least half-speed to remain airborne.
+     frequency downwards if the party is crossing patrolled               Level I: Barely a flying creature, these creatures float on
+     and civilised terrain, and upwards if they wander into               the air, allowing the wind currents to carry them from loca-
+     a goblin-infested forest, for example.                               tion to location. These creatures can sometimes slightly
+  4. Movement and Stationary Actions: See the previ-                      alter their direction of travel or move at very slow speeds,
+     ous section (on dungeons) and the Movement Rate                      but otherwise manoeuvre like a hot air balloon (e.g. levi-
+     section in Chapter II.                                               tate spell). This category also includes gliding creatures,
+  5. Encounter Resolution: The mechanics of this are as                   such as flying squirrels or flying fish, that travel through
+     in a dungeon, though tactically the wilderness pre-                  the air but do not truly fly.
+     sents entirely different challenges. (Player characters              Level II: Creature requires 5 rounds to reach full aerial
+     will find horses, missile weapons, and long-range                    movement rate and can turn 30° per round (e.g. dragon).
+     spells much more helpful in the wilderness.)                         Level III: Creature can reach full aerial movement rate in 2
+  6. Camping: The party has to camp if spellcasters are to                rounds and can turn 60° in one round (e.g. sphinx).
+     regain their spells. Mounted parties will normally need              Level IV: Average agility. Flying creatures of this type
+     to rest their animals and armoured player characters,                reach full airspeed in 1 round and can turn 90° per round
+     or physically weaker ones, will need rest and sleep. In              (e.g. flying carpet, giant bat).
+     a forced march situation, the characters could march
+     through the night, but a second night without rest                   Level V: Full airspeed is reached in 6 segments and the
+     will result in the characters suffering a penalty of -2 or           flier can turn 120° per round. These creatures can also
+     -10% on ability scores, “to hit” and damage rolls, and               come to a complete stop in 6 segments and are capable
+     saving throws from exhaustion. A third night without                 of hovering in place (e.g. fly spell, mephit).
+     rest will increase this penalty to -5 and spellcasters will          Level VI: These are creatures born to fly, taking to the air
+     begin to forget any spells they still have memorised.                as naturally as a human walks on the ground. Such fliers
+     At this point, player characters should check their                  can reach full speed or complete stop in 1 segment, and
+     system shock rolls (see Ability Scores, Constitution)                can hover. Level VI fliers can easily reverse course in flight,
+     or fall asleep involuntarily. No human or demi-human                 gracefully executing turns of 180°. A Level VI flier has nearly
+     in OSRIC may go four nights without sleep.                           complete control over their movement in the air (e.g. ge-
+    Sensible parties will set a watch rota overnight, with                nie, air elemental).
+    different characters standing watches to ensure the
+    safety of the sleepers.                                               SPECIAL CASES
+                                                                          Movement in sailing vessels depends crucially on the wind.
+                                                                          A sailing ship can make progress into wind coming from
+AERIAL AGILITY                                                            nearly ahead of her (the process is called “tacking”), but
+This section of the rules outlines the basics of aerial move-             for travel at any great speed, the wind must be from some-
+ment to assist the GM with flying monsters and movement                   where roughly behind. GMs expecting to run a campaign
+on flying mounts or otherwise in the air. Flying creatures                where lot of action takes place at sea should probably
+gain altitude at half their movement rate and dive at a 45°               decide on prevailing trade winds, because a purely ran-
+angle, descending 1 ft for every 1 ft of forward movement.                dom way of deciding this will lead to ships making little
+Creatures with aerial agility level VI are not subject to these           headway over a statistical long term.
+two restrictions (see below). Diving attacks over 30 ft grant             Movement underwater may become an option if the play-
+a double damage bonus vs non-diving targets, including                    ers discover the correct magic items. All missile weapons,
+ground targets. Attacking while climbing incurs no dam-                   many hand weapons and many spells are virtually useless in
+age or attack penalty. The GM may wish to consider an                     this environment—assume that magic invoking fire will fail,
+operational flying ceiling of 5,000 ft above sea level, the               and if it involves lightning, will most often strike the caster.
+upper limit of breathable air without special means on
+Earth, though a campaign world might be quite different.
+                                                                          ADVENTURES IN TOWN
+Apart from aerial agility level I, the lower level classification
+of fliers are generally larger, more massive creatures. Lighter           Most activities that characters perform “in town”, such
+and smaller creatures tend to be classed in the higher levels.            as gathering information, hiring men-at-arms or guides,
+                                                                          purchasing equipment, liquidating treasure, resting and
+

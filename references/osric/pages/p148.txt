@@ -1,0 +1,57 @@
+How to Play The First Time                                       136
+
+A dwarf armourer is more likely to have a higher level                  this specialist demands higher pay, perhaps as much as
+of skill and is twice as efficient, but also demands three              sixty percent above the standard wage.
+times the standard wage; furthermore, a dwarf is unlikely               Engineer (Miner and Sapper): Indispensable for the
+to serve for more than a year at a time. A gnome armourer               overseeing of any mining operations, underground con-
+is slightly more likely to have a higher level of skill and             struction, or siege and counter siege works that involve
+increases efficiency by half, but requires twice the ordinary           trenches, fortifications, assault towers and other similar
+wage. The services of an elf armourer can only be obtained              siege devices. A dwarf engineer of this sort is required if
+for five times the usual wage, but will produce mail of the             dwarf miners are employed; he will demand twice the
+highest quality and reduce the production time by half.                 standard wage, but increase the productivity of any hu-
+Blacksmith: Essential for the maintenance of a strong-                  man miners by one fifth.
+hold and any resident soldiery; for every blacksmith re-                Jeweller and Gemcutter: Able to speedily and accurately
+tained the needs of up to one hundred and twenty men or                 appraise the value of most gems, jewellery and other
+horses can be met, but there must be at least one in every              precious objects, a jeweller is also capable of repairing,
+stronghold and a workroom and forge must be provided                    enhancing or newly creating ornamented items and jew-
+for each. If sufficient time is available, a blacksmith can             ellery. Simple tasks, such as setting a stone in the hilt of a
+produce simple weaponry at the following rates and at a                 sword or the forging of a plain ring, might take only a few
+cost determined by the game master.                                     days to a week, whilst more complex undertakings, such
+                                                                        as producing a gem studded bracelet, could take up to a
+       Weapon Type              Days to Produce                         month; of course, truly opulent and intricate items might
+Arrow Head                               1                              take a year or more.
+Quarrel Tip                              1                              Often a jeweller is also skilled at cutting gems; just as in
+Spear                                    2                              their former capacity they may increase the value of an
+Morning Star                             2                              item through their craft, as a gemcutter they may increase
+Flail                                    5                              the value of poorly cut stones, usually those worth less
+Pole Arm                                 5                              than five thousand gold pieces. However, the level of
+                                                                        proficiency an individual possesses with regard to each
+A dwarf blacksmith is three times as efficient as a human,              skill varies and must be determined by the game master.
+but will demand ten times the ordinary pay. A gnome                     A dwarf of this profession often possesses a greater degree
+blacksmith is twice as efficient as a human, but will de-               of general ability than a human, but commands twice the
+mand four times the usual wage.                                         pay. A gnome may be no better a jeweller than a human,
+Engineer (Architect): Necessary for the successful con-                 but they are typically of even greater skill than a dwarf
+struction of any but the most simple of surface struc-                  when it comes to gemcutting, and can also ask for twice
+tures. An architect requires payment by the month, even                 the standard wage.
+for short projects, and expects to receive an additional                Mercenaries: The numbers, type and frequency of men at
+sum equal to one tenth of the building costs. Unless the                arms available in a given settlement are at the discretion of
+construction site was approved by an architect, there is a              the game master, but a chart is provided below with sug-
+three in four chance that any structure will collapse within            gested probability distributions. In general, when a group
+a month to a few years of completion.                                   of six to ten mercenaries of the same type is encountered
+Engineer (Artillerist): Mandatory for the construction                  they will be led by a sergeant; larger groups will be led by a
+and correct operation of siege weapons, such as the                     lieutenant or captain, as appropriate, and include sufficient
+trebuchet or ballista. Any attempt to build or use such                 sergeants to keep the regular soldiers in order. There must
+weapons correctly without the aid of such an engineer                   be an officer, such as a captain, for each body of mercenar-
+will surely fail. If retained for only a few months at a time,          ies that a player character wishes to retain.
+
+       d%                         Type                           1-40                41-70             71-90             91-100
+      01-04                   Bowman, Long                       1d6                  2d6               3d6               4d6
+      05-10                   Bowman, Short                      2d6                  3d6               4d6                5d6
+       11               Bowman, Short (Mounted)                  1d3                  1d6               2d6                3d6
+      12-17                    Crossbowman                       2d6                  3d6               4d6                5d6
+      18-21              Crossbowman (Mounted)                   1d6                  2d6               3d6               4d6
+      22-24                      Slingman                        1d3                  1d6               2d6                3d6
+      25-35                  Footman, Heavy                      1d6                  3d6               5d6               10d6
+      36-38             Footman, Heavy (Mounted)                 1d3                  1d6               2d6                3d6
+      39-45                   Footman, Light                     1d6                  2d6               3d6               4d6
+

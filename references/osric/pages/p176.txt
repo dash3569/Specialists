@@ -1,0 +1,40 @@
+Dungeons, Towns and Wildernesses                                       164
+
+
+
+
+Proceed to Table 5: Number of Exits                                          Table 5: Number of Exits (1d20)
+
+Table 3: Special Rooms or Chambers (1d20)                                                   Room Area                      Room Area
+                                                                                  Die         (sq ft)        # Exits         (sq ft)       # Exits
+   Die            Shape              Die             Shape
+                                                                                  1-4          < 500            1            > 500            2
+   1                Cave            11-12              Oval                       5-7          < 500            2            > 500            3
+  2-6             Circular*         13-14           Special**                     8-9          < 500            3            > 500            4
+  7-8            Hexagonal          15-17          Trapezoidal                   10-12         < 1000           0*           > 1000           1
+  9-10           Octagonal          18-20           Triangular                   13-15         < 1500           0*           > 1500           1
+*Roll 1d20: 1-6 room has a pool (see Table 15: Pools), 7 room has                16-19          Any            1d4            Any            1d4
+a well, 8-11 room has a shaft, 12-20 proceed to Table 4.                          20            Any            1**            Any            1**
+**GM’s discretion. Freehand draw an unusual shape, or pick a
+standard room as needed for mapping needs, or reroll.                        *Check for secret doors: any section of wall close to another
+                                                                             mapped room or passage has a 25% chance of a secret door,
+Proceed to Table 4: Approximate Size Table for Unusual                       otherwise this room/chamber is a dead end.
+Rooms                                                                        **This result switches things up a bit. If rolling for a room exit, this
+                                                                             result calls for a passage. If rolling for a chamber exit this result
+Table 4: Approximate Size Table for Unusual Rooms                            indicates a door.
+(1d20)
+                                                                             Proceed to Table 6: Exit Location
+   Die          Size (sq ft)         Die           Size (sq ft)
+                                                                             Table 6: Exit Location* (1d20)
+  1-3               500             11-12             3,250
+  4-6              1,000            13-15             4,000                     Die            Location              Die            Location
+  7-8              1,500            16-20            Reroll*                    1-4            Left Wall             13-16          Right Wall
+  9-10             2,500                                                        5-12         Opposite Wall           17-20          Same Wall
+*Roll again and add result to 1,000 sq ft. If 15-20 is rolled a sec-         *If a passage or door placement per the above table would open
+ond time, increase base square footage to 2,000 and reroll. Each             into a previously mapped space, roll 1d20. The door will be moved
+subsequent roll of 16-20 adds an additional 1,000 sq ft until a              to the opposite wall on a 1-10, the door remains where it is but is a
+result of 1-15 is obtained.                                                  secret door on an 11-15, the door remains where it is but is a one-
+Proceed to Table 5: Number of Exits                                          way door on a roll of 16-20.
+                                                                             If Passage, Proceed to Table 7: Exit Direction, Chamber
+                                                                             Passage. If Door, Proceed to Table 20: Behind the Door
+

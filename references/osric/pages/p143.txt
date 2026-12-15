@@ -1,0 +1,61 @@
+                                                                 131                                 How to Play The First Time
+
+should be checked when it becomes clear that the mon-                                   Situation                      Modifier
+sters are losing the fight, or taking unacceptable losses. No
+more than two morale checks should be made per battle,                 Own side taken 50% casualties                    +15%
+however; if the monsters pass a second morale check, they              Own side greatly outnumbered (2-1 or more)       +20%
+are assumed to be fanatical and will fight to the death.               Own leader hors de combat                        +25%
+The base morale for most monsters is 50%, plus 5% per                  Per foe killed, surrendered or fled               -5%
+hit die of the monster. (Thus for example a monster with               Own side inflicted 25% casualties                 -5%
+8+1 hit dice gets [8x5%=] +40%, for a total base morale                Numerical superiority                            -10%
+of 90%.) The GM should adjust this according to how cow-               Own side inflicted 50% casualties                -15%
+ardly or heroic the monster might be, and also according to
+the prevailing circumstances. For example, if the monster
+                                                                       POISON, DISEASE AND INSANITY
+is very cowardly and fighting opponents who are inflicting
+serious damage on its fellows without taking any casu-                 Poisons commonly encountered in OSRIC-compatible
+alties, then the GM might impose a -30% penalty to its                 games include animal venoms (such as snake and spider
+morale check. If it is elite and fighting close to its battle          bites), vegetable toxins (often used to coat poison nee-
+standard, the GM might allow a bonus of +10%.                          dles or similar devices on traps), and essentially magical
+Player characters do not need to check morale. However,                poisons such as clouds of poisonous gas. Generally, when
+hirelings, henchmen, and men-at-arms should be checked                 a player character ingests or inhales the poison, or it oth-
+for normally. In this case the NPC’s morale may be affected            erwise enters his or her bloodstream, he or she must roll
+by his or her liege’s charisma score and/or former conduct to-         a saving throw against poison (sometimes with a modi-
+wards the NPC; the henchman’s alignment may also be taken              fier—up to +2 for a relatively weak toxin such as that of a
+into account. (As a rule, Chaotic Evil henchmen are much               Large Spider, down to -4 for a particularly lethal one). If
+more likely to betray their masters than Lawful Good ones.)            the saving throw is failed, the character dies.
+Effects of Morale Check Failure: Creatures that fail their             In practice death from such cases is not instantaneous,
+morale check by a margin of 25% or less will generally seek            although the character is typically incapacitated imme-
+to make a fighting withdrawal. If they fail by 26% to 50%,             diately. There is time for slow poison or neutralise poison
+they will generally turn and flee; a failure by 51% or higher          to be cast on the character, if this is done reasonably soon
+indicates that the creature surrenders. However, the GM                (say, within about 15 minutes depending on the strength
+should use logic in conjunction with this guideline, taking            of the venom or toxin involved).
+into account the creature’s intelligence and what it knows.            If the character dies as a result of poison, the poison must
+A cornered creature that cannot flee, for example, or a mon-           somehow be flushed from his or her bloodstream before
+ster that knows that its opponents move faster than it does,           any kind of raise dead or resurrection can succeed.
+will surrender rather than make a futile attempt at flight.
+                                                                       The general rule is that characters cannot employ poisons
+                                                                       as easily as monsters. Venom taken from a creature’s poi-
+                                                                       son glands will, for game purposes, typically begin to lose
+                                                                       effectiveness immediately and have become completely
+                                                                       denatured within a few hours. Some characters—often
+                                                                       assassins—may learn how to create vegetable-based tox-
+                                                                       ins that can last longer if kept in the correct way, but lethal
+                                                                       toxins will still need to be handled with great care. The
+                                                                       GM should determine whether any given activity involv-
+                                                                       ing the poison runs a risk of the handler receiving a tiny
+No Quarter: Any creature subject to morale that sees                   cut, scratch or nick (requiring an immediate poison save).
+surrender is not accepted, sees a prisoner being slain by              Certain good aligned character classes, such as paladins,
+the other side, or has some reason to believe it will be               may not use poison and will object to their companions
+executed if it surrenders, will never surrender, regardless            using it.
+of other considerations. Such a creature will fight to the             Finally, some creatures—particularly powerful ones such
+death if it cannot flee.                                               as dragons—are so large, and their body chemistries are
+Table of Common Morale Check Modifiers                                 so different, that poisons will not normally work against
+(all cumulative)                                                       them.
+                                                                       The principle is that poisons in the hands of player charac-
+                   Situation                   Modifier                ters change the balance of the game in undesirable ways,
+                                                                       so players should be discouraged from using them.
+Per friend killed, surrendered or fled           +5%
+Own side taken 25% casualties                    +5%                   Diseases in OSRIC-compatible games often come from
+Numerical inferiority                            +10%                  monsters, such as mummies or giant rats, in which case
+

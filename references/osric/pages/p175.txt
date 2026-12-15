@@ -1,0 +1,65 @@
+                                                                  163                   Dungeons, Towns and Wildernesses
+
+
+  d%           Feature           d%            Feature                  How to create a random dungeon:
+
+  32 distorted depth              82 sinking                              1. Roll or pick a starting area on Table 1. If the pre-gen-
+  33 distorted height             83 sliding                                 erated starting areas are used, skip to step #6. If an
+                                                                             empty starting area is desired, then skip to step #7.
+  34 distorted length             84 sloping
+                                                                          2. Roll room shape and size on Table 2(a) or Table 2(b).
+  35   distorted width            85   spinning
+  36   electric shock             86   steals                             3. Roll number of exits on Table 5.
+  37   enlarges                   87   suggests                           4. Roll for location of room exits on Table 6.
+  38   enrages                    88   suspends animation                 5. Roll direction for chamber exit passages on Table 7, or
+  39   false                      89   symbiotic                             what lies beyond the door for rooms on Table 20.
+  40   flesh to stone             90   takes
+                                                                          6. Roll contents for room on Table 8, consult sub-tables
+  41   foretells                  91   talks
+                                                                             for content as indicated.
+  42   fruit                      92   talks in poetry and
+                                       rhymes                             7. If no particular table is indicated, the corridor contin-
+  43   gaseous                    93   talks nonsense                        ues for 30 ft. Then check Table 18: General.
+  44   geas                       94   talks very intelligently         After the room is completely resolved, begin rolling up the
+  45   gravity decreased          95   talks, spell casting             various corridors and rooms generated in step #4 using the
+  46   gravity increased          96   teleports                        steps above as a guideline.
+  47   greed inducing             97   unusual colour/texture/          Table 1: Starting locations (1d6). Use this table if you are
+                                       material                         starting from scratch. If you already have a starting location
+  48 hovers                       98   variable gravity                 go to Table 7: Exit Direction, Passage or Table 19: Behind the
+  49 increases charisma           99   wish fulfilment                  Door; as appropriate. If you wish to begin your dungeon with
+  50 increases constitution       00   yells and screams                a more standard starting room result proceed to Table 2:
+                                                                        Rooms & Chambers.
+Example of use: Gina the GM needs a trick to round out a
+dungeon map. Taking her trusty d% in hand, she rolls a 37               Table 1: Starting Area Shape (1d6)
+on the feature table and a 55 on the attribute table. This                 Die       Starting Area         Die          Starting Area
+yields a result of idol, intelligent. She decides the room
+will contain a carved idol which holds the mind and soul                    1           Use area 1          4             Use area 4
+of a long departed adventurer. The idol knows something                     2           Use area 2          5             Use area 5
+of the surrounding dungeon rooms but not much else.                         3           Use area 3          6             Use area 6
+Depending on how the party approaches and treats with
+the idol, it may relate some of its knowledge to them.                  Table 2: Rooms & Chambers (1d20)
+Gina decides to roll a second trick for a different room                Table 2(a): Room
+and rolls a 25 then 31, which yields a result of fireplace,
+dispenses map. She places an unlit fireplace in the room                   Die         Room Size           Die           Room Size
+in question that has a rolled up map of the next level down                 1           10 × 10 ft        12-13           20 × 30 ft
+hidden among the logs stacked neatly within.                              2-4           20 × 20 ft        14-15           20 × 40 ft
+                                                                          5-7           30 × 30 ft        16-18           30 × 40 ft
+RANDOM DUNGEON GENERATION                                                 8-10          40 × 40 ft        19-20            Special*
+This GM aid is designed for on-the-fly dungeon generation                  11           10 × 20 ft
+when a gaming session takes an unexpected turn. It can
+                                                                        *refer to Table 3: Special Rooms or Chambers.
+also serve to spur the imagination when one’s artistic abili-
+ties fail and can even be used for solo play. The following             Proceed to Table 5: Number of Exits
+tables should be appropriate for everything from one level              Table 2(b): Chambers
+side-quests to generating add-on levels for the GM’s own
+mega-dungeon. The GM is advised to freely “fudge” the                      Die          Chamber            Die            Chamber
+die roll if an impossible result is generated. If the tables               1            10 × 20 ft        11-13           20 × 40 ft
+dictate a room which will not fit in the available space, for             2-4           20 × 20 ft        14-15           40 × 50 ft
+instance, then either resize the room or reroll. Remember                 5-6           30 × 30 ft        16-17           40 × 60 ft
+at all times the random dungeon generator is an aid rather                7-8           40 × 40 ft        18-20            Special*
+than a hard and fast set of rules. For the purposes of this ta-
+                                                                          9-10          20 × 30 ft
+ble OSRIC defines a room as having exits which are closed
+by a door or other portal, whereas a chamber has open                   *refer to Table 3: Special Rooms or Chambers.
+exits such as archways.
+

@@ -1,0 +1,62 @@
+                                                                  161                  Dungeons, Towns and Wildernesses
+
+Bedroom              Harem                    Storage                   guard. Thus a trap on the first dungeon level that leads to
+Bestiary             Kennel                   Strongroom                an area infested with ferocious but poverty-stricken mon-
+Boudoir              Kitchen                  Study                     sters should be nuisance, while a trap on the sixteenth
+                                                                        dungeon level that protects a pair of dragons’ treasure
+Cell                 Labouratory              Temple
+                                                                        hoard while the dragons are out hunting should be fatal.
+Chantry              Library                  Throne Room
+Chapel               Lounge                   Toilet                    Intelligent creatures that live near a trap will always have
+Cistern              Meditation               Torture Chamber           some means of avoiding or disarming it—whether this be
+Class-               Observatory              Training                  an alternative route they habitually take or some mechani-
+                                                                        cal or magical means of bypassing it. If they use the trap
+Closet               Office                   Trophy Room
+                                                                        to protect their lair, treasure or young, they will maintain
+Conjuring-           Pantry                   Vault
+                                                                        the trap to the best of their ability (perhaps cleaning away
+Corridor             Pen                      Vestibule                 bloodstains or other evidence of its existence, for example).
+Court                Prison                   Waiting Room              And if the player characters learn to bypass the trap, intel-
+Crypt                Privy                    Water Closet              ligent monsters may try to find a way of making it effective
+Dining-              Reception                Well                      again—perhaps by moving it or adding additional features,
+Divination-          Refectory                Workroom                  according to their ability and resources.
+Dormitory            Robing-                  Workshop                  When placing traps, think about their purpose in the game
+Dressing Room        Salon                                              and the effect they will have on playing style. Traps are
+                                                                        there to increase the risk of dungeoneering and to encour-
+TRAP GENERATION AND PLACEMENT                                           age skilled play; good dungeons have a judicious mixture
+The trap generation chart below is not an exhaustive list.              of monsters, traps and roleplaying encounters.
+In fact, a quick perusal of this chart should readily produce           Let’s consider two OSRIC GMs. One likes to use many traps,
+several variations on the themes presented herein. It                   some of which cause instant death with no save, while an-
+should also be noted that some traps can be combined to                 other prefers to use much fewer traps and always permits
+great effect. For instance, a spiked pit trap might trigger a           a saving throw.
+swinging log to “help” the players in. Use your imagination.            The first GM’s players will adapt. They will move slowly and
+There are various possible trap levels appropriate for dif-             carefully through the dungeon, and may have summoned
+ferent situations, as follows:                                          creatures or created zombies move ahead of them to trigger
+Nuisance: A hidden trap door with a 10 ft drop.                         any traps they might encounter. They will tend to capture
+                                                                        prisoners and question them under charm or some similar
+Hazardous: A hidden trap door with a 10 ft drop onto                    magic about the dungeon environment, and evil aligned
+spikes.                                                                 characters may use captives like mining canaries. The pace
+Dangerous: A hidden trap door with a 10 ft drop onto                    of play will be slow owing to the characters’ caution.
+poisoned spikes (for extra nastiness, have the pit lock shut            The second GM’s players will tend not to be thieves. They
+after the victim falls in).                                             will move more rapidly through the dungeon to try to
+Fatal: All the above plus a 10 ton stone block the exact                achieve surprise against any foes they might encounter,
+shape of the pit that drops down from the ceiling into the pit.         and the game will have a more heroic feel to it.
+Trap Placement                                                          Decide which style of game suits you and your group and
+                                                                        design traps in your dungeons accordingly.
+Generally traps should be suited to the dungeon level on
+which they are situated and the potential treasure they
+
+Random Trap Generation Table
+    d%                               Result                               d%                               Result
+    1-2    acid spray                                                   51-52    oil-filled pit with dropping lit torch
+    3-4    bolt, crossbow                                               53-54    pit trap triggered by false door
+    5-6    bridge, collapsing                                           55-56    pit with dropping ceiling block
+    7-8    bridge, illusory                                             57-58    pit with locking trap door
+    9-10   caltrops drop from ceiling                                   59-60    pit, 10 ft
+   11-12   ceiling block drops behind players                           61-62    poisoned bolt, crossbow
+   13-14   ceiling blocks drop in front of and behind players           63-64    poisoned caltrops
+   15-16   ceiling block drops in front of players                      65-66    poisoned spear, ballista
+   17-18   ceiling block drops on players                               67-68    poisoned spike pit
+   19-20   ceiling block seals players in room or area                  69-70    portcullis drops behind players
+   21-22   elevator room                                                71-72    portcullises drop in front of and behind players
+

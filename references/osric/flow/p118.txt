@@ -1,0 +1,146 @@
+Spells
+
+106
+
+The magic user moulds stone by the power of his or her
+will, shaping it into whatever object or form he or she
+desires, from a weapon to a sculpture to an ornate stone
+footstool. Whether used to decorate the wizard’s tower
+with gargoyles or to make an escape hole from a stone
+prison, this spell is extremely versatile and useful.
+
+Stone to Flesh (Reversible)
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 6
+10 ft/ level
+Instantaneous
+One creature
+V,S,M
+6 segments
+See below
+
+This spell transforms stone into flesh, or vice versa if the
+caster has elected to memorise the reversed version, flesh
+to stone. A creature that has been turned to stone will be
+returned to its normal state (provided that a system shock
+roll is successful). If the spell is used upon normal stone (as
+opposed to restoring a petrified creature), up to 9 cubic ft/
+caster level may be transformed. A saving throw is permitted only against the spell’s reverse, flesh to stone.
+
+Strength
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 2
+Touch
+6 turns/ level
+One person
+V,S,M
+1 turn
+None
+
+This spell increases a person’s strength (affecting the same
+sorts of creatures as hold person). The recipient’s strength
+increases by 1d6, and members of the various fighter-type
+classes gain a +1 to this roll. If the spell is cast upon a monster (such as an orc), the GM is free to rule for convenience
+that the effect of the spell is to grant +1 to damage, and if
+the d6 roll is a 5 or 6, a +1 to hit as well.
+
+Suggestion
+Arcane Enchantment/ Charm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 3
+30 ft
+6 turns + 6 turns/ level
+One creature
+V,M
+3 segments
+None (negates)
+
+This spell empowers the caster to suggest facts or courses
+of action with an almost unavoidable power of persuasion.
+Factual suggestions (“These are not the halflings you seek”),
+
+suggestions of a course of action (“You won’t mention you
+saw us, I have no doubt”), or a combination of both are
+possible. Even a victim who has failed a saving throw
+against the spell will not undertake a course of action that
+is palpably unreasonable, but the experienced caster can
+easily phrase his or her requests in such a way as to avoid
+this problem. No creature will leap off a cliff for no reason;
+but the caster might need to scout the bottom of a chasm
+and promise to cast a feather fall spell, or hand the victim
+a “magical” torch that supposedly permits the power of
+flight. The creature to be influenced must be able to hear
+and understand the language spoken by the caster.
+
+Symbol
+Arcane Conjuration/ Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 8
+Touch
+See below
+See below
+V,S,M
+8 segments
+See below
+
+The symbol spell is used to enchant magical runes written
+on a surface. Any creature that passes by, over, or under the
+rune; touches it; or reads it will be affected by its magic.
+There are numerous symbols that can be created with this
+spell. Those best known are as follows:
+Symbol of Death: Creatures with hit points totalling not
+more than 80 are slain.
+Symbol of Discord: All creatures in the area begin arguing with one another. Those that do not share the same
+alignment have a 50% chance of actually fighting one
+another. The duration of the effect is 5d4 rounds, but if
+a fight breaks out, the duration is reduced to 2d4 rounds.
+Symbol of Fear: As per fear spell, but save at –4.
+Symbol of Hopelessness: Creatures that fail to save vs
+spells are affected by deep depression for 3d4 turns. Each
+round during this period they act randomly, not acting at
+all (25%), or walking away from the symbol (75%), even if
+this means breaking off from combat. Such creatures will
+submit to any demand made by an enemy or ally, including
+a command to surrender.
+Symbol of Insanity: Creatures with total hit points of not
+more than 120 are affected by lunacy, acting per the random actions described in the confusion spell. The effect is
+permanent (or until removed by magical means).
+Symbol of Pain: Any creature triggering the symbol is
+subjected to horrible pain, losing 2 points of dexterity
+and gaining a penalty of –4 on all to-hit rolls for a period
+of 2d10 turns.
+Symbol of Sleep: This symbol causes any creature of 8+1
+HD or less to fall into an enchanted slumber; it is impossible
+to awaken the victims for 4d4+1 turns.
+
+

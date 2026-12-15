@@ -1,0 +1,55 @@
+Spells                                                            40
+
+ILLUSIONIST SPELLS BY LEVEL
+                  Level One                                    Level Two                                     Level Three
+  1 Audible Glamour                              1 Blindness                                  1 Continual Darkness
+  2 Change Self                                  2 Blur                                       2 Continual Light
+  3 Colour Spray                                 3 Deafness                                   3 Dispel Illusion
+  4 Dancing Lights                               4 Detect Magic                               4 Fear
+  5 Darkness                                     5 Fog Cloud                                  5 Hallucinatory Terrain
+  6 Detect Illusion                              6 Hypnotic Pattern                           6 Illusory Script
+  7 Detect Invisibility                          7 Improved Phantasmal Force                  7 Invisibility 10 ft Radius
+  8 Gaze Reflection                              8 Invisibility                               8 Non-Detection
+  9 Hypnotism                                    9 Magic Mouth                                9 Paralysation
+ 10 Light                                       10 Mirror Image                              10 Rope Trick
+ 11 Phantasmal Force                            11 Misdirection                              11 Spectral Force
+ 12 Wall of Fog                                 12 Ventriloquism                             12 Suggestion
+            Level Four                         Level Five                        Level Six                          Level Seven
+  1   Confusion                       1 Chaos                          1 Conjure Animals                  1 Alter Reality
+  2   Dispel Exhaustion               2 Demi-Shadow Monsters           2 Demi-Shadow Magic                2 Astral Spell
+  3   Emotion                         3 Major Creation                 3 Mass Suggestion                  3 Prismatic Spray
+  4   Improved Invisibility           4 Maze                           4 Permanent Illusion               4 Prismatic Wall
+  5   Massmorph                       5 Project Image                  5 Programmed Illusion              5 Vision
+  6   Minor Creation                  6 Shadow Door                    6 Shades                           6 Arcane Spells level 1
+  7   Phantasmal Killer               7 Shadow Magic                   7 True Sight
+  8   Shadow Monsters                 8 Summon Shadow                  8 Veil
+
+
+CLERIC SPELLS
+Clerical spells draw upon divine power, channelling un-                circle. If the summoner does not take these precautions, the
+earthly forces through the cleric’s words and gestures.                aerial servant will not be subject to any sort of control and
+Any clerical spell with a material component requires (at              will immediately attack the one who called it forth.
+a minimum) the use of the cleric’s holy symbol unless the              When fetching forth a living subject, the aerial servant always
+spell description states otherwise.                                    gains the benefit of surprise on its first attack for 4 surprise
+                                                                       segments (unless it is detected). When the aerial servant
+Aerial Servant                                                         scores a hit, it has successfully grabbed hold of its target and
+Clerical Conjuration/Summoning                                         may bring it back to the cleric if the aerial servant is stronger
+Level:                        Cleric 6                                 than its victim. To determine the result of this test of strength,
+Range:                        10 ft                                    both the aerial servant and its victim roll their hit dice (using
+Duration:                     1 day/ caster level                      the proper die type), and the higher number wins.
+Area of Effect:               See below
+Components:                   V,S                                      Animate Dead
+Casting Time:                 9 segments                               Clerical Necromancy
+Saving Throw:                 None                                     Level:                     Cleric 3
+By casting this spell, the cleric summons an aerial servant            Range:                     10 ft
+to do his or her bidding. The aerial servant will not fight,           Duration:                  Permanent
+but will find and bring to the caster whatever creature or             Area of Effect:            See below
+object the caster describes (provided the task is within the           Components:                V,S,M
+aerial servant’s capacity to complete). The aerial servant             Casting Time:              1 round
+will return to its native plane of existence at the end of the         Saving Throw:              None
+spell’s duration, and earlier if the cleric who summoned it            By casting this spell, the cleric calls the bones or bodies
+is slain, if the cleric releases the creature from its bondage,        of dead humans or humanoids to rise and become lesser
+or if the servant is banished. When summoning an aerial                undead (skeletons or zombies). The undead will obey
+servant, the cleric must be protected by a protection from             their creator’s simple commands, following him or her, or
+evil spell or a holy symbol, or must stand within a magic              perhaps guarding a location he or she designates against
+

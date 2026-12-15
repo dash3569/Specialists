@@ -1,0 +1,72 @@
+                                                                  69                                                            Spells
+
+Area of Effect:          See below                                     even the caster. The trap causes falls to be much worse
+Components:              V,S                                           than normal: a running creature will suffer 1d6 points of
+Casting Time:            3 segments                                    damage and be stunned for 1d4+1 rounds, or will merely
+Saving Throw:            None                                          be stunned if they fall onto a soft surface such as grass.
+                                                                       Creatures larger than size M are not affected by the spell.
+The mystic oneness of all nature is a principal tenet of
+many druidic sects, and it sees practical use in the trans-            Turn Wood
+port via plants spell. Upon casting this spell, the druid may
+                                                                       Druidic Transmutation/ Alteration
+travel almost instantly from one plant to another through
+the mystic oneness that joins all life forms. The spell oper-          Level:                   Druid 6
+ates in much the same fashion as pass plant, but with an               Range:                   0
+unlimited range.                                                       Duration:                4 rounds/ caster level
+                                                                       Area of Effect:          120 ft wide path, 20 ft long/
+When the spell is cast, the druid simply steps into a large
+                                                                                                caster level
+plant of any kind and disappears into it. He or she may
+                                                                       Components:              V,S,M
+remain in the first plant for up to 24 hours, but at any time
+                                                                       Casting Time:            8 segments
+he or she may step forth from another plant of the same
+                                                                       Saving Throw:            None
+species in another location. The druid may know of a spe-
+cific plant from which he or she wants to emerge, or may               At the completion of this spell, the druid holds his or her
+simply specify a distance and a direction. If the druid does           palm outstretched, and with the final word of the spell
+not know of a specific destination plant, his or her arrival           a tremendous burst of power rolls forth, forcing back all
+may be off by 1d% miles from the desired point of arrival,             wooden objects. Even very large wooden structures that
+at the GM’s discretion.                                                are not affixed to the ground will be affected, although
+                                                                       objects fixed to the ground will manage to withstand the
+Tree                                                                   spell’s awesome power. A sapling-sized or smaller piece
+Druidic Transmutation/ Alteration                                      of wood will splinter and break even if it is firmly affixed.
+Level:                   Druid 3                                       The druid need not concentrate on maintaining the waves
+Range:                   Caster                                        of force and cannot change the direction of the flow of
+Duration:                6 turns + 1 turn/ caster level                eldritch power once it is set.
+Area of Effect:          Caster
+Components:              V,S,M                                         Wall of Fire
+Casting Time:            5 segments                                    Druidic Evocation
+Saving Throw:            None                                          Level:                   Druid 5
+                                                                       Range:                   80 ft (wall) or caster (ring)
+Casting this spell causes the druid’s shape to melt and
+                                                                       Duration:                See below
+twist into that of a tree, its general appearance determined
+                                                                       Area of Effect:          See below
+by the caster. The spell is neither an illusion nor a charm:
+                                                                       Components:              V,S,M
+the druid is, for all intents and purposes, a tree. However, in
+                                                                       Casting Time:            7 segments
+tree shape the druid retains human senses and will be fully
+                                                                       Saving Throw:            None
+aware of his or her surroundings. The druid may shift back
+into human shape at will, thereby ending the spell. Magical            One of the more dramatic examples of druidic magic is
+detections will reveal the druid’s true form, but ordinary             the wall of fire spell, by which the druid calls up a blazing
+inspections, no matter how minute, will not.                           inferno of flame in the shape of a wall. One side of the
+                                                                       conflagration emits the searing heat one would expect,
+Trip                                                                   but the other side emits merely a gentle warmth. Passing
+Druidic Enchantment/ Charm                                             through the flames inflicts 4d4 damage plus 1/ caster level.
+Level:                   Druid 2                                       Creatures as far as ten ft from the hot side of the wall incur
+Range:                   Touch                                         2d4 hit points of damage, and even creatures as far as 20 ft
+Duration:                1 turn/ caster level                          from the fire are burned for 1d4 points of damage. Undead
+Area of Effect:          One object, up to 10 ft length                creatures suffer worse from the power of this druidic magic,
+Components:              V,S,M                                         taking twice the ordinary damage the wall would inflict.
+Casting Time:            4 segments                                    The wall persists for as long as the druid concentrates upon
+Saving Throw:            Negates                                       it, or, if the druid does not choose to maintain concentra-
+                                                                       tion, will remain for 1 round/ caster level. The druid may
+This spell turns an appropriate object into a magical trap             evoke a wall of fire in one of two shapes: a wall or a ring.
+of sorts. The object rises from the ground and trips any               The size of a straight wall is up to one 20 ft square per
+creature crossing over it, even if they are aware of it (sav-          caster level. A ring has a radius of up to five ft per caster
+ing throw vs spells—unlisted category, +4 if aware of the              level (with the caster in the centre) and is 20 ft high. If the
+object). The object is 80% undetectable and will affect
+

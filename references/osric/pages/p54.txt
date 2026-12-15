@@ -1,0 +1,71 @@
+Spells                                                           42
+
+derive omens from tea leaves, but a pearl worth 100 gp                Once the spell is cast, the cleric must maintain a sonorous
+must be crushed into the infusion. The divination power               chanting of holy words and prayers, which not only lend
+of an augury is not strong; it will only gather omens from            divine favour to the cleric and his or her allies but also bring
+the pattern of the next 3 turns (30 minutes), and can only            disfavour to their foes. For so long as the cleric remains sta-
+indicate whether a future action will result in weal or woe           tionary and continues to chant, his or her allies (within the
+to the party. The base chance for correctly interpreting the          area of effect) gain a bonus of +1 to all attack rolls, damage
+omens is 70% plus an additional 1% per level of the caster.           rolls, and saving throws. Enemies within the spell’s area
+                                                                      of effect also suffer a –1 to all such die rolls. If the cleric
+Blade Barrier                                                         sustains damage, is grappled, or is in some way silenced,
+Clerical Evocation                                                    the effect of the spell will end.
+Level:                   Cleric 6
+Range:                   30 ft
+                                                                      Command
+Duration:                3 rounds/ caster level                       Clerical Enchantment/Charm
+Area of Effect:          Circular path 2-10 ft in radius              Level:                    Cleric 1
+Components:              V,S                                          Range:                    10 ft
+Casting Time:            9 segments                                   Duration:                 1 round
+Saving Throw:            None                                         Area of Effect:           1 living creature
+                                                                      Components:               V
+This enchantment brings into being a whirling wall of                 Casting Time:             1 segment
+steel blades that circle around a fixed point with blinding           Saving Throw:             See below
+speed. Any creature stepping through the circle will suf-
+fer 8d8 points of damage. The cleric sets the focal point             By speaking a single word of command with the force of
+and the radius of the barrier at the time of casting, and             divine power behind it, the cleric may force a creature to
+these parameters cannot be changed thereafter (short of               obey an order. The creature must be able to hear the cleric
+dismissing the spell entirely, of course).                            and understand the language in which he or she utters the
+                                                                      command. The command may be only one word, must
+Bless (Reversible)                                                    be a verb, and must be completely unambiguous. “Halt,”
+Clerical Conjuration/Summoning                                        “Flee,” and “Sleep” are typical commands, but many others
+                                                                      are possible. The effects may not extend beyond a single
+Level:                   Cleric 1
+                                                                      round, and the command “Die” has the same effect as the
+Range:                   60 ft
+                                                                      command to “Sleep”.
+Duration:                6 rounds
+Area of Effect:          50 × 50 ft                                   Creatures with intelligence of 13+ and/or hit dice of 6+
+Components:              V,S,M                                        gain a saving throw against the spell’s influence.
+Casting Time:            1 round
+Saving Throw:            None                                         Commune
+                                                                      Clerical Divination
+This minor benison raises the morale and attack rolls of any
+creatures allied with the casting cleric by +1 or +5% as ap-          Level:                    Cleric 5
+propriate. Any creatures already engaged in melee combat              Range:                    Caster
+will not gain the spell’s benefits. The spell is reversible,          Duration:                 3 rounds (limited number of
+allowing the cleric to curse his or her enemies with—5%                                         questions)
+morale and –1 to hit.                                                 Area of Effect:           See below
+                                                                      Components:               V,S,M
+The spell’s area of effect is a circular area centred at the          Casting Time:             1 turn
+target point, which cannot be more than 60 ft from the                Saving Throw:             None
+cleric. Holy water is required to cast the spell (unholy water
+for the reverse).                                                     The commune spell establishes a mystical link between
+                                                                      the cleric and his or her deity, permitting the cleric to ask
+Chant                                                                 one yes or no question per caster level. This extraordinarily
+Clerical Conjuration/ Summoning                                       powerful divination spell does not involve any chance of
+                                                                      the cleric’s misinterpretation of omens, for the spiritual
+Level:                   Cleric 2
+                                                                      communion with the deity is direct and not conveyed
+Range:                   0
+                                                                      through symbols or portents. It is likely that a cleric who
+Duration:                Indefinite (duration of chant)
+                                                                      resorts to this spell too frequently, or for matters not
+Area of Effect:          30 ft radius centred on caster
+                                                                      worthy of the god’s attention, may fall from divine favour
+Components:              V,S
+                                                                      enough that he or she loses the ability to cast the spell,
+Casting Time:            1 turn
+                                                                      at least for a time.
+Saving Throw:            None
+

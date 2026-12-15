@@ -1,0 +1,60 @@
+                                                                   141                               How to Play The First Time
+
+Information Discovery Time and Cost Table                                  heavy footmen. Typical equipment includes scale ar-
+                                                                           mour, large shield, spear, short sword, and hand axe.
+   Question is:       General Specific Exacting Cost (gp)                • Master: Equivalent to a fifth to eighth level fighter,
+Out of Fields          1d6r      2d6d        —         100/d               but incapable of conventional advancement by level.
+In Minor Field         1d4r      2d10d      5d8d      1,000/d              A ship must have a master of the appropriate type if it
+In Major Field         1d3r      1d12d      3d10d      500/d               is to operate without fear of preventable disaster. The
+In Special Category    1d2r      1d10h      2d6d       200/d               monthly wage required by a captain is equal to his level
+                                                                           multiplied by 100 gold pieces.
+Rest and Recuperation: For every day spent in research                   • Mate: Equivalent to a first level fighter, but incapable of
+the sage must spend 3 days resting. Interruptions during                   conventional advancement by level. At least one mate
+this down-time will result in additional days of rest and                  is required for every ten crewmen or part thereof that
+maximum costs and research times for any questions he                      makes up a ship’s company.
+or she is compelled to answer.                                           • Oarsman: Accustomed to protracted periods of steady
+Demi-Human or Half-Human Sages: Most sages are hu-                         rowing, oarsmen are well paid and willing to fight as
+man but sometimes sages of other races will be encoun-                     heavy footmen. Typical equipment includes studded
+tered. Chances are they will not be interested in consulting               armour, small shield, short sword, and dagger.
+with player-characters—especially human PCs. As always,                  • Sailor: Necessary for the operation of most sailing ves-
+this rule depends upon their reaction to the players and                   sels, sailors will fight as light footmen, but are unwilling
+the circumstances of the encounter.                                        to wear body armour. Typical equipment includes small
+Scribe: Practiced in the art of writing, a typical scribe is ex-           shield, short sword, and dagger.
+pected to keep records, write letters and copy documents.
+Others may possess additional skills, such as cartography,               Spy: Recruited to secretly watch the actions of others and
+counterfeiting, cryptography, illuminating or the ability                gather information, a spy could be anyone from an under-
+to write, read or otherwise comprehend more than one                     paid and unhappy chamber maid to a professional thief or
+language. Such accomplished individuals might command                    assassin. A player character wishing to engage the services
+ten times the standard wage.                                             of a prospective informer must do his own convincing.
+Ship Company: The availability of crews and ships in a                   Fees may vary wildly, from perhaps a mere hundred gold
+given port willing to take service with a player character               pieces to many thousands, depending on the individual
+is at the discretion of the game master. A vessel must nor-              and the difficulty of what is asked. The base probability
+mally be suited to the waters into which it will venture                 of successfully completing a task ranges from ten to fifty
+and the crew recruited appropriate to the ship, as well as               percent, in accordance with its complexity, and modified
+familiar with its handling; a mixed crew, for instance, is               as appropriate by taking into account the class and level
+required for vessels that employ both sail and oar. A vessel             of the spy. A character who is often involved in subterfuge
+and crew intended for river travel will be unsuitable for                may be treated as though a spy of a level equivalent to
+coastal voyages, just as a ship built for coastal trading will           the number of successful assignments he has carried out,
+be of little use on the open sea. If any of these criteria are           within reasonable limits. Of course, there is always a small
+left unmet, there will be a significant chance of mishap.                chance that a spy will be discovered, especially during a
+                                                                         lengthy and complex assignment, and failure may result
+Every ship, no matter the size, requires a master, at least              in disappearance, death or betrayal.
+one lieutenant and a mate. In all respects other than those
+outlined below, these officers correspond to the mercenary               Steward: Responsible for the administration of a strong-
+captain, lieutenant and sergeant, respectively. The master               hold in the absence or inability of a player character,
+of the ship will expect to receive one half share of any treas-          a steward holds a position of great prestige and trust.
+ure taken for every full share a player character receives;              Usually, such an individual is promoted from the position
+each lieutenant will similarly expect to receive one tenth               of mercenary captain and will not afterwards take kindly
+share and each mate one fiftieth, whilst at least a further              to being asked to reassume that role, even temporarily.
+tenth share is to be distributed between the crewmen.                    Whilst serving within the stronghold, a steward is capable
+                                                                         of leading forty men at arms and two lieutenants for every
+• Lieutenant: Equivalent to a second or third level fighter,             level of experience he possesses, as well as the necessary
+  but incapable of conventional advancement by level. At                 number of sergeants. Given that a fortress is well provi-
+  least one lieutenant is required for every twenty crew-                sioned, garrisoned and supported at the time at which he
+  men or part thereof that makes up a ship’s company,                    is appointed, a steward will see to it that such remains the
+  but not including mates. The monthly wage demanded                     case. Of course, if a player character expects his depend-
+  by a lieutenant is equal to his level multiplied by 100                ents to vigorously resist any enemy action in his absence or
+  gold pieces.                                                           incapacity, he must ensure that the loyalty of such men is
+• Marine: Trained primarily to repel and engage in board-                strongly maintained. The monthly wage due to a steward
+  ing actions, marines otherwise fight in close order as                 is equal to his level multiplied by one hundred gold pieces.
+

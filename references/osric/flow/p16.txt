@@ -1,0 +1,175 @@
+Creating a Character
+
+4
+
+Dwarfs are not a numerous folk, but they are adventurous, loving the lustre of gold, the glitter of gems, and the
+quality of well-wrought metals. Dwarfs can live to an age
+of 350 years or more.
+Summary of Dwarfish Racial Abilities:
+• +1 constitution, -1 charisma (with respect to all but
+dwarfs)
+
+• Constitution
+
+12/19
+
+• Intelligence
+
+3/18
+
+• Wisdom
+
+3/18
+
+• Charisma
+
+3/16
+
+Level Limitations:
+• Assassin
+
+9
+
+• +1 to hit against goblins, half-orcs, hobgoblins, and orcs
+
+• Cleric
+
+8
+
+• +1 bonus per 3.5 points of Con to saves against magic
+and poison
+
+• Druid
+
+N/A
+
+• Fighter
+
+9 (Str 18), 8 (Str 17),
+7 (Str 16 or less)
+
+• -4 penalty to any attacks made against the dwarf by giants, ogres, ogre mages, titans and trolls.
+
+• Illusionist
+
+N/A
+
+Languages: Dwarfish, gnomish, goblin, kobold, and orcish, and the common tongue and the appropriate alignment tongue. Regardless of intelligence, a dwarf may only
+ever learn two languages in addition to those listed.
+
+• Magic User
+
+N/A
+
+• Paladin
+
+N/A
+
+• Ranger
+
+N/A
+
+Infravision*: 60 ft
+
+• Thief
+
+Unlimited
+
+* Infravision is defined under Light and Vision on page 119.
+
+Within ten ft, a dwarf can detect certain facts concerning
+engineering, stonework, etc. Although no significant time
+is required, the character must deliberately observe his or
+her surroundings (i.e., the player must state that the dwarf
+is using this particular talent in order to gain information).
+• Detect the existence of slopes or grades:
+
+75%
+
+• Detect the existence of new construction:
+
+75%
+
+• Detect sliding or shifting rooms or walls:
+
+66%
+
+• Detect traps involving stonework:
+
+50%
+
+• Determine depth underground:
+
+50%
+
+Multi-class restrictions: The more restrictive of any two
+class requirements apply to multi-classed Dwarfish characters for the use of class abilities.
+Permitted class options: Assassin, Cleric, Fighter, Thief,
+Fighter/Thief
+Movement Rate: 90 ft
+Starting Age*:
+
+ELVES
+Elves are thinner and generally smaller in stature than humans. The elves have a powerful bond with nature and do
+not have souls; their thinking and motives are quite alien
+to those of humankind, and in any dealings with elves, it
+is perilous to forget this.
+Some elven clans have built elaborate civilisations, remote
+and beautiful places of profound learning, master craftsmanship, and long history. Such elves tend to be chaotic
+good in alignment and friendly, if aloof, from humans. More
+numerous are the wilder elves, predominantly chaotic neutral in alignment and often not friendly to other races, inclining even toward hostility.
+Intruding into the territory of such elves is inadvisable, for
+their sense of humour with regard to humans is, at best,
+arbitrary and, at worst, cruel. Different as they are, these
+varied elven cultures all share the same racial abilities, unless the GM chooses otherwise. Elves can live to an age of
+1,000 years or more.
+Summary of Elven Racial Abilities:
+
+• Cleric
+
+250 + 2d20
+
+• Fighter
+
+40+5d4
+
+• +1 dexterity, -1 constitution
+
+• Thief
+
+75+3d6
+
+• 90% resistance to sleep and charm spells
+
+* For the purposes of starting age, for all races, treat assassins as
+thieves, illusionists as magic users, druids as clerics, and paladins
+and rangers as fighters.
+
+Any pulled bow: +1 to hit
+
+Racial Limitations:
+
+Languages: Common, elven, gnoll, gnomish, goblin, halfling, hobgoblin, orcish. Languages in addition to these are
+only possible if the character has an intelligence of 16+,
+with one additional language possible for each point of
+intelligence over 15.
+
+Minimum/Maximum ability scores (after adjustment for
+race); if the ability scores rolled do not fall within these
+limits, then the race of dwarf is not a valid choice for the
+character:
+• Strength
+
+8/18
+
+• Dexterity
+
+3/17
+
+Longsword and short sword: +1 to hit
+
+Infravision: 60 ft
+Detect secret doors: 1 in 6 chance to notice secret doors
+when passing within 10 ft, 2 in 6 chance to discover secret
+
+

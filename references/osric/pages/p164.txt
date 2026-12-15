@@ -1,0 +1,65 @@
+How to Play The First Time                                        152
+
+healing, hiring NPC spell-casters to identify unknown                   EXPLORING THE PLANES
+magic items or remove afflictions, training to gain new
+levels, etc. can be handled abstractly. It occurs “off-                 These rules mention of the Planes of Existence in many
+stage”—the players make notes in their records (adding                  places, but for the purposes of the OSRIC core rules, the
+or subtracting the corresponding amounts of gold), the                  authors do not intend to explain very much about them.
+GM notes the number of days that have passed, and the                   This is deliberate—the planes are intentionally left blank
+game resumes when the players are next ready to venture                 as a possible route for future creativity. They are for higher-
+into the dungeons or wilderness.                                        level play (for characters of at least 10th level), when play
+                                                                        in the normal game world should be growing too easy.
+Sometimes the group will wish to play out one or more of
+                                                                        The OSRIC core rules game balance begins to break down
+these in-town activities rather than relegating them to an
+                                                                        at higher levels than this, though enjoyable adventuring
+offstage between-session limbo. This could be as simple as
+                                                                        in carefully-designed environments may still be possible.
+a few minutes’ pre-expedition interviewing potential hire-
+lings, or post-adventure cajoling a local wizard to transform           At this stage, suffice it to say that:
+an unfortunate companion back into a human for a reason-
+able rate, or as complex as a whole session spent gathering             The normal campaign world is situated on the Prime
+intelligence for a major expedition. Some adventures can                Material Plane, wherein things and creatures are generally
+take place in-town with only brief dungeon or wilderness                made of matter (hence “material”). There are two planes
+interludes, such as a murder-mystery or an adventure fo-                immediately contiguous with the Prime Material Plane:
+cusing on diplomatic negotiations or political skullduggery.            the astral and æthereal planes.
+
+Even when these sorts of activities are played out, they still          These planes are misty, vaporous places. It is possible
+tend to be conducted in a more abstract and free-form man-              dimly to perceive the Prime Material Plane from the as-
+ner than a dungeon or wilderness adventure. For instance, in            tral or the æthereal, but only as shadowy and indistinct
+town-based adventures the players rarely if ever draw a map,            shapes and forms. A creature the size of a human is only
+record-keeping of supplies such as torches or rations is rarely         visible within about 30 ft of the viewer. While certain magi-
+an issue, and a strict marching order may not be necessary or           cal creatures can perceive the astral or æthereal planes or
+even applicable. Even the notion of keeping the party togeth-           even attack within them, apart from this a character on
+er often falls by the wayside as one character buys equip-              an alternative plane is completely imperceptible: not just
+ment while another gathers rumours from travellers at the               invisible, but silent and similarly concealed from all senses.
+inn, and a third visits the local temple. When a less-abstract          A character can use the astral or æthereal planes to pass
+reckoning is required, such as when the party is venturing              through solids such as walls on the Prime Material. Such
+into a dangerous Thieves’ Quarter and are in danger of being            things are not solid at all on these planes. If the character
+ambushed and mugged, then the norms and standards of a                  is “inside” a solid object via this route, visibility is zero; the
+dungeon exploration will generally apply–time measured in               character is effectively blind. He or she must emerge into
+turns, movement in tens of feet (typically at the “travelling”          some open area, or return to the Prime Material will be
+rate of 5x normal, if the party is not mapping or expecting             fatal, no saving throw.
+traps), “wandering monster” checks every 3rd turn (though in            When a player character enters a new plane, he or she
+town such an encounter is usually with a beggar, urchin, pick-          makes a “bloink”, like the splash when someone jumps into
+pocket, member of the town watch, or one of Gary Gygax’s                water. Powerful hostile creatures on the planes can detect
+infamous Wandering Prostitutes).                                        the “bloink” and will move to intercept. A character below
+Because adventures in town tend to be so much more free-                10th level may remain on another plane for up to 1d6 turns.
+form than dungeon or wilderness exploration, they can be                Beyond that, assume he or she is consumed by the astral/
+harder for the GM to run. There is no convenient flowchart              æthereal equivalent of a grue. In other words, that character
+of steps, making it easier to overlook things. Also, because            is gone, permanently and irrevocably destroyed without any
+town adventures tend to focus more on negotiation and in-               possibility of raising or resurrection short of a wish.
+character conversation between players and NPCs, the focus              Certain other planes (the elemental planes, the abyss,
+is more one-on-one of player to GM. Other players whose                 the hells, the negative material plane, and so on) are
+characters are not involved in a particular scene can be left           mentioned from time to time. These references are de-
+sitting around observing and waiting for their “turn” which             liberately left obscure.
+can lead to player boredom and frustration. For both of these
+reasons, town adventures are only recommended for expe-                 In the planes, things are different. The core rules will not
+rienced GMs, for small groups of players, and for those who             necessarily apply. Magic items and spells may not func-
+particularly enjoy the in-character “play-acting” aspect of             tion as they would elsewhere. “To hit” and damage rolls
+the game. Be wary of bored players who might have their                 may vary, as may class abilities, saving throws or indeed
+characters pick random fights in town just to have some-                anything else at all.
+thing to do, and realise, if this does happen, that the blame           When a character above 10th level desires to explore the
+can lie as much or more with the GM than with the player.               planes, as will eventually happen in a long-running cam-
+                                                                        paign, the GM will need to determine what happens there.
+

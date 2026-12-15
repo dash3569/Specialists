@@ -1,0 +1,60 @@
+                                                               137                               How to Play The First Time
+
+
+       d%                        Type                          1-40               41-70            71-90            91-100
+      46-49             Footman, Light (Mounted)             1d6                    2d6              3d6              4d6
+      50-52                     Pikeman                      1d6                    3d6              5d6               7d6
+      53-57                 Horseman, Heavy                  1d3                    1d6              2d6               3d6
+      58-65                Horseman, Medium                  1d3                    1d6              2d6               3d6
+      66-77                 Horseman, Light                  1d6                    2d6              3d6               5d6
+      78-79                     Artillerist                   1                      2                3                 4
+      80-81                      Sapper                      1d2                    2d2              3d2              4d2
+       82                        Captain                      1                      1                1                 1
+       83                      Lieutenant                     1                      1                1                 1
+      84-88                     Sergeant                      1                      1               1d2               1d3
+      89-90                   Any Ranged                   as type                as type          as type           as type
+      91-96                     Any Foot                   as type                as type          as type           as type
+      97-99                    Any Horse                   as type                as type          as type           as type
+       00                          Any                     as type                as type          as type           as type
+
+The majority of regular men at arms are zero level charac-              demanded by a captain is equal to his level multiplied
+ters with 1d4+3 hit points; if more experienced soldiers                by 100 gold pieces.
+are desired, then the game master must decide with what               • Crossbowman: Practiced in the use of crossbows and
+frequency they are available and what payment they re-                  willing to fight as light footmen when required. A heavy
+quire in accordance with the campaign milieu. Similarly,                crossbowman will often require a light footman to shield
+the prospect of raising militias and levies is not addressed            him whilst reloading. Typical equipment includes stud-
+here, their quality depending on many factors, but in most              ded armour, light crossbow, quiver with twelve light
+cases being inferior to that of professional soldiery.                  bolts, and hand axe.
+As with most standard hirelings, very few men at arms will            • Crossbowman (Mounted): Trained to shoot and reload
+agree to serve for periods of less than a month and ser-                light crossbows from horseback, mounted crossbow-
+geants, lieutenants and captains will never agree to serve              men are also willing to fight hand to hand when neces-
+for such a limited duration. Mercenaries retained on a                  sary. Typical equipment includes a light warhorse with
+short term basis will rarely agree to perform dangerous du-             gear, studded leather, light crossbow, quiver with twelve
+ties unless paid considerably more than the standard sum;               light bolts, and light pick.
+indeed, thirty times the daily wage is typically demanded.
+                                                                      • Footman, Heavy: Intended primarily for fighting and ma-
+• Artillerist: Required for the operation of siege weapons              noeuvring in close order on open ground, heavy footmen
+  and other engines of war; in desperate circumstances,                 employ the appropriate arms and armour. Typical equip-
+  artillerists will fight in the manner of light footmen.               ment includes scale armour, halberd, and short sword.
+  Typical equipment includes studded armour, short
+  sword, and dagger.                                                  • Footman, Heavy (Mounted): Familiar enough with
+                                                                        horses to ride them, but not trained to fight from horse-
+• Bowman, Long: Expert in the use of powerful bows,                     back, mounted heavy footmen dismount to fight. Horses
+  long bowmen also serve as light footmen when re-                      need to be looked after during combat, which requires
+  quired. Typical equipment includes studded armour,                    one man for every four mounts. Typical equipment in-
+  long bow, quiver with twelve arrows, and hand axe.                    cludes a riding horse with gear, scale armour, halberd,
+• Bowman, Short: Proficient in the use of bows, short                   and short sword.
+  bowmen can also fight as light footmen, but usually will            • Footman, Light: Accustomed to fighting in open order
+  not. Typical equipment includes studded armour, short                 and traversing broken or rough terrain, light footmen are
+  bow, quiver with twelve arrows, and hand axe.                         armed and armoured accordingly. Typical equipment in-
+• Bowman (Mounted): Skilled at shooting from the saddle,                cludes studded armour, large shield, spear, and hand axe.
+  but generally unwilling to close to melee; mounted bow-             • Footman, Light (Mounted): Familiar enough with hors-
+  men have a reputation for poor discipline. Typical equip-             es to ride them, but not trained to fight from horseback,
+  ment includes a light warhorse with gear, studded armour,             mounted light footmen dismount to fight. Horses need
+  short bow, quiver with twelve arrows, and hand axe.                   to be looked after during combat, which requires one
+• Captain: Equivalent to a fifth to eighth level fighter,               man for every four mounts. Typical equipment includes
+  but incapable of conventional advancement by level. A                 a riding horse with gear, studded armour, large shield,
+  captain may lead twenty men at arms and one lieuten-                  spear, and hand axe.
+  ant for every level of experience he possesses, as well as          • Horseman, Heavy: Most effective when attacking in
+  the necessary number of sergeants; the monthly wage                   very close order on open terrain, heavy horsemen are
+

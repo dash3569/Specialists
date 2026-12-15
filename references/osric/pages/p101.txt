@@ -1,0 +1,65 @@
+                                                                  89                                                         Spells
+
+Interposing Hand                                                       negate the invisibility of all the others. However, if one of
+Arcane Evocation                                                       the creatures affected by the spell’s radius (not the direct
+                                                                       recipient) attacks, the invisibility only of that one creature
+Level:                   Magic user 5                                  is negated thereby. In order to remain invisible, those who
+Range:                   10 ft/ level                                  were made invisible by virtue of the spell’s radius must
+Duration:                1 round/ level                                remain within 10 ft of the creature upon whom the spell is
+Area of Effect:          Magical disembodied hand                      centred. All creatures affected can see each other.
+Components:              V,S,M
+Casting Time:            5 segments                                    Invisible Stalker
+Saving Throw:            None
+                                                                       Arcane Conjuration/ Summoning
+This spell creates a magical hand with the same number of              Level:                   Magic user 6
+hit points as the caster. The magic user can cause the hand            Range:                   10 ft
+to be as small as his or her own, or as large as a shield. The         Duration:                See below
+caster selects a foe, and the hand will place itself between           Area of Effect:          See below
+the magic user and that particular enemy, moving so rapidly            Components:              V,S,M
+that it cannot be avoided. It is strong enough to hold back            Casting Time:            1 round
+any creature weighing 200 lbs or less and will slow heavier            Saving Throw:            None
+opponents to half movement. The movement rates of op-
+ponents of truly massive size (such as dragons) will be ad-            This spell summons an invisible stalker (see Chapter V). The
+judicated by the GM, being slowed to a quarter movement                stalker will perform one task as commanded by the caster,
+rate or pushing the hand aside entirely.                               but resents its slavery and will always seek to misinterpret
+                                                                       a command if it is worded ambiguously.
+Invisibility
+Arcane Illusion/Phantasm                                               Irresistible Dance
+                                                                       Arcane Enchantment/ Charm
+Level:                   Magic user 2
+Range:                   Touch                                         Level:                   Magic user 8
+Duration:                See below                                     Range:                   Touch
+Area of Effect:          One creature                                  Duration:                1d4 +1 rounds
+Components:              V,S,M                                         Area of Effect:          One creature
+Casting Time:            2 segments                                    Components:              V
+Saving Throw:            None                                          Casting Time:            5 segments
+                                                                       Saving Throw:            None
+When the words of this spell are completed, the recipient
+and all he or she carries fade from sight, becoming invis-             The creature touched (successful to hit roll) flies into an
+ible. Even infravision cannot detect an invisible creature.            uncontrollable, twitching tarantella, dancing wildly. The
+The spell remains in effect until the invisible creature at-           creature’s armour class is penalised by –4, and it will fail
+tacks someone, the caster ends the spell, or the magic is              any and all saving throws during the spell’s duration. It
+dispelled. Note that the spell does not make the recipient             cannot act in any way, or gain benefit from a shield.
+any more quiet than normal, nor does it eliminate scents.
+The invisible person can see him- or herself, but the caster           Jump
+(unless they are one and the same) cannot. The spell cannot            Arcane Transmutation/ Alteration
+be cast upon an unwilling subject.                                     Level:                   Magic user 1
+                                                                       Range:                   Touch
+Invisibility, 10 ft Radius                                             Duration:                See below
+Arcane Illusion/ Phantasm                                              Area of Effect:          One creature
+Level:                   Magic user 3                                  Components:              V,S,M
+Range:                   Touch                                         Casting Time:            1 segment
+Duration:                See below                                     Saving Throw:            None
+Area of Effect:          All creatures within a 10 ft radius
+                                                                       This spell allows the subject to make one or more pro-
+Components:              V,S,M
+                                                                       digious leaps, one additional leap for each three caster
+Casting Time:            3 segments
+                                                                       levels above 1. Thus, at a caster level of 4, the spell permits
+Saving Throw:            None (willing target only)
+                                                                       a second leap, with additional leaps at level 7, 10, 13, etc.
+This spell operates as does the invisibility spell, but affects        The recipient of the spell may bound forward 30 ft, or may
+all creatures within 10 ft of the recipient at the time the            leap backward or straight up for a distance of 10 ft. The
+final words of the spell are uttered. If the creature upon             leap is almost perfectly straight, with no arc.
+which the spell was cast makes an attack, the attack will
+

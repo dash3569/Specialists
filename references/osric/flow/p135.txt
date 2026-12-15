@@ -1,0 +1,136 @@
+How to Play The First Time
+
+123
+
+a character. The bulk of listed armour and items is already
+taken into account for purposes of convenience.
+However, keep in mind that a character wearing armour
+has a maximum movement rate based on that armour,
+independent of all weight calculations (due to bulkiness).
+Thus, armour sets a maximum movement rate and also
+affects the total weight a character carries.
+Weight Carried Max. Movement
+up to 35lbs
+
+120 ft/round
+
+36-70 lbs
+71-105 lbs
+
+90 ft/round
+60 ft/round
+
+106-150 lbs
+
+30 ft/round
+
+Surprise
++1 (for armour lighter than
+chain mail only)
+Normal bonuses apply
+No normal bonuses apply
+(but penalties do)
+No normal bonuses apply
+(but penalties do); -1 extra
+penalty
+
+No movement is possible if attempting to carry more than
+150 lbs (as adjusted).
+Note that the table above assumes that the character in
+question has a base 120 ft move. If the character is of small
+race (such as a dwarf, gnome or halfling), a base move of
+90 ft may apply (deduct 30 ft from all movement rates,
+with a minimum of 30 ft; but do NOT change the effect of
+encumbrance on surprise/ initiative).
+Naturally, characters must have a container if they wish
+to carry liquids, large numbers of coins, etc. Capacities of
+sample containers are as follows:
+Container
+Small Pouch or Purse
+Large Pouch
+Small Sack
+Backpack
+Large Sack
+Waterskin
+
+Capacity
+1/4 cu. ft. or 2.5 lbs
+1/2 cu. ft. or 5 lbs
+1 cu. ft. or 10 lbs
+3 cu. ft. or 30 lbs
+4 cu. ft. or 40 lbs
+3 pints
+
+GAINING LEVELS
+Upon gaining the requisite number of experience points,
+a character may increase in level after completing a period of training under the tutelage of a more experienced
+teacher or, at higher levels, by study or practice. In general,
+the cost of training will be quite steep, even if the character
+is high enough level not to need a tutor.
+The cost of training will be approximately 1,500 gp per level, and will require 1d4 weeks to complete. Alternatively,
+the GM may assign a number of weeks of training based
+on his or her evaluation of the player’s and character’s
+performance.
+
+Random Experience Variable (Optional Rule)*: If this
+optional rule is used, the number of experience points
+required to gain a level is somewhat variable, representing the vagaries of a character’s individual experiences as
+an adventurer. The base number required to gain a level
+of experience, shown in the description of each character
+class, is modified for each level of experience by a random
+factor. There is a 50% chance that the base number will be
+reduced, and a 50% chance that it will be increased. Roll a
+d20 and multiply the result by the level to be attained to
+determine the exact amount by which the base number
+will be adjusted.
+* This optional rule is excluded from the Designation of Open
+Game Content.
+
+EXPERIENCE
+Experience points (“xp”) are awarded by the GM for slaying
+monsters and recovering treasure. The GM may also choose
+to award additional experience points in any situation in
+which he or she feels that the players deserve it, although
+the authors recommend that such instances should not be
+overly frequent nor the awards made too large. For treasure
+recovered, the guideline is 1 xp to the party per gold piece
+value, assuming that the money in question is successfully
+extracted from the adventure area and brought to a suitable home base or town.
+An exception is magic items, which should result in an experience point award of no more than one tenth of their
+gold piece value if kept. (Full experience may be awarded
+if such an item is sold to an NPC.) Award experience for
+slaying monsters according to the table given hereafter.
+Note that if the player character level vastly exceeds the
+monster level, a proportional reduction should be made.
+Hence, for example, a tenth level fighter slaying an orc in
+single combat should expect no more than a single experience point for so doing. Monster levels may be calculated
+as follows:
+Monster Level
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+
+Experience Value
+20 xp or below
+21-60
+61-150
+151-275
+276-500
+501-1,100
+1,101-3,000
+3,001-5,250
+5,251-10,000
+10,001 or higher
+
+The “monster level” for experience point purposes should
+not be confused with the creature’s equivalent level for
+combat purposes.
+
+

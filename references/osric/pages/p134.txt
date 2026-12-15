@@ -1,0 +1,57 @@
+                                                                 122
+
+                                                      CHAPTER III:
+                                                HOW TO PLAY
+                                                    The First Time
+After the players have created their characters, using char-           MOVEMENT
+acter sheets to record ability scores and other information,
+the GM will describe the situation. Often, the characters              Movement rates represent the distance a character (or
+are presumed to have already met and formed an adven-                  monster) can move in one minute (1 round). If a character is
+turing party, but this is completely up to the GM. The GM’s            moving cautiously (e.g., stalking, mapping), this movement
+description of the beginning of the game might include a               rate is divided by 10. A party of adventurers with a move-
+few details about the world, or this knowledge might be                ment rate of 90 ft would move at 90 ft per turn through a
+reserved for the players to discover bit by bit. Regardless            dungeon (moving cautiously), and in combat (not moving
+of the level of campaign information, the GM will also de-             cautiously) they would be moving 90 ft in a round. Running
+scribe the characters’ immediate surroundings—a tavern,                allows the character to double his or her movement rate.
+a wild moor, the top of a stairwell leading down into dark-            During combat, a flat-out run is not possible unless per-
+ness, or whatever other situation the GM has chosen as the             forming a charge or fleeing from combat.
+starting point for these adventurers’ careers. After setting           Dividing movement rate by 5 (e.g., 60 ft becomes 12) gives
+the scene, the course and success of the party is down to              the number of miles the character can travel in a day at
+the players’ judgment and creativity.                                  walking speed along fairly level terrain. Thus, a character
+The players tell the GM what their characters are doing,               with a movement rate of 120 ft can march 24 miles in one
+such as “Leofric climbs the slope, sword in hand, to see               day. Mounted characters use their horse’s movement rate
+what’s at the crest,” or, “I light my torch and head down              rather than their own, of course.
+the stairs.” The GM responds by telling the players what
+the characters see, hear, taste, smell and feel. There will            ENCUMBRANCE AND BASE
+sometimes be peaceful encounters with non-player char-                 MOVEMENT RATE
+acters (NPCs), and the GM will play the roles of these, either
+playing the part or giving the players a summary of what               Having the right tool for the right task can mean the dif-
+the NPC says and does.                                                 ference between life and death beneath the ground in an
+                                                                       abandoned tomb or dungeon complex. Players may be
+                                                                       tempted to load their characters up with too much gear,
+TIME MEASUREMENT                                                       burdening movement and restricting their fighting capa-
+For the characters, time is not measured in the real time of           bility. Naturally, there is a limit to what an adventurer can
+the players around the gaming table. Time may pass faster              reasonably carry, and a character weighted down with
+or slower in the game world, even to the extent of the                 every conceivable piece of equipment will soon find that
+GM’s mentioning, for example, “a month passes.” Game                   it is best to be selective in choosing how much to carry. If
+time is measured in turns (10 minutes), rounds (1 minute)              for no other reason, those same sacks and backpacks need
+and segments (six seconds). Unless the party is engaged                to be empty enough to carry out the vast troves of coins
+in combat, almost all game time in dungeons is measured                and other treasure the party expects to find! Moreover, if
+in the 10-minute turn.                                                 the party must flee from pursuers, it may not be important
+                                                                       to be the fastest, but it is of crucial importance not to be
+The GM normally records the passage of time, but a few                 the slowest!
+GMs delegate keeping track of time to a particularly trust-
+worthy player.                                                         The most weight a character can carry is 150 lbs, plus
+                                                                       whatever additional weight is allowed for the character’s
+Measuring time can be important for many reasons; torches              strength. This additional weight allowance permitted by
+burn down to useless stubs, food is consumed, and wound-               the character’s strength is simply subtracted from the
+ed characters heal damage as they rest. In dangerous envi-             weight on the table below to determine a character’s
+ronments, such as wildernesses or dungeons, the GM will                level of encumbrance. For instance, a character carry-
+typically make periodic checks to see if any “wandering                ing 85 lbs of gear would normally be encumbered; the
+monsters” appear. These checks are normally carried out                same character with a 50 lb weight bonus can carry 85 lbs
+every so many turns, or hours, or days. Since wandering                without being encumbered, and between 86–120 lbs in
+monsters rarely have treasure, the appearance of wan-                  the 90 ft/round movement category. The GM must apply
+dering monsters serves to reward characters who do not                 common sense to determinations of encumbrance, taking
+waste time (or more accurately, to punish those who do).               into account the fact that an extraordinarily bulky item,
+See “Exploring the Dungeon” for more on this.                          even if it is quite light, will be so unwieldy as to encumber
+

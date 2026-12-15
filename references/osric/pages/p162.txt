@@ -1,0 +1,61 @@
+How to Play The First Time                                         150
+
+but doing so is actively detrimental to heroic gaming. Had               Order of Play: When starting out with OSRIC games, each
+we included a “horse riding” skill, characters would start               day should be resolved separately. More experienced GMs
+falling off their horses. This strikes us as unnecessary, in the         sometimes tend to allow the days to run together; but
+context of heroic adventure gaming, so if you seek a ge-                 please don’t try this until you are certain you know what
+neric skill system for your game, seek it elsewhere. Success             you’re doing. The order of events is as follows:
+at most horse-riding tasks (for example) is automatic.                    1. Setup: The GM advises the party of prevailing weath-
+Where a player character tries something beyond the                          er conditions and the party decides which way to go.
+mundane, the GM should determine the chances of suc-                      2. Navigation: The GM checks in secret to determine if
+cess on an ad-hoc basis. The GM should look at the circum-                   the party has become lost.
+stances and the character’s class, level, race, and ability
+scores and make an informed judgement about his or her                    3. Wandering Monster Check: The GM rolls for wander-
+chances of success. This could be a flat judgement—”you                      ing monsters.
+succeed” or “you fail”—but is more commonly a die-roll of                 4. Move and Act: Party members move, make station-
+some kind. The GM should usually tell the player what the                    ary actions, or both.
+chance is, ask the player if they still wish to proceed, and              5. Encounter: Any encounter is resolved.
+if so allow the player to make the appropriate roll him- or
+herself. However the GM always has the right to roll the                  6. Camp: The GM indicates what options the party has
+dice on behalf of the player, or in secret, if the GM feels                  for a campsite. The party camps.
+the situation demands it.                                                  7. Wandering Monster Check: The GM rolls for wan-
+In determining the ad-hoc chance for success for various                      dering monsters again, and if one is met, begins the
+tasks, it may be helpful for the GM to look at other similar                  resulting encounter.
+tasks that have already been defined. For instance, the                  On the time scales allowed for wilderness adventures,
+strength-based chances to Open Doors and/or Bend Bars,                   most static actions take negligible time, so as a general
+the magic user’s intelligence-based Chance to Know Spells,               rule a player character can combine many static actions
+and the constitution-based roll to survive System Shocks                 with a normal move.
+can all be extrapolated to cover a wider variety of situa-                1. Weather and Direction: While choosing a direction
+tions. The same applies to saving throws, which consider                     of travel should present no problem to anyone capa-
+class and level rather than just raw ability, so that high-level             ble of playing OSRIC, determining the weather can be
+characters will be generally more successful than lower                      a more complex matter.
+level characters, and each class will tend to have areas
+of speciality (clerics better at tasks that require a save vs                Some GMs write campaigns with detailed rules for
+death, Magic users at tasks that require a save vs spells, etc.)             randomly generating the weather by month or sea-
+                                                                             son. Others prefer to decide the weather on the spur
+Book-keeping: The GM should set up some simple sys-                          of the moment based on their gut feeling or to create
+tem for book-keeping and may wish to delegate some                           a sense of narrative tension. This is not a matter in
+tasks to the players. The present author, for example,                       which generic tables would be helpful—a campaign
+keeps a piece of scratch paper by his books and makes a                      set in a Norse winterland would need quite different
+tally mark when each turn has elapsed, enabling him to see                   tables to one set in a Caribbean archipelago—so no
+at a glance when to roll for wandering monsters, when the                    weather-generation rules are provided here. The GM
+next rest period is required, and when the party has run                     must decide and advise the party accordingly.
+out of lantern fuel. In extreme cases, if the campaign has
+grown so large that ten or more players per session is typi-              2. Lost: The party will never become lost if following a
+cal, an assistant GM can help–the assistant, or apprentice,                  road, river or other natural feature, nor if they are follow-
+GM helps the main GM with book-keeping and organisa-                         ing an accurate map, nor if they are travelling over ter-
+tion, and may help the main GM design new dungeons                           rain at least one party member knows well. (This could
+and adventures, eventually becoming either a co-GM or                        include an NPC guide if one is hired for the purpose.)
+branching off into a separate sub-campaign.                                  Otherwise, the party’s chance of getting lost depends
+                                                                             on the terrain and prevailing weather conditions. If
+                                                                             the party is crossing a flat savannah towards a range
+EXPLORING THE WILDERNESS                                                     of mountains they can see, the chances of becoming
+For the purposes of this section of the OSRIC rules,                         lost are negligible, but if they are travelling a forest
+“Wilderness” can mean any adventure in open country,                         at night through thick fog, getting lost is virtually
+including adventures at sea. The basic unit of time for wil-                 guaranteed!
+derness exploration is the day. It is a good idea for the GM                 As a guideline, allow a 10%-25% chance of getting
+to use paper marked with a hexagonal grid (“hex paper”)                      lost if the party is crossing normal terrain and taking
+to pre-draw maps of the wilderness before the players                        normal precautions.
+explore it, if possible.                                                     If the party does become lost, determine their actual
+                                                                             direction of travel randomly. In most cases they will
+

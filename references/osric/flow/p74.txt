@@ -1,0 +1,152 @@
+Spells
+
+62
+
+Feign Death
+
+acorn seeds, a successful saving throw against the explosion of
+a holly berry fire seed reduces the damage inflicted by one-half.
+
+Druidic Necromancy
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 2
+10 ft
+4 rounds + 2 rounds/ caster level
+One creature
+V,S,M
+3 segments
+None
+
+With the exception of any distinctions detailed above, this
+spell is identical to the magic user’s (not the clerical) spell
+of the same name.
+
+Finger of Death
+Druidic Enchantment/ Charm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 7
+60 ft
+Instantaneous
+One creature
+V,S,M
+5 segments
+Negates
+
+The casting of this spell culminates when the druid points
+a finger at his or her chosen victim. If the target fails a saving throw, it dies.
+
+Fire Seeds
+Druidic Conjuration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 6
+40 ft (see below)
+1 turn/ caster level
+See below
+V,S,M
+1 round/ seed
+Half
+
+By casting this spell upon a group of seeds, either acorns or
+holly berries, the druid imbues them with the potential to erupt
+in a violent explosion of magical fire. Transformed acorns may
+be used as missiles, and transformed holly berries as delayedaction bombs. The spell allows the druid to create four acorn
+fire seeds or eight holly berry fire seeds, or a proportionate
+combination such as two acorns and four holly berries. Acorns
+may be thrown at a range of up to 40 ft and cause 2d8 points of
+damage in a radius of 5 ft, igniting any combustibles that fail
+item saving throws. If an acorn strikes its target with a successful to-hit roll, the target is not entitled to a saving throw. Even
+if the attack misses, the target may be caught in the blast area
+(and would be entitled to a saving throw for half damage, as
+any other creature within the blast area). The holly berries may
+be thrown no more than 6 ft, or may be left in place to ignite
+upon a command word. (The range of the command word is
+40 ft.) Holly berries create an explosion in an area of 5 × 5 ft,
+inflicting 1d8 points of damage and causing combustible items
+to make saving throws against magical fire or burn. As with the
+
+Fire Storm (Reversible)
+Druidic Evocation
+Level: Druid 7
+Range: 150 ft
+Duration: 1 round
+Area of effect: 20 × 20 × 20 ft area per caster level
+Components: V, S, M
+Casting Time: 9 segments
+Saving Throw: Half
+The fire storm invocation is a modified and enlarged version of wall of fire. It lasts for only a single round, and does
+only half the damage of a wall of fire (i.e. 2d8 damage), but
+the huge area of effect makes it devastating.
+The spell’s reverse extinguishes all normal fire in the area
+of effect, or will instantly kill one fire elemental (no saving throw).
+
+Fire Trap
+Druidic Evocation
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 2
+Touch
+Permanent until tripped
+One object
+V,S,M
+1 turn
+Half
+
+With the exception of any distinctions detailed above, this
+spell is identical to the magic user spell of the same name.
+
+Hallucinatory Forest
+Druidic Illusion/ Phantasm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 4
+80 ft
+Permanent
+40 ft square/ caster level
+V,S,M
+6 segments
+None
+
+By casting this spell, the druid creates the illusion of a forest in the spell’s area of effect. Woodland fey and other
+druids will immediately discern the forest’s illusory nature,
+but even normal animals will be fooled by the forest’s appearance. The illusion is not tactile, only visual, so it is likely
+that intelligent beings entering the forest will quickly realize they are walking in an illusion. However, the mere
+realization that the forest is not real does not dispel the
+illusion, and it will continue to limit vision and possibly
+create other inconveniences; horses, for example, will not
+walk a straight path through the illusion, circling around
+the “trees” they perceive as real.
+
+

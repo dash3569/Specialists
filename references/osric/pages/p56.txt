@@ -1,0 +1,70 @@
+Spells                                                            44
+
+This powerful spell allows the cleric permanently to re-               Cure light wounds allows the cleric to lay hands upon a
+move virtually all forms of blindness. The reverse of the              wounded creature, restoring 1d8 hit points to the spell’s
+spell permits a saving throw, and the cleric must success-             beneficiary. The reverse of the spell operates in the same
+fully touch the spell’s intended target to inflict blindness           manner (although requiring a to hit roll), but inflicts 1d8
+(permanent duration).                                                  hit points rather than healing. If the cleric fails to hit while
+                                                                       casting cause light wounds, the spell is lost. This spell does
+Cure Critical Wounds (Reversible)                                      not heal disease, reattach limbs, or bring back the dead,
+Clerical Necromancy                                                    nor can it add hit points beyond a character’s normal num-
+                                                                       ber. Non-corporeal creatures are not affected by this spell,
+Level:                   Cleric 5
+                                                                       nor are undead, nor are creatures that are harmed only by
+Range:                   Touch
+                                                                       iron, silver, or magical weapons.
+Duration:                Instantaneous (permanent)
+Area of Effect:          Creature touched
+Components:              V,S
+                                                                       Cure Serious Wounds (Reversible)
+Casting Time:            8 segments                                    Clerical Necromancy
+Saving Throw:            None (Neg.)                                   Level:                    Cleric 4
+                                                                       Range:                    Touch
+This powerful spell is similar in nature to cure light wounds,         Duration:                 Instantaneous (permanent)
+operating in the same fashion but healing 3d8+3 hit points             Area of Effect:           One creature
+of damage. The reverse of the spell functions as cause criti-          Components:               V,S
+cal wounds, but delivers 3d8+3 points of damage.                       Casting Time:             7 segments
+                                                                       Saving Throw:             None (Neg.)
+Cure Disease (Reversible)
+Clerical Abjuration                                                    A benison similar to cure light wounds, cure serious wounds
+                                                                       permits the cleric to lay on hands for 2d8+1 hit points of
+Level:                   Cleric 3
+                                                                       healing. The spell’s limits are otherwise similar to those of
+Range:                   Touch
+                                                                       cure light wounds. The reverse of the spell causes damage
+Duration:                Instantaneous (permanent)
+                                                                       rather than healing, requiring that the cleric successfully
+Area of Effect:          Creature touched
+                                                                       touch the target.
+Components:              V,S
+Casting Time:            1 turn
+Saving Throw:            None (Neg.)
+                                                                       Detect Charm (Reversible)
+                                                                       Clerical Divination
+By means of this spell, the cleric may cure most diseases              Level:                    Cleric 2
+by laying hands upon the afflicted creature. Depending                 Range:                    30 ft
+upon the nature of the disease, full recovery may require              Duration:                 1 turn
+as little time as a single turn, or as long as a week. The             Area of Effect:           See below
+spell’s reverse, cause disease, requires that the cleric suc-          Components:               V,S
+cessfully touch the intended victim, who is permitted a                Casting Time:             1 round
+saving throw against the spell’s insidious effects. If the sav-        Saving Throw:             None
+ing throw is failed, the effects of the disease will manifest
+within 1d6 turns, inflicting 1 hit point of damage per turn            This spell reveals to the cleric whether a creature is sub-
+thereafter and one point of lost strength per hour (6 turns)           ject to a charm spell. The spell’s magic can discern a charm
+until the victim is reduced to 10% of his or her original hit          (or lack thereof) on up to ten creatures. The reverse of the
+points and strength. Until the disease is cured or runs its            spell conceals the existence of a charm, but affects only one
+course, the afflicted person will not be able to naturally             creature.
+recover either strength or hit points over and above 10%.
+The disease runs its course in 1d6 days.                               Detect Evil (Reversible)
+                                                                       Clerical Divination
+Cure Light Wounds (Reversible)                                         Level:                    Cleric 1
+Clerical Necromancy                                                    Range:                    Caster
+Level:                   Cleric 1                                      Duration:                 1 turn + 5 rounds/ level
+Range:                   Touch                                         Area of Effect:           Path 10 ft wide, 120 ft long
+Duration:                Instantaneous (permanent)                     Components:               V,S,M
+Area of Effect:          Creature touched                              Casting Time:             1 round
+Components:              V,S                                           Saving Throw:             None
+Casting Time:            5 segments
+Saving Throw:            None (Neg.)                                   This spell allows the cleric to discern emanations of evil (or
+                                                                       good, in the case of the spell’s reverse) within the spell’s
+

@@ -1,0 +1,62 @@
+                                                         159                    Dungeons, Towns and Wildernesses
+
+
+ d%            Result        d%             Result              d%              Result      d%             Result
+20-23 columns or pillars    70-71 screen                        27 candlestick             70-71 scroll
+ 24 curtain or tapestry     72-76 shrine                        28 carafe                   72 scroll tube
+ 25 drum                     77 side chair                     29-30 chalk                  73 sheet
+26-27 font                  78-79 stand                         31 crucible                 74 skin
+28-29 gong                  80-82 statue                        32 cruet                    75 skull
+30-35 holy symbol            83 throne                          33 crystal ball             76 spatula
+36-37 holy writings         84-85 thurible                      34 decanter                 77 measuring spoon
+38-43 idol                  86-88 tripod                        35 desk                     78 stand
+44-48 incense burner        89-90 vestry                        36 dish                     79 stool
+ 49 kneeling bench          91-97 vestments                    37-38 flask                  80 stuffed animal
+50-53 lamp                  98-99 votive light                  39 funnel                   81 tank container
+54-55 lectern                00 whistle                         40 furnace                  82 tongs
+                                                               41-44 herbs                  83 tripod
+Torture Chamber                                                 45 horn                     84 tube, container
+ d%            Result        d%             Result              46 hourglass               85-86 tube, piping
+                                                               47-48 jar                    87 tweezers
+01-02 bastinadoes           49-50 pillory
+                                                                49 jug                     88-90 vial
+ 03 bell, huge              51-54 pincers
+                                                                50 kettle                   91 water clock
+04-06 bench                 55-56 pliers
+                                                                51 ladle                    92 wire
+07-10 iron boots            57-58 huge pot
+                                                               52-53 lamp                  93-00 workbench
+11-15 branding irons        59-66 rack
+16-20 brazier               67-68 ropes                        Container Contents
+21-22 cage                   69 stocks
+23-26 chains                70-71 stool                         d%              Result      d%             Result
+ 27 chair with straps       72-75 strappado                    01-03 ashes                 49-56 liquid
+ 28 clamps                  76-78 straw                        04-06 bark                  57-58 lump
+29-31 cressets              79-80 table                        07-09 bone                  59-61 oily
+ 32 fetters                  81 thongs                         10-14 chunks                62-65 paste
+33-35 fire pit              82-85 thumb screws                 15-17 cinders               66-68 pellets
+ 36 grill                   86-88 torches                      18-22 crystals              69-81 powder
+37-38 hooks                 89-90 “U” Rack                     23-26 dust                  82-83 semi-liquid
+39-43 iron maiden            91 vice                           27-28 fibres                84-85 skin or hide
+ 44 knives                  92-93 well                         29-31 gelatin               86-87 splinters
+ 45 manacles                94-96 wheel                        32-33 globes                88-89 stalks
+ 46 oubliette               97-99 whips                        34-37 grains                90-92 strands
+47-48 oil                    00 whip, cat-o-nine tails         38-40 greasy                93-95 strips
+                                                               41-43 husks                 96-00 viscous
+Alchemy Lab                                                    44-48 leaves
+ d%            Result        d%             Result
+                                                               Personal and Miscellaneous
+01-03 alembic                54 magic circle
+04-05 balance and weights    55 mortar and pestle               d%              Result      d%             Result
+06-09 beaker                 56 pan                             01 awl                      51    fuel oil
+ 10 bellows                 57-58 parchment                     02 bandages                 52    scented oil
+ 11 bladder                  59 pentacle                        03 basin                    53    pan
+12-13 bottle                 60 pentagram                      04-05 basket                 54    parchment
+14-16 book                   61 phial                           06 beater                   55    pitcher
+ 17 bowl                     62 pipette                         07 book                     56    musical pipes
+ 18 box                      63 pot                            08-09 bottle                 57    smoking pipe
+19-22 brazier                64 prism                           10 bowl                     58    plate
+ 23 cage                     65 quill                           11 small box                59    platter
+24-25 cauldron              66-68 retort                       12-13 brush                  60    pot
+ 26 candle                   69 stirring/mixing rod             14 candle                   61    pouch
+

@@ -1,0 +1,61 @@
+How to Play The First Time                                      138
+
+  well armed and fearsome in combat. Typical equipment                Non-Human Mercenaries: The opportunity to retain the
+  includes a heavy warhorse with gear, mail barding, mail             services of non-human mercenaries is something that de-
+  armour, large shield, lance, long sword, and dagger.                pends on an individual campaign milieu; however, it is typ-
+• Horseman, Medium: Capable of delivering a powerful                  ically more difficult than enlisting standard men at arms.
+  charge over open ground and in close order, well used               Individuals of mixed ancestry, such as half elves or half
+  medium horsemen can prove decisive. Typical equipment               orcs may be found amongst the ranks of either parentage.
+  includes a medium warhorse with gear, scale barding,                In general, demi-humans will only agree to take service
+  scale armour, large shield, lance, broad sword, and dagger.         with a champion of their race or in a cause that is directly in
+• Horseman, Light: Swift in pursuit and quick to retreat,             their interest, with the aid of elves being the most difficult
+  light horsemen fight in open order and make excellent               to obtain. As an exception, dwarf mercenaries might, for
+  skirmishers. Typical equipment includes a light warhorse            double normal pay, be successfully recruited to fight in
+  with gear, leather barding, studded armour, small shield,           the causes of others.
+  lance, and hand axe.                                                Many humanoids, such as kobolds, goblins, orcs, hobgob-
+• Lieutenant: Equivalent to a second or third level fighter,          lins, bugbears or gnolls, may take service with evil aligned
+  but incapable of conventional advancement by level. A               characters that are powerful enough to master them or
+  lieutenant may lead ten men at arms for every level of              insidious enough to manipulate them. They may even
+  experience he possesses, as well as the necessary num-              serve for less than half pay, but such soldiery are given to
+  ber of sergeants; in addition, he may command a num-                breaches of discipline, vile behaviour, despoliation of any
+  ber of unassigned sergeants equal to his level. When                territory they pass through and the intolerable abuse or
+  serving a captain, only the lieutenant counts against               murder of any unfortunate inhabitants.
+  the number of men that may be led. The monthly wage                 Sage: The ultimate receptacle of knowledge and lore, a
+  demanded by a lieutenant is equal to his level multiplied           sage is a sort of mediæval research library contained in
+  by 100 gold pieces.                                                 one being. The sage can be summed up as a person with
+• Pikeman: Trained to fight with long pikes and manoeu-               a degree of knowledge on just about everything, a lot
+  vre in close formation on flat terrain, pikemen will also           of knowledge in a few specific fields, and authoritative
+  fight as heavy footmen. Mixed formations of more than               knowledge in his or her special fields of study.
+  one hundred pikemen and heavy foot require at least                 In game terms, the sage would be able to converse intel-
+  two months of drilling to be effective. Typical equipment           ligently on a wide variety of subjects but would give very
+  includes scale armour, pike, and short sword.                       good advice in his or her field of study, authoritative advice
+• Sapper: Necessary for the use of assault towers, the                in his or her special areas of research, and reasonable ad-
+  construction or undermining of fortifications, and other            vice in one or two other fields. Keep in mind, too, that all
+  siege works. Sappers fight in the manner of heavy foot-             this is relative—advice from a sage should never be lightly
+  men, but are usually lightly armoured and unwilling to              ignored, no matter the subject under discussion or area of
+  engage in combat. Typical equipment includes studded                study of the sage. Obviously, portraying such an individual
+  armour, short sword, and dagger.                                    presents a challenge: how much does the sage know and
+                                                                      in what areas does he or she know it? The tables presented
+• Sergeant: Equivalent to a first level fighter, but incapa-          here should help the GM to fully answer those questions.
+  ble of conventional advancement by level. A sergeant
+  can lead up to ten men independently or in service to a             First, the fields of specialty must be determined. As always,
+  lieutenant or captain. In any given company, there must             random generation scores are included but the GM should
+  be one sergeant for every five to ten men at arms. The              feel free to tailor a sage to campaign’s needs. Be careful
+  monthly wage required by a sergeant is ten times that               of meta-game questions or information. This is to say, the
+  of the troop type he leads.                                         players should not be able to ask things about which the
+                                                                      characters should have no knowledge, nor should the sage
+• Slinger: Adept in the use of the sling to disrupt and               divulge information which she should not possess. If laser
+  harass the enemy, slingers are also able fight as light             guns do not exist in your milieu, for instance, then no ques-
+  footmen, though they are generally restricted to light              tion concerning them should be answered.
+  armour and weapons. Typical equipment includes stud-
+  ded armour, small shield, sling, pouch with twelve bul-             Sage Ability Table
+  lets, and hand axe.                                                                                           Special Categories
+                                                                              d%               Minor Fields       in Major Field
+Optional Rule: At the discretion of the game master, a
+player character fighter of the appropriate level may serve           01-10                         1                    2
+as a sergeant, lieutenant or captain, as might an allied non-         11-30                         1                    3
+player character fighter or henchmen. A character of a re-            31-50                         1                    4
+lated class, such as ranger or paladin, might also suffice if         51-70                         2                    2
+the circumstances warrant such an allowance.                          71-90                         2                    3
+                                                                      91-00                         2                    4
+

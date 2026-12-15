@@ -1,0 +1,55 @@
+                                                                     135                               How to Play The First Time
+
+
+                                                      Equipment      Movement                                               Range
+     Men at Arms              Monthly Wage               Cost          Rate          Armour Class        Damage           Increment
+Crossbowman (Mounted)                   80 sp             197 gp       240 or 90                7       1d4+1 or 1d6           60
+Footman, Heavy                          40 sp              62 gp          60                    6        1d10 or 1d6           n/a
+Footman, Heavy (Mounted)                60 sp              99 gp       240 or 60                6        1d10 or 1d6           n/a
+Footman, Light                          20 sp              32 gp          90                    6            1d6                15
+Footman, Light (Mounted)                40 sp              69 gp       240 or 90                6            1d6                15
+Horseman, Heavy                        120 sp             675 gp       150 or 90                4       2d4+1 or 1d8           n/a
+Horseman, Medium                        80 sp             465 gp       180 or 60                5       2d4+1 or 2d4           n/a
+Horseman, Light                         60 sp             294 gp       240 or 90                6       2d4+1 or 1d6            10
+Lieutenant                             Special            as type       as type              as type       as type           as type
+Pikeman                                 60 sp              59 gp          60                    6       1d6+1 or 1d6           n/a
+Sapper                                  80 sp              25 gp          90                    7        1d6 or 1d4             10
+Sergeant                               Special            as type       as type              as type       as type           as type
+Slinger                                 60 sp              28 gp          90                    6       1d4+1 or 1d6           35
+
+
+    Ship Crew           Monthly Wage             Equipment Cost Movement Rate      Armour Class         Damage         Range Increment
+Lieutenant                   Special                as type         as type            as type           as type            as type
+Marine                        60 sp                  70 gp            60                  5                1d6              15 or 10
+Master                       Special                as type         as type            as type           as type            as type
+Mate                         600 sp                 as type         as type            as type           as type            as type
+Oarsman                      100 sp                  35 gp            90                  6             1d6 or 1d4             10
+Sailor                        40 sp                  20 gp            120                 9             1d6 or 1d4             10
+
+Alchemist: Learned in the admixture and creation of                        Armourer: Required for the production and maintenance
+the various powders, elixirs, unguents, salves, ointments,                 of armour and shields; for every sixty men at arms or bard-
+oils, essences, and other arcane ingredients. A level seven                ed warhorses present, there must be at least one armourer
+magic user requires the aid of an alchemist to create magi-                available. Each must be provided with a workroom and
+cal potions; by level eleven such assistance is no longer                  forge at an additional cost, but sufficient apprentices and
+needed, but will reduce the cost and time involved by half                 assistants are assumed to be accounted for as part of his
+if available. In general, alchemists must be sought in cities.             monthly wage. Whilst otherwise unoccupied, and given an
+It is very unlikely that they will take service with a player              initial week in which to prepare, an armourer of sufficient
+character unless retained for a year or more, provided with                skill may produce items in accordance with the table be-
+a well stock laboratory and an initial fiscal incentive of up              low; the GM should determine the additional cost involved
+to one hundred gold pieces.                                                and what level of skill an individual armourer has reached.
+
+         Armour Type                              Days to Produce                  Skill Level                Required Hirelings
+         Helmet, Small                                 2 days                        High                           Armourer
+         Helmet, Great                                10 days                        High                           Armourer
+        Padded Armour                                 30 days                         Low                             Tailor
+        Leather Armour                                10 days                         Low                    Armourer, Leatherer
+          Ring Armour                                 20 days                         Low                  Armourer, Leatherer, Tailor
+        Studded Armour                                15 days                         Low                  Armourer, Leatherer, Tailor
+          Scale Armour                                30 days                         Low                  Armourer, Leatherer, Tailor
+          Mail Armour                                 45 days                       Average                         Armourer
+         Splint Armour                                20 days                         Low                Armourer, Blacksmith, Leatherer
+        Banded Armour                                 30 days                        High                           Armourer
+          Plate Armour                                90 days                        High                           Armourer
+             Shield, Large                             2 days                         High                     Armourer, Carpenter
+             Shield, Small                             1 day                          High                     Armourer, Carpenter
+

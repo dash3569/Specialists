@@ -1,0 +1,153 @@
+Spells
+
+78
+
+is a chance that it will collapse in on itself (roughly 25%,
+adjusted by the GM for the type of material being dug).
+
+Dimension Door
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 4
+Caster
+See below
+Caster
+V
+1 segment
+None
+
+Dimension door is a weak form of teleportation, more controllable than blink, but severely limited in range. The teleportation is limited to 30 ft per caster level. Unlike blink,
+a dimension door spell operates with perfect accuracy,
+either to a place the caster can see or clearly visualize, or
+in response to directions (example: “120 ft forward and 30
+ft to the right”). If the caster’s directions land him or her
+inside a solid object, he or she is stunned and trapped in
+the astral plane, held in a sort of suspended animation for
+eternity unless rescued. The spell is subject to a maximum
+weight limit of 500 lbs of additional weight, with each lb of
+living matter counting for twice its actual weight. Recovery
+from the experience of this form of teleportation is not
+immediate, although it is quite rapid. The caster cannot
+act for a period of 6 segments following the transition.
+
+Disintegrate
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 6
+5 ft/ level
+Instantaneous
+See below
+V,S,M
+6 segments
+Negates
+
+This spell disintegrates matter of any kind: animal, vegetable, or mineral. Matter of a magical nature will also be
+destroyed, although evocations of magic force (such as
+a wall of force, globe of invulnerability, or shield) are not
+affected (not being matter). An entire creature, or an area
+of non-living matter up to 10 × 10 ft/level, will be utterly
+obliterated by this powerful spell. The spell cannot be used
+to destroy both living and non-living matter; once it hits
+its first target it will take effect upon that matter and not
+pass beyond.
+
+Dispel Magic
+Arcane Abjuration
+Level:
+Range:
+Duration:
+Area of Effect:
+
+Magic user 3
+120 ft
+Permanent
+30 ft cube
+
+Components:
+Casting Time:
+Saving Throw:
+
+V,S
+3 segments
+None
+
+Except as noted above, this spell is identical to the clerical
+spell dispel magic.
+
+Distance Distortion
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 5
+10 ft/ level
+1 turn/ level
+100 square ft/ level
+V,S,M
+6 segments
+None
+
+This spell is cast with a summoned earth elemental as its
+focus. The casting of the spell is fascinating to summoned
+elementals and is sufficient to maintain the caster’s control
+over the elemental (although he or she cannot command
+it to act while in the process of casting). When the casting
+is completed, the earth elemental disperses into the substance of the earth as directed, where it creates a dimensional distortion of the spell’s area of effect. Travel through
+the distorted area takes twice as long (and seems twice as
+far) as it should, or seems half as long and takes half the
+normal travel time (determined by the caster when casting
+the spell). The area does radiate magic, slightly, and the
+reality will be perceived by true seeing (although the travel
+time will still be altered even for those who know that the
+distance is distorted). Otherwise, the spell is utterly undetectable. Otherwise, the spell is utterly undetectable.
+
+Duo-Dimension
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 7
+Caster
+3 rounds + 1/ level
+Caster
+V,S,M
+7 segments
+None
+
+By means of this spell, the caster reduces him- or herself to
+a two-dimensional sheet with no third dimension. He or
+she can fit through the thinnest of spaces provided they
+are large enough to accommodate his or her remaining
+two dimensions—he or she cannot bend down while
+two-dimensional. Moreover, he or she can become invisible by the simple expedient of turning sideways. While
+two-dimensional, the caster can move, cast spells, and
+otherwise act normally. If attacked from the front or back,
+however, he or she takes three times normal damage.
+Casting the spell requires expensive material components
+of (1d4+4)×1,000 gp in value.
+
+

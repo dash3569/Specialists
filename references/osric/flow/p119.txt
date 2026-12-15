@@ -1,0 +1,174 @@
+Spells
+
+107
+
+Symbol of Stunning: Creatures with a total of 160 or
+fewer hit points are stunned for 3d4 rounds, dropping
+whatever they are holding.
+Material components for this spell cost at least 10,000 gp.
+
+Telekinesis
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 5
+10 ft/ level
+2 rounds + 1/ level
+25 lbs/ level
+V,S
+5 segments
+None
+
+When travelling to a false destination, the player rolls
+1d20+80 on the table rather than rolling d%, as there is
+no real destination.
+On Target: The caster appears in the correct location.
+
+This spell allows the caster to move objects through force
+of will, up to a weight limit of 25 lbs per level. An object
+can be accelerated to a deadly velocity over the course
+of a few minutes. The base speed is 20 ft/ round, but the
+caster can double this speed every round (to 40 ft, then 80
+ft, then 160 ft) to a maximum of 102,400 ft/ round (1,706 ft/
+second). For every 2,000 ft/ round that an object is travelling, it will sustain 1d6 damage if it strikes another object.
+The spell allows an object to be moved in any direction,
+horizontally or vertically.
+
+Teleport
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 5
+Touch
+Instantaneous
+250 lbs + 150/ level over 10th
+V
+2 segments
+None
+
+The teleport spell permits the caster to transport him- or
+herself, and any additional weight he or she can carry,
+instantly from one place to another. The magic user must
+be familiar with the destination (see below), but there is
+no effective range to the spell, although it does not permit
+travel to other planes.
+Familiarity
+
+On Target Off Target
+
+Very familiar
+01–97
+Studied carefully 01–94
+Seen casually
+01–88
+Viewed once
+01–76
+False destination (1d20+80)
+
+98–99
+95–97
+89–94
+77–88
+—
+
+or she can currently see it, has been there often, or has
+used other means (such as scrying) to study the place for
+at least one hour. “Seen casually” is a place that the caster
+has seen more than once but with which he or she is not
+very familiar. “Viewed once” is a place that the caster has
+seen once, possibly using magic. “False destination” is a
+place that does not truly exist, or if the caster is teleporting
+to an otherwise familiar location that no longer exists as
+such, or has been so completely altered as to no longer be
+considered “familiar.”
+
+Similar
+Area
+
+Mishap
+
+100
+98–99
+95–96
+89–90
+81–92
+
+—
+100
+97–100
+99–100
+93–100
+
+To see how well the teleportation works, the player will roll
+d% and consult the preceding table. Refer to the following
+information for definitions of the terms contained in table:
+Familiarity: “Very familiar” is a place where the caster
+has been very often and feels at home. “Studied carefully” is a place the caster knows well, either because he
+
+Off Target: The caster appears safely, a random distance
+away from the destination in a random direction. Distance
+off target is 1d10x1d10% of the distance that was to be
+travelled. The direction off target is determined randomly
+Similar Area: The caster winds up in an area that is visually
+or thematically (depending on how the caster identified
+it while casting) similar to the target area. It is possible
+(25% chance) that this result will indicate that the correct
+location has been reached but that the caster and party
+will arrive too high, falling 1d% ft unless there is means to
+arrest the fall. If the party arrives too high and the result
+would entomb them in a solid surface, they die instantly.
+Generally, the caster will appear in the closest similar place
+within range. If no such area exists within the spell’s range,
+the spell simply fails.
+Mishap: The caster and anyone else teleporting with him
+or her arrive beneath the destination point, causing instant
+death if the area is solid.
+
+Temporal Stasis (Reversible)
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 9
+10 ft
+Permanent
+One creature
+V,S,M
+9 segments
+None
+
+This spell places the victim into a magical sleep so deep
+that it is akin to suspended animation. The victim does not
+age or change in any way and does not need to breathe or
+eat. The sleep lasts until the victim is awakened by the use
+of dispel magic or the spell’s reverse form.
+
+Time Stop
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+
+Magic user 9
+10 ft
+1 segment/ 2 levels + 1d8
+segments
+
+

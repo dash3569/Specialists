@@ -1,0 +1,151 @@
+Spells
+
+Casting Time:
+Saving Throw:
+
+56
+
+1 segment
+None
+
+By the utterance of a single word of power, the cleric
+transports him- or herself infallibly to a prepared place of
+sanctuary. Before the spell can be cast with success, a place
+in the sanctuary must be inscribed with a rune corresponding to the cleric’s word of recall; any later elimination of this
+
+rune by any person other than the cleric will not affect the
+proper functioning of the spell. Transportation by means
+of word of recall is instantaneous and not subject to error.
+The sanctuary may be of any distance from the cleric, and
+may be above or below ground. The cleric may also transport as much as 25 lbs of other material per level of experience, including equipment or even another living being.
+
+DRUID SPELLS
+Druidic spells draw upon the divine power of nature, and
+operate according to similar principles as clerical spells.
+Any druidic spell with a material component requires (at
+a minimum) the use of mistletoe, holly, or oak leaves as
+described under the Druid class.
+
+damage they inflict. The spell does not influence the animals’ attitude toward the druid, so it is advisable to ensure
+ahead of time that they are friendly. The reverse of the spell
+halves their size and damage inflicted.
+
+Animal Friendship
+
+Druidic Conjuration/ Summoning
+
+Druidic Enchantment/ Charm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 1
+10 ft
+Permanent
+One normal animal
+V,S,M
+6 turns
+Negates
+
+The animal friendship spell enchants a normal animal of
+neutral alignment to become the druid’s faithful friend
+and companion. The animal to be enchanted must not be
+completely unintelligent but cannot be of greater than animal intelligence. If the animal fails its saving throw (made
+at the beginning of the spell’s casting), it will remain docile
+for the remainder of the casting time. Once the spell is
+complete, the animal will remain with the druid and can
+learn tricks similar to those that could be taught to a welltrained domestic pet. Each trick takes a week to learn, and
+after the animal has been with the druid for three months
+it will no longer be able to learn new tricks. During this
+period, if the animal is left alone by the druid for more
+than three days, the enchantment will be broken and the
+animal will revert to the wild. A druid may only have animal
+friends with hit dice totalling twice his or her level. (The
+total hit dice can thus increase as the druid gains levels.)
+
+Animal Growth (Reversible)
+Druidic Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 5
+80 ft
+2 rounds/ caster level
+Up to 8 animals in a 10 ft radius
+V,S,M
+7 segments
+None
+
+This spell causes up to 8 animals in the area of effect to
+grow to twice normal size, doubling their hit dice and the
+
+Animal Summoning I
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 4
+120 ft/ level
+See below
+See below
+V,S,M
+6 segments
+None
+
+A druid may use this spell to summon normal or giant animals of a specified type. The animals must be within the
+spell’s range to be summoned. Up to three summoning
+attempts may be made if animals of the specified type do
+not appear. Assuming that the summoned type of animal
+is within the spell’s range, up to 8 animals will appear, of
+no more than 4 hit dice each. These animals will assist the
+druid with a specific mission: winning a battle, travelling
+to a specific location, etc.
+
+Animal Summoning II
+Druidic Conjuration/ Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 5
+180 ft/ caster level
+See below
+See below
+V,S,M
+7 segments
+None
+
+This spell is similar to animal summoning I, but is more
+powerful. The spell will summon a maximum of six animals, each no greater than 8 HD, or up to 12 animals, each
+no greater than 4 HD.
+
+Animal Summoning III
+Druidic Conjuration/ Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+
+Druid 6
+240 ft/ caster level
+See below
+See below
+
+

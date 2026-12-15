@@ -1,0 +1,179 @@
+Spells
+
+119
+
+(B) +1 if the target is caught by surprise;
+
+Programmed Illusion
+
+(C) –1 if the target has previously been attacked by a phantasmal killer.
+
+Phantasmal Illusion
+
+The wisdom bonus against mental attacks applies (subtract the bonus from the die roll instead of adding it, of
+course).
+Provided that the victim fails his or her saving throw, the
+phantasmal killer proceeds to attack as a 4 HD monster. If it
+hits the target, he or she will automatically die from fright.
+The apparition is not vulnerable to damage and cannot be
+escaped. It disappears at the end of the spell’s duration,
+or at any time the caster dismisses it, or when the caster is
+killed or rendered unconscious.
+
+Prismatic Spray
+Phantasmal Abjuration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 7
+0
+Instantaneous
+70 ft × 15 ft × 5 ft spray
+V,S
+7 segments
+See below
+
+Holding out his or her hand, fingers fanned out, the caster
+evokes a spray of colours identical to those of the prismatic
+wall. All creatures in the path of the spell will be struck by
+one of the rays, determined randomly.
+Colour
+1 Red
+2 Orange
+3 Yellow
+4 Green
+5 Blue
+6 Indigo
+7 Violet
+8 Two colours
+
+Effect of Colour
+Deals 20 points of damage (saving throw for half
+damage).
+Deals 40 points of damage (saving throw for half).
+Deals 80 points of damage (saving throw for half).
+Poison (saving throw or die).
+Turns to stone (saving throw negates).
+Causes insanity (saving throw negates)
+Creatures sent to another plane (saving throw
+negates).
+Roll twice, ignoring this result
+
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 6
+10 ft / level
+See below
+40 × 40 ft square + 10 × 10 ft
+square/ level
+V,S,M
+6 segments
+See below
+
+This spell specifies a particular trigger event (in the same
+manner as the magic user spell magic mouth). When the
+trigger event occurs, an illusion prepared in advance by
+the caster, identical to a spectral force, comes into being.
+The illusion lasts 1 round/ caster level.
+
+Project Image
+Phantasmal Illusion
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 5
+5 ft/ level
+1 round/ level
+See below
+V,S,M
+5 segments
+None
+
+Other than as may be noted above, this spell is identical to
+the magic user spell of the same name.
+
+Rope Trick
+Phantasmal Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 3
+Touch
+2 turns/ level
+One piece of rope
+V,S,M
+3 segments
+None
+
+Except as may be noted above, this spell is identical to the
+magic user spell of the same name.
+
+Shades
+
+Prismatic Wall
+Phantasmal Abjuration
+
+Phantasmal Illusion
+
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 7
+10 ft
+1 turn/ level
+See below
+V,S,M
+7 segments
+None
+
+This spell is similar to the magic user spell prismatic sphere,
+but it creates a wall rather than a sphere, up to 40 ft/ caster
+level in length and 20 ft/ caster level in height.
+
+Illusionist 6
+30 ft
+1 round/ level
+20 × 20 ft
+V,S
+6 segments
+See below
+
+This spell creates partially-real illusory monsters in the
+same manner as the spell shadow monsters, but shades
+have 60% of normal hit points rather than 20%. If they
+
+

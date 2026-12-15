@@ -1,0 +1,68 @@
+Spells                                                             106
+
+The magic user moulds stone by the power of his or her                   suggestions of a course of action (“You won’t mention you
+will, shaping it into whatever object or form he or she                  saw us, I have no doubt”), or a combination of both are
+desires, from a weapon to a sculpture to an ornate stone                 possible. Even a victim who has failed a saving throw
+footstool. Whether used to decorate the wizard’s tower                   against the spell will not undertake a course of action that
+with gargoyles or to make an escape hole from a stone                    is palpably unreasonable, but the experienced caster can
+prison, this spell is extremely versatile and useful.                    easily phrase his or her requests in such a way as to avoid
+                                                                         this problem. No creature will leap off a cliff for no reason;
+Stone to Flesh (Reversible)                                              but the caster might need to scout the bottom of a chasm
+Arcane Transmutation/ Alteration                                         and promise to cast a feather fall spell, or hand the victim
+                                                                         a “magical” torch that supposedly permits the power of
+Level:                    Magic user 6
+                                                                         flight. The creature to be influenced must be able to hear
+Range:                    10 ft/ level
+                                                                         and understand the language spoken by the caster.
+Duration:                 Instantaneous
+Area of Effect:           One creature
+Components:               V,S,M
+                                                                         Symbol
+Casting Time:             6 segments                                     Arcane Conjuration/ Summoning
+Saving Throw:             See below                                      Level:                   Magic user 8
+                                                                         Range:                   Touch
+This spell transforms stone into flesh, or vice versa if the             Duration:                See below
+caster has elected to memorise the reversed version, flesh               Area of Effect:          See below
+to stone. A creature that has been turned to stone will be               Components:              V,S,M
+returned to its normal state (provided that a system shock               Casting Time:            8 segments
+roll is successful). If the spell is used upon normal stone (as          Saving Throw:            See below
+opposed to restoring a petrified creature), up to 9 cubic ft/
+caster level may be transformed. A saving throw is permit-               The symbol spell is used to enchant magical runes written
+ted only against the spell’s reverse, flesh to stone.                    on a surface. Any creature that passes by, over, or under the
+                                                                         rune; touches it; or reads it will be affected by its magic.
+Strength                                                                 There are numerous symbols that can be created with this
+Arcane Transmutation/ Alteration                                         spell. Those best known are as follows:
+Level:                    Magic user 2                                   Symbol of Death: Creatures with hit points totalling not
+Range:                    Touch                                          more than 80 are slain.
+Duration:                 6 turns/ level                                 Symbol of Discord: All creatures in the area begin argu-
+Area of Effect:           One person                                     ing with one another. Those that do not share the same
+Components:               V,S,M                                          alignment have a 50% chance of actually fighting one
+Casting Time:             1 turn                                         another. The duration of the effect is 5d4 rounds, but if
+Saving Throw:             None                                           a fight breaks out, the duration is reduced to 2d4 rounds.
+This spell increases a person’s strength (affecting the same             Symbol of Fear: As per fear spell, but save at –4.
+sorts of creatures as hold person). The recipient’s strength             Symbol of Hopelessness: Creatures that fail to save vs
+increases by 1d6, and members of the various fighter-type                spells are affected by deep depression for 3d4 turns. Each
+classes gain a +1 to this roll. If the spell is cast upon a mon-         round during this period they act randomly, not acting at
+ster (such as an orc), the GM is free to rule for convenience            all (25%), or walking away from the symbol (75%), even if
+that the effect of the spell is to grant +1 to damage, and if            this means breaking off from combat. Such creatures will
+the d6 roll is a 5 or 6, a +1 to hit as well.                            submit to any demand made by an enemy or ally, including
+                                                                         a command to surrender.
+Suggestion
+                                                                         Symbol of Insanity: Creatures with total hit points of not
+Arcane Enchantment/ Charm                                                more than 120 are affected by lunacy, acting per the ran-
+Level:                    Magic user 3                                   dom actions described in the confusion spell. The effect is
+Range:                    30 ft                                          permanent (or until removed by magical means).
+Duration:                 6 turns + 6 turns/ level
+                                                                         Symbol of Pain: Any creature triggering the symbol is
+Area of Effect:           One creature
+                                                                         subjected to horrible pain, losing 2 points of dexterity
+Components:               V,M
+                                                                         and gaining a penalty of –4 on all to-hit rolls for a period
+Casting Time:             3 segments
+                                                                         of 2d10 turns.
+Saving Throw:             None (negates)
+                                                                         Symbol of Sleep: This symbol causes any creature of 8+1
+This spell empowers the caster to suggest facts or courses               HD or less to fall into an enchanted slumber; it is impossible
+of action with an almost unavoidable power of persuasion.                to awaken the victims for 4d4+1 turns.
+Factual suggestions (“These are not the halflings you seek”),
+

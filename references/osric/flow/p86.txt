@@ -1,0 +1,150 @@
+Spells
+
+74
+
+either be familiar to the caster or be obvious, such as the
+top floor inside a tower the caster can see, or just beyond
+a dungeon door.
+The spell cannot penetrate metal; sheets of any type of
+metal between the caster and the target area will prevent
+the magic user from being able to scry upon the area. The
+caster will be able to hear sounds in a 10 ft radius of the
+spell’s focal point even if the area is dark. If the area is not
+dark, the caster will be able to see as if he or she were standing at the spell’s focal point, for a normal distance but in all
+directions at once (for the vision is in his or her mind’s eye).
+
+simultaneously, the magical flux of such a situation can
+drive either or both of them insane. Each will seek to destroy the other with an uncontrollable sense that something is horribly wrong while both exist.
+If the situation persists, the clone is 70% likely to go insane,
+a 20% chance that the original will go insane, and a 5%
+chance that both will become insane, with a 5% chance
+that both will somehow accept that they co-exist.
+
+The spell cannot be used to scry across planes of existence;
+it is limited to locations in the same plane in which it is cast.
+
+It takes 2d4 months for the caster to grow the clone in his
+vats before it becomes a true duplicate of the original. If
+the process of vat-growth is interrupted prematurely, the
+clone will be utterly insane, hating all living things, and
+may become psychotic.
+
+Clenched Fist
+
+Cloudkill
+
+Arcane Evocation
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Arcane Evocation
+Magic user 8
+5 ft/ level
+1 round/ level
+Enchanted hand
+V,S,M
+8 segments
+None
+
+As with the other hand spells, clenched fist evokes a magical hand, but in this case the hand is always at least as
+large as a giant’s and is curled into a fist rather than held
+open. The clenched fist strikes one of the magic user’s enemies per round, never missing, for so long as the caster
+concentrates upon it. No other activity is possible while
+concentrating, and breaking the caster’s concentration
+ends the spell. The fist rolls a d20 to determine damage
+(it hits automatically): on a roll of 1-12, the fist deals 1d6
+hp of damage; on a 13-15, it deals 2d6 hit points, on a roll
+of 16-19 it deals 3d6 hit points and stuns the opponent
+for one round, and on a roll of 20+ it deals 4d6 hit points
+and stuns the opponent for 3 rounds. If the opponent has
+already been stunned, the d20 roll receives a +4 bonus.
+As with the other hand spells, the hand has as many hit
+points as the caster’s full hit points.
+
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 5
+10 ft
+1 round/ level
+Cloud 40 ft wide, 20 ft high, 20 ft
+deep
+V,S
+5 segments
+See below
+
+This spell calls into being a poisonous cloud of roiling
+vapour, heavier than air, which moves along the ground
+(or into holes) at a movement rate of 10 ft/ round. The
+eldritch poison of the cloud is so virulent that it kills creatures of fewer than 4+1 HD instantly, with no saving throw.
+Creatures with 4+1 HD up to 5+1 HD are allowed a saving throw at –4, and creatures of 5+2 up to 6 HD must
+make a normal saving throw. Failure on the saving throw
+means that the victim dies. The spell is affected normally
+by winds, although it magically avoids rolling back over the
+caster under any circumstances. It is dispersed in 4 rounds
+by a strong wind, and by thick growths of vegetation if it
+rolls through these for a distance of 20 ft.
+
+Comprehend Languages (Reversible)
+Arcane Transmutation/ Alteration
+
+Clone
+Arcane Necromancy
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Level:
+Range:
+Duration:
+Area of Effect:
+
+Magic user 8
+Touch
+Instantaneous
+One clone
+V,S,M
+1 turn (See below)
+None
+
+This eerie spell creates a true, living duplicate of a creature,
+grown in a vat in the magic user’s laboratory and matured
+rapidly to adulthood. The clone has the level, the experience points, and the memories of the original person as
+of the time a piece of that person was obtained for the
+purpose of making a clone. If a clone and its original exist
+
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 1
+Caster
+5 rounds/ caster level
+One written object or one
+creature
+V,S,M
+1 round
+None
+
+This spell allows the magic user to decipher a written language (including pictographs, but not including magical
+script), or to understand the speech of another creature.
+The spell does not permit the magic user to understand
+the “speech” of animals; only true, spoken languages can
+be understood. The caster gains no ability to speak or write
+the language, only to comprehend meaning. The spell’s
+
+

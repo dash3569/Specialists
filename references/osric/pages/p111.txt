@@ -1,0 +1,77 @@
+                                                                 99                                                         Spells
+
+constitution or die (see, “constitution”). Moreover, there            Duration:                See below
+is a base 100% likelihood that the transformed creature               Area of Effect:          15 ft radius
+will lose its memories and former identity in the change,             Components:              V
+becoming, for all intents and purposes, the creature                  Casting Time:            1 segment
+into which it was transformed (intelligence cannot be                 Saving Throw:            None
+increased by virtue of such a transformation, however).
+                                                                      The word of power to blind removes vision from creatures
+For every intelligence point of the transformed creature,             within the area of effect. The duration of the blindness de-
+the base chance is reduced by 5%, and there is a further              pends on how many total hp the affected creatures have.
++/-5% alteration for each level (or HD) by which the original         If the total is 50 or less, the blindness lasts 1d4+1 turns. If
+form’s level (or HD) differs from that of the new form. This          the total is 51 hit points to 100, the blindness lasts 1d4+1
+check is made on a daily basis, so such a transformation              rounds, as opposed to turns. The spell does not affect more
+will, eventually, become inevitable according to the laws of          than 100 hp of creatures in total. The caster may target
+chance if the transformed creature is not magically brought           specific creatures within the area of effect.
+back to its original form. A transformed creature retains its
+former hit points, but otherwise assumes all the physical             Power Word, Kill
+characteristics of the new form immediately. The transfor-
+                                                                      Arcane Conjuration/ Summoning
+mation may be dispelled, but the second change of shape
+will necessitate another system shock check.                          Level:                   Magic user 9
+                                                                      Range:                   2½ ft/ level
+Polymorph Self                                                        Duration:                Instantaneous
+Arcane Transmutation/ Alteration                                      Area of Effect:          10 ft radius
+                                                                      Components:              V
+Level:                   Magic user 4                                 Casting Time:            1 segment
+Range:                   Caster                                       Saving Throw:            None
+Duration:                2 turns/ level
+Area of Effect:          Caster                                       Upon the casting of this spell, the magic user specifies
+Components:              V                                            whether the spell is to kill one creature or multiple crea-
+Casting Time:            3 segments                                   tures. The spell will instantly deal death to a creature of up
+Saving Throw:            None                                         to 60 hit points, offering no saving throw (magic resistance
+                                                                      does apply). The spell may, alternatively, be used to slaugh-
+This spell enables the magic user to cloak him- or herself            ter up to 120 hp of creatures with 10 or fewer hit points each.
+in the physical shape of another creature, and to continue            The total number of hit points is based upon the target’s
+shape-shifting at will for the length of the spell’s duration.        current hit points, not maximum hit points, so wounded
+The transformation is of an entirely lesser order than that           creatures are more vulnerable to the spell. All creatures to
+of polymorph other, incurring no risk of a system shock or            be killed must be within the spell’s area of effect.
+of truly becoming the transformed creature. Changing
+from one shape to another requires only 30 seconds, and               Power Word, Stun
+when the caster returns to his or her original form (ending
+                                                                      Arcane Conjuration/ Summoning
+the spell) he or she will be healed of 1d12 points of any
+damage inflicted against the polymorphed forms he or                  Level:                   Magic user 7
+she assumed.                                                          Range:                   5 ft/ level
+                                                                      Duration:                See below
+The caster can polymorph into forms no smaller than a
+                                                                      Area of Effect:          One creature
+songbird and no heavier than 2,000 lbs. Only the move-
+                                                                      Components:              V
+ment capabilities of the new form can be used, not its
+                                                                      Casting Time:            1 segment
+attacks, defences, or other abilities. The magic user can
+                                                                      Saving Throw:            None
+transform him- or herself into a lion, and run as fast as a
+                                                                      The creature targeted by a stunning power word hears the
+lion, but his or her claws will do no more damage than a
+                                                                      word as a thundering roar, although others hear it nor-
+human’s soft fists. Similarly, if he or she transforms into a
+                                                                      mally. The impact of the word’s magical power stuns the
+dragon, he or she will have the dragon’s ability to fly but
+                                                                      victim, rendering him unable to think clearly or act in any
+no breath weapon. As an orc, he or she would be able to
+                                                                      manner (including movement). The duration of the spell’s
+use whatever weapons he or she could use in his original
+                                                                      effect is determined by the target’s current hit points (not
+shape, but would lack infravision. The caster retains his or
+                                                                      its normal maximum). A creature with 1-30 remaining hit
+her own hit points and armour class.
+                                                                      points will be stunned for 4d4 rounds, a creature with 31-
+                                                                      60 hp remaining will be stunned for 2d4 rounds, a creature
+Power Word, Blind                                                     with 61-90 hp remaining will be stunned for 1d4 rounds,
+Arcane Conjuration/ Summoning                                         and creatures with 90+ hit points will be able to shrug off
+Level:                   Magic user 8                                 the effect of the spell entirely.
+Range:                   5 ft/ level
+

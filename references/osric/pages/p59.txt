@@ -1,0 +1,60 @@
+                                                                  47                                                           Spells
+
+Flame Strike                                                           door, etc., per caster level. The cleric writes or otherwise
+Clerical Evocation                                                     inscribes the surface to be protected with the glyph of his
+                                                                       choice, thereby defining what effect the glyph will have
+Level:                   Cleric 5                                      when discharged. He or she then traces the area to be af-
+Range:                   60 ft                                         fected with incense and, if the area to be covered exceeds
+Duration:                1 segment                                     50 sq ft, he or she must also sprinkle it with at least 2,000
+Area of Effect:          10 ft diameter column, 30 ft high             gp worth of powdered gems to bind the spell over such
+Components:              V,S,M                                         a large area. When the spell is completed, the glyph and
+Casting Time:            8 segments                                    the tracery of its area fade from sight and remain invisible
+Saving Throw:            Half                                          thereafter until the spell is discharged. Any being touch-
+Upon the casting of this spell, a blazing column of fire de-           ing the protected surface without speaking the name of
+scends from the air. Its searing flames engulf an area 10              the glyph will discharge the glyph’s power. Depending
+ft in diameter, as set by the caster. Each creature caught             upon the nature of the glyph, a successful saving throw
+within the flames will suffer 6d8 points of damage, halved             will either reduce the damage by one-half or negate the
+if the creature makes a successful saving throw.                       glyph’s effects entirely. The amount of power that can be
+                                                                       held within a glyph depends upon the caster’s level. Most
+Gate                                                                   glyphs cause physical damage from fire or other elemental
+Clerical Conjuration/Summoning                                         energies, causing 2 hit points of damage per caster level.
+                                                                       More powerful glyphs are known that can induce paralysis
+Level:                   Cleric 7                                      or drain experience levels, although these are clearly the
+Range:                   30 ft                                         province only of the most powerful clerics. The GM must
+Duration:                See below                                     determine what glyphs may be within the capabilities of
+Area of Effect:          One summoned creature                         such formidable individuals.
+Components:              V,S
+Casting Time:            5 segments                                    Heal (Reversible)
+Saving Throw:            None                                          Clerical Necromancy
+A gate spell creates an opening between the material                   Level:                    Cleric 6
+plane and another plane of existence, summoning forth                  Range:                    Touch
+a being from the other plane. The caster must know the                 Duration:                 Instantaneous (permanent)
+name of the creature he or she is attempting to summon,                Area of Effect:           Creature touched
+or the spell will fail. The particular creature named in the           Components:               V,S
+spell’s casting might choose not to step through the gate              Casting Time:             1 round
+into the material plane. Summoning Thor is unlikely to                 Saving Throw:             None (Neg.)
+bring the thunder god from the halls of Valhalla—how-
+ever, a being of some kind will certainly respond to the               This spell affects the same general variety of creatures
+summons. Thor, if summoned, might choose to send a                     as the cure light wounds spell (q.v.), but it is necromancy
+Valkyrie, for instance. Casting this spell can be risky, for           on an entirely different level than the various cure spells.
+the caster has no control over the summoned creature                   Heal removes all hit point damage with the exception of
+unless proper precautions are taken, such as a protection              the last 1d4 points, removes blindness, cures disease, and
+from evil spell, the drawing of appropriate magical circles,           will negates the effects of a feeblemind spell. The reverse,
+etc. Beings summoned from distant planes of existence,                 harm, causes damage sufficient to reduce the target to 1d4
+particularly beings with individual names of their own, can            remaining hit points, and also causes disease.
+be powerful and irascible.
+                                                                       Hold Person
+Glyph of Warding                                                       Clerical Enchantment/ Charm
+Clerical Abjuration/Evocation                                          Level:                    Cleric 2
+Level:                   Cleric 3                                      Range:                    60 ft
+Range:                   Touch                                         Duration:                 4 rounds + 1 round/ level
+Duration:                Permanent (until discharged)                  Area of Effect:           1-3 creatures
+Area of Effect:          25 square ft/ caster level                    Components:               V,S,M
+Components:              V,S,M                                         Casting Time:             5 segments
+Casting Time:            See below                                     Saving Throw:             Negates
+Saving Throw:            See below                                     A hold person spell completely immobilises up to three me-
+The glyph of warding is a magically charged sigil or rune,             dium-sized or smaller persons for the spell’s duration. The
+scribed and enchanted to serve as the focal point of a pow-            cleric decides how many of his or her foes he or she will tar-
+erful magical trap. The enchantment affects surfaces, with             get with the spell. If there is only one target, the saving throw
+the caster being able to ward up to 5 ft × 5 ft of wall, floor,        is made at –2; if two, each makes the saving throw at –1; and
+

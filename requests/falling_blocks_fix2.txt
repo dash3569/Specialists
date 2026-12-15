@@ -1,0 +1,6 @@
+1. The word NEXT is still drawn on top of the HIGH SCORE label in the side panel (they overlap). The
+side panel shows SCORE, LEVEL, ROWS and HIGH SCORE, each a label with its value under it, starting
+near the top. Move the NEXT label and the next-piece preview further down so the NEXT label starts
+at least 30 pixels below the HIGH SCORE value, and nothing in the panel overlaps anything else.
+Check the y positions in the drawing code (next_label_y) against the height the four labels and
+values use.

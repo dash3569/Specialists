@@ -1,0 +1,178 @@
+Spells
+
+61
+
+Cure Serious Wounds (Reversible)
+Druidic Necromancy
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 4
+Touch
+Instantaneous (permanent)
+Creature touched
+V,S,M
+6 segments
+None (neg.)
+
+Except as may be noted above, this spell is identical to the
+clerical spell of the same name.
+
+Detect Magic
+Druidic Divination
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 1
+Caster
+12 rounds
+Path 10 ft wide, 40 ft long
+V,S,M
+3 segments
+None
+
+Other than as described above, this spell is identical to the
+first level clerical spell detect magic.
+
+Detect Pits and Snares
+Druidic Divination
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 1
+Caster
+4 rounds/ level
+Path 10 ft wide, 40 ft long
+V,S,M
+3 segments
+None
+
+The druid may cast this spell upon herself, imbuing her
+eyes with divinatory power. The druid can instantly discern
+virtually any form of trap if outdoors, and even indoors or
+underground she will detect the presence of pits.
+
+Dispel Magic
+Druidic Abjuration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 4
+80 ft
+Instantaneous
+40 ft cube/ caster level
+V,S,M
+6 segments
+None
+
+This spell is identical in effect to the clerical spell of the
+same name, with any exceptions being noted above.
+
+Entangle
+Druidic Transmutation/ Alteration
+Level:
+
+Druid 1
+
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+80 ft
+1 turn
+20 ft radius
+V,S,M
+3 segments
+Half (see below)
+
+The druid casts this spell upon a particular spot, whereupon all plants in a 20 ft radius of the enchanted location
+immediately begin to writhe violently about, whipping
+around and entangling any creature in the area. Creatures
+threatened in this manner are entitled to a saving throw. If
+the saving throw succeeds, the creature’s movement rate is
+slowed to half normal; if the saving throw fails, the creature
+is so securely held in the plants that it cannot move, attack,
+or cast spells for the duration of the spell.
+
+Faerie Fire
+Druidic Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 1
+80 ft
+4 rounds/ caster level
+1 size M or 2 size S creatures/
+caster level
+V
+3 segments
+None
+
+The druid uses this spell to ignite a fiery-looking aura of
+bright light around his or her enemies. The aura is visible
+at a range of 80 ft if the observer stands in darkness, and
+at 40 ft if he or she stands near another light source. The
+light itself is harmless, but a creature limned with faerie
+fire is easier to hit; any attacks against it are made with
+a bonus of +2.
+
+Feeblemind
+Druidic Enchantment/ Charm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 6
+40 ft
+Permanent
+One creature
+V,S
+8 segments
+Negates
+
+The insidious feeblemind spell affects only those who can
+cast spells, tracing and poisoning the mystical channels of
+their arcane power like a viral infection. The spell reduces
+a victim into a state of extreme mental retardation, which
+condition persists until the victim is magically restored by
+means of a heal, wish, or restoration spell. The different
+types of spell casting ability are not equally vulnerable to
+the feeblemind spell. Practitioners of clerical magic gain
+a bonus of +1 to saving throws; druids save at –1; magic
+users and illusionists save at –4. (Those who can use more
+than one type of magic must save using the average of
+their modifiers.)
+
+

@@ -1,0 +1,64 @@
+Spells                                                           80
+
+ESP                                                                   The arcane words of an extension I spell act to lengthen the
+Arcane Divination                                                     duration of another spell previously cast by the magic user
+                                                                      by 50%. The previous spell must still be active and may
+Level:                   Magic user 2                                 only be of level 1, 2, or 3.
+Range:                   Caster
+Duration:                1 round/ level                               Extension II
+Area of Effect:          5 ft radius/ level, maximum 90 ft
+                                                                      Arcane Transmutation/ Alteration
+Components:              V,S,M
+Casting Time:            2 segments                                   Level:                   Magic user 5
+Saving Throw:            None                                         Range:                   Caster
+                                                                      Duration:                See below
+This spell allows the caster to overhear the surface                  Area of Effect:          See below
+thoughts of any thinking being in the spell’s radial area             Components:              V
+of effect. The caster need not be able to see the creature            Casting Time:            4 segments
+whose thoughts he is reading; the spell can be used to                Saving Throw:            None
+listen beyond a closed door. The spell cannot penetrate
+more than two ft of stone or more than two inches of any              Except as noted, this spell is identical to the spell extension
+metal, and it is foiled by even a thin sheet of lead.                 I, but may be used to extend by 50% the duration of any
+                                                                      spell up to and including fourth-level spells.
+Explosive Runes
+Arcane Transmutation/ Alteration                                      Extension III
+                                                                      Arcane Transmutation/ Alteration
+Level:                   Magic user 3
+Range:                   Touch                                        Level:                   Magic user 6
+Duration:                Permanent until triggered                    Range:                   Caster
+Area of Effect:          One object                                   Duration:                See below
+Components:              V,S                                          Area of Effect:          See below
+Casting Time:            3 segments                                   Components:              V
+Saving Throw:            See below                                    Casting Time:            5 segments
+                                                                      Saving Throw:            None
+This spell creates a magical trap in the form of traceries and
+sigils placed upon a piece of writing that create a magical           This spell functions in the same manner as extension I, but
+detonation when they are read. It is possible to detect the           it doubles the duration of spells level 1-3, and extends the
+presence of explosive runes without detonating them: a                duration of spells level 4 or 5 by 50%.
+magic user has a 5% chance per level to notice their pres-
+ence, and a thief has a 1% chance per level.                          False Trap
+                                                                      Arcane Illusion/Phantasm
+When the runes are read, the resulting explosion causes
+6d4+6 points of damage (half with a successful saving                 Level:                   Magic user 2
+throw) to any creature within a 10 ft radius. The reader of           Range:                   Touch
+the runes does not receive a saving throw. The caster and any         Duration:                Permanent
+other magic user with whom the caster has made familiar               Area of Effect:          One object
+the secret pattern of the runes can read the protected docu-          Components:              V,S,M
+ment or tome without danger, and the caster can erase them            Casting Time:            3 rounds
+at will. Otherwise, only a dispel magic or similar enchantment        Saving Throw:            None
+will remove the runes before they are triggered.
+                                                                      By means of this spell, the mage weaves an illusion around
+Note that the item upon which the runes are scribed, if it is         an object, making it appear trapped to any normal inspec-
+not resistant to fire, will undoubtedly be destroyed when             tion (such as by a thief). Any such examiner has an 80%
+the runes detonate.                                                   chance of finding and believing the false trap. This likeli-
+                                                                      hood decreases by 3% per level of experience of the thief.
+Extension I                                                           Furthermore, if a thief attempts to remove the illusory trap,
+Arcane Transmutation/ Alteration                                      believing it to be real, there is only a 20% likelihood that
+Level:                   Magic user 4                                 the illusion will be dispelled or exposed by these efforts.
+Range:                   Caster                                       In this case, the thief, seeing the illusion unchanged, will
+Duration:                See below                                    usually conclude that the attempt to remove the “trap”
+Area of Effect:          See below                                    has failed. Only one false trap may be placed within a 50
+Components:              V                                            ft radius, and if two items bearing this illusion come within
+Casting Time:            2 segments                                   50 ft of each other, both will be dispelled.
+Saving Throw:            None
+

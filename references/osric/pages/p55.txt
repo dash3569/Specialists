@@ -1,0 +1,72 @@
+                                                                        43                                                          Spells
+
+Conjure Animals                                                              minutes for the spell to take its full effect across the vast
+Clerical Conjuration/Summoning                                               area it covers. The spell affects precipitation, temperature,
+                                                                             and wind speed. Existing weather conditions cannot be
+Level:                      Cleric 6                                         utterly changed by the force of this spell; a clear day cannot
+Range:                      30 ft                                            be made cloudy, for instance, but it can be made partly
+Duration:                   2 rounds/ caster level                           cloudy. Hot weather can be made merely warm, and only
+Area of Effect:             Conjured creatures                               a light breeze can be raised from calm weather.
+Components:                 V,S
+Casting Time:               9 segments                                       This spell may be cast successively to bring about a dra-
+Saving Throw:               None                                             matic change, moving, for example, from a calm to a light
+                                                                             breeze, from the breeze to a strong wind, and on the third
+A cleric may use this spell to conjure animal allies from thin               casting to transform the strong wind into a gale.
+air and order them into combat. The total hit dice of sum-
+moned animals cannot exceed the cleric’s level, and the                      Create Food and Water
+animals must all be of the same type. This spell will only                   Clerical Transmutation/ Alteration
+summon mammals, although giant or prehistoric forms
+                                                                             Level:                    Cleric 3
+of normal mammals may be conjured if these are present
+                                                                             Range:                    10 ft
+within a few miles of the caster. The GM determines the
+                                                                             Duration:                 Instantaneous (permanent)
+specific type of animal that appears.
+                                                                             Area of Effect:           A day’s ration per caster level
+                                                                             Components:               V,S
+Continual Light (Reversible)                                                 Casting Time:             1 turn
+Clerical Transmutation/ Alteration                                           Saving Throw:             None
+Level:                      Cleric 3
+Range:                      120 ft                                           Upon completion of the ritual words of this spell, food and/
+Duration:                   Permanent                                        or water will appear from thin air. A caster of fifth level can
+Area of Effect:             60 ft radius globe                               conjure up enough food and water to sustain a person or
+Components:                 V,S                                              even a horse for five full days. The volume of food and
+Casting Time:               6 segments                                       water produced by the spell is approximately one cubic ft
+Saving Throw:               See below                                        per level of the caster.
+
+This spell brings into being a bright, magical illumination                  Create Water (Reversible)
+almost sufficient to rival the light of day. In some respects                Clerical Transmutation/Alteration
+the spell is identical to the first level cleric spell light, but its
+                                                                             Level:                    Cleric 1
+effects are permanent until dispelled. The light cast is greater
+                                                                             Range:                    10 ft
+than that produced by a light spell, extending 60 ft into the
+                                                                             Duration:                 Instantaneous (permanent)
+darkness. The reverse of the spell, continual darkness, pro-
+                                                                             Area of Effect:           Up to 30 cubic ft
+duces an ink-like darkness in the same 60 ft area and negates
+                                                                             Components:               V,S,M
+the illumination of a continual light spell if one is present.
+                                                                             Casting Time:             1 round
+By casting the spell upon an enemy’s eyes or other organs                    Saving Throw:             None
+of sight, the caster may blind the spell’s subject, causing
+the same penalties as if the creature were blinded by a light                This spell creates potable water, four gallons per level of
+spell. In this instance, a saving throw is permitted, and if                 the caster. The water may be created in a receptacle or in
+it is successful the spell’s effect will centre upon the area                thin air (whence it will, of course, fall). Water cannot be cre-
+immediately behind the targeted creature.                                    ated inside a creature, nor can it be created in any place the
+                                                                             caster cannot see. The reverse of the spell destroys water
+Control Weather                                                              (including fog, steam, mist, etc.) in the same quantities
+Clerical Transmutation/ Alteration                                           as create water.
+Level:                      Cleric 7                                         Cure Blindness (Reversible)
+Range:                      0
+                                                                             Clerical Abjuration
+Duration:                   4d12 hours
+Area of Effect:             4d4 square miles                                 Level:                    Cleric 3
+Components:                 V,S,M                                            Range:                    Touch
+Casting Time:               1 turn                                           Duration:                 Instantaneous (permanent)
+Saving Throw:               None                                             Area of Effect:           Creature touched
+                                                                             Components:               V,S
+The control weather spell brings about a rapid change                        Casting Time:             1 round
+in the weather for several square miles surrounding the                      Saving Throw:             None (Neg.)
+point where the spell is cast. It requires no more than 10-40
+

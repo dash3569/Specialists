@@ -1,0 +1,67 @@
+Spells                                                                62
+
+Feign Death                                                                acorn seeds, a successful saving throw against the explosion of
+Druidic Necromancy                                                         a holly berry fire seed reduces the damage inflicted by one-half.
+Level:                     Druid 2                                         Fire Storm (Reversible)
+Range:                     10 ft
+Duration:                  4 rounds + 2 rounds/ caster level               Druidic Evocation
+Area of Effect:            One creature                                    Level: Druid 7
+Components:                V,S,M                                           Range: 150 ft
+Casting Time:              3 segments                                      Duration: 1 round
+Saving Throw:              None                                            Area of effect: 20 × 20 × 20 ft area per caster level
+                                                                           Components: V, S, M
+With the exception of any distinctions detailed above, this                Casting Time: 9 segments
+spell is identical to the magic user’s (not the clerical) spell            Saving Throw: Half
+of the same name.
+                                                                           The fire storm invocation is a modified and enlarged ver-
+Finger of Death                                                            sion of wall of fire. It lasts for only a single round, and does
+Druidic Enchantment/ Charm                                                 only half the damage of a wall of fire (i.e. 2d8 damage), but
+                                                                           the huge area of effect makes it devastating.
+Level:                     Druid 7
+Range:                     60 ft                                           The spell’s reverse extinguishes all normal fire in the area
+Duration:                  Instantaneous                                   of effect, or will instantly kill one fire elemental (no sav-
+Area of Effect:            One creature                                    ing throw).
+Components:                V,S,M
+Casting Time:              5 segments                                      Fire Trap
+Saving Throw:              Negates                                         Druidic Evocation
+The casting of this spell culminates when the druid points                 Level:                     Druid 2
+a finger at his or her chosen victim. If the target fails a sav-           Range:                     Touch
+ing throw, it dies.                                                        Duration:                  Permanent until tripped
+                                                                           Area of Effect:            One object
+Fire Seeds                                                                 Components:                V,S,M
+                                                                           Casting Time:              1 turn
+Druidic Conjuration
+                                                                           Saving Throw:              Half
+Level:                     Druid 6
+Range:                     40 ft (see below)                               With the exception of any distinctions detailed above, this
+Duration:                  1 turn/ caster level                            spell is identical to the magic user spell of the same name.
+Area of Effect:            See below
+Components:                V,S,M                                           Hallucinatory Forest
+Casting Time:              1 round/ seed                                   Druidic Illusion/ Phantasm
+Saving Throw:              Half                                            Level:                     Druid 4
+                                                                           Range:                     80 ft
+By casting this spell upon a group of seeds, either acorns or
+                                                                           Duration:                  Permanent
+holly berries, the druid imbues them with the potential to erupt
+                                                                           Area of Effect:            40 ft square/ caster level
+in a violent explosion of magical fire. Transformed acorns may
+                                                                           Components:                V,S,M
+be used as missiles, and transformed holly berries as delayed-
+                                                                           Casting Time:              6 segments
+action bombs. The spell allows the druid to create four acorn
+                                                                           Saving Throw:              None
+fire seeds or eight holly berry fire seeds, or a proportionate
+combination such as two acorns and four holly berries. Acorns              By casting this spell, the druid creates the illusion of a for-
+may be thrown at a range of up to 40 ft and cause 2d8 points of            est in the spell’s area of effect. Woodland fey and other
+damage in a radius of 5 ft, igniting any combustibles that fail            druids will immediately discern the forest’s illusory nature,
+item saving throws. If an acorn strikes its target with a success-         but even normal animals will be fooled by the forest’s ap-
+ful to-hit roll, the target is not entitled to a saving throw. Even        pearance. The illusion is not tactile, only visual, so it is likely
+if the attack misses, the target may be caught in the blast area           that intelligent beings entering the forest will quickly re-
+(and would be entitled to a saving throw for half damage, as               alize they are walking in an illusion. However, the mere
+any other creature within the blast area). The holly berries may           realization that the forest is not real does not dispel the
+be thrown no more than 6 ft, or may be left in place to ignite             illusion, and it will continue to limit vision and possibly
+upon a command word. (The range of the command word is                     create other inconveniences; horses, for example, will not
+40 ft.) Holly berries create an explosion in an area of 5 × 5 ft,          walk a straight path through the illusion, circling around
+inflicting 1d8 points of damage and causing combustible items              the “trees” they perceive as real.
+to make saving throws against magical fire or burn. As with the
+

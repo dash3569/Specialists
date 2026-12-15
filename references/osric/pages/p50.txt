@@ -1,0 +1,55 @@
+Spells                                                      38
+
+DRUID SPELLS BY LEVEL
+           Level One                    Level Two                         Level Three                         Level Four
+  1 Animal Friendship          1 Barkskin                         1 Call Lightning                   1 Animal Summoning I
+  2 Detect Magic               2 Charm Person or Mammal           2 Cure Disease                     2 Call Woodland Beings
+  3 Detect Pits and Snares     3 Create Water                     3 Hold Animal                      3 Control Temperature 100 ft r.
+  4 Entangle                   4 Cure Light Wounds                4 Neutralise Poison                4 Cure Serious Wounds
+  5 Faerie Fire                5 Feign Death                      5 Plant Growth                     5 Dispel Magic
+  6 Invisibility to Animals    6 Fire Trap                        6 Protection From Fire             6 Hallucinatory Forest
+  7 Locate Animals             7 Heat Metal                       7 Pyrotechnics                     7 Hold Plant
+  8 Pass Without Trace         8 Locate Plants                    8 Snare                            8 Plant Door
+  9 Predict Weather            9 Obscurement                      9 Stone Shape                      9 Produce Fire
+ 10 Purify Water              10 Produce Flame                   10 Summon Insects                  10 Protection From Lightning
+ 11 Shillelagh                11 Trip                            11 Tree                            11 Repel Insects
+ 12 Speak with Animals        12 Warp Wood                       12 Water Breathing                 12 Speak with Plants
+                 Level Five                              Level Six                                     Level Seven
+  1 Animal Growth                         1 Animal Summoning III                          1 Animate Rock
+  2 Animal Summoning II                   2 Anti-Animal Shell                             2 Chariot of Fire
+  3 Anti-Plant Shell                      3 Conjure Fire Elemental                        3 Confusion
+  4 Commune With Nature                   4 Cure Critical Wounds                          4 Conjure Earth Elemental
+  5 Control Winds                         5 Feeblemind                                    5 Control Weather
+  6 Insect Plague                         6 Fire Seeds                                    6 Creeping Doom
+  7 Pass Plant                            7 Transport via Plants                          7 Finger of Death
+  8 Sticks to Snakes                      8 Turn Wood                                     8 Fire Storm
+  9 Transmute Rock to Mud                 9 Wall of Thorns                                9 Reincarnate
+ 10 Wall of Fire                         10 Weather Summoning                            10 Transmute Metal to Wood
+
+
+MAGIC USER SPELLS BY LEVEL
+           Level One                    Level Two                          Level Three                        Level Four
+  1 Affect Normal Fires        1 Audible Glamour                  1 Blink                            1 Charm Monster
+  2 Burning Hands              2 Continual Light                  2 Clairaudience                    2 Confusion
+  3 Charm Person               3 Darkness 15 ft Radius            3 Clairvoyance                     3 Dig
+  4 Comprehend Languages       4 Detect Evil                      4 Dispel Magic                     4 Dimension Door
+  5 Dancing Lights             5 Detect Invisibility              5 Explosive Runes                  5 Enchanted Weapon
+  6 Detect Magic               6 ESP                              6 Feign Death                      6 Extension I
+  7 Enlarge                    7 Fool’s Gold                      7 Fireball                         7 Fear
+  8 Erase                      8 Forget                           8 Flame Arrow                      8 Fire Charm
+  9 Feather Fall               9 Invisibility                     9 Fly                              9 Fire Shield
+ 10 Find Familiar             10 Knock                           10 Gust of Wind                    10 Fire Trap
+ 11 Floating Disk             11 False Trap                      11 Haste                           11 Fumble
+ 12 Friends                   12 Levitate                        12 Hold Person                     12 Hallucinatory Terrain
+ 13 Hold Portal               13 Locate Object                   13 Infravision                     13 Ice Storm
+ 14 Identify                  14 Magic Mouth                     14 Invisibility 10 ft Radius       14 Massmorph
+ 15 Jump                      15 Mirror Image                    15 Lightning Bolt                  15 Minor Globe of Invulnerability
+ 16 Light                     16 Pyrotechnics                    16 Monster Summoning I             16 Mnemonic Enhancement
+ 17 Magic Aura                17 Ray of Enfeeblement             17 Phantasmal Force                17 Monster Summoning II
+ 18 Magic Missile             18 Rope Trick                      18 Protection From Evil 10 ft r.   18 Plant Growth
+ 19 Mending                   19 Scare                           19 Protection/Normal Missiles      19 Polymorph Other
+ 20 Message                   20 Shatter                         20 Slow                            20 Polymorph Self
+ 21 Protection From Evil      21 Stinking Cloud                  21 Suggestion                      21 Remove Curse
+
+                                                                                                                        (continued)
+

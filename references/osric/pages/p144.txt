@@ -1,0 +1,65 @@
+How to Play The First Time                                         132
+
+the chance of disease and its effects are described in the                       d%                              Insanity
+relevant creature text. There are a few other instances
+where disease may be contracted that are explained here.                        81-86        Pathological Liar
+                                                                                87-93        Phobia
+First, plagues (such as the mediæval bubonic plague or Black
+                                                                                94-97        Schizophrenia
+Death) may occasionally spread across the countryside. A
+character who comes into contact with plague will need to                       98-00        Suicidal Mania
+save against poison to avoid succumbing him- or herself. If
+                                                                         Note: The following section is intended as a description
+the character saves, any future saving throws against the
+                                                                         of insanity for gaming purposes. The reality of mental ill-
+same disease will be made at +4. If he or she fails, then af-
+                                                                         ness is very different to the discussion here. It is not our
+ter an incubation period of 2d8 days, he or she will suffer a
+                                                                         intention to be insensitive towards those with real life
+penalty of -1d6 on all characteristics and against all die rolls
+                                                                         mental illnesses.
+for the course of the disease, which lasts a further 2d8 days.
+If either of the dice show an “8” then the character dies at the         Agoraphobia: The agoraphobic individual will not will-
+end of this period, otherwise he or she recovers at the rate             ingly venture outdoors or into wide open spaces. If forced
+of 1 point less each day until cured. Further saving throws              outside, the sufferer may (50%) become violent.
+against the same disease will be made at +4.                             Alcoholism: The alcoholic character requires strong
+Second, certain wounds can become infected. This applies                 drink every day, and may become violent (50%) if this
+where the GM feels it appropriate, but generally where a                 is denied. At least once a day, and every time alcohol is
+character with an open wound engages in high-risk activ-                 available (such as when in the vicinity of a pub or tavern),
+ity such as exploring a sewer, a saving throw –vs– poison                the character must have a drink. After drinking, there is
+should be required, or else the character will become                    a 3 in 6 chance that the character will insist on a further
+infected. The effects of infection in game terms are the                 drink. Such behaviour will continue until the character
+same as plague, except that the onset time is measured                   passes out.
+in hours rather than days.                                               Amnesia: Amnesia is most dangerous for spellcasters.
+                                                                         Every time the character attempts to cast a spell, there is
+                                                                         a 50% chance that he or she will find the spell gone from
+                                                                         his or her memory, in which case it cannot be recalled until
+                                                                         the character memorises it again. Weapon proficiencies
+                                                                         may also be forgotten, although the character may re-roll
+                                                                         to see if the proficiency is remembered each morning.
+                                                                         Anorexia: An anorexic character will refuse all forms
+                                                                         of food or nourishment and, if force fed, there is a 50%
+                                                                         chance that he or she will induce vomiting.
+                                                                         Catatonia: The catatonic character loses volition and
+                                                                         there is a 50% chance that he or she will ignore any situa-
+                                                                         tion as irrelevant to him- or herself.
+                                                                         Claustrophobia: Particularly difficult in dungeons, claus-
+Insanity is possible as a result of certain spells or monster            trophobia is the opposite of agoraphobia. The claustro-
+attacks. A character who becomes insane will receive an                  phobic individual will not willingly venture into enclosed
+insanity from the table below. The kind of insanity may                  spaces and will fight to escape them. If in an enclosed
+be decided by the GM or rolled randomly.                                 space, there is a 50% chance that the sufferer will become
+                                                                         violent.
+         d%                             Insanity                         Dementia: The insane character loses 1d6 points each of
+        01-06        Agoraphobia                                         intelligence, wisdom and charisma.
+        07-13        Alcoholism                                          Homicidal Mania: The character has an insatiable urge
+        14-20        Amnesia                                             to kill. The victim must be of the same race as the insane
+        21-26        Anorexia                                            character and normally (75%) of the opposite gender. The
+        27-33        Catatonia                                           must kill at least once a week until cured.
+        34-40        Claustrophobia                                      Kleptomania: The character has an insatiable urge to
+        41-46        Dementia                                            steal. The character will take any opportunity to pocket
+        47-54        Homicidal Mania                                     a gem, coin or small magic item. If the stolen objects are
+        55-60        Kleptomania                                         taken away from the character, there is a 50% chance that
+        61-66        Manic-Depressive                                    he or she will become violent.
+        67-74        Megalomania                                         Manic-Depressive: During the manic phase (which lasts
+        75-80        Paranoia                                            2d6 days), the character will become very excited about
+

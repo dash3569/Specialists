@@ -1,0 +1,160 @@
+Spells
+
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+108
+
+15 ft radius sphere
+V
+9 segments
+None
+
+This spell allows the caster to act between two moments of
+time, in a bubble where the outside is frozen in place, not
+moving in the flow of time’s passage. The spell’s common
+name is a misnomer, for time does not actually stop; rather
+the caster simply gains a few “extra” moments, captured in
+between the points of time’s normal passage. Effectively,
+the caster simply gains the duration of the spell as extra
+time in which he or she may perform whatever actions he
+or she wishes, while the rest of the universe is effectively
+frozen relative to the caster.
+
+Arcane Transmutation/ Alteration
+Magic user 3
+0
+6 turns/ level
+5 ft radius sphere
+V,S,M
+3 segments
+None
+
+This spell causes a bubble of magical force to form around
+the caster. The field will extend through solid substances if
+necessary, providing a complete sphere of protection even
+against burrowing creatures. When the caster stands on the
+ground, the sphere will thus appear to be a hemisphere,
+with half of it beneath the ground. The field’s outside surface is not transparent and is usually a dark amber colour,
+but anyone inside the sphere can see through to the outside as if the force field did not exist. The spell provides protection against inclement winds and temperature within a
+certain range, but offers no protection against attacks from
+outside. Anyone can pass into and out of the hut, and up
+to 6 medium-sized or 8 small creatures can shelter inside
+with the caster. If the caster leaves the hut, the spell ends.
+Inside the hut, the inhabitants will not feel winds of up
+to 50 mph, which are completely blocked by the bubble
+of force, but if the wind reaches gale force of 50 mph the
+tiny hut will be shredded into oblivion. The temperature
+inside the hut remains at a pleasant 70˚ Fahrenheit for so
+long as the outside temperature remains in a range from 0˚
+to 100˚. For every degree of outside temperature beyond
+this range, the temperature inside the hut will rise or fall
+accordingly from 70˚. The caster may illuminate the inside
+of the hut with a dim, ambient light that will not, of course,
+show to the outside.
+
+Tongues (Reversible)
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+
+30 ft radius
+V,M
+3 segments
+None
+
+Within the radius established by this spell, the caster, and
+the caster alone, will be able to speak and understand any
+verbal language, including alignment tongues. Note that
+the spell’s area of effect does not move with the caster.
+The reverse of the spell makes any verbal communication impossible for any person (not just the caster) in the
+spell’s area, or may be used to cancel out the effects of
+the tongues spell.
+
+Transformation
+Arcane Transmutation/ Alteration
+
+Tiny Hut
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 3
+0
+1 round/ level
+
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 6
+Caster
+1 round/ level
+Caster
+V,S,M
+6 segments
+None
+
+Upon the completion of this spell, the caster’s form and
+mind alter as he or she takes on the spirit and attributes of
+a powerful berserker warrior. The caster’s existing hit points
+are doubled, and any damage sustained is first deducted
+from the “additional” hit points with no deduction from
+the “true” hit points until the additional hit points are gone.
+Once the additional hit points are gone, however, the caster
+sustains twice normal damage from attacks. The caster’s
+armour class improves by four points, and he or she attacks
+as a fighter of the same level. The transformed magic user
+may only use a dagger as a weapon while in this berserk
+state, but may attack twice per round, inflicting a +2 bonus
+on all damage. The magic user cannot cancel the effects of
+this spell, and will continue to attack until all enemies are
+killed or the spell duration ends. In order to cast this spell,
+the magic user must consume a potion of heroism.
+
+Transmute Rock to Mud
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 5
+10 ft/ level
+See below
+20 ft cube/ level
+V,S,M
+5 segments
+None
+
+Except as may be noted above, this spell is identical to the
+druidic spell of the same name.
+
+Trap the Soul
+Arcane Conjuration/ Summoning
+Level:
+Range:
+
+Magic user 8
+10 ft
+
+

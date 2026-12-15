@@ -1,0 +1,78 @@
+                                                               75                                                        Spells
+
+reverse makes a particular creature or piece of writing             By means of this spell, the magic user calls an elemental
+indecipherable, or may be used to cancel the effects of a           being from the plane of air, fire, earth or water to do his or
+comprehend languages spell.                                         her bidding. The particular form of elemental to be sum-
+                                                                    moned is a part of the spell’s incantation, so the magic
+Cone of Cold                                                        user must memorise the spell for a particular element. The
+Arcane Evocation                                                    magic user exerts control over the elemental by concen-
+                                                                    trating upon it, and if his or her concentration is broken
+Level:                  Magic user 5
+                                                                    by being damaged or grabbed, he or she will lose control
+Range:                  0
+                                                                    of the elemental. The magic user’s ability to control the
+Duration:               Instantaneous
+                                                                    elemental is limited to 30 ft. There is a 1 in 20 chance per
+Area of Effect:         Cone 5 ft long per level, 1 ft
+                                                                    round after the second round that the elemental will break
+                        radius at base per level
+                                                                    free of the magic user’s control even if the magic user is
+Components:             V,S,M
+                                                                    concentrating upon maintaining it.
+Casting Time:           5 segments
+Saving Throw:           Half                                        If the elemental breaks free of the magic user’s control or
+                                                                    if the magic user ceases to concentrate upon it, it will seek
+A cone of cold is a blast of magical cold originating from          to attack the magic user as soon as it can finish any combat
+the caster’s outstretched hand. The cone inflicts 1d4+1             in which it is involved. A magic user can, of course, avail
+hit points per level of the caster. All unprotected items in        him- or herself of protections against an elemental such
+the area of effect may be destroyed if they fail item sav-          as the use of a magic circle or a protection from evil spell.
+ing throws.
+                                                                    The material component for this spell is a large quantity
+                                                                    of the appropriate elemental substance.
+Confusion
+Arcane Enchantment/ Charm                                           Contact Other Plane
+Level:                  Magic user 4                                Arcane Divination
+Range:                  120 ft
+                                                                    Level:                   Magic user 5
+Duration:               2 rounds + 1 round/ level
+                                                                    Range:                   Caster
+Area of Effect:         Up to 60 × 60 ft
+                                                                    Duration:                See below
+Components:             V,S,M
+                                                                    Area of Effect:          Caster
+Casting Time:           4 segments
+                                                                    Components:              V
+Saving Throw:           See below
+                                                                    Casting Time:            1 turn
+This spell affects a base number of 2-16 creatures, but is          Saving Throw:            None
+otherwise identical to the druidic spell of the same name
+                                                                    The caster divorces his or her mind from the rational reality
+except as noted in the summary information above.
+                                                                    of the material plane, accepting the fundamental contra-
+                                                                    dictions of extra-planar realities, and making contact with
+Conjure Elemental
+                                                                    the powers of the beyond. By means of this contact, he or
+Arcane Conjuration/ Summoning                                       she can query the powers and gain “yes or no” answers to
+Level:                  Magic user 5                                the questions he or she poses. One question may be asked
+Range:                  60 ft                                       per 2 caster levels. The caster decides how deeply he or
+Duration:               1 turn/ level                               she wishes to probe into the realities beyond the material
+Area of Effect:         Elemental creature                          (unless he or she chooses to contact an elemental plane
+Components:             V,S,M                                       for information about that plane).
+Casting Time:           1 turn
+                                                                    The difficulty of the mental task is measured in terms
+Saving Throw:           None
+                                                                    of how many fundamental contradictions of reality the
+                                                                    caster can assimilate and simultaneously juggle in his or
+                                                                    her mind. The price of failure is insanity. Contacting an
+                                                                    elemental plane provides a 90% chance that the being
+                                                                    contacted will have the knowledge the magic user seeks,
+                                                                    if the magic user is asking about the particular elemental
+                                                                    plane.
+                                                                    There is a 25% chance that the being will tell a lie, or that
+                                                                    the information will be couched in such inherently con-
+                                                                    tradictory language that it cannot be understood. If the
+                                                                    magic user seeks information about the material plane
+                                                                    or non-elemental planes, he or she must delve into the
+                                                                    fundamental contradictions of extra-planar metaphysics,
+                                                                    described on the following table;
+

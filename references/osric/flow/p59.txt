@@ -1,0 +1,160 @@
+Spells
+
+47
+
+Flame Strike
+Clerical Evocation
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 5
+60 ft
+1 segment
+10 ft diameter column, 30 ft high
+V,S,M
+8 segments
+Half
+
+Upon the casting of this spell, a blazing column of fire descends from the air. Its searing flames engulf an area 10
+ft in diameter, as set by the caster. Each creature caught
+within the flames will suffer 6d8 points of damage, halved
+if the creature makes a successful saving throw.
+
+Gate
+Clerical Conjuration/Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 7
+30 ft
+See below
+One summoned creature
+V,S
+5 segments
+None
+
+door, etc., per caster level. The cleric writes or otherwise
+inscribes the surface to be protected with the glyph of his
+choice, thereby defining what effect the glyph will have
+when discharged. He or she then traces the area to be affected with incense and, if the area to be covered exceeds
+50 sq ft, he or she must also sprinkle it with at least 2,000
+gp worth of powdered gems to bind the spell over such
+a large area. When the spell is completed, the glyph and
+the tracery of its area fade from sight and remain invisible
+thereafter until the spell is discharged. Any being touching the protected surface without speaking the name of
+the glyph will discharge the glyph’s power. Depending
+upon the nature of the glyph, a successful saving throw
+will either reduce the damage by one-half or negate the
+glyph’s effects entirely. The amount of power that can be
+held within a glyph depends upon the caster’s level. Most
+glyphs cause physical damage from fire or other elemental
+energies, causing 2 hit points of damage per caster level.
+More powerful glyphs are known that can induce paralysis
+or drain experience levels, although these are clearly the
+province only of the most powerful clerics. The GM must
+determine what glyphs may be within the capabilities of
+such formidable individuals.
+
+Heal (Reversible)
+Clerical Necromancy
+
+A gate spell creates an opening between the material
+plane and another plane of existence, summoning forth
+a being from the other plane. The caster must know the
+name of the creature he or she is attempting to summon,
+or the spell will fail. The particular creature named in the
+spell’s casting might choose not to step through the gate
+into the material plane. Summoning Thor is unlikely to
+bring the thunder god from the halls of Valhalla—however, a being of some kind will certainly respond to the
+summons. Thor, if summoned, might choose to send a
+Valkyrie, for instance. Casting this spell can be risky, for
+the caster has no control over the summoned creature
+unless proper precautions are taken, such as a protection
+from evil spell, the drawing of appropriate magical circles,
+etc. Beings summoned from distant planes of existence,
+particularly beings with individual names of their own, can
+be powerful and irascible.
+
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Glyph of Warding
+
+Clerical Enchantment/ Charm
+
+Clerical Abjuration/Evocation
+
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 3
+Touch
+Permanent (until discharged)
+25 square ft/ caster level
+V,S,M
+See below
+See below
+
+The glyph of warding is a magically charged sigil or rune,
+scribed and enchanted to serve as the focal point of a powerful magical trap. The enchantment affects surfaces, with
+the caster being able to ward up to 5 ft × 5 ft of wall, floor,
+
+Cleric 6
+Touch
+Instantaneous (permanent)
+Creature touched
+V,S
+1 round
+None (Neg.)
+
+This spell affects the same general variety of creatures
+as the cure light wounds spell (q.v.), but it is necromancy
+on an entirely different level than the various cure spells.
+Heal removes all hit point damage with the exception of
+the last 1d4 points, removes blindness, cures disease, and
+will negates the effects of a feeblemind spell. The reverse,
+harm, causes damage sufficient to reduce the target to 1d4
+remaining hit points, and also causes disease.
+
+Hold Person
+Cleric 2
+60 ft
+4 rounds + 1 round/ level
+1-3 creatures
+V,S,M
+5 segments
+Negates
+
+A hold person spell completely immobilises up to three medium-sized or smaller persons for the spell’s duration. The
+cleric decides how many of his or her foes he or she will target with the spell. If there is only one target, the saving throw
+is made at –2; if two, each makes the saving throw at –1; and
+
+

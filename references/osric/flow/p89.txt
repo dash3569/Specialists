@@ -1,0 +1,170 @@
+Spells
+
+77
+
+This spell creates an area of utter lightlessness, a magical
+darkness that prevents all natural vision, even infravision.
+The spell’s effect is neutralised by (and neutralises) the
+counteracting effect of a light or continual light spell.
+
+detects evil, not danger, so it will be useless to discover
+such things as a mindless trap or a poisoned wineglass.
+Neither will it detect a cursed item unless the nature of the
+curse is such that the cursed item becomes inherently evil.
+
+Death Spell
+
+Detect Invisibility
+
+Arcane Necromancy
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Arcane Divination
+Magic user 6
+10 ft/ level
+Instantaneous
+5 × 5 ft/ level
+V,S,M
+6 segments
+None
+
+Within its limit as to hit dice, this spell slays living creatures
+in the area of effect. Creatures of 9 or higher hit dice are not
+affected. The spell kills 4d20 “points” worth of creatures,
+where (for the purposes of this spell) any creature of fewer
+than 2 HD counts as one point, creatures of 2 to less than 4
+HD count as 4 points, creatures of 4 to less than 7 HD count
+as 8 points, and creatures from 7 to less than 9 HD count as
+10 points. Creatures of the lowest hit dice die first, and fractional “kills” (where insufficient points remain completely
+to slay the creature) have no effect. Material components
+for the spell cost 1,000 gp.
+
+Delayed Blast Fireball
+Arcane Evocation
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 7
+100 ft + 10 ft/ level
+See below
+20 ft radius sphere
+V,S,M
+7 segments
+Half
+
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 2
+Caster
+5 rounds/ level
+Path 10 ft wide, 10 ft long/ level
+V,S,M
+2 segments
+None
+
+This spell allows the caster to see that which is invisible
+or hidden, and also to perceive the astral and æthereal
+planes.
+The spell’s sight is limited to the stated range of 10 ft/ caster
+level.
+
+Detect Magic
+Arcane Divination
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 1
+Caster
+2 rounds/ caster level
+Path 10 ft wide, 60 ft long
+V,S
+1 segment
+None
+
+Other than as noted above, this spell functions in the same
+manner as the clerical spell detect magic.
+
+Dig
+Arcane Evocation
+
+A delayed blast fireball is somewhat more powerful than
+a normal fireball (+1 damage on each die). At the time of
+casting, the magic user states an amount of time, from 1
+segment (6 seconds) to 5 rounds (5 minutes), and the fireball will not explode until that time is reached. Otherwise,
+except as noted above, the spell functions as per the description of the fireball spell.
+
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Detect Evil (Reversible)
+
+This spell causes dirt to begin piling out from the ground,
+digging a hole with tremendous speed. The excavation
+proceeds at a rate of one 5 × 5 ft cube per round, as earth
+boils out of the area the caster directs, landing to the edges
+of the pit. If the spell is cast directly beneath a creature,
+the creature will fall in without any possibility of a saving
+throw. Creatures at the edge of the pit have some likelihood of falling in; they must roll lower than their dexterity
+score on a d20 to avoid sliding into the sudden maelstrom
+of moving earth. A creature moving toward the pit during the first round in which digging begins must make
+a saving throw vs spells (unlisted categories) or fall into
+the hole. The spell can be used to excavate in dirt, sand,
+or mud. Note that if the pit is taken deeper than 5 ft, there
+
+Arcane Divination
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 2
+Caster
+5 rounds/ level
+Path 10 ft wide, 60 ft long
+V,S
+2 segments
+None
+
+This spell allows the magic user to detect emanations
+of evil (or good, in the case of the spell’s reverse) within
+the spell’s area of effect, a beam-like pathway. The spell
+
+Magic user 4
+30 ft
+1 round/ level
+5 ft cube/ level
+V,S,M
+4 segments
+None
+
+

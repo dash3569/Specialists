@@ -1,0 +1,57 @@
+                                                                  125                                 How to Play The First Time
+
+Item Saving Throw Table
+
+                              Blow, Blow,    Cold, Disint- Electric                   Fire,   Fire,
+    Item Type        Acid   Crushing Normal Magical egrate Shock Fall (5ft) Fireball Magical Normal Lightning
+Bone/Ivory            11        16        10          2           20          1         6        17         9         3        8
+Ceramic                4        18        12          4           19          1        11         5         3         2        2
+Cloth                 12         6         3          1           20          1         2        20        16        13       18
+Crystal                6        19        14          7           20          5        13        10         6         3       15
+Glass                  5        20        15          6           20          1        14        11         7         4       17
+Leather or book       10         4         2          3           20          1         1        13         6         4       13
+Liquid                15         0         0         12           20         15         0        15        14        13       18
+Metal, hard            7         6         2          1           17          1         2         6         2         1       11
+Metal, soft           13        14         9          1           19          1         4        18        13         5       16
+Paper                 16        11         6          2           20          1         0        25        21        18       20
+Stone or gem           3        17         7          1           18          2         4         7         3         2       14
+Wood/rope (thick)      8        10         3          1           19          1         1        11         7         5       12
+Wood/rope (thin)       9        13         6          1           20          1         2        15        11         9       10
+
+
+COMBAT
+When the party of adventurers comes into contact with                   are stealthy enough that the party may be surprised on a
+enemies, game-time no longer follows a sequence of turns                roll of higher than 2). If a party of adventurers has alerted
+(representing 10 minutes), but is measured in rounds (rep-              monsters to its presence (by hammering away at a door
+resenting 1 minute), subdivided into six-second long “seg-              for a round or two, for example), the monsters will not
+ments.” The order of events is as follows:                              need to make a surprise roll at all; however, merely being
+  1. Determine Surprise (d6)                                            alert to the possibility of danger is not enough to avoid
+                                                                        making a surprise roll. If neither of the opposing forces
+  2. Declare Spells and General Actions                                 is surprised, play moves on to the regular combat round,
+  3. Determine Initiative (d6, highest result is the winner,            described below.
+  each party acts in the segment indicated by the other                 If one side is surprised while another is not, the unsur-
+  party’s die roll)                                                     prised party may act for a number of “surprise” segments.
+  4. Party with initiative acts first (casting spells, attack-          For example, if the party rolls a 1 and the monsters roll a
+  ing, etc.), and results take effect (other than spells, which         2, the party is surprised for one segment, the monsters
+  have casting times to complete before they take effect).              are surprised for two segments, and thus the party has
+  Note: Some actions may allow the other side to “inter-                one surprise segment in which to act. If the party rolls a 2
+  rupt” with an action such as a fleeing attack or attacking            and the monsters roll a 5, the party is surprised for 2 seg-
+  charging opponents with spears set against a charge.                  ments and the monsters (who, having rolled a 5 were not
+  5. Party that lost initiative acts, and results take effect           surprised at all) have both of those 2 surprise segments in
+  (other than spells, which take effect when casting time               which to act. Actions that would normally happen over
+  is completed)                                                         the course of a round may be completed in one surprise
+                                                                        segment: talking, attacking, charging, closing to melee,
+  6. The round is complete; declare spells and general                  beginning a spell, etc., provided that it is possible for the
+  actions for the next round if the battle has not been                 action to take place during a single segment. In other
+  resolved.                                                             words, a character cannot make a minute-long speech
+1. Determine Surprise: If a group of combatants is sur-                 during that six seconds, nor can a spell be fully cast un-
+prised, its members are basically caught flat-footed and                less it is a one-segment spell.
+unable to act during the first few seconds of a battle.                 A character’s surprise bonus (see “Dexterity”) acts to ne-
+Surprise is checked only once per combat, at the begin-                 gate surprise segments if the character is surprised (or to
+ning of an encounter. Each side rolls a d6. If the result is a          create them, if the number is a penalty). Thus, a character
+1, the group is surprised for one segment. If the result is a           with a +2 surprise bonus whose side rolled a 2 for sur-
+2, the group is surprised for two segments. If the result is            prise (normally a situation in which the character would
+a 3-6, the group is not surprised. In some cases, monsters              be surprised for two segments) is not surprised. This can
+or particular character classes may have special rules for              lead to a situation in which a party of adventurers is sur-
+surprise (e.g. some monsters cannot be surprised, others                prised with the exception of one member. For example,
+

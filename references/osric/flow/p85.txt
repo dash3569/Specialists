@@ -1,0 +1,182 @@
+Spells
+
+73
+
+4 segments
+Negates
+
+Charm Plants
+
+This spell operates as charm person does, but can affect any
+living creature; possibly more than one, depending on the
+monsters’ level value. See the chart below:
+
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Casting Time:
+Saving Throw:
+
+Level value of
+monsters
+Level 1
+Level 2
+Level 3
+Level 4
+Level 5
+Level 6
+Level 7
+Level 8
+Level 9+
+
+Arcane Enchantment/ Charm
+
+Chance/ week to
+Number affected break enchantment
+2d4
+1d4
+1d2
+1
+1
+1
+1
+1
+1
+
+5%
+10%
+15%
+25%
+35%
+45%
+60%
+75%
+90%
+
+This spell grants the magic user the ability to communicate with (for a period of 1 turn) and command plants (the
+obedience is permanent) in the spell’s area of effect. No
+unusual abilities are granted to the plants; they have no
+additional capabilities beyond those they had before the
+spell was cast. Only intelligent plants are entitled to a saving throw, but at a penalty of –4.
+
+Clairaudience
+Arcane Divination
+
+Charm Person
+Arcane Enchantment/ Charm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 7
+30 ft
+Permanent
+30 × 10 ft
+V,S,M
+1 turn
+Negates
+
+Magic user 1
+120 ft
+See below
+One person
+V,S
+1 segment
+Negates
+
+The powerful enchantment woven by this spell will affect
+any “person,” meaning character races (but note that elves
+are 90% resistant), and humanoids (as defined in Chapter
+V) up to a ceiling of one hit die of charmed creatures per
+character level at any one time. If the target creature fails a
+saving throw, it will view the magic user as a trusted friend,
+interpreting his or her every word in its most positive light.
+Charmed creatures will place themselves into moderate
+danger, including combat, on the caster’s behalf, but will
+not undertake risks beyond those the creature might ordinarily take. The magic user must be able to talk to the
+charmed creature if he or she is to give it any sort of complex “request.” Charmed creatures are allowed periodic
+saving throws to break the charm, based on intelligence:
+19+
+one saving throw/ day
+18
+one saving throw/ 2 days
+17
+one saving throw/ 3 days
+15-16
+one saving throw/ week
+13-14
+one saving throw/ 2 weeks
+10-12
+one saving throw/ 3 weeks
+7-9
+one saving throw/ month
+4-6
+one saving throw/ 2 months
+3 or less
+one saving throw/ 3 months
+The charm will be broken automatically if the magic user
+obviously tries to harm the charmed creature.
+
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 3
+See below
+1 round/ level
+See below
+V,S,M
+3 segments
+None
+
+Clairaudience allows the caster to eavesdrop magically
+upon a particular location. There is no effective limit to
+the spell’s range, but the location must either be familiar
+to the caster or be obvious, such as the top floor inside a
+tower the caster can see, or just beyond a dungeon door.
+The spell cannot penetrate metal; sheets of any type of
+metal between the caster and the target area will prevent
+the magic user from being able to scry upon the area. The
+caster will be able to hear sounds in a 6 ft radius of the
+spell’s focal point. The spell cannot be used to scry across
+planes of existence; it is limited to locations in the same
+plane in which it is cast.
+
+Clairvoyance
+Arcane Divination
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 3
+See below
+1 round/ level
+See below
+V,S,M
+3 segments
+None
+
+Clairvoyance, together with clairaudience, is one of the classic “scrying” spells—spells that allow the caster to extend
+his or her perception and senses far into the distance to
+spy upon enemies and scout locations. Clairvoyance is a
+means of seeing events in a distant location. There is no
+effective limit to the spell’s range, but the location must
+
+

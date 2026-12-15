@@ -1,0 +1,60 @@
+                                                                    65                                                        Spells
+
+300 yards, but trees sacred to druids allow travel of consider-          Duration:               Permanent
+ably greater distance; oak, yew, and rowan trees permit the              Area of Effect:         20 × 20 ft square/ caster level
+druid to travel as far as 600 yards. If no tree of the same type         Components:             V,S,M
+is to be found in the direction the druid designates, he or she          Casting Time:           1 round
+will emerge from any tree of that species within the spell’s             Saving Throw:           None
+range closest to the direction he or she specified. The druid
+may remain in the first tree for as long as one round per caster         By means of this spell, the druid causes plants and vines to
+level before being forced to leave the other tree, and in this           grow with unbelievable speed, forming a tangled barrier
+case he or she will be treated in the same way as for a plant            of thick vegetation. The enchantment may be dispelled,
+door spell. If no appropriate tree is available for the druid to         or the plants cleared by normal means. Chopping a way
+step from, he or she may remain in the first tree for the spell’s        through the barrier is possible, but movement is restricted
+duration, but will not be able to use the spell for travelling.          to 10 ft/ turn (20 ft for size L creatures).
+
+Pass Without Trace                                                       Predict Weather
+Druidic Enchantment/ Charm                                               Druidic Divination
+Level:                    Druid 1                                        Level:                  Druid 1
+Range:                    Touch                                          Range:                  0
+Duration:                 1 turn/ caster level                           Duration:               Instantaneous
+Area of Effect:           Creature touched                               Area of Effect:         9 square miles
+Components:               V,S,M                                          Components:             V,S,M
+Casting Time:             1 round                                        Casting Time:           1 round
+Saving Throw:             None                                           Saving Throw:           None
+
+Any creature upon which this spell is cast can move through              The druid casts this spell upon virtually any substance:
+any sort of terrain without leaving behind the slightest sign            bones, leaves, powders, etc. He or she can read in the
+of its passage. It leaves no footprints, no scent, and no other          resulting pattern an exact divination of the weather as it
+telltales of movement. It is impossible to trace its path ex-            will naturally occur within the surrounding nine square
+cept, temporarily, by one method—the path will radiate                   miles for the next two hours per caster level. A second
+magic for 6d6 turns. Once this time elapses, the magical                 level druid, as an example, would be able to predict the
+aura will fade away, leaving the trail undisturbed by any                weather four hours into the future.
+sign that the spell’s recipient was ever there.
+                                                                         Produce Fire (Reversible)
+Plant Door                                                               Druidic Transmutation/ Alteration
+Druidic Transmutation/ Alteration                                        Level:                  Druid 4
+Level:                    Druid 4                                        Range:                  40 ft
+Range:                    Touch                                          Duration:               1 round
+Duration:                 1 turn/ caster level                           Area of Effect:         60 ft radius
+Area of Effect:           See below                                      Components:             V,S,M
+Components:               V,S,M                                          Casting Time:           6 segments
+Casting Time:             6 segments                                     Saving Throw:           See below
+Saving Throw:             None                                           This spell instantly creates a normal fire within its area of
+This spell allows the druid to travel effortlessly through               effect, a blazing conflagration lasting only one minute
+vegetation of any kind, stepping through it as if it did                 (1 round) but causing 1d4 hit points of damage to any
+not exist. The pathway may also be travelled by a druid                  creature in the area and igniting all combustible material
+of higher level than the caster, but no other creature can               (subject, of course, to an item saving throw against normal
+take advantage of the spell’s effect. The pathway opened                 fire). The reverse of the spell extinguishes all normal fires
+by the spell may be up to 5 ft wide, 10 ft high, and up to               within the area of effect.
+120 ft/ caster level in length. The druid may even use the
+spell to shift inside a tree or move through an area of plants           Produce Flame
+affected by a spell (such as entangle). If the druid is within           Druidic Transmutation/ Alteration
+a tree that is attacked, he or she must leave the tree before            Level:                  Druid 2
+it is killed or die with the tree.                                       Range:                  0
+                                                                         Duration:               2 rounds/ caster level
+Plant Growth                                                             Area of Effect:         See below
+Druidic Transmutation/ Alteration                                        Components:             V,S,M
+Level:                    Druid 3                                        Casting Time:           4 segments
+Range:                    160 ft                                         Saving Throw:           See below
+

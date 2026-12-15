@@ -1,0 +1,69 @@
+                                                                111                                                         Spells
+
+suffocating per turn. Creatures with a strength of less than          range of 100 ft and can see at a distance of 600 ft in normal
+13 that fail the saving throw are trapped within the web              lighting. The eye travels at a rate of 30 ft per round if it is
+and cannot move or act at all. Creatures with a strength of           not scrutinising its surroundings closely, but can proceed
+13-17 are capable of moving through 1 ft of webs per turn.            no faster than 10 ft per round if it is examining floors, ceil-
+A creature with strength 18+ can move through the web                 ings, and walls. The magic user can detect secret doors
+at a rate of 10 ft per turn, and creatures such as dragons            through the eye as per his or her normal chance, but
+virtually ignore the webs, breaking through at a rate of 100          cannot view through the eye with any special vision the
+ft per turn. The strands of a web spell are very flammable.           magic user has, for the eye’s vision is limited to its own
+If they are ignited, fire will flash through the entire web,          sensory capabilities. The eye cannot pass through solid
+dealing 2d4 points of damage to all creatures within and              substances, but it can move through a hole no more than
+burning away the webs.                                                an inch in diameter.
+
+Wish                                                                  Wizard Lock
+Arcane Conjuration/ Summoning                                         Arcane Transmutation/ Alteration
+Level:                  Magic user 9                                  Level:                   Magic user 2
+Range:                  Unlimited                                     Range:                   Touch
+Duration:               Varies (GM discretion)                        Duration:                Permanent
+Area of Effect:         Varies (GM discretion)                        Area of Effect:          30 square ft/ level
+Components:             V                                             Components:              V,S
+Casting Time:           Varies (GM discretion)                        Casting Time:            2 segments
+Saving Throw:           Varies (GM discretion)                        Saving Throw:            None
+
+A wish spell is the true version of limited wish, an extraor-         A wizard lock spell functions similarly to a powerful hold
+dinarily potent invocation of eldritch power. After cast-             portal spell, except that extra-dimensional creatures can-
+ing a wish spell, the caster will be weakened considerably,           not pass through a wizard lock as they can a held portal.
+requiring 2d4 days of bed rest. The only exception to this
+is when the wish is used for transport, healing, or resur-            Write
+rection of the dead. In general, the exact wording of the             Arcane Evocation
+wish is carried out regardless of its intent, but the GM will
+                                                                      Level:                   Magic user 1
+not normally be stringent upon this point unless the wish
+                                                                      Range:                   Caster
+is an attempt to overreach the spell’s power.
+                                                                      Duration:                1 hour/ level
+In the case of unreasonable wishes, the GM may decide                 Area of Effect:          Caster
+to follow the wording of the spell precisely but pervert              Components:              V,S,M
+the intent, limit the duration of the spell to a very limited         Casting Time:            1 round
+time (perhaps mere seconds!) or simply rule that the whole            Saving Throw:            None
+spell fails.
+                                                                      This spell enables the magic user to make a written copy
+The guideline here is that wishes are granted by someone
+                                                                      of a spell he or she cannot yet cast, a somewhat danger-
+or something, which may or may not be kindly disposed
+                                                                      ous proposition. In order to succeed in this task, the caster
+to the player characters. The more greedy or selfish a wish,
+                                                                      must make a saving throw vs spells, with a modifier deter-
+the greater the chance that a mischievous or actually evil
+                                                                      mined by the difficulty of the spell being transcribed. If
+power will take the opportunity to teach this upstart mor-
+                                                                      the spell is up to one level higher than the magic user can
+tal a lesson.
+                                                                      cast, the saving throw is made at +2. If the spell is two lev-
+                                                                      els higher than the magic user can cast, there is no bonus
+Wizard Eye                                                            or penalty to the saving throw. If the spell is more than 2
+Arcane Transmutation/ Alteration                                      levels higher than the magic user can cast, each additional
+Level:                  Magic user 4                                  level adds a –1 penalty. If the magic user fails this saving
+Range:                  Caster                                        throw, the spell is not successfully copied, the caster takes
+Duration:               1 round/ level                                1d4 points of damage for each level of the spell, and he or
+Area of Effect:         Magical eye                                   she is knocked unconscious for 1 turn per hit point sus-
+Components:             V,S,M                                         tained thereby. The damage sustained cannot be healed
+Casting Time:           1 turn                                        more quickly than 4 hp per day, even with the assistance
+Saving Throw:           None                                          of magical healing. If the saving throw is successful, the
+                                                                      magic user may copy the spell, which takes one hour per
+The wizard eye is a scrying spell allowing the wizard to cre-         level of the spell. The material component is ink costing
+ate a material (but invisible) visual organ that transmits to         at least 200 gp.
+the caster whatever it sees. The eye has infravision with a
+

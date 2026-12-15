@@ -1,0 +1,156 @@
+Spells
+
+46
+
+The spell reveals the relative power of the creatures in
+the area, the treasure (“low,” “moderate,” or “rich”), and
+chances of incurring the wrath of gods or similar beings
+if the place is disturbed. There is a chance that the cleric
+will fail to interpret the omens properly; the base chance
+to succeed in gaining truthful information is 60%, and rises
+by another 1% per caster level. The chance may also be
+adjusted by the GM as necessary.
+If the cleric’s reading of the omens is not correct, of course,
+he or she will be operating on completely false and useless
+“insights.” The casting of a divination spell is quite dramatic,
+involving the sacrifice of a dove or other such creature appropriate to the religion in question. Valuable items may
+also be sacrificed, and such may increase the chance of the
+cleric receiving clear omens that are easily interpreted.
+
+Earthquake
+Clerical Transmutation/Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 7
+120 ft
+1 round
+5 ft diameter/ level
+V,S,M
+1 turn
+None
+
+The cleric invokes a small but intensely powerful earthquake within this spell’s area of effect. The spell may be
+used to create landslides, drain marshes, cave in tunnels,
+and collapse buildings. Yawning cracks in the earth have a
+good chance to swallow creatures in the area: the chance of
+falling into such a crevice (by creature size) is 1 in 4 (small),
+1 in 6 (medium) and 1 in 8 (large). Being swallowed up in
+such fashion is, of course, fatal. Trees standing in the area of
+an earthquake spell have a 1 in 3 chance of being uprooted.
+
+Exorcise
+Clerical Abjuration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 4
+10 ft
+Instantaneous (permanent)
+One creature or object
+V,S,M
+See below
+None
+
+Exorcism is a powerful abjuration that casts out demons,
+devils, or any supernatural inhabitant or influence from a
+creature or object that has been possessed or otherwise
+controlled. Exorcism banishes all charms and enchantments, removes curses, and will cast any possessing demon or other creature back into its nearest physical body
+other than the one being exorcised. The base chance for
+the cleric to perform a successful exorcism is randomly
+determined on a d% if the GM has not previously assigned
+a specific number to represent the relative difficulty of the
+exorcism. To the base chance is added a modifier of +1/-1
+for each level of difference between the cleric’s caster level
+
+and the level or hit dice of the opposing supernatural force
+(determined by the GM in the case of supernatural forces
+with no stated level or HD). The cleric begins the exorcism,
+rolling a d% for each turn. If the cleric’s die roll is equal to
+or less than the modified chance of success, the exorcism
+is successful. The process cannot be halted once it has begun, and if the cleric is forced to pause before successfully
+casting out the supernatural force, the spell will fail.
+
+Feign Death
+Clerical Necromancy
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 3
+Touch
+1 turn + 1 round/ level
+One willing creature
+V,S,M
+2 segments
+None
+
+Except as described here, this spell is identical to the third
+level magic user spell of the same name. The clerical version of the spell is not subject to a limit on the character
+level it can affect. Note that the spell cannot be cast upon
+an unwilling subject.
+
+Find the Path (Reversible)
+Clerical Divination
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 6
+Touch
+1 turn/ level
+Creature touched
+V,S,M
+3 rounds
+None
+
+This spell imbues one creature with an uncanny sense for
+the shortest route into or out of a chosen locale. The spell
+imparts only a visceral intuition of the right direction and
+shortest distance, so it is impossible to use the spell either
+to circumvent dangers or to draw a map. This spell may
+be used to escape from a maze spell (q.v.) in one round
+and will continue to function thereafter. The spell’s reverse
+makes a creature unable to make any significant movement beyond aimless wandering.
+
+Find Traps
+Clerical Divination
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 2
+30 ft
+3 turns
+10 ft wide path
+V,S
+5 segments
+None
+
+This spell permits the cleric to discern the existence of
+traps, both of magical and mechanical nature. The cleric
+must be looking at a trap in order to perceive it.
+
+

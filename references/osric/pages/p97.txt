@@ -1,0 +1,62 @@
+                                                                   85                                                        Spells
+
+spell’s casting might choose not to step through the gate               Casting Time:           1 round
+into the material plane—summoning Thor is unlikely to                   Saving Throw:           None
+bring the thunder god from the halls of Valhalla—how-
+ever, a being of some kind will certainly respond to the                This spell causes opaque materials to become transparent,
+summons. Thor, if summoned, might choose to send a                      either to the caster alone or to anyone, at the caster’s op-
+Valkyrie, for instance. Casting this spell can be risky, for            tion. The dimensions of the transparent area are 3 × 2 ft,
+the caster has no control over the summoned creature                    and the depth depends upon the nature of the substance
+unless proper precautions are taken, such as a protection               being made transparent. Lead and gold, being the base
+from evil spell, the drawing of appropriate magical circles,            and pure metals respectively, are not affected by the spell
+etc. Beings summoned from distant planes, particularly                  at all. Only four inches of any other metal can be made
+beings with individual names of their own, can be power-                transparent, but stone can be seen through to a distance
+ful and irascible.                                                      of 6 ft, and wood to a distance of 20 ft.
+
+Geas                                                                    Globe of Invulnerability
+Arcane Enchantment/ Charm                                               Arcane Abjuration
+Level:                    Magic user 6                                  Level:                  Magic user 6
+Range:                    Touch                                         Range:                  0
+Duration:                 See below                                     Duration:               1 round/ level
+Area of Effect:           One creature                                  Area of Effect:         Sphere, 5 ft radius
+Components:               V,S                                           Components:             V,S,M
+Casting Time:             4 segments                                    Casting Time:           1 round
+Saving Throw:             None                                          Saving Throw:           None
+
+A geas is a magical compulsion placed upon an intelligent               This spell creates a spherical shield, impermeable to spells.
+creature to perform, or refrain from performing, some task              It functions as the spell minor globe of invulnerability ex-
+set by the caster. While the geas cannot compel suicide or              cept as noted above and in that it protects against spells
+its equivalent, it is a very powerful spell. If the creature un-        level 1-4 rather than 1-3.
+der the geas avoids or is prevented from performing the
+task, it will sicken and die within 1d4 weeks if the task is            Grasping Hand
+not resumed. The disease will, of course, create symptoms               Arcane Evocation
+that the GM will determine; if the geas is resumed, these               Level:                  Magic user 7
+may or may not remain until the task is completed. Even a               Range:                  10 ft/ level
+remove curse spell will not remove a geas, although a wish              Duration:               1 round/ level
+spell is powerful enough to dispel it.                                  Area of Effect:         Magical hand
+                                                                        Components:             V,S,M
+Glass-steel                                                             Casting Time:           7 segments
+Arcane Transmutation/ Alteration                                        Saving Throw:           None
+Level:                    Magic user 8                                  This spell is a more powerful evocation of the forceful hand
+Range:                    Touch                                         spell, acting in the same manner but able to hold motion-
+Duration:                 Permanent                                     less a creature of up to 1,000 lbs or move creatures with
+Area of Effect:           One object                                    twice the force of a forceful hand.
+Components:               V,S,M
+Casting Time:             8 segments                                    Guards and Wards
+Saving Throw:             None
+                                                                        Arcane Abjuration
+This spell grants a glass object the strength of steel, while           Level:                  Magic user 6
+retaining its transparent properties. The weight of the ob-             Range:                  0
+ject can be no more than 10 lbs per caster level. In most               Duration:               2 hours/level
+cases, the object will make item saving throws on the more              Area of Effect:         Up to 200 sq. ft/level
+favourable of the glass or metal tables.                                Components:             V,S,M
+                                                                        Casting Time:           3 turns
+Glasseye                                                                Saving Throw:           See below
+Arcane Transmutation/ Alteration
+                                                                        This powerful spell is primarily used to defend the caster’s
+Level:                    Magic user 6                                  stronghold. The ward protects 200 square ft per caster
+Range:                    Touch                                         level. The warded area can be as much as 20 ft high and
+Duration:                 1 round/ level                                shaped as the caster desires. The magic user can ward sev-
+Area of Effect:           See below                                     eral stories of a stronghold by dividing the area among
+Components:               V,S,M
+

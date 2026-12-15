@@ -1,0 +1,62 @@
+How to Play The First Time                                            126
+
+if the monsters rolled a 1, the party rolled a 2, and one                   missile weapon in hand, he or she applies his or her missile
+party member had a +2 surprise bonus, the situation will                    attack bonus as a bonus to his or her initiative (as well as
+resolve as follows:                                                         to the attack roll).
+• The party member is not surprised at all, because two                     Initiative rolls may result in a tie. When this happens, both
+  segments of surprise are negated by his +2 bonus.                         sides are considered to be acting simultaneously. The GM
+• The monsters are surprised for one segment, so the                        may handle this situation in any way he or she chooses—
+  unsurprised party member may act during that first                        with one caveat. The damage inflicted by combatants dur-
+  surprise segment.                                                         ing simultaneous initiative is inflicted even if one of the
+                                                                            combatants dies during the round. It is possible for two
+• In the second surprise segment, the monsters are no                       combatants to kill each other during a simultaneous initia-
+  longer surprised, but the rest of the party is still sur-                 tive round! Under any other circumstance, of course, the
+  prised (having rolled a 2), so both the monsters and the                  effects of damage inflicted during that segment will take
+  one unsurprised character can all take action during the                  effect immediately—a goblin killed in the first segment of
+  second surprise segment.                                                  the round will be dead (and thus unable to attack) by the
+                                                                            time the fifth segment of the round arrives.
+Dexterity cannot create surprise, only alter the number of
+segments for which surprise lasts.                                          Some characters (and creatures) may have more than one
+                                                                            attack routine. This does not refer to a monster that normal-
+If a monster surprises on more than a 2 in 6 (some monster                  ly makes multiple attacks in a round—all of these attacks
+descriptions may contain text such as “surprises on 1-3”), it               are considered to be part of one attack routine. However,
+is possible for the monster to gain more than two segments                  a fighter whose level grants him an additional attack is
+of surprise. Against a monster that surprises on 1-3, if the                considered to be making a second entire attack routine.
+party rolls a 3 and the monster is not surprised, the monster               This is perhaps most clearly seen if the reader envisions a
+would have three surprise segments in which to act.                         fighter who uses a sword in one hand and a dagger in the
+2. Declare Spells and General Actions: Before the two                       other. These two attacks are part of an attack routine—and
+sides roll initiative, spell casters must state what spells (if             if the fighter is of high enough level or under the influence
+any) they will be casting in that round. As the round pro-                  of a haste spell, he or she may also gain an entire additional
+ceeds, the spell caster may elect not to cast the spell, but                attack routine. A creature or character with multiple attack
+may not substitute another action. This is simply because                   routines cannot use the second attack routine until after
+the mental preparations for casting a spell are so ardu-                    the other side’s initiative segment has been resolved.
+ous that the caster cannot switch focus quickly enough                      Once the party with initiative has acted, the party that lost
+to change actions. Non-spell casters should also tell the                   initiative may then take action.
+GM, in general terms, what they will be doing: “attacking
+with a sword,” “using my bow,” “climbing the wall,” etc.                    Note about spells: Spells have a casting time, the number
+                                                                            of segments (or rounds, turns, etc.) required to cast the
+Before the players do this, the GM should already have                      spell. The spell caster does not actually begin casting the
+formed a similar outline of the monsters’ strategy; the GM                  spell until his or her initiative segment. That segment is the
+should not base the monsters’ actions on what he or she                     first segment of the casting time. The spell does not “go
+already knows the players will be doing.                                    off” until the casting has been completed.
+3. Determine Initiative: After any surprise segments are                    Example: Halvaine the Arcane’s party is in battle with a
+resolved and spell casting is declared, the first combat                    group of orcs. At the beginning of the round, Halvaine’s
+round begins. At the beginning of a combat round, each                      player declares that the magic user will cast a spell with a 2
+side rolls initiative on a d6. The roll represents the six sec-             segment casting time. The party rolls a 5 for initiative, and
+ond segment of the round in which the OTHER group will                      the GM rolls a 4 for the orcs. Halvaine thus begins casting
+be able to act; hence, the higher roll is the better roll (as the           in the fourth segment of the round (as the ORCS rolled
+other party will act later). If the party rolls a 6 for initiative,         a 4, so Halvaine’s party is acting in segment 4). The orcs
+and the monsters roll a 1, this means that the party will be                attack in the fifth segment (as Halvaine’s party rolled a 5),
+acting in segment 1, and the monsters will not act until the                and Halvaine’s spell will go off in the sixth segment (as
+sixth segment of the 10-segment round. Since a combat                       his initiative segment is 4, and he adds the casting time
+round is 10 segments long, and the initiative roll only covers              of 2)—provided, of course, that the orcish attack in the
+the first six segments of the round, there are four remaining               fifth segment does not interrupt and thus spoil his casting.
+segments in the round after the two sides have already
+taken their actions: these remaining four segments are still                COMBAT ACTIONS
+important because spells may take effect during this time,
+and some combatants might “hold” (choose to delay) their                    Combat actions normally should be declared by the play-
+actions, waiting to act until these later segments.                         ers, and decided by the GM, prior to the initiative die be-
+                                                                            ing rolled. Certain actions, of course, are so integral to the
+The dexterity bonus for surprise is not added to an indi-                   game that methods for their resolution are set forth as
+vidual’s initiative for melee attacks, but if a character has a
+

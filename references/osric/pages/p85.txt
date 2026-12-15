@@ -1,0 +1,62 @@
+                                                                  73                                                        Spells
+
+Casting Time:            4 segments                                    Charm Plants
+Saving Throw:            Negates                                       Arcane Enchantment/ Charm
+This spell operates as charm person does, but can affect any           Level:                   Magic user 7
+living creature; possibly more than one, depending on the              Range:                   30 ft
+monsters’ level value. See the chart below:                            Duration:                Permanent
+                                                                       Area of Effect:          30 × 10 ft
+   Level value of                       Chance/ week to                Components:              V,S,M
+     monsters         Number affected break enchantment                Casting Time:            1 turn
+                                                                       Saving Throw:            Negates
+       Level 1               2d4                   5%
+       Level 2               1d4                  10%                  This spell grants the magic user the ability to communi-
+       Level 3               1d2                  15%                  cate with (for a period of 1 turn) and command plants (the
+       Level 4                1                   25%                  obedience is permanent) in the spell’s area of effect. No
+       Level 5                1                   35%                  unusual abilities are granted to the plants; they have no
+       Level 6                1                   45%                  additional capabilities beyond those they had before the
+       Level 7                1                   60%                  spell was cast. Only intelligent plants are entitled to a sav-
+       Level 8                1                   75%                  ing throw, but at a penalty of –4.
+      Level 9+                1                   90%
+                                                                       Clairaudience
+                                                                       Arcane Divination
+Charm Person                                                           Level:                   Magic user 3
+Arcane Enchantment/ Charm                                              Range:                   See below
+Level:                   Magic user 1                                  Duration:                1 round/ level
+Range:                   120 ft                                        Area of Effect:          See below
+Duration:                See below                                     Components:              V,S,M
+Area of Effect:          One person                                    Casting Time:            3 segments
+Components:              V,S                                           Saving Throw:            None
+Casting Time:            1 segment
+Saving Throw:            Negates                                       Clairaudience allows the caster to eavesdrop magically
+                                                                       upon a particular location. There is no effective limit to
+The powerful enchantment woven by this spell will affect               the spell’s range, but the location must either be familiar
+any “person,” meaning character races (but note that elves             to the caster or be obvious, such as the top floor inside a
+are 90% resistant), and humanoids (as defined in Chapter               tower the caster can see, or just beyond a dungeon door.
+V) up to a ceiling of one hit die of charmed creatures per             The spell cannot penetrate metal; sheets of any type of
+character level at any one time. If the target creature fails a        metal between the caster and the target area will prevent
+saving throw, it will view the magic user as a trusted friend,         the magic user from being able to scry upon the area. The
+interpreting his or her every word in its most positive light.         caster will be able to hear sounds in a 6 ft radius of the
+Charmed creatures will place themselves into moderate                  spell’s focal point. The spell cannot be used to scry across
+danger, including combat, on the caster’s behalf, but will             planes of existence; it is limited to locations in the same
+not undertake risks beyond those the creature might or-                plane in which it is cast.
+dinarily take. The magic user must be able to talk to the
+charmed creature if he or she is to give it any sort of com-           Clairvoyance
+plex “request.” Charmed creatures are allowed periodic                 Arcane Divination
+saving throws to break the charm, based on intelligence:               Level:                   Magic user 3
+19+                 one saving throw/ day                              Range:                   See below
+18                  one saving throw/ 2 days                           Duration:                1 round/ level
+17                  one saving throw/ 3 days                           Area of Effect:          See below
+15-16               one saving throw/ week                             Components:              V,S,M
+13-14               one saving throw/ 2 weeks                          Casting Time:            3 segments
+10-12               one saving throw/ 3 weeks                          Saving Throw:            None
+7-9                 one saving throw/ month
+4-6                 one saving throw/ 2 months                         Clairvoyance, together with clairaudience, is one of the clas-
+3 or less           one saving throw/ 3 months                         sic “scrying” spells—spells that allow the caster to extend
+                                                                       his or her perception and senses far into the distance to
+The charm will be broken automatically if the magic user
+                                                                       spy upon enemies and scout locations. Clairvoyance is a
+obviously tries to harm the charmed creature.
+                                                                       means of seeing events in a distant location. There is no
+                                                                       effective limit to the spell’s range, but the location must
+

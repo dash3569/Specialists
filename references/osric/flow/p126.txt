@@ -1,0 +1,185 @@
+Spells
+
+114
+
+Dancing Lights
+Phantasmal Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 1
+40 ft + 10 ft/ level
+2 rounds/ level
+60 ft radius globe
+V,S,M
+1 segment
+None
+
+Except as may be noted above, this spell is identical to the
+magic user spell of the same name.
+
+Darkness
+Phantasmal Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 1
+40 ft + 10 ft/ level
+2d4 rounds + 1 round/ level
+15 ft radius globe
+V,S
+1 segment
+None
+
+Except as may be noted above, this spell is identical to the
+magic user spell darkness 15 ft radius.
+
+Deafness
+Phantasmal Illusion
+Level:
+Range:
+Duration:
+Area of Effect:
+
+Illusionist 2
+60 ft
+Permanent
+Caster
+
+Components:
+Casting Time:
+Saving Throw:
+
+V,S,M
+2 segments
+Negates
+
+This spell is similar to the illusionist’s blindness spell, but
+causes deafness. The effect is permanent until removed
+by dispel magic, though it can be removed by the caster
+at any time.
+
+Demi-Shadow Magic
+Phantasmal Illusion
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 6
+60 ft + 10 ft/ level
+See below
+See below
+V,S
+6 segments
+See below
+
+This spell allows the illusionist to “cast” a quasi-real version
+of any one of the following arcane spells: cloudkill, cone of
+cold, magic missile, fireball, lighting bolt, wall of fire, wall of ice.
+If a victim fails a saving throw vs spells, the illusion will function as a real version of that spell with regard to the victim.
+If the saving throw is successful, it will still have a lessened
+
+effect due to its quasi-real nature. The offensive spells will
+inflict 2 hit points per caster level, the wall spells will inflict
+1d4 hit points per caster level, and the cloudkill will only kill
+creatures of fewer than 2 hit dice (no saving throw).
+
+Demi-Shadow Monsters
+Phantasmal Illusion
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 5
+30 ft
+1 round/ level
+20 × 20 ft
+V,S
+5 segments
+See below
+
+This spell creates partially-real illusory monsters in the
+same manner as the spell shadow monsters, but the demishadow monsters have 40% of normal hit points rather
+than 20%; if they are detected as only quasi-real, they
+inflict 40% of normal damage and are AC 8.
+
+Detect Illusion
+Phantasmal Divination
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 1
+Caster
+3 rounds + 2 rounds/ level
+Path 10 ft wide, 10 ft/ level long
+V,S,M
+1 segment
+None
+
+By means of this spell, the caster sees any illusion for what
+it truly is. By touching an illusion, the caster can make its
+true form visible to any observer.
+
+Detect Invisibility
+Phantasmal Divination
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 1
+10 ft/ level
+5 rounds/ level
+Caster
+V,S,M
+1 segment
+None
+
+Except as may be noted above, this spell is identical to the
+magic user spell of the same name.
+
+Detect Magic
+Phantasmal Divination
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 2
+Caster
+2 rounds/ level
+Path 10 ft wide, 60 ft long
+V,S
+2 segments
+None
+
+

@@ -1,0 +1,66 @@
+                                                                 45                                                         Spells
+
+area of effect, a beam-like pathway. The spell detects evil,          Creatures affected by this spell include, but are certainly
+not danger, so it will be useless to discover such things as          not limited to, afreets, demons, devils, genies (either evil or
+a mindless trap or a poisoned wineglass. Neither will it              working toward evil purposes under duress), and elementals
+detect a cursed item unless the nature of the curse is such           summoned for evil purposes. The reverse of the spell has
+that the cursed item becomes inherently evil.                         the same effects, but upon summoned creatures of good
+                                                                      alignment or those summoned for the purposes of good.
+Detect Lie (Reversible)
+Clerical Divination                                                   Dispel Magic
+Level:                   Cleric 4                                     Clerical Transmutation/ Alteration
+Range:                   30 ft                                        Level:                   Cleric 3
+Duration:                1 round/ caster level                        Range:                   60 ft
+Area of Effect:          One person                                   Duration:                Instantaneous
+Components:              V,S,M                                        Area of Effect:          30 ft radius sphere
+Casting Time:            7 segments                                   Components:              V,S
+Saving Throw:            None                                         Casting Time:            6 segments
+                                                                      Saving Throw:            None
+The subject of this spell (not necessarily the caster) gains
+the ability to discern whether the truth is being told, for           Dispel magic has a base chance of 50% permanently to
+the duration of the spell. The reverse of the spell allows the        negate magic—both the magical properties of potions
+spell recipient’s most brazen falsehoods to seem logical              and the ongoing effects of certain spells. All spell effects
+and believable. The spell’s reverse may also be used to               and relevant items within the stated area of effect are
+ward against the effects of a detect lie spell.                       subject to dispelling. Permanent magical items are not
+                                                                      disenchanted by the spell, with the exception of potions,
+Detect Magic                                                          which are treated as 12th level for purposes of resolution.
+Clerical Divination                                                   However, even a permanently enchanted item must make
+                                                                      a saving throw or become non-operational for one round.
+Level:                   Cleric 1
+                                                                      Any spells in the process of being cast in the spell’s area of
+Range:                   Caster
+                                                                      effect will be lost, and any ongoing spell effects (such as
+Duration:                1 turn
+                                                                      invisibility) will be dispelled.
+Area of Effect:          Path 10 ft wide, 30 ft long
+Components:              V,S,M                                        With respect to each potion, casting, or ongoing spell ef-
+Casting Time:            1 round                                      fect, the base chance of successful dispelling is increased
+Saving Throw:            None                                         5% for every level by which the caster’s level exceeds the
+                                                                      caster level of the potion, the casting, or the spell effect.
+Detect magic creates a tunnel of magical vision in a path             The base chance is conversely reduced by 2% per level of
+ten ft wide and thirty ft long, in which the cleric sees the          difference if the caster is lower level than the caster of the
+aura of any magic item as a glowing blue nimbus. The                  magic to be dispelled. The spell will automatically negate
+spell’s effect is blocked by solid wood 3 ft thick, by stone          the caster’s own spells if it is used for this purpose or if
+1 ft thick, and by solid metal 1 inch thick. The cleric can           the caster has previously cast a spell into the same area.
+only scan a 60° arc during the course of a round: turning
+more quickly does not allow magic auras enough time to                Divination
+form in the cleric’s vision.                                          Clerical Divination
+Dispel Evil (Reversible)                                              Level:                   Cleric 4
+                                                                      Range:                   Caster
+Clerical Abjuration
+                                                                      Duration:                See below
+Level:                   Cleric 5                                     Area of Effect:          Caster
+Range:                   Touch                                        Components:              V,S,M
+Duration:                1 round/ caster level                        Casting Time:            1 turn
+Area of Effect:          Creature touched                             Saving Throw:            None
+Components:              V,S,M
+Casting Time:            8 segments                                   A divination spell gives the caster divine insight about a
+Saving Throw:            See below                                    particular place, examples being a ruined castle, a par-
+                                                                      ticular region in a dungeon, or a small vale. The location
+This spell banishes summoned creatures of evil, or those              of the place must be known to the cleric (e.g., the “Red
+summoned for evil purposes, to their home planes of exist-            Mausoleum,” if a legendary location, cannot be the fo-
+ence. Although a saving throw negates the spell’s banish-             cus of the spell, but if the cleric has seen the doorway of
+ing effect, any creature that would otherwise have been               the tomb, the spell will be effective). The spell yields rich
+banished will suffer a penalty of –7 to hit the caster for the        information compared to an augury, although it may be
+extent of the spell’s duration.                                       couched in rather vague and approximate terms.
+

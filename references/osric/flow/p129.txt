@@ -1,0 +1,185 @@
+Spells
+
+117
+
+Invisibility 10 ft Radius
+Phantasmal Illusion
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 3
+Touch
+See below
+10 ft radius of creature touched
+V,S
+3 segments
+None
+
+Except as may be noted above, this spell is identical to the
+magic user spell of the same name.
+
+Phantasmal Transmutation/ Alteration
+Illusionist 1
+60 ft
+1 turn/ level
+20 ft radius
+V,S
+1 segment
+None
+
+Except as may be noted above, this spell is identical to the
+clerical spell light.
+
+Phantasmal Transmutation/ Alteration
+Illusionist 2
+See below
+Permanent until triggered
+One object
+V,S,M
+2 segments
+None
+
+Except as may be noted above, this spell is identical to the
+magic user spell of the same name.
+
+Phantasmal Transmutation/ Alteration
+Illusionist 5
+10 ft
+6 turns/ level
+1 cubic ft/ level
+V,S,M
+1 turn
+None
+
+This spell is simply a more powerful version of minor creation, allowing the caster to create objects of mineral as well
+as of vegetable origin.
+
+Mass Suggestion
+Phantasmal Enchantment/ Charm
+Level:
+
+Phantasmal Illusion
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 4
+10 ft/ level
+See below
+Up to 10 × 10 ft/ level
+V,S
+4 segments
+None
+
+Except as may be noted above, this spell is identical to the
+magic user spell of the same name.
+
+Phantasmal Conjuration/ Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 5
+5 ft/ level
+See below
+One creature
+V,S
+5 segments
+None
+
+Other than as may be noted above, this spell is identical to
+the magic user spell of the same name.
+
+Minor Creation
+
+Major Creation
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+This spell functions in the same manner as suggestion, but
+influences multiple creatures. If all of the spell’s power is
+concentrated upon a single creature, the spell simply functions as a powerful suggestion spell, with the saving throw
+made at –2.
+
+Maze
+
+Magic Mouth
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+10 ft/ level
+4 turns + 4 turns/ level
+One creature/ level
+V,M
+6 segments
+Negates
+
+Massmorph
+
+Light
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 6
+
+Phantasmal Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 4
+Touch
+6 turns/ level
+1 cubic ft/ level
+V,S,M
+1 turn
+None
+
+With a small piece of material, the caster may use this spell
+to create an object made of that same material. The base
+material cannot be alive and must come from a plant. Thus,
+within the caster’s limits on the item’s volume, he or she
+could create a basket from a piece of straw, a door or club
+from a splinter of wood, a cloak from a piece of wool, etc.
+The item exists only for the duration of the spell.
+
+

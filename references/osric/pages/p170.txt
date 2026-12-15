@@ -1,0 +1,71 @@
+Dungeons, Towns and Wildernesses                                158
+
+
+ d%             Result         d%             Result                   d%           Result        d%            Result
+34-40 cracks in wall          82-83 slime on wall                      04 arras                   53 mattress
+ 41 cracked flask              84 spike                                05 bag                     54 mural
+42-44 cracked hammer head      85 sticks                               06 barrel                  55 oven
+45-49 dagger hilt              86 strap (shield or armour)            07-08 bed                   56 pail
+ 50 dripping water             87 straw                                09 bench                   57 painting
+ 51 dried blood                88 stones                               10 blanket                58-60 pallet
+ 52 dry leaves and twigs       89 sword hilt                           11 box                     61 pans
+53-55 dung                    90-91 torch stub                         12 brazier                62-64 pedestal
+ 56 dust                      92-93 wall damp                          13 bucket                  65 pegs
+ 57 floor damp                94-95 water (puddle or trickle)          14 buffet                  66 pillow
+ 58 food item                  96 wax drippings                        15 bunks                   67 pots
+ 59 fungi                      97 wax blob or candle stub              16 barrel                 68-70 quilt
+ 60 guano                     98-00 wood                               17 cabinet                 71 rug
+                                                                       18 candelabrum             72 rushes
+Noises                                                                 19 carpet                  73 sack
+ d%             Result         d%             Result                   20 cask                    74 sconce
+                                                                       21 cauldron                75 screen
+01-05 bang or slam            50-53 knocking
+                                                                       22 chandelier             76-77 sheet
+ 06 bellow or bellowing       54-55 laughter
+                                                                       23 charcoal                78 shelf
+ 07 bong                      56-57 moaning
+                                                                      24-25 chair                 79 shrine
+ 08 buzzing                   58-60 murmuring
+                                                                       26 chest                   80 sideboard
+09-10 chanting                 61 music
+                                                                       27 chest of drawers        81 sofa
+ 11 chiming                    62 rattling
+                                                                       28 coal                    82 spinning wheel
+ 12 chirping                   63 ringing
+                                                                       29 couch                   83 staff
+ 13 clanking                   64 roar or roaring
+                                                                       30 crate                   84 stand
+ 14 clashing                  65-68 rustling
+                                                                       31 cresset                 85 statue
+ 15 clicking                  69-72 scratching or scrabbling
+                                                                      32-33 cupboard              86 stool
+ 16 coughing                  73-74 scream or screaming
+                                                                       34 cushion                87-88 table
+17-18 creaking                75-77 scuttling
+                                                                       35 dais                    89 tapestry
+ 19 drumming                   78 shuffling                            36 desk                    90 throne
+20-23 footsteps ahead         79-80 slithering                         37 fireplace with wood     91 trestle
+24-26 footsteps approaching    81 snapping                             38 fireplace and mantle    92 trunk
+27-29 footsteps behind         82 sneezing                             39 firkin                  93 tub
+30-31 footsteps receding       83 sobbing                             40-42 fountain              94 tun
+32-33 footsteps to the side    84 splashing                            43 fresco                  95 utensil (cooking etc.)
+34-35 faint giggling           85 splintering                          44 grindstone              96 urn
+ 36 gong                      86-87 squeaking                          45 hammock                 97 wall basin and font
+37-39 grating                  88 squeal or squealing                  46 hamper                  98 wardrobe
+40-41 groaning                89-90 tapping                            47 hogshead                99 wood billets
+ 42 grunting                  91-92 thud                              48-49 idol                  00 workbench
+43-44 hissing                 93-94 thumping
+ 45 hooting                    95 tinkling                            Religious
+ 46 trumpet sounding           96 twanging
+                                                                       d%           Result        d%            Result
+ 47 howling                    97 whining
+ 48 humming                    98 whispering                          01-05 altar                56-58 offertory container
+ 49 jingling                  99-00 whistling                         06-08 bell                  59 paintings or frescoes
+                                                                      09-11 brazier              60-61 pews
+Furnishings                                                            12 candelabrum             62 pipes
+ d%             Result         d%             Result                  13-14 candles               63 prayer rug
+                                                                       15 candlesticks            64 pulpit
+  01 altar                     50 kettle                               16 cassocks                65 rail
+  02 armchair                  51 loom                                 17 chime                  66-67 robes
+  03 armoire                   52 mat                                 18-19 altar cloth          68-69 sanctuary
+

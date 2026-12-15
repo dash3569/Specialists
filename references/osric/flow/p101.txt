@@ -1,0 +1,163 @@
+Spells
+
+89
+
+Interposing Hand
+Arcane Evocation
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 5
+10 ft/ level
+1 round/ level
+Magical disembodied hand
+V,S,M
+5 segments
+None
+
+This spell creates a magical hand with the same number of
+hit points as the caster. The magic user can cause the hand
+to be as small as his or her own, or as large as a shield. The
+caster selects a foe, and the hand will place itself between
+the magic user and that particular enemy, moving so rapidly
+that it cannot be avoided. It is strong enough to hold back
+any creature weighing 200 lbs or less and will slow heavier
+opponents to half movement. The movement rates of opponents of truly massive size (such as dragons) will be adjudicated by the GM, being slowed to a quarter movement
+rate or pushing the hand aside entirely.
+
+Invisibility
+Arcane Illusion/Phantasm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 2
+Touch
+See below
+One creature
+V,S,M
+2 segments
+None
+
+When the words of this spell are completed, the recipient
+and all he or she carries fade from sight, becoming invisible. Even infravision cannot detect an invisible creature.
+The spell remains in effect until the invisible creature attacks someone, the caster ends the spell, or the magic is
+dispelled. Note that the spell does not make the recipient
+any more quiet than normal, nor does it eliminate scents.
+The invisible person can see him- or herself, but the caster
+(unless they are one and the same) cannot. The spell cannot
+be cast upon an unwilling subject.
+
+Invisibility, 10 ft Radius
+Arcane Illusion/ Phantasm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 3
+Touch
+See below
+All creatures within a 10 ft radius
+V,S,M
+3 segments
+None (willing target only)
+
+This spell operates as does the invisibility spell, but affects
+all creatures within 10 ft of the recipient at the time the
+final words of the spell are uttered. If the creature upon
+which the spell was cast makes an attack, the attack will
+
+negate the invisibility of all the others. However, if one of
+the creatures affected by the spell’s radius (not the direct
+recipient) attacks, the invisibility only of that one creature
+is negated thereby. In order to remain invisible, those who
+were made invisible by virtue of the spell’s radius must
+remain within 10 ft of the creature upon whom the spell is
+centred. All creatures affected can see each other.
+
+Invisible Stalker
+Arcane Conjuration/ Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 6
+10 ft
+See below
+See below
+V,S,M
+1 round
+None
+
+This spell summons an invisible stalker (see Chapter V). The
+stalker will perform one task as commanded by the caster,
+but resents its slavery and will always seek to misinterpret
+a command if it is worded ambiguously.
+
+Irresistible Dance
+Arcane Enchantment/ Charm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 8
+Touch
+1d4 +1 rounds
+One creature
+V
+5 segments
+None
+
+The creature touched (successful to hit roll) flies into an
+uncontrollable, twitching tarantella, dancing wildly. The
+creature’s armour class is penalised by –4, and it will fail
+any and all saving throws during the spell’s duration. It
+cannot act in any way, or gain benefit from a shield.
+
+Jump
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 1
+Touch
+See below
+One creature
+V,S,M
+1 segment
+None
+
+This spell allows the subject to make one or more prodigious leaps, one additional leap for each three caster
+levels above 1. Thus, at a caster level of 4, the spell permits
+a second leap, with additional leaps at level 7, 10, 13, etc.
+The recipient of the spell may bound forward 30 ft, or may
+leap backward or straight up for a distance of 10 ft. The
+leap is almost perfectly straight, with no arc.
+
+

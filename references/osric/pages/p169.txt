@@ -1,0 +1,58 @@
+                                                                     157
+
+                                                          CHAPTER IV:
+                 DUNGEONS, TOWNS AND WILDERNESSES
+DUNGEONS
+Not all OSRIC adventures involve dungeons—but many                         dungeon dressing can elevate a mundane trip down 60 ft
+will. Dungeon design is an art rather than a science, and                  of corridor from an interlude into an experience. Tables are
+can be surprisingly satisfying. The purpose of the follow-                 provided for random generation or, as always, the GM may
+ing sections is partly to help a harassed GM, or one short                 pick and choose specific items for maximum effect. Note the
+of time, to create areas of a dungeon randomly, and partly                 tables are best served in areas otherwise lacking features
+to give some indication of what kinds of challenge are suit-               of note. That is to say, the nuances of your carefully crafted
+able for which parts of the dungeon.                                       sights, sounds, and smells may be lost upon the party bat-
+A dungeon or other adventure setting is more than mere-                    tling for their lives against a horde of skeleton warriors.
+ly monsters and treasures. The clever GM will draw the                     Although random tables are included, results should still
+players into the world by serving as their eyes and ears.                  be edited for a degree of consistency.
+Compare and contrast the following statements:                             Air Currents Table
+Example #1: ”Your party travels down the 60 ft corridor                      d%            Result           d%            Result
+without incident and arrives at a locked door.”
+                                                                            01-05 slight breeze            70-75 still, cold air
+Example #2: ”With the thief scouting for traps in front of the
+                                                                            06-10 damp slight breeze       76-85 still, warm air
+party, you proceed slowly down the corridor. The guttering
+torchlight throws eerie, flickering shadows upon the walls,                 11-12 gusting breeze           86-87 slight updraft
+revealing darker stone and cruder workmanship than that                     13-18 cold current of air      88-89 strong updraft
+of the previous level. Unfortunately the torchlight doesn’t                 19-20 slight downdraft         90-93 strong wind
+shed enough light to see to the end, all you can see by the                 21-22 strong downdraft         94-95 strong gusting wind
+yellow flame is the corridor continuing on into the darkness                23-69 still                    96-00 strong moaning wind
+40 ft away. A faint current of icy cold air blows into your faces,
+carrying with it a dank and mouldy smell as the thief pauses               Odours Table
+for a moment, looking at something on the damp stone floor                   d%            Result             d%            Result
+before continuing. As you pass by you note the badly dented
+helmet he was examining. It appears damaged beyond all                      01-03 acrid                     66-70    putrid
+use. From somewhere behind comes the faint sound of slith-                  04-05 chlorine                  71-75    rotting vegetation
+ering—perhaps the sound of one of the many pests inhabit-                   06-39 dank and mouldy           76-77    salty wet
+ing the lower levels of the dungeon, or is it something more?               40-49 earthy                    78-82    smoky
+After travelling about 60 ft, you arrive at a solid looking door,           50-57 manure                    83-89    stale, foetid
+its heavy wood beams solidly bound with rusting iron. The                   58-61 metallic                  90-95    sulphur
+slithering noise has ceased, for now.”                                      62-65 ozone                     96-00    urine
+Both passages describe the same 60 ft trek down an empty
+corridor to a door. Compare the dry and somewhat terse                     General Table
+language of the first with the complete involvement of                       d%            Result           d%            Result
+the player’s senses contained in the second: the GM de-
+                                                                             01 ashes                       61 leather boot
+scribes what the characters see, smell, and hear. They have
+arrived at the door and are very likely wondering what                      02-04 badly dented helmet      62-64 lantern
+may be prowling the corridor behind them, just outside                      05-06 bent iron bar            65-68 mould
+of the range of their puny torches. It’s a harmless pest,                    07 bits of hair or fur         69 pick handle
+but the players don’t know that; the GM is simply telling                    08 blunted javelin head        70 pole or rope (broken)
+them what the characters hear. Now contrast the two door                     09 bones                       71 pottery shards
+descriptions. The players go from a rather bland statement                  10-19 broken arrow             72-73 rags
+about the door being locked, information to which they                       20 broken bottle               74 rats
+should not yet have access, to almost seeing the patches                    21-22 ceiling damp             75-76 rubble
+of rust on the sturdy iron bindings and wondering if they                   23-24 corroded chain            77 sack
+will easily get through the door.                                           25-26 cobwebs                   78 scattered teeth or fangs
+It is about this method of filling out the dungeon with sen-                 27 copper coin, bent           79 scratches on wall
+sory input for the players that this section of the OSRIC rules             28-29 cracks in ceiling         80 slime on ceiling
+speaks. It is called dungeon dressing and, as we saw above,                 30-33 cracks in floor           81 slime on floor
+

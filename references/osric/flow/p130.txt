@@ -1,0 +1,173 @@
+Spells
+
+118
+
+Mirror Image
+Phantasmal Illusion
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 2
+Caster
+3 rounds/ level
+6 ft radius
+V,S
+2 segments
+None
+
+Except for the duration and number of images (1d4+1), this
+spell is identical to the magic user spell of the same name.
+
+Misdirection
+Phantasmal Illusion
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 2
+30 ft
+1 round/ level
+One object or creature
+V,S
+2 segments
+Negates
+
+This spell is cast upon an object or creature to mislead
+any form of divination spells. If the caster or user of the
+divination magic fails a saving throw, he or she will obtain
+a false result from the divination; a lie will be detected as
+truth, the wrong alignment perceived, the wrong location
+divined, etc.
+
+Non-Detection
+Phantasmal Abjuration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 3
+Caster
+1 turn/ level
+5 ft radius
+V,S,M
+3 segments
+None
+
+This spell shields the caster from the prying eyes of scrying
+magics, making him or her invisible to divination spells
+and other means of magical spying such as crystal balls
+and thought detection.
+
+Paralysation
+Phantasmal Illusion
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 3
+10 ft/ level
+Permanent
+20 × 20 ft
+V,S
+3 segments
+Negates
+
+A certain number of creatures within the spell’s area of
+effect are frozen in place, magically convinced that they
+
+cannot move. The caster can affect creatures with a total
+number of hit dice equal to twice his caster level. Each
+creature is entitled to a saving throw against the spell. The
+illusionist can end the paralysis at any time; otherwise a
+dispel magic (or dispel illusion) spell is the only way to remove the paralysis.
+
+Permanent Illusion
+Phantasmal Illusion
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 6
+30 ft
+Permanent
+40 × 40 ft square + 10 × 10 ft
+square/ level
+V,S,M
+6 segments
+See below
+
+Except as noted otherwise above, this spell functions as a
+spectral force spell requiring no concentration to maintain.
+
+Phantasmal Force
+Phantasmal Illusion
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 1
+60 ft + 10 ft/ level
+See below
+40 × 40 ft square + 10 × 10 ft
+square/ level
+V,S,M
+1 segment
+See below
+
+Except as noted above, this spell is identical to the magic
+user spell phantasmal force.
+
+Phantasmal Killer
+Phantasmal Illusion
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 4
+5 ft/ level
+1 round/ level
+One creature
+V,S
+4 segments
+See below
+
+The caster creates a personal nightmare creature for the
+spell’s victim, drawn from the victim’s own worst fears.
+The creature is visible only to the victim and the caster.
+When the phantasmal killer takes shape, the victim is entitled to roll 3d6 and compare the result to his or her intelligence ability score. If the die roll is less than the victim’s
+intelligence, the victim realizes that the killer is actually
+an illusion and cannot be harmed by it. Certain modifiers
+apply to this roll (note that a negative modifier increases
+the chance for successfully disbelieving the apparition):
+(A) –2 if the target is an illusionist;
+
+

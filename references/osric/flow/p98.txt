@@ -1,0 +1,130 @@
+Spells
+
+them; he or she must be somewhere within the area to be
+warded to cast the spell. The spell creates the following
+magical effects within the warded area:
+Fog: Fog fills all corridors, obscuring all sight, including
+infravision, beyond 10 ft.
+Wizard Locks: All doors in the warded area are wizard
+locked.
+Webs: Webs fill all stairs from top to bottom. These
+strands are identical to those created by the web spell,
+except that they regrow in 10 minutes if they are burned
+or torn away while the guards and wards spell lasts.
+
+86
+
+Hallucinatory Terrain
+Arcane Illusion/ Phantasm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 4
+20 ft/ level
+See below
+10 × 10 ft square/ level
+V,S,M
+1 turn
+None
+
+Confusion: Where there are choices in direction—such as
+a corridor intersection or side passage—a minor confusiontype effect functions so as to make it 50% probable that
+intruders believe they are going in the opposite direction
+from the one they actually chose. This is an enchantment/
+charm effect that will not affect elves or other creatures
+immune to charm.
+Lost Doors: One door per caster level is covered by an
+illusion to appear as if it were a plain wall.
+In addition, the magic user can place his or her choice of
+one of the following five magical effects:
+1. Dancing lights in four corridors.
+2. A magic mouth in two places.
+3. A stinking cloud in two places. The vapours return
+within 10 turns if dispersed by wind while the guards
+and wards spell lasts.
+4. A gust of wind in one corridor or room.
+5. A suggestion in one place. The caster selects an area
+of up to 5 ft square, and any creature who enters or passes through the area receives the suggestion mentally.
+The whole warded area radiates strong magic. A dispel
+magic cast on a specific effect, if successful, removes only
+that effect.
+
+Gust of Wind
+Arcane Transmutation/ Alteration
+Level:
+Magic user 3
+Range:
+0
+Duration:
+1 segment
+Area of Effect:
+10 ft wide path, 10 ft long/ level
+Components:
+V,S,M
+Casting Time:
+3 segments
+Saving Throw:
+None
+Hand outstretched in the final somatic gesture of this
+spell, the magic user summons forth a powerful blast
+of air, forceful enough to blow out unprotected flames
+smaller than a campfire. Flames the size of a campfire or
+greater will flare back as far as 1d6 ft, and even shielded
+flames have a high chance of being extinguished (5% per
+caster level). The wind is strong enough to hurl a small
+flying creature backwards by 1d6 × 10 ft, and will hold
+medium-sized creatures back from moving.
+
+This spell masks the true appearance of an area, making it
+appear as something else. A road can be made to appear as
+a river, a forest can be made to appear as a ravine, etc. The
+spell’s effect remains until some intelligent being touches
+the area (or until it is dispelled). The spell is particularly
+useful for hiding pits or making cliff edges seem to extend
+more than they actually do, but it has many other useful
+applications for the creative player.
+
+Haste
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 3
+60 ft
+3 rounds + 1 round/ level
+1 creature/ level in a 40 × 40 ft
+area
+V,S,M
+3 segments
+None (willing targets only)
+
+This spell imbues creatures in the targeted area with preternatural speed, allowing them to move and attack at
+twice the normal rate. The rate of spell casting cannot be
+increased. Within the area of effect, creatures closest to the
+caster will be affected first by the spell if the caster’s level is
+not sufficient to affect all of the creatures in the area. The
+spell ages the creatures upon which it is cast by 2 years.
+
+Hold Monster
+Arcane Enchantment/ Charm
+Level:
+Range:
+Duration:
+Area of Effect:
+
+Magic user 5
+5 ft/ level
+1 round/ level
+1-4 creatures
+
+

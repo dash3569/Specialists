@@ -1,0 +1,63 @@
+                                                                 117                                                        Spells
+
+Invisibility 10 ft Radius                                              Range:                  10 ft/ level
+Phantasmal Illusion                                                    Duration:               4 turns + 4 turns/ level
+                                                                       Area of Effect:         One creature/ level
+Level:                   Illusionist 3                                 Components:             V,M
+Range:                   Touch                                         Casting Time:           6 segments
+Duration:                See below                                     Saving Throw:           Negates
+Area of Effect:          10 ft radius of creature touched
+Components:              V,S                                           This spell functions in the same manner as suggestion, but
+Casting Time:            3 segments                                    influences multiple creatures. If all of the spell’s power is
+Saving Throw:            None                                          concentrated upon a single creature, the spell simply func-
+                                                                       tions as a powerful suggestion spell, with the saving throw
+Except as may be noted above, this spell is identical to the           made at –2.
+magic user spell of the same name.
+                                                                       Massmorph
+Light                                                                  Phantasmal Illusion
+Phantasmal Transmutation/ Alteration
+                                                                       Level:                  Illusionist 4
+Level:                   Illusionist 1                                 Range:                  10 ft/ level
+Range:                   60 ft                                         Duration:               See below
+Duration:                1 turn/ level                                 Area of Effect:         Up to 10 × 10 ft/ level
+Area of Effect:          20 ft radius                                  Components:             V,S
+Components:              V,S                                           Casting Time:           4 segments
+Casting Time:            1 segment                                     Saving Throw:           None
+Saving Throw:            None
+                                                                       Except as may be noted above, this spell is identical to the
+Except as may be noted above, this spell is identical to the           magic user spell of the same name.
+clerical spell light.
+                                                                       Maze
+Magic Mouth                                                            Phantasmal Conjuration/ Summoning
+Phantasmal Transmutation/ Alteration
+                                                                       Level:                  Illusionist 5
+Level:                   Illusionist 2                                 Range:                  5 ft/ level
+Range:                   See below                                     Duration:               See below
+Duration:                Permanent until triggered                     Area of Effect:         One creature
+Area of Effect:          One object                                    Components:             V,S
+Components:              V,S,M                                         Casting Time:           5 segments
+Casting Time:            2 segments                                    Saving Throw:           None
+Saving Throw:            None
+                                                                       Other than as may be noted above, this spell is identical to
+Except as may be noted above, this spell is identical to the           the magic user spell of the same name.
+magic user spell of the same name.
+                                                                       Minor Creation
+Major Creation                                                         Phantasmal Transmutation/ Alteration
+Phantasmal Transmutation/ Alteration
+                                                                       Level:                  Illusionist 4
+Level:                   Illusionist 5                                 Range:                  Touch
+Range:                   10 ft                                         Duration:               6 turns/ level
+Duration:                6 turns/ level                                Area of Effect:         1 cubic ft/ level
+Area of Effect:          1 cubic ft/ level                             Components:             V,S,M
+Components:              V,S,M                                         Casting Time:           1 turn
+Casting Time:            1 turn                                        Saving Throw:           None
+Saving Throw:            None
+                                                                       With a small piece of material, the caster may use this spell
+This spell is simply a more powerful version of minor crea-            to create an object made of that same material. The base
+tion, allowing the caster to create objects of mineral as well         material cannot be alive and must come from a plant. Thus,
+as of vegetable origin.                                                within the caster’s limits on the item’s volume, he or she
+                                                                       could create a basket from a piece of straw, a door or club
+Mass Suggestion                                                        from a splinter of wood, a cloak from a piece of wool, etc.
+Phantasmal Enchantment/ Charm                                          The item exists only for the duration of the spell.
+Level:                   Illusionist 6
+

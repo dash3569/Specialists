@@ -1,0 +1,22 @@
+# Recipe: a bigger game in Python with tkinter, made of several files in one folder
+# (role-playing games, adventure games, anything too big for one file)
+
+layout: multi
+
+planner: planner_multi
+artist: artist
+sound_kit: yes
+builder: builder_multi
+fixer: fixer_multi
+reviewer: reviewer_multi
+lesson_writer: lesson_writer
+
+rules: tkinter_games
+
+# The file that starts the program, inside the job's game folder
+output_file: main.py
+
+run_seconds: 12
+max_fixes_per_stage: 3
+max_review_rounds: 2
+pause: after_plan

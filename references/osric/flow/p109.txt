@@ -1,0 +1,165 @@
+Spells
+
+97
+
+d20
+13
+14
+15
+16
+17
+18
+19
+20
+
+Monster Summoned
+Gorgon
+Hydra, ten-headed
+Lizard, fire
+Mummy
+Night hag
+Roper
+Slug, giant
+Spectre
+
+Move Earth
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 6
+10 ft/ level
+Instantaneous
+See below
+V,S,M
+See below
+None
+
+By casting this spell, the magic user gains the ability to
+move earth, sand, and clay in vast quantities by the mere
+gestures of his or her hands. The spell does not affect rock
+or stone. Unlike most spells, the area of effect does not
+depend upon the caster’s level but upon the amount of
+time spent in casting. For every turn spent casting, the
+magic user can move a cube of earth 40x40x40 ft.
+The spell is normally used to create walls, moats, etc., but
+can also be used to move an intact terrain feature from
+one place to another (although the spell cannot move
+rock unless the rock is carried within the moved earth).
+If an intact feature (such as a portion of a forest or the
+foundations under a cottage) is to be moved, an earth elemental must also be summoned. Without the assistance
+of an elemental, the earth under a cottage could certainly
+be moved, but with the—presumably undesired—result
+of destroying the cottage in the process.
+
+Part Water
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 6
+10 ft/ level
+5 rounds/ level
+See below
+V,S,M
+1 turn
+None
+
+Except as may be noted above, this spell is identical to the
+clerical spell part water.
+
+Passwall
+Arcane Transmutation/ Alteration
+Level:
+
+Magic user 5
+
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+30 ft
+6 turns + 1/level
+Passage 5ft wide, 10ft high, and
+10 ft long
+V,S,M
+5 segments
+None
+
+By means of a passwall spell, the magic user creates an
+inter-dimensional opening through any non-metallic material, allowing him or her and any others to simply walk
+directly into the hillside or through a wall. More than one
+spell may be used in succession to create longer passages.
+The inside of the passageway is still a part of the material
+plane; the inter-dimensional warping of space simply acts
+to “remove” the material through which the passage is
+created.
+
+Permanency
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 8
+See below
+Permanent
+One object or creature
+V,S,M
+2 rounds
+None
+
+The permanency spell makes the temporary effects of
+other spells permanent. It is also used to lock the enchantments of a magic item permanently into the item. Certain
+spells can be made permanent upon the caster or another
+creature, and other spells can be made permanent only
+if cast upon an area or an object. Each use of this spell
+reduces the caster’s constitution by 1 point.
+Spells that can be made permanent upon a person or
+other creature include: Comprehend Languages, Detect Evil,
+Detect Invisibility, Detect Magic, Infravision, Protection from
+Evil, Protection from Normal Missiles, Read Magic, Tongues,
+or Unseen Servant. Only a magic user of higher level than
+the caster can dispel these spells.
+Spells that can be made permanent upon an area or object
+include: Enlarge, Fear, Gust of Wind, Invisibility, Magic Mouth,
+Prismatic Sphere, Stinking Cloud, Wall of Fire, Wall of Force, Web.
+These spells may be dispelled by any caster subject to the
+normal rules for dispel magic.
+
+Phantasmal Force
+Arcane Illusion/ Phantasm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 3
+80 ft + 10 ft/ level
+See below
+80 square ft + 10 square ft/ level
+V,S,M
+3 segments
+See below
+
+

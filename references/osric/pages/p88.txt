@@ -1,0 +1,69 @@
+Spells                                                              76
+
+
+                                                                 Likelihood that the
+  Number of fundamental Likelihood that the knowledge           interpretation of the  Chance of insanity (reduced by
+ metaphysical contradictions is available at this level of information gleans the wrong 5% per point of intelligence
+   (selected by the caster)  metaphysical abstraction                   result                    over 15)
+                1                               60%                                 35%                               5%
+                2                               65%                                 33%                              10%
+                3                               70%                                 30%                              15%
+                4                               75%                                 27%                              20%
+                5                               80%                                 25%                              25%
+                6                               85%                                 22%                              30%
+                7                               90%                                 19%                              35%
+                8                               95%                                 15%                              40%
+                9                               98%                                 10%                              50%
+
+If the caster is driven insane by what he or she finds or                Components:              V,S,M
+by simple cognitive breakdown, the insanity will last 1-10               Casting Time:            9 segments
+weeks, and there is a 1% chance that the caster will die or              Saving Throw:            None
+commit suicide at the end of this period if it is not removed
+(by a remove curse spell, wish, etc.).                                   This spell calls into existence a large, floating hand much
+                                                                         like that summoned by the other hand spells. The crush-
+Continual Light                                                          ing hand attacks any foe the caster directs, grabbing it
+                                                                         and squeezing with great power. Damage increases as the
+Arcane Transmutation/ Alteration
+                                                                         hand continues to constrict, doing 1d10 points of damage
+Level:                    Magic user 2                                   in the first round, 2d10 points of damage in the second
+Range:                    60 ft                                          and third round, and 4d10 points of damage per round
+Duration:                 Permanent                                      thereafter. As with the other hand spells, the hand has as
+Area of Effect:           60 ft radius sphere                            many hit points as its caster. The caster cannot engage in
+Components:               V,S                                            any other activity while directing the hand.
+Casting Time:             2 segments
+Saving Throw:             See below                                      Dancing Lights
+This spell brings into being a bright, magical illumination              Arcane Transmutation/ Alteration
+almost sufficient to rival the light of day. In all respects,            Level:                   Magic user 1
+the spell is identical to the first level cleric spell light, but        Range:                   40 ft + 10 ft/ caster level
+its effects are permanent until dispelled. The light cast is             Duration:                2 rounds/ caster level
+greater than that produced by a light spell, extending 60                Area of Effect:          See below
+ft into the darkness. The magic user spell cannot be used                Components:              V,S,M
+to create continual darkness.                                            Casting Time:            1 segment
+                                                                         Saving Throw:            None
+Control Weather
+                                                                         This spell creates small lights at a chosen distance, under the
+Arcane Transmutation/ Alteration
+                                                                         caster’s control. The magic user may create 1-4 (at his or her
+Level:                    Magic user 6                                   option) torch-like lights, 1-4 (at his or her option) spherical
+Range:                    0                                              lights, or a single, faintly human-like glow. The lights move
+Duration:                 4d6 hours                                      at the caster’s mental command, without any particular
+Area of Effect:           4d4 square miles                               concentration required. If the magic user allows the lights
+Components:               V,S,M                                          to move beyond the spell’s range, the lights will disappear
+Casting Time:             1 turn                                         and the spell will end.
+Saving Throw:             None
+
+Except as may be noted above, this spell is identical to the
+                                                                         Darkness, 15 ft Radius
+clerical spell control weather.                                          Arcane Transmutation/ Alteration
+                                                                         Level:                   Magic user 2
+Crushing Hand                                                            Range:                   10 ft/ level
+Arcane Evocation                                                         Duration:                1 turn + 1 round/ level
+                                                                         Area of Effect:          15 ft radius sphere
+Level:                    Magic user 9
+                                                                         Components:              V,M
+Range:                    5 ft/ level
+                                                                         Casting Time:            2 segments
+Duration:                 1 round/ level
+                                                                         Saving Throw:            See below
+Area of Effect:           See below
+

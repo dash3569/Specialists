@@ -1,0 +1,68 @@
+Dungeons, Towns and Wildernesses                                           166
+
+
+   Die                                Cave                                       Table 18: General (1d20)
+
+   1-5    Cave 40 × 60 ft                                                           Die                              Result
+   6-7    Cave 50 × 75 ft                                                           1-3  Chamber. Roll on Table 2(b): Chambers. Check again on this
+   8-9    Double Cave: 30 × 30 ft, 60 × 60 ft                                            table 30 ft after leaving chamber
+  10-11   Double Cave: 30 × 50 ft, 80 × 100 ft*                                      4 Continue straight, check this table again in 50 ft
+  12-14   Cavern 100 × 125 ft*                                                       5 Dead End, check for secret doors as per Table 6: Exit Location
+  15-16   Cavern 125 × 150 ft                                                      6-10 Door. Consult Table 19: Door Location, if result is not a
+  17-18   Cavern 150 × 200 ft*                                                           straight ahead door result check this table again in 30 ft
+  19-20   Cavern 300 × 400 ft**                                                    11-14 Side passage. See Table 21: Side Passages, check this table
+                                                                                         again in 30 ft
+*Roll on Table 15: Pools.
+                                                                                    15 Stairs. Go to Table 13: Stairs
+**Roll on Table 16: Lakes.
+                                                                                   16-19 Turn. Consult Table 24: Turns and check this table again
+Table 15: Pools (1d20)                                                                   in 30 ft
+                                                                                    20 Wandering Monster, re-roll on this table to determine
+   Die                               Result
+                                                                                         monster location and approach
+   1-12   No pool
+  13-14   Pool                                                                   Table 19: Door Location (1d20)
+  15-16   Pool, monster                                                          If door indicated is a left or right door, roll 1d20 again. On
+  17-19   Pool, monster, and treasure                                            a result of 1-3 there is also a door on the opposite side.
+    20    Magic pool, go to Table 17: Magic Pools
+                                                                                    Die             Result
+Table 16: Lakes (1d20)                                                              1-6               Left
+GMs should note the opportunity to use aquatic or am-                               7-12             Right
+phibious monster encounters.                                                       13-20             Ahead
+   Die                               Result                                      Table 20: Behind the Door (1d20)
+   1-12   No lake                                                                This table is for use with doors that exit a room. For pas-
+  13-15   Lake                                                                   sages, consult Table 7: Exit Direction, Chamber Passage.
+  16-17   Lake, monster                                                          Always check width of corridors on Table 22: Passage
+  18-19   Lake, monster and treasure                                             Width.
+    20    Enchanted Lake*                                                           Die                              Result
+*Lake serves as a portal to special area such as a temple on the                    1-3  Side door: parallel passage. Door straight ahead: 10 × 10 ft
+Elemental Plane of Water or other remote and exotic location. If
+no map is prepared the GM should treat this as a result of: lake,                        room
+monster, treasure.                                                                  4-8 Straight passage
+                                                                                     9 Passage 45 degrees left
+Table 17: Magic Pools (1d20)
+                                                                                    10 Passage 45 degrees right
+In order to learn the secret of a magic pool, adventurers                          11-18 See Table 2(a): Rooms
+must actually enter the water.                                                     19-20 See Table 2(b): Chambers
+  Die                               Result
+                                                                                 Table 21: Side Passages (1d20)
+  1-8 Roll 1d20. Pool turns gold pieces into platinum pieces (1-12)
+       or lead (13-20); after doing this once, pool is non-magical.                 Die                              Result
+  9-15 Characters in pool will either lose (01-50 on d%) or gain (51-00)            1-4    left 90 degrees
+       1 point from a randomly-determined attribute. Roll 1d6:                      5-8    right 90 degrees
+       1=strength, 2=dexterity, 3=constitution, 4=intelligence,                      9     left 45 degrees (d6, 1-3 ahead, 4-6 behind)
+       5=wisdom, 6=charisma. One time only effect, each character                   10     right 45 degrees (d6, 1-3 ahead, 4-6 behind)
+       checked separately for loss or gain and affected characteristic.
+                                                                                   11-13   passage T’s
+ 16-17 Talking pool, will grant 1 wish to any characters of like align-
+                                                                                   14-15   passage Y’s
+       ment and damage all others (1d20 points). Wish must be
+                                                                                   16-19   four-way intersection
+       used within 24 hours. Roll 1d20 for pool’s alignment: 1-6 LG;
+                                                                                    20     five-way intersection*
+       7-9 LE; 10-12 CG; 13-17 CE; 18-20 TN.
+ 18-20 Transporter pool. Roll 1d20: 1-7 back to surface; 8-12 elsewhere          * usually two passages along the x-axis, two along the y-axis,
+       on level; 13-16 1 level down; 17-20 many miles away for wilder-           and one diagonal.
+       ness or outdoor adventure. This one can be especially fiendish if
+       not all characters in the party are standing in the pool.
+

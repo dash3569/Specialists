@@ -1,0 +1,62 @@
+                                                                 127                               How to Play The First Time
+
+rules. These actions are: fleeing, negotiating, holding ini-           to make a melee attack when the two combatants are
+tiative, firing missiles, setting weapons against a charge,            within 10 ft of each other. Two combatants within ten ft
+attacking, casting spells, and engaging in unarmed com-                of each other are considered to be “engaged.” When faced
+bat. Each of these common actions is described below.                  with more than one opponent, it is not possible to pick
+Charge: Charging into combat allows the attacker to move               which opponent will be the one receiving the attack; in
+and then attack in the same round. A charge is made at                 the rapid give and take of melee, any one of the opponents
+twice the normal movement rate (and must terminate with-               might be the one to let down his guard for a moment.
+in the 10 ft melee range of the target). If the defender has a         When a character is in melee with multiple opponents,
+longer weapon than the attacker, the defender attacks first            the target of an attack roll must be determined randomly,
+(unless the defender has already acted in this round). The             but note that characters or creatures with multiple attacks
+attacker gains no dexterity bonus against such an attack               that are part of the same routine (such as a bear with a
+(and characters with no Dex bonus receive a +1 AC penalty).            claw/claw/bite attack or a character wielding a sword and
+Additionally, if the defender has a weapon set against the             dagger) must make all attacks against the same opponent
+charge (see below), he or she will inflict additional damage           unless otherwise specified in the relevant monster’s entry.
+with a successful hit against the charging attacker.                   Missile Attacks: Missile attacks are attacks with a ranged
+Assuming that the charging character survives, he or                   weapon such as a crossbow, sling, or thrown axe. When
+she gains +2 “to hit” on his or her attack. Characters may             using missiles to attack into a melee, it is not possible to
+only perform a charge once every 10 rounds (i.e. once per              choose which particular target will receive the attack; the
+turn). Characters who are at the maximum encumbrance                   target should be determined randomly from among all
+category may not charge unless they are mounted and                    melee participants, and the missile-firer could well hit a
+the mount is below the maximum encumbrance category.                   friend. A character’s dexterity bonus for missile attacks is
+                                                                       added to the “to hit” roll when the character is using mis-
+An attacker riding a warhorse or other combat-trained                  sile weapons. If a character has a missile weapon in hand,
+mount and equipped with a lance inflicts double the dam-               his or her missile bonus is also added to his or her initiative
+age rolled on the charge round. (Although the weapon                   roll, allowing the character to potentially attack first even
+damage is doubled, any bonus for strength, magic, spe-                 if his or her party has lost the initiative roll.
+cialisation or other such modifier is not.)
+                                                                       Negotiation and Diplomacy: Some combats can be
+Closing into Combat: When two groups of combatants                     averted with a few well-chosen words (including lies). If the
+are not within the 10 ft melee range, the attackers may                party is outmatched, or the monsters don’t seem likely to
+choose either to charge into combat or to advance more                 be carrying much in the way of loot, the party might elect
+cautiously, closing into combat. Closing into combat does              to brazen their way through in an attempt to avoid combat
+not allow the character to make an attack roll that round;             (or at least delay it until favourable conditions arise).
+the cautious advance does not generate the opening
+to make a significant attack. However, neither may the                 Parrying: A character who parries cannot attack, but may
+character’s opponent attack until the round after closing.             subtract his or her “to hit” bonus from his or her oppo-
+When closing into combat, the character may advance the                nent’s attack roll. Parrying may be used in combination
+full amount of his or her movement.                                    with a fighting retreat. Parrying only has value to a charac-
+                                                                       ter with a strength or specialisation-related bonus “to hit”.
+Fighting Retreat: A character may retreat backward out
+of combat, maintaining his or her defence, although the
+attacker may follow if not otherwise engaged. It is possible
+to parry while doing so, but not to attack. This manoeuvre
+may be used to “switch places” with another party mem-
+ber who is in combat, the first party member joining battle
+with the enemy to prevent the enemy’s pursuit while the
+second character makes a fighting retreat.
+                                                                       Spells: Spell casting begins in the spell caster’s initiative
+Fleeing from Combat: Often, discretion is the better                   segment, and the spell is completed at the end of the cast-
+part of valour, and the characters will choose to exercise             ing time. It is possible to cast a spell while within melee
+the said discretion at top speed. If a character is in melee           range of an opponent (10 ft), but if the spell caster suffers
+combat and runs away, his or her opponent(s) may make                  damage while casting a spell, the spell is lost. While cast-
+an immediate additional attack at +4 to hit.                           ing a spell, the caster receives no dexterity bonus to his
+Hold Initiative: Holding initiative is simply waiting until            or her armour class.
+the other side has acted before doing anything.                        Set Weapon Against Charge: Certain weapons can be
+Melee Attack: A melee attack is an attack with a hand-                 “set” against a charge, which is a simple matter of bracing
+held weapon such as a sword, halberd, or dagger. A                     the weapon against the floor or some other stationary ob-
+character’s strength bonuses to hit and on damage (see                 ject. A character choosing to set his or her weapon against
+“Strength”) are added to melee attacks. It is only possible            a charge cannot attack unless an opponent charges, but
+

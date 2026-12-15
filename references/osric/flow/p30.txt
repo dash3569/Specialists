@@ -1,0 +1,191 @@
+Creating a Character
+
+18
+
+The full underlying principles of magic are beyond mortal
+comprehension; even wizards of the profoundest intellect struggle from momentary inklings to understand its
+more complex patterns. Nevertheless, those character
+who possess formidable intelligence and a certain intuitive gift, who are willing to devote themselves to a lifetime
+of study, may in time sufficiently master the art to be capable of shifting mountains and shattering entire armies.
+High-level magic users are the most feared and dangerous
+characters in the game.
+Magic users do not gain bonus spells for high intelligence
+scores; intelligence does determine which spells they can
+understand and how many spells they may learn for each
+spell level.
+Magic users are dependent upon their spell books, and
+normally may only cast spell they have learned from these
+books (exception: magic users may cast spells from arcane
+magical scrolls). Mages may not cast spells from divine,
+druidic or phantasmal magic scrolls. The acquisition of a
+new spell is difficult and demanding and must normally be
+accomplished through adventuring, although the mage
+will automatically receive one new spell of the highest
+spell level that he or she may cast upon acquiring a new
+level of experience.
+OSRIC magic users are superficially similar to the wizards
+of fantasy literature such as Gandalf and Merlin, but they
+are more closely similar to mages described in the works
+of Jack Vance. His “Dying Earth” cycle, and particularly
+“Rhialto the Marvellous”, are highly recommended.
+Magic users are the only class capable of fabricating magic
+items that they cannot themselves employ. Clerics, druids
+and illusionists can fabricate magic items, but only those
+they themselves can use; items such as magical swords,
+that no primary spell casting class may use, are in their
+creation the sole province of magic users.
+At 11th level, a magic user may establish a stronghold (usually a tower or small keep) in the same manner as a fighter.
+The Magic User Character
+Minimum Scores:
+
+Str 3, Dex 6, Int 9, Wis 6,
+Con 6, Cha 6
+d4 (max 11)
+Any
+Int 16+
+
+Hit Die Type:
+Alignment:
+Experience bonus:
+
+Armour/Shield Permitted: None
+Weapons Permitted:
+Dagger, dart, oil, staff
+Weapon Proficiencies:
+Penalty to hit for
+non-proficiency:
+Weapon Specialisation:
+
+1 + 1 per 5 levels
+-5
+N/A
+
+Magic User Class Abilities
+Spellcasting: Magic users may memorise and cast arcane
+spells in accordance with the tables provided below. A beginning magic user character will know four spells. One of
+these will automatically be Read Magic. The second spell
+should be chosen by the player from the list of first level
+spells, and the last two should be determined randomly
+from the list of first level spells.
+Advanced Abilities
+Eldritch Craft (7th): Mages of 7th or higher level may create magical potions, scribe arcane scrolls (of spells that he
+or she already knows) and recharge magical rods, staves
+and wands. This process should be overseen by the GM,
+who must take care to ensure that it is not too easy! A long
+list of ingredients will always be required, some of which
+should be expensive, and others of which should be a challenge to acquire.
+Eldritch Power (12th): Magic users of 12th level or higher
+may attempt to create other magical items by means of the
+enchant an item spell. However, this is even more difficult
+than creating a potion or scroll, and the various components required should be of a rarity and value appropriate
+to the magic item under consideration. Even then, success
+will not be guaranteed.
+Magic User Spell Acquisition Table
+Minimum/Maximum
+Intelligence Chance to Understand Spells Understood Per
+Score
+Spells (d%)
+Level
+9
+10-12
+13-14
+15-16
+17
+18
+19
+
+35
+45
+55
+65
+75
+85
+90
+
+4/6
+5/7
+6/9
+7/11
+8/14
+9/18
+10/22
+
+Magic User Level Advancement
+SPELLS BY LEVEL
+
+Level
+
+Base Experience
+Points Required
+
+Hit Dice (d4)
+
+1
+2
+3
+4
+5
+6
+
+0
+2,400
+4,800
+10,250
+22,000
+40,000
+
+1
+2
+3
+4
+5
+6
+
+Notes
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+1
+2
+2
+3
+4
+4
+
+1
+2
+2
+3
+
+1
+2
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+

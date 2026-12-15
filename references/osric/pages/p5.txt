@@ -1,0 +1,58 @@
+                                                                                 CONTENTS
+List of Spells                                                                                 iv     Encumbrance and Base Movement Rate . . . . . . . . . . .  122
+List of Monsters                                                                               vi     Gaining Levels  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  123
+List of Magic Items                                                                           vii          Experience . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  123
+Explanatory Notes and Definitions of Terms                                                     ix     Light and Vision . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  124
+Preamble: OSRIC—First Edition Reborn                                                            x          Infravision . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  124
+Introduction and Purpose                                                                        x     Falling . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  124
+                                                                                                      Item Saving Throws . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  124
+CHAPTER I: CREATING A CHARACTER                                                                 1     Combat . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  125
+Ability Scores . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1             Combat Actions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  126
+    Strength . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1             Combat Modifiers . . . . . . . . . . . . . . . . . . . . . . . . . . . .  128
+    Dexterity  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1             Attack and Saving Throw Matrices
+    Constitution  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2                for Monsters . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  128
+    Intelligence . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2          Turning the Undead . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  129
+    Wisdom  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3         Damage and Death . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  130
+    Charisma  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3              Natural Healing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  130
+Character Races . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3                Subdual Damage . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  130
+    Dwarfs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3      Life Energy Levels and Level Drain  . . . . . . . . . . . . . . . .  130
+    Elves . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4   Morale . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  130
+    Gnomes  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5         Poison, Disease and Insanity . . . . . . . . . . . . . . . . . . . . . .  131
+    Half Elves . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6        Hirelings and Henchmen  . . . . . . . . . . . . . . . . . . . . . . . . .  133
+    Halflings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6            Standard Hirelings  . . . . . . . . . . . . . . . . . . . . . . . . . . .  133
+    Half-orcs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7            Expert Hirelings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  134
+    Humans  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7              Henchmen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  142
+Character Classes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8                  Loyalty of Hirelings and Henchmen . . . . . . . . . . .  143
+    Assassin  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8       Adventure and Exploration . . . . . . . . . . . . . . . . . . . . . . .  145
+    Cleric . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10          Searching the Dungeon  . . . . . . . . . . . . . . . . . . . . . .  145
+    Druid . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12      Exploring the Wilderness . . . . . . . . . . . . . . . . . . . . . . . . .  150
+    Fighter . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14        Aerial Agility . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  151
+    Illusionist . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16             Special Cases . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 151
+    Magic User . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17           Adventures in Town . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  151
+    Paladin . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19        Exploring the Planes  . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  152
+    Ranger . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  22        An Example Dungeon . . . . . . . . . . . . . . . . . . . . . . . . . . . .  153
+    Thief . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24         Example Dungeon Key  . . . . . . . . . . . . . . . . . . . . . . .  153
+    Multi-Classing and Dual-Classing . . . . . . . . . . . . . .  27                                       Sample Play Session . . . . . . . . . . . . . . . . . . . . . . . . . .  153
+Alignment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  28
+    The Nine Alignments . . . . . . . . . . . . . . . . . . . . . . . . . .  29                       CHAPTER IV: DUNGEONS, TOWNS AND
+Money . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  30     WILDERNESSES                                                                               157
+Equipment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31        Dungeons  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  157
+    Armour . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  33             Trap Generation and Placement . . . . . . . . . . . . . . .  161
+    Height and Weight (Optional Rule) . . . . . . . . . . . . .  34                                      Tricks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  162
+                                                                                                         Random Dungeon Generation . . . . . . . . . . . . . . . .  163
+CHAPTER II: SPELLS                                                                            36         Using the Random Dungeon Generator
+Spell Scrolls . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  36          for Solo Play  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  167
+Explanatory Notes Concerning The Spell Descriptions .  36                                             Random Encounters . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  167
+Cleric Spells by Level  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37                 Random Dungeon Encounters . . . . . . . . . . . . . . . .  167
+Druid Spells by Level  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  38                   Creating Unique Encounter Tables  . . . . . . . . . . . .  168
+Magic User Spells by Level . . . . . . . . . . . . . . . . . . . . . . . . .  38                         NPC Parties (All Dungeon Levels) . . . . . . . . . . . . . .  171
+Illusionist Spells by Level  . . . . . . . . . . . . . . . . . . . . . . . . . .  40                     Random Urban Encounters . . . . . . . . . . . . . . . . . . .  173
+Cleric Spells . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  40          Random Wilderness Encounters  . . . . . . . . . . . . . .  176
+Druid Spells . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  56
+Magic User Spells . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 70              CHAPTER V: MONSTERS                                                                        192
+Illusionist Spells . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 112          Monster Statistics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  192
+                                                                                                         Tribal Spell Casters . . . . . . . . . . . . . . . . . . . . . . . . . . .  193
+CHAPTER III: HOW TO PLAY THE FIRST TIME                                                     122          Shaman . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  193
+Time Measurement . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  122                      Witch Doctor . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  193
+Movement . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  122              Optional Rules for Tribal Spell Casters . . . . . . . . .  193
+

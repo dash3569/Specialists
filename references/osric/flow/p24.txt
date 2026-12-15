@@ -1,0 +1,470 @@
+Creating a Character
+
+12
+
+Cleric Saving Throw Table
+TYPE OF SAVING THROW
+
+Level
+
+Aimed Magic Items
+(e.g., rod, staff, wand)
+
+Breath Weapons
+
+Death, Paralysis,
+Poison
+
+Petrifaction,
+Polymorph
+
+Spells for unlisted
+categories
+
+1-3
+4-6
+7-9
+10-12
+13-15
+16-18
+19+
+
+14
+13
+11
+10
+9
+8
+6
+
+16
+15
+13
+12
+11
+10
+8
+
+10
+9
+7
+6
+5
+4
+2
+
+13
+12
+10
+9
+8
+7
+5
+
+15
+14
+12
+11
+10
+9
+7
+
+Cleric To Hit Table
+ROLL REQUIRED TO HIT ARMOUR CLASS
+
+Level -10
+
+-9
+
+-8
+
+-7
+
+-6
+
+-5
+
+-4
+
+-3
+
+-2
+
+-1
+
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+10
+
+1-3
+
+25
+
+24
+
+23
+
+22
+
+21
+
+20
+
+20
+
+20
+
+20
+
+20
+
+20
+
+19
+
+18
+
+17
+
+16
+
+15
+
+14
+
+13
+
+12
+
+11
+
+10
+
+4-6
+
+23
+
+22
+
+21
+
+20
+
+20
+
+20
+
+20
+
+20
+
+20
+
+19
+
+18
+
+17
+
+16
+
+15
+
+14
+
+13
+
+12
+
+11
+
+10
+
+9
+
+8
+
+7-9
+
+21
+
+20
+
+20
+
+20
+
+20
+
+20
+
+20
+
+19
+
+18
+
+17
+
+16
+
+15
+
+14
+
+13
+
+12
+
+11
+
+10
+
+9
+
+8
+
+7
+
+6
+
+10-12 20
+
+20
+
+20
+
+20
+
+20
+
+19
+
+18
+
+17
+
+16
+
+15
+
+14
+
+13
+
+12
+
+11
+
+10
+
+9
+
+8
+
+7
+
+6
+
+5
+
+4
+
+13-15 20
+
+20
+
+20
+
+19
+
+18
+
+17
+
+16
+
+15
+
+14
+
+13
+
+12
+
+11
+
+10
+
+9
+
+8
+
+7
+
+6
+
+5
+
+4
+
+3
+
+2
+
+16-18 20
+
+19
+
+18
+
+17
+
+16
+
+15
+
+14
+
+13
+
+12
+
+11
+
+10
+
+9
+
+8
+
+7
+
+6
+
+5
+
+4
+
+3
+
+2
+
+1
+
+0
+
+19+ 19
+
+18
+
+17
+
+16
+
+15
+
+14
+
+13
+
+12
+
+11
+
+10
+
+9
+
+8
+
+7
+
+6
+
+5
+
+4
+
+3
+
+2
+
+1
+
+0
+
+-1
+
+DRUID
+Druids worship the spiritual power of nature, maintain and
+protect holy places, perform festivals and ritual observances, and protect balance and harmony between civilisation
+and nature. Their magic is rooted in the mystical oneness
+of nature, and they have particular power over fire, stone,
+and weather, as well as over plant- and animal life.
+Some druids pay homage to particular nature gods (some
+of these quite savage), while others eschew all deities and
+commune directly with the spiritual power of nature.
+Rather than using a holy symbol as clerics do, druids
+require mistletoe, holly, or (if neither can be found) oak
+leaves to cast their spells, and one of these is a required
+component for all druidic spells unless a druidic spell has
+no material component specified in the spell description.
+The druid must harvest these materials by the light of a
+full moon, or the darkness of a new moon, in order for the
+component to work with full efficacy. If mistletoe or holly
+is not gathered by the druid’s hand at the proper time, the
+druid’s spells will have only half the normal effect. Oak
+leaves always produce spells of half power, and if they are
+not harvested properly, oak leaves will permit spells of only
+one-quarter power.
+Player character druids must be neutral, although druids
+of differing alignments may be found as non-player characters in some GMs’ campaigns.
+
+Druids receive bonus spells for high wisdom, just as clerics do. See the table provided under “Cleric” for details.
+There can only be a certain number of high-level druids in
+the world. The limits are: 12th level druid (High Druid)—no
+more than 3 in the world at any one time; 13th level druid
+(Archdruid)—no more than 2 in the world at any given
+time, 14th level druid (Supreme Druid)—no more than a
+single Supreme Druid can exist.
+If a druid receives so many experience points that he or
+she is eligible to increase to these levels, but all the vacant slots are already filled, then he or she must create
+a vacancy. This is done by issuing a formal challenge to
+the druid in question, following which the two characters
+must compete in a contest of some kind—often, but not
+necessarily, a duel.
+The loser of the contest goes down to the next lowest level
+(losing all experience down to the very minimum to qualify
+for the new level). This may, in turn, result in a further contest if the preceding level is also fully occupied.
+The Druid Character
+Minimum Scores:
+Hit Die Type:
+Alignment:
+Experience bonus:
+
+Str 6, Dex 6, Con 6, Int 6,
+Wis 12, Cha 15
+d8 (max 14)
+Neutral only
+Wisdom and Charisma 16+
+
+

@@ -1,0 +1,179 @@
+Spells
+
+102
+
+Components:
+Casting Time:
+Saving Throw:
+
+Components:
+Casting Time:
+Saving Throw:
+
+V,S
+4 segments
+See below
+
+Other than as noted above, this spell is identical to the
+clerical spell remove curse.
+
+Reincarnation
+Magic user 6
+Touch
+Instantaneous
+Person touched
+V,S,M
+1 turn
+None
+
+Provided that a body has been dead for no more than one
+day per caster level, a powerful magic user can recall its spirit
+from the dead, investing it into another body. The form of
+the new body is not subject to the magic user’s control and is
+determined by means of the table below. The new body will
+appear within 1d6 turns near the soul’s former body. Elves
+may be brought back to life by reincarnation.
+The new incarnation will retain the original character’s experience points, but will have new physical (Str, Dex, Con)
+ability scores randomly rolled and adjusted for the new
+race. The character will retain his or her original mental
+ability scores (Int, Wis, Cha).
+Arcane Reincarnation Table
+Die Roll
+
+New Incarnation
+
+01-03
+04-06
+07-14
+15-17
+18-25
+26-28
+29-36
+37-39
+40-42
+43-45
+46-85
+86-88
+89-91
+92-94
+95-97
+98-00
+
+Bugbear
+Dwarf
+Elf
+Gnoll
+Gnome
+Goblin
+Half-elf
+Halfling
+Half-orc
+Hobgoblin
+Human
+Kobold
+Orc
+Ogre
+Ogre Mage
+Troll
+
+Repulsion
+Arcane Abjuration
+Level:
+Range:
+Duration:
+Area of Effect:
+
+All living creatures in the spell’s path will move away from
+the caster at their normal movement rates for the spell’s
+duration, as if by choice.
+
+Reverse Gravity
+
+Arcane Necromancy
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+V,S,M
+6 segments
+None
+
+Magic user 6
+10 ft/ level
+1 round/ 2 levels
+10 ft wide path
+
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 7
+5 ft/ level
+1 second (1/6 segment)
+30 ft × 30 ft × 1 mile
+V,S,M
+7 segments
+None
+
+The caster momentarily reverses gravity in the area of effect, which is thirty by thirty ft square, extending a mile
+into the air. Any object or creature in this area will “fall”
+upwards for a distance of 20 ft, striking intervening objects
+as per a normal, downward fall. When the duration ends,
+of course, they will fall downward again.
+
+Rope Trick
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 2
+Touch
+2 turns/ level
+One piece of rope
+V,S,M
+2 segments
+None
+
+This spell enchants a rope to become a portal into an extradimensional pocket of unreality opened by the spell. The
+rope rises in the air and then hangs, suspended by its connection to the extra-dimensional hideaway. Up to six mediumsize people can hide in the space (five, if the rope is to be
+pulled up and into the space as well). At the spell’s expiration,
+the inhabitants or contents of the space will fall into normal
+reality if they have not already departed. True reality is visible through the portal, but cannot be affected from within.
+
+Scare
+Arcane Enchantment/ Charm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 2
+10 ft
+3d4 rounds
+One creature
+V,S,M
+2 segments
+Negates
+
+This spell causes terror in creatures of less than 6th level or
+6 HD. Such creatures are entitled to a saving throw, which,
+if successful, allows them to shake off the spell’s effect
+
+

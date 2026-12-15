@@ -1,0 +1,144 @@
+Spells
+
+39
+
+Level One
+22 Push
+23 Read Magic
+24 Shield
+25 Shocking Grasp
+26 Sleep
+27 Spider Climb
+28 Unseen Servant
+29 Ventriloquism
+30 Write
+Level Five
+1 Airy Water
+2 Animal Growth
+3 Animate Dead
+4 Cloudkill
+5 Cone of Cold
+6 Conjure Elemental
+7 Contact Other Plane
+8 Distance Distortion
+9 Extension II
+10 Feeblemind
+11 Hold Monster
+12 Interposing Hand
+13 Mage’s Faithful Hound
+14 Magic Jar
+15 Monster Summoning III
+16 Passwall
+17 Secret Chest
+18 Stone Shape
+19 Telekinesis
+20 Teleport
+21 Transmute Rock to Mud
+22 Wall of Force
+23 Wall of Iron
+24 Wall of Stone
+Level Nine
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+
+Astral Spell
+Crushing Hand
+Gate
+Imprisonment
+Meteor Swarm
+Monster Summoning VII
+Power Word Kill
+Prismatic Sphere
+Shape Change
+Temporal Stasis
+Time Stop
+Wish
+
+Level Two
+22 Strength
+23 Web
+24 Wizard Lock
+
+Level Six
+1 Anti-Magic Shell
+2 Control Weather
+3 Death Spell
+4 Disintegrate
+5 Enchant an Item
+6 Extension III
+7 Forceful Hand
+8 Freezing Sphere
+9 Geas
+10 Glasseye
+11 Globe of Invulnerability
+12 Guards and Wards
+13 Invisible Stalker
+14 Legend Lore
+15 Lower Water
+16 Monster Summoning IV
+17 Move Earth
+18 Part Water
+19 Project Image
+20 Reincarnation
+21 Repulsion
+22 Spirit-rack
+23 Stone to Flesh
+24 Transformation
+
+Level Three
+22 Tiny Hut
+23 Tongues
+24 Water Breathing
+
+Level Seven
+1 Cacodemon
+2 Charm Plants
+3 Delayed Blast Fireball
+4 Duo-Dimension
+5 Grasping Hand
+6 Instant Summons
+7 Limited Wish
+8 Mage’s Sword
+9 Mass Invisibility
+10 Monster Summoning V
+11 Phase Door
+12 Power Word Stun
+13 Reverse Gravity
+14 Simulacrum
+15 Statue
+16 Vanish
+
+Level Four
+22 Wall of Fire
+23 Wall of Ice
+24 Wizard Eye
+
+Level Eight
+1 Antipathy/ Sympathy
+2 Clenched Fist
+3 Clone
+4 Glass-steel
+5 Incendiary Cloud
+6 Irresistible Dance
+7 Mass Charm
+8 Maze
+9 Mind Blank
+10 Monster Summoning VI
+11 Permanency
+12 Polymorph Object
+13 Power Word Blind
+14 Spell Immunity
+15 Symbol
+16 Trap the Soul
+
+

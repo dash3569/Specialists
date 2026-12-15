@@ -1,0 +1,64 @@
+                                                                 63                                                         Spells
+
+                                                                      Round 6       1d4 hp damage
+                                                                      Round 7       discomfort
+                                                                      Immersion in water will negate the effects of the heat
+                                                                      version of the spell, and magical protections against the
+                                                                      appropriate elements will negate both versions. If no such
+                                                                      options are available, the target of this spell is well advised
+                                                                      to spend a round divesting him- or herself of metal gaunt-
+                                                                      lets and helmet at the very least, to avoid the side effects.
+
+                                                                      Hold Animal
+                                                                      Druidic Enchantment/ Charm
+                                                                      Level:                   Druid 3
+                                                                      Range:                   80 ft
+                                                                      Duration:                2 rounds/ caster level
+                                                                      Area of Effect:          1d4 animals
+                                                                      Components:              V,S,M
+                                                                      Casting Time:            5 segments
+                                                                      Saving Throw:            Negates
+
+                                                                      A hold animal spell completely immobilises up to four
+                                                                      animals (i.e. creatures listed under “animal” in Chapter IV)
+Heat Metal (Reversible)                                               for the length of the spell’s duration. The druid decides
+                                                                      how many animals he or she will target with the spell: if
+Druidic Necromancy
+                                                                      there is only one target, the saving throw is made at –4;
+Level:                   Druid 2                                      if two, each makes the saving throw at –2; if three, the
+Range:                   40 ft                                        saving throw is at –1; and if the druid seeks to hold four
+Duration:                7 rounds                                     animals, each makes its saving throw with no penalty.
+Area of Effect:          All metal worn by 1 size M                   Animals held by this spell may be killed or bound at a rate
+                         creature per caster level, or                of one per round, or, if the attacker chooses, may be at-
+                         50 lbs weight/ caster level, as              tacked at twice the normal rate with an automatic hit, for
+                         applicable                                   maximum damage.
+Components:              V,S,M
+Casting Time:            4 segments                                   Hold Plant
+Saving Throw:            None                                         Druidic Enchantment/ Charm
+This extremely powerful spell causes metal to heat up to              Level:                   Druid 4
+searing temperatures, and the reverse, chill metal, causes            Range:                   80 ft
+metal to become damagingly cold. The two versions of the              Duration:                1 round/ caster level
+spell inflict different damage and potential side effects. The        Area of Effect:          See below
+effects of continued exposure to the metal as it changes              Components:              V,S,M
+temperature to a damaging level and then returns to normal            Casting Time:            6 segments
+are set forth below:                                                  Saving Throw:            Negates
+Heat                                                                  This spell affects plants that can move, whether naturally
+                                                                      or as the result of a spell. Plants affected by the spell are
+Round 1        No effect other than discomfort
+                                                                      frozen in place for the spell’s duration, and if the spell is
+Round 2        1d4 hp damage
+                                                                      cast upon normal vegetation (such as dry leaves), these will
+Rounds 3-5     2d4 hp damage, severe blistering to
+               extremities (hands, feet), and unconscious-            make no sound other than sounds caused by the wind. In
+               ness if the metal is a helmet                          the case of moulds, fungi, and other plants that cannot be
+Round 6        1d4 hp damage                                          considered separately, the spell affects 4-16 square yards
+Round 7        Discomfort                                             of space, as decided by the druid. In the case of plant crea-
+                                                                      tures such as treants, the spell affects between one and
+Cold                                                                  four creatures, at the caster’s option.
+Round 1        no effect other than discomfort                        Depending upon how many creatures (or sq yards of
+Round 2        1d2 hp damage                                          space) the druid targets, the saving throw against the spell
+Rounds 3-5     1d4 hp damage, severe frostbite (possible              is subject to different penalties. If one creature (4 sq yards)
+               need for amputation of extremities such                is targeted, the saving throw against the spell is made at a
+               as fingers, ears)
+                                                                      penalty of –4; two creatures or 8 sq yards suffer a penalty
+

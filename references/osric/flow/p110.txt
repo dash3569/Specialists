@@ -1,0 +1,178 @@
+Spells
+
+98
+
+This extremely flexible spell allows the magic user to craft
+a visual illusion of virtually anything that can fit within the
+spell’s area of effect. The spell creates no sound whatsoever.
+The caster must maintain his or her concentration upon the
+illusion, or it will evaporate, but while concentrating the caster is able to make the illusion move and respond to events.
+The illusion is dispelled if it is struck with a blow, a falling
+person, etc. There is no saving throw against the illusion if
+the observer believes it, and the illusion can actually cause
+damage to such a deceived victim. A demon wielding a
+sword can attack and do damage, and the appearance of
+a pit full of spikes can be fatal even though it is not real. If
+the observer doubts the reality of the illusion, he or she will
+be permitted a saving throw to see the illusion for what
+it really is. If one observer disbelieves the illusion and this
+disbelief is communicated to others, the others will also
+gain a saving throw at a bonus of +4.
+Note that the spell relies purely on a visual effect; it
+will have no effect upon a creature that does not see it.
+Furthermore, the lack of any audible component can make
+certain illusions completely non-credible. An explosion,
+for example, is not likely to be believed by anyone if it creates no sound. Various methods may be used by the GM
+to determine if an NPC or monster believes the effect of
+a phantasmal force, common sense being the first thing
+to consider. A player who takes care to craft a believable
+illusion should be rewarded for skilful use of the spell, not
+forced into a table of random results.
+
+Phase Door
+Magic user 7
+Touch
+See below
+See below
+V
+7 segments
+None
+
+The caster opens, by means of this spell, a dimensional
+pathway through a solid object, 10 ft in depth. It is a pathway that only the caster may use, and it remains until the
+caster has traversed it twice. In other respects, the spell is
+similar to a passwall.
+
+Plant Growth
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 8
+5 ft/ level
+See below
+One object or creature
+V,S,M
+1 round
+See below
+
+This spell allows the magic user to transform one thing,
+living or not, into another sort of thing. If the spell is used
+simply to duplicate the effects of a polymorph other spell
+or a stone to flesh spell, it will function in the same manner
+as these spells but with a –4 penalty to the victim’s saving
+throw. Otherwise, the spell’s duration depends upon the
+degree of change involved in the transformation. The calculation is made using a “duration factor” found on table
+1, and the explanation of the resulting duration factor is
+found on table 2.
+Changed Subject Is:
+
+Increase to
+Duration Factor
+
+Same kingdom (animal, vegetable, mineral)
+Same class (mammals, fungi, metals, etc.)
+Same size
+Related (twig is to tree, wolf fur is to wolf, etc.)
+Same or lower intelligence
+
++5
++2
++2
++2
++2
+
+Add all that apply. Look up the total on the next table.
+
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Polymorph Object
+
+Magic user 4
+10 ft/ level
+Permanent
+10 × 10 ft square/ level
+V,S
+4 segments
+None
+
+Except as noted above, this spell is identical to the druidic
+spell plant growth.
+
+Duration Factor
+
+Duration
+
+Example
+
+0
+2
+4
+5
+6
+7
+9+
+
+20 rounds
+1 hour
+3 hours
+12 hours
+48 hours
+1 week
+Permanent
+
+Pebble to human
+Marionette to human
+Human to marionette
+Lizard to manticore
+Sheep to woollen cloak
+Shrew to manticore
+Manticore to shrew
+
+This spell can be dispelled.
+
+Polymorph Other
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 4
+5 ft/ level
+Permanent
+One creature
+V,S,M
+4 segments
+Negates
+
+This spell transforms the victim into another type of creature; a person might be changed into a newt, or a newt
+into a dragon, for example. Such a transformation can,
+in rare cases, be fatal. If the spell’s target is successfully
+transformed, it must make a system shock test against its
+
+

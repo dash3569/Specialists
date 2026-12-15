@@ -1,0 +1,174 @@
+Spells
+
+113
+
+lbs, respectively). The illusionist’s face, of course, may be
+changed as desired, including alterations to make him or
+her appear identical to an existing person.
+
+or 6+ HD regardless of the caster’s level) are entitled to
+a saving throw.
+
+Chaos
+
+Phantasmal Enchantment/ Charm
+
+Phantasmal Enchantment/ Charm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 5
+5 ft/ level
+1 round/ level
+Up to 40 × 40 ft
+V,S,M
+5 segments
+See below
+
+This spell causes a number of creatures in the spell’s area of
+effect to behave strangely and unpredictably. All creatures
+in the spell’s area of effect become confused (see below for
+effect), and only illusionists, fighters, and creatures with an
+intelligence of 4 or lower are entitled to a saving throw at
+all. Those entitled to a saving throw must check each round
+to avoid becoming confused. Creatures that fail their saving
+throws (if entitled to one at all) act randomly in accordance
+with the following table:
+d%
+01-10
+11-20
+21-50
+51-70
+71-00
+
+Action
+Attacks the illusionist or his or her allies
+Acts normally
+Babbles incoherently
+Meanders away from caster for a full turn
+Attacks nearest creature
+
+Note: A creature that meanders away is not entitled to
+further saving throws, but will be freed from the spell’s
+effects after taking a full turn of movement (at normal
+speed) away from the caster.
+
+Colour Spray
+Phantasmal Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 1
+0
+1 segment
+Cone, 5 ft wide at origin, 45% arc,
+10 ft/
+level long
+V,S,M
+1 segment
+See below
+
+The caster fans out his or her fingers, and a sheet of unearthly-coloured light springs forth. 1d6 creatures caught
+within the light may be affected, and the spell can only
+affect 1 hit die of creatures per caster level. Creatures
+with HD equal to or less than the caster’s are rendered
+unconscious by the burst of colours. If the creature’s hit
+dice exceed the caster’s by 1-2, the creature is blinded for
+1d4 rounds. If the creature has 3+ hit dice in excess of the
+caster’s, it is merely stunned for 2d4 segments. Any creature with hit dice exceeding the caster’s (and creatures
+
+Confusion
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 4
+80 ft
+1 round/ level
+Up to 40 × 40 ft
+V,S,M
+4 segments
+See below
+
+This spell affects a base number of 2d8 creatures. Except
+as noted above, it is otherwise identical to the druidic spell
+of the same name.
+
+Conjure Animals
+Phantasmal Conjuration/ Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 6
+30 ft
+1 round/ level
+Conjured creatures
+V,S
+6 segments
+None
+
+Except as may be noted above, this spell is identical to the
+clerical spell of the same name.
+
+Continual Darkness
+Phantasmal Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 3
+60 ft
+Permanent
+30 ft radius globe
+V,S
+3 segments
+None
+
+Except as noted above (particularly the area of effect), this
+spell is identical to the magic user spell darkness 15ft radius.
+
+Continual Light
+Phantasmal Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 3
+60 ft
+Permanent
+60 ft radius globe
+V,S
+3 segments
+None
+
+Except as may be noted above, this spell is identical to the
+clerical spell of the same name.
+
+

@@ -1,0 +1,177 @@
+Spells
+
+Range:
+Duration:
+Area of Effect:
+
+116
+
+Except as may be noted above, this spell is identical to the
+magic user spell of the same name.
+
+This is an enchantment placed upon a piece of writing to
+guard its true contents from prying eyes. The illusionist may
+specify a particular person, group of people, type of person,
+etc., that will be allowed to read the script without risking
+the adverse effects of the spell. All others will perceive the
+script as an undecipherable language, which causes confusion (as per the spell) for 5d4 turns (minus one per hit
+die of the reader). An illusionist can recognize the script
+as illusory early enough to avoid the confusion effect, but
+cannot necessarily see past the illusion.
+
+Hypnotic Pattern
+
+Improved Invisibility
+
+Components:
+Casting Time:
+Saving Throw:
+
+20 ft + 20 ft/ level
+See below
+40 × 40 ft square area + 10 ft
+square/ level
+V,S,M
+5 rounds
+None
+
+Phantasmal Illusion
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Phantasmal Illusion
+Illusionist 2
+0
+See below
+30 × 30 ft square
+S,M
+2 segments
+Negates
+
+The illusionist traces magical patterns in the air with a lit
+stick of incense or other small light source. Any creature in
+the area of effect that looks at the traceries of light must
+make a saving throw or stay transfixed by the patterns.
+The spell can affect a maximum of 25 hit dice worth of
+creatures, and its effect persists for so long as the caster
+chooses to continue tracing the patterns in the air.
+
+Hypnotism
+Phantasmal Enchantment/ Charm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 1
+30 ft
+1 round + 1 round/ level
+1d6 creatures
+V,S
+1 segment
+Negates
+
+The gestures of this spell weave a hypnotic power into
+the illusionist’s words, affecting 1d6 creatures. Those not
+making their saving throws are subject to a suggestion
+made by the illusionist, identical to that made in the magic
+user spell suggestion (but with a much shorter duration).
+The only indication about whether a creature has been
+affected by the hypnotism is whether or not it responds
+to the suggestion.
+
+Illusionist 4
+Touch
+4 rounds + 1 round/ level
+One creature
+V,S
+4 segments
+None
+
+This spell functions in the same manner as the invisibility
+spell, but is not terminated if the invisible creature attacks.
+
+Improved Phantasmal Force
+Phantasmal Illusion
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 2
+60 ft + 10/ level
+See below
+40 × 40 ft square + 10 ft square/
+level
+V,S,M
+2 segments
+See below
+
+This spell produces a phantasm as described in the phantasmal force spell description. This more powerful evocation of phantasmal magic allows the caster to weave vague
+sounds into the illusion and to maintain the illusion even
+if moving at up to half his or her normal movement rate.
+Speech cannot be created, but clanking noises, rumblings,
+and other such sounds can be incorporated into the illusion. The spell also allows the illusionist to force the illusion
+to remain in existence for up to two rounds after he or she
+ceases to concentrate upon it.
+
+Invisibility
+Phantasmal Illusion
+
+Illusory Script
+Phantasmal Illusion
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 3
+0
+Permanent
+Enchanted script
+V,S,M
+Time of writing
+None
+
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Illusionist 2
+Touch
+See below
+One creature
+V,S
+2 segments
+None
+
+Except as may be noted above, this spell is identical to the
+magic user spell of the same name.
+
+

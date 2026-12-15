@@ -1,0 +1,55 @@
+                                                                      13                                        Creating a Character
+
+Armour/Shield Permitted: Leather only, wooden                              Advanced Abilities
+                         shields only
+                                                                           Druid’s Knowledge (3rd): At third level and higher, a
+Weapons Permitted:       Club, dagger, dart, hammer,
+                         oil, scimitar, sling, spear,                      druid can identify plant and animal types, and can deter-
+                         staff                                             mine when water is pure and safe to drink.
+Weapon Proficiencies:    2 + 1 every 3 levels                              Wilderness Movement (3rd): At third level and higher,
+Penalty to hit for       -4                                                a druid can move through any natural undergrowth leav-
+non-proficiency:                                                           ing no trace of his or her passage, and may do so with no
+Weapon Specialisation: N/A                                                 reduction in his or her normal movement speed.
+Druid Class Abilities                                                      Immunity to Fey Charm (7th): At seventh level and
+Druids’ Cant: All druids speak a secret language called                    higher, the druid becomes immune to charms and other
+the druids’ cant. The druidic cant cannot be learned by                    such mental enchantments cast by fey creatures such as
+non-druids (unless otherwise noted, such as in the case                    dryads, pixies, brownies, etc.
+of higher-level assassins).                                                Shapeshift (7th): Druids of 7th level or higher may
+Saving Throw Bonus: All druids gain a saving throw bo-                     change their forms up to three times per day. The form as-
+nus of +2 against fire and lightning attacks of all kinds.                 sumed must be a natural animal, no smaller than a mouse,
+                                                                           and no larger than double the druid’s normal weight; in
+Spell Casting: Druids may memorise and cast druidic                        the process of shapeshifting, the druid recovers 1d6 × 10
+spells in accordance with the tables provided below.                       percent of any hit points he or she might have sustained
+                                                                           as damage.
+
+Druid Level Advancement
+                                                                                                                SPELLS BY LEVEL
+                Base Experience
+   Level        Points Required          Hit Dice (d8)                      Notes                     1     2     3     4     5         6   7
+     1                  0                       1                                                     2     -     -     -      -        -   -
+     2                2,000                     2                                                     2     1     -     -      -        -   -
+     3                4,000                     3          Druid’s Knowledge;                         3     2     1     -      -        -   -
+                                                           Wilderness Movement
+      4               8,000                     4                                                     4     2     2     -      -        -   -
+      5               12,000                    5                                                     4     3     2     -      -        -   -
+      6               20,000                    6                                                     4     3     2     1      -        -   -
+      7               35,000                    7          Immunity to Fey Charm; Shapeshift          4     4     3     1      -        -   -
+      8               60,000                    8                                                     4     4     3     2      -        -   -
+      9               90,000                    9                                                     5     4     3     2      1        -   -
+    10               125,000                   10                                                     5     4     3     3      2        -   -
+     11              200,000                   11                                                     5     5     3     3      2        1   -
+     12              300,000                   12          High Druid                                 5     5     4     4      3        2   1
+     13              750,000                   13          Archdruid                                  6     5     5     5      4        3   2
+    14*             1,500,000                  14          Supreme Druid                              6     6     6     6      5        4   3
+* 14th level (at 1,500,000 experience points) is the ceiling for druids. Any further experience points the druid receives will simply be lost.
+
+Druid Saving Throw Table
+                                                                TYPE OF SAVING THROW
+               Aimed Magic Items                                    Death, Paralysis,           Petrifaction,          Spells for unlisted
+   Level     (e.g., rod, staff, wand)    Breatsh Weapons                Poison                   Polymorph                categories
+    1-3                 14                          16                       10                       13                           15
+    4-6                 13                          15                        9                       12                           14
+    7-9                 11                          13                        7                       10                           12
+   10-12                10                          12                        6                        9                           11
+   13-14                 9                          11                        5                        8                           10
+

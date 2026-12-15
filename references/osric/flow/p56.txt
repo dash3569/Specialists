@@ -1,0 +1,161 @@
+Spells
+
+44
+
+This powerful spell allows the cleric permanently to remove virtually all forms of blindness. The reverse of the
+spell permits a saving throw, and the cleric must successfully touch the spell’s intended target to inflict blindness
+(permanent duration).
+
+Cure Critical Wounds (Reversible)
+Clerical Necromancy
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 5
+Touch
+Instantaneous (permanent)
+Creature touched
+V,S
+8 segments
+None (Neg.)
+
+This powerful spell is similar in nature to cure light wounds,
+operating in the same fashion but healing 3d8+3 hit points
+of damage. The reverse of the spell functions as cause critical wounds, but delivers 3d8+3 points of damage.
+
+Cure Disease (Reversible)
+Clerical Abjuration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 3
+Touch
+Instantaneous (permanent)
+Creature touched
+V,S
+1 turn
+None (Neg.)
+
+By means of this spell, the cleric may cure most diseases
+by laying hands upon the afflicted creature. Depending
+upon the nature of the disease, full recovery may require
+as little time as a single turn, or as long as a week. The
+spell’s reverse, cause disease, requires that the cleric successfully touch the intended victim, who is permitted a
+saving throw against the spell’s insidious effects. If the saving throw is failed, the effects of the disease will manifest
+within 1d6 turns, inflicting 1 hit point of damage per turn
+thereafter and one point of lost strength per hour (6 turns)
+until the victim is reduced to 10% of his or her original hit
+points and strength. Until the disease is cured or runs its
+course, the afflicted person will not be able to naturally
+recover either strength or hit points over and above 10%.
+The disease runs its course in 1d6 days.
+
+Cure Light Wounds (Reversible)
+Clerical Necromancy
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 1
+Touch
+Instantaneous (permanent)
+Creature touched
+V,S
+5 segments
+None (Neg.)
+
+Cure light wounds allows the cleric to lay hands upon a
+wounded creature, restoring 1d8 hit points to the spell’s
+beneficiary. The reverse of the spell operates in the same
+manner (although requiring a to hit roll), but inflicts 1d8
+hit points rather than healing. If the cleric fails to hit while
+casting cause light wounds, the spell is lost. This spell does
+not heal disease, reattach limbs, or bring back the dead,
+nor can it add hit points beyond a character’s normal number. Non-corporeal creatures are not affected by this spell,
+nor are undead, nor are creatures that are harmed only by
+iron, silver, or magical weapons.
+
+Cure Serious Wounds (Reversible)
+Clerical Necromancy
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 4
+Touch
+Instantaneous (permanent)
+One creature
+V,S
+7 segments
+None (Neg.)
+
+A benison similar to cure light wounds, cure serious wounds
+permits the cleric to lay on hands for 2d8+1 hit points of
+healing. The spell’s limits are otherwise similar to those of
+cure light wounds. The reverse of the spell causes damage
+rather than healing, requiring that the cleric successfully
+touch the target.
+
+Detect Charm (Reversible)
+Clerical Divination
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 2
+30 ft
+1 turn
+See below
+V,S
+1 round
+None
+
+This spell reveals to the cleric whether a creature is subject to a charm spell. The spell’s magic can discern a charm
+(or lack thereof) on up to ten creatures. The reverse of the
+spell conceals the existence of a charm, but affects only one
+creature.
+
+Detect Evil (Reversible)
+Clerical Divination
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 1
+Caster
+1 turn + 5 rounds/ level
+Path 10 ft wide, 120 ft long
+V,S,M
+1 round
+None
+
+This spell allows the cleric to discern emanations of evil (or
+good, in the case of the spell’s reverse) within the spell’s
+
+

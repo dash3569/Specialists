@@ -1,0 +1,14 @@
+PASSED: Ran 10 seconds with simulated input, no errors.
+
+HARNESS: mainloop
+HARNESS: watch 1s: 1538 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #3d3d4a x783, #2a2a35 x391, #0a0a0f x338, #ffcc00 x7, #ff4444 x2, #881111 x2 ...; disappeared: 0; text: "HP: 1000/1000 | Score: 0 | Level: 1 | Keys: 0 | Bombs: 0 | Best: 0 | PAUSED"
+HARNESS: watch 2s: 1538 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: nothing; disappeared: 0; text: "HP: 1000/1000 | Score: 0 | Level: 1 | Keys: 0 | Bombs: 0 | Best: 0 | PAUSED"
+HARNESS: watch 3s: 1538 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #00aa00 x1; disappeared: 2; text: "PAUSED | HP: 999/1000 | Score: 0 | Level: 1 | Keys: 0 | Bombs: 0 | Best: 0"
+HARNESS: watch 4s: 1538 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: nothing; disappeared: 1; text: "PAUSED | HP: 997/1000 | Score: 0 | Level: 1 | Keys: 0 | Bombs: 0 | Best: 0"
+HARNESS: watch 5s: 1538 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: nothing; disappeared: 1; text: "PAUSED | HP: 996/1000 | Score: 0 | Level: 1 | Keys: 0 | Bombs: 0 | Best: 0"
+HARNESS: watch 6s: 1538 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: nothing; disappeared: 1; text: "HP: 995/1000 | Score: 0 | Level: 1 | Keys: 0 | Bombs: 0 | Best: 0 | PAUSED"
+HARNESS: watch 7s: 1538 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: nothing; disappeared: 0; text: "HP: 995/1000 | Score: 0 | Level: 1 | Keys: 0 | Bombs: 0 | Best: 0 | PAUSED"
+HARNESS: watch 8s: 1538 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #00aa00 x1; disappeared: 2; text: "PAUSED | HP: 994/1000 | Score: 0 | Level: 1 | Keys: 0 | Bombs: 0 | Best: 0"
+HARNESS: watch 9s: 1538 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: nothing; disappeared: 1; text: "PAUSED | HP: 993/1000 | Score: 0 | Level: 1 | Keys: 0 | Bombs: 0 | Best: 0"
+HARNESS: finishing, 0 error(s)
+HARNESS: ended

@@ -1,0 +1,290 @@
+Creating a Character
+
+Item
+Pot, iron
+Pouch, belt, large
+Pouch, belt, small
+Quill (pen)
+Quiver (holds 12 arrows)
+Quiver (holds 24 arrows)
+Quiver (holds 12 bolts)
+Quiver (holds 24 bolts)
+Rations, standard (per day)
+Rations, trail (per day)
+Reins, bit and bridle
+Robe, linen
+Robe, silk
+Rope, hemp (per 50 ft)
+Rope, silk (per 50 ft)
+Sack, small
+Sack, large
+Saddle and stirrups
+Satchel
+Scrollcase, bone
+Scrollcase, leather
+
+32
+
+Weight
+10
+2 (empty)
+1 (empty)
+1 (empty)
+2 (empty)
+1 (empty)
+2 (empty)
+2
+1
+5
+1
+1
+10
+5
+½ (empty)
+1 (empty)
+20
+5 (empty)
+½
+½
+
+Cost
+5 sp
+4 sp
+2 sp
+1 sp
+1 gp
+25 sp
+12 sp
+3 gp
+2 gp
+6 gp
+2 gp
+3 gp
+60+ gp
+1 gp
+10 gp
+9 cp
+15 cp
+10 gp
+1 gp
+4 gp
+1 gp
+
+Item
+Shoes, common
+Shoes, noble
+Shovel
+Signal whistle
+Skillet
+Soap (per lb)
+Spell book (blank)
+Tent
+Thieves’ Tools
+Torch
+Tunic, woollen
+Tunic, banqueting
+Twine, linen (per 100 ft)
+Vellum (per sheet)
+Wagon, small
+Wagon, large
+Water, holy (per vial)
+Waterskin (3 pint)
+Whetstone
+Wine, pint
+
+Weight
+1
+1
+8
+5
+1
+5
+20
+1
+1
+1
+1
+½
+N/A
+N/A
+½
+1 (empty)
+½
+1
+
+Cost
+5 sp
+30+ gp
+2 gp
+8 sp
+1 gp
+5 sp
+25 gp
+10 gp
+30 gp
+1 cp
+5 cp
+10+ gp
+8 cp
+3 sp
+100 gp
+250 gp
+25 gp
+1 gp
+2 cp
+5 sp
+
+Master Weapon Table
+Weapon type
+
+Damage vs
+S or M
+
+Damage vs
+L
+
+Encumbrance
+
+Cost
+
+Arrows
+Axe, battle
+Axe, hand
+Bolt, heavy crossbow
+Bolt, light crossbow
+Club
+Dagger
+Dart
+Flail, heavy
+Flail, light
+Halberd
+Hammer, war, heavy
+Hammer, war, light
+Javelin*
+Lance*
+Mace, heavy
+Mace, light
+Morning star
+Pick, heavy
+Pick, light
+Pole arm*
+Sling bullet
+Sling stone
+Spear*
+Staff
+Sword, claymore/bastard
+Sword, broad
+
+1d6
+1d8
+1d6
+1d6+1
+1d4+1
+1d4
+1d4
+1d3
+1d6+1
+1d4+1
+1d10
+1d6+1
+1d4+1
+1d6
+2d4+1
+1d6+1
+1d4+1
+2d4
+1d6+1
+1d4+1
+1d6+1
+1d4+1
+1d4
+1d6
+1d6
+2d4
+2d4
+
+1d6
+1d8
+1d4
+1d6+1
+1d4+1
+1d3
+1d3
+1d2
+2d4
+1d4+1
+2d6
+1d6
+1d4
+1d4
+3d6
+1d6
+1d4+1
+1d6+1
+2d4
+1d4
+1d10
+1d6+1
+1d4
+1d8
+1d6
+2d8
+1d6+1
+
+4 (per dozen)
+7
+5
+4 (per dozen)
+2 (per dozen)
+3
+1
+½
+10
+4
+18
+10
+5
+4
+15
+10
+5
+12
+10
+4
+8
+4 (per dozen)
+2 (per dozen)
+5
+5
+10
+8
+
+2 gp (per dozen)
+5 gp
+1 gp
+4 gp (per dozen)
+2 gp (per dozen)
+2 cp
+2 gp
+2 sp
+3 gp
+6 gp
+9 gp
+7 gp
+1 gp
+5 sp
+6 gp
+10 gp
+4 gp
+5 gp
+8 gp
+5 gp
+6 gp
+1 gp (per dozen)
+Free
+1 gp
+Free
+25 gp
+10 gp
+
+

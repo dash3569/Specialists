@@ -1,0 +1,63 @@
+Spells                                                          116
+
+Range:                  20 ft + 20 ft/ level                          This is an enchantment placed upon a piece of writing to
+Duration:               See below                                     guard its true contents from prying eyes. The illusionist may
+Area of Effect:         40 × 40 ft square area + 10 ft                specify a particular person, group of people, type of person,
+                        square/ level                                 etc., that will be allowed to read the script without risking
+Components:             V,S,M                                         the adverse effects of the spell. All others will perceive the
+Casting Time:           5 rounds                                      script as an undecipherable language, which causes con-
+Saving Throw:           None                                          fusion (as per the spell) for 5d4 turns (minus one per hit
+                                                                      die of the reader). An illusionist can recognize the script
+Except as may be noted above, this spell is identical to the          as illusory early enough to avoid the confusion effect, but
+magic user spell of the same name.                                    cannot necessarily see past the illusion.
+
+Hypnotic Pattern                                                      Improved Invisibility
+Phantasmal Illusion                                                   Phantasmal Illusion
+Level:                  Illusionist 2                                 Level:                    Illusionist 4
+Range:                  0                                             Range:                    Touch
+Duration:               See below                                     Duration:                 4 rounds + 1 round/ level
+Area of Effect:         30 × 30 ft square                             Area of Effect:           One creature
+Components:             S,M                                           Components:               V,S
+Casting Time:           2 segments                                    Casting Time:             4 segments
+Saving Throw:           Negates                                       Saving Throw:             None
+The illusionist traces magical patterns in the air with a lit         This spell functions in the same manner as the invisibility
+stick of incense or other small light source. Any creature in         spell, but is not terminated if the invisible creature attacks.
+the area of effect that looks at the traceries of light must
+make a saving throw or stay transfixed by the patterns.               Improved Phantasmal Force
+The spell can affect a maximum of 25 hit dice worth of
+                                                                      Phantasmal Illusion
+creatures, and its effect persists for so long as the caster
+chooses to continue tracing the patterns in the air.                  Level:                    Illusionist 2
+                                                                      Range:                    60 ft + 10/ level
+Hypnotism                                                             Duration:                 See below
+Phantasmal Enchantment/ Charm                                         Area of Effect:           40 × 40 ft square + 10 ft square/
+                                                                                                level
+Level:                  Illusionist 1                                 Components:               V,S,M
+Range:                  30 ft                                         Casting Time:             2 segments
+Duration:               1 round + 1 round/ level                      Saving Throw:             See below
+Area of Effect:         1d6 creatures
+Components:             V,S                                           This spell produces a phantasm as described in the phan-
+Casting Time:           1 segment                                     tasmal force spell description. This more powerful evoca-
+Saving Throw:           Negates                                       tion of phantasmal magic allows the caster to weave vague
+                                                                      sounds into the illusion and to maintain the illusion even
+The gestures of this spell weave a hypnotic power into                if moving at up to half his or her normal movement rate.
+the illusionist’s words, affecting 1d6 creatures. Those not           Speech cannot be created, but clanking noises, rumblings,
+making their saving throws are subject to a suggestion                and other such sounds can be incorporated into the illu-
+made by the illusionist, identical to that made in the magic          sion. The spell also allows the illusionist to force the illusion
+user spell suggestion (but with a much shorter duration).             to remain in existence for up to two rounds after he or she
+The only indication about whether a creature has been                 ceases to concentrate upon it.
+affected by the hypnotism is whether or not it responds
+to the suggestion.                                                    Invisibility
+                                                                      Phantasmal Illusion
+Illusory Script
+Phantasmal Illusion                                                   Level:                    Illusionist 2
+                                                                      Range:                    Touch
+Level:                  Illusionist 3                                 Duration:                 See below
+Range:                  0                                             Area of Effect:           One creature
+Duration:               Permanent                                     Components:               V,S
+Area of Effect:         Enchanted script                              Casting Time:             2 segments
+Components:             V,S,M                                         Saving Throw:             None
+Casting Time:           Time of writing
+Saving Throw:           None                                          Except as may be noted above, this spell is identical to the
+                                                                      magic user spell of the same name.
+

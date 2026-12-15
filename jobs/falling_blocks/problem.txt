@@ -1,0 +1,20 @@
+The person who played the game found these problems. They are certain: they saw them happen. Find the cause of each one in the code and fix it.
+
+1. The word NEXT is still drawn on top of the HIGH SCORE label in the side panel (they overlap). The
+side panel shows SCORE, LEVEL, ROWS and HIGH SCORE, each a label with its value under it, starting
+near the top. Move the NEXT label and the next-piece preview further down so the NEXT label starts
+at least 30 pixels below the HIGH SCORE value, and nothing in the panel overlaps anything else.
+Check the y positions in the drawing code (next_label_y) against the height the four labels and
+values use.
+
+# Play log of the last automatic test
+
+- 1s: 80 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #1a1a3a x32, #3a3a6a x4, #aa00ff x4, #cc66ff x4, #bf3fff x4, #660099 x4 ...; disappeared: 0; text: "SCORE | 0 | LEVEL | 1 | ROWS | 0 | HIGH SCORE | 0 | NEXT"; sounds: rotate x2, music x1
+- 2s: 100 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #aa00ff x4, #cc66ff x4, #bf3fff x4, #660099 x4, #7f00bf x4, #3a3a6a x4 ...; disappeared: 26; text: "SCORE | 35 | LEVEL | 1 | ROWS | 0 | HIGH SCORE | 35 | NEXT"; sounds: hard_drop x1, lock x1
+- 3s: 140 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #ffd600 x8, #ffe666 x8, #ffe03f x8, #998000 x8, #bfa000 x8, #ff1744 x8 ...; disappeared: 46; text: "SCORE | 105 | LEVEL | 1 | ROWS | 0 | HIGH SCORE | 105 | NEXT"; sounds: hard_drop x2, lock x2, move x1, rotate x1
+- 4s: 160 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #ff1744 x7, #ff738e x7, #ff5172 x7, #990d28 x7, #bf1133 x7, #3a3a6a x4 ...; disappeared: 41; text: "SCORE | 131 | LEVEL | 1 | ROWS | 0 | HIGH SCORE | 131 | NEXT"; sounds: hard_drop x1, lock x1
+- 5s: 200 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #ff1744 x8, #ff738e x8, #ff5172 x8, #990d28 x8, #bf1133 x8, #ffd600 x4 ...; disappeared: 46; text: "SCORE | 172 | LEVEL | 1 | ROWS | 0 | HIGH SCORE | 172 | NEXT"; sounds: hard_drop x2, lock x2, move x1
+- 6s: 220 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #00e676 x4, #66f0ac x4, #3fec98 x4, #008a46 x4, #00ac58 x4, #3a3a6a x4 ...; disappeared: 46; text: "SCORE | 189 | LEVEL | 1 | ROWS | 0 | HIGH SCORE | 189 | NEXT"; sounds: hard_drop x1, lock x1, music x1
+- 7s: 220 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #3a3a6a x2, #ff1744 x2, #ff738e x2, #ff5172 x2, #990d28 x2, #bf1133 x2; disappeared: 12; text: "SCORE | 189 | LEVEL | 1 | ROWS | 0 | HIGH SCORE | 189 | NEXT"; sounds: rotate x1
+- 8s: 240 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #ff1744 x4, #ff738e x4, #ff5172 x4, #990d28 x4, #bf1133 x4, #3a3a6a x4 ...; disappeared: 46; text: "SCORE | 194 | LEVEL | 1 | ROWS | 0 | HIGH SCORE | 194 | NEXT"; sounds: hard_drop x1, lock x1, move x1
+- 9s: 260 shapes on screen (0 stacked exactly on top of an identical one); appeared or moved in the last second: #2979ff x4, #7eaeff x4, #5e9aff x4, #184899 x4, #1e5abf x4, #3a3a6a x4 ...; disappeared: 46; text: "SCORE | 196 | LEVEL | 1 | ROWS | 0 | HIGH SCORE | 196 | NEXT | PAUSED"; sounds: move x1, hard_drop x1, lock x1

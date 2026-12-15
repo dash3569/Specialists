@@ -1,0 +1,59 @@
+How to Play The First Time                                      146
+
+reasonably brief. Thus a character might draw a sword,                for traps and hidden treasure. Many players, especially
+move up to a door and attempt to open it all in the same              those accustomed to computer games that have no in-
+turn, for example. Longer actions may take several turns to           game time limits, will tend towards a “pixel-hunting” ap-
+resolve (such as making a minute search of a 500 sq ft wall)          proach to play. It is up to the GM, by means of wandering
+and sensible parties will take steps to guard a character             monsters, to discourage this kind of slow play and keep the
+engaged in such activity from unexpected attack.                      game moving—otherwise the game will become mired in
+The guiding principle behind the exploration rules is to              dull minutiae and nobody will have much fun.
+maximise the number of meaningful decisions the players               The same principles also apply in reverse, though. The GM
+take about their actions, and minimise the number of dice             should adjust the chance of meeting a wandering monster
+rolls between each decision.                                          according to the players’ approach. If the party is stealthy,
+Wandering Monsters: Typically, wandering monsters are                 swift, and silent, avoids heavily-trafficked areas and does
+checked for every third turn and encountered 1 chance                 not stay long in any one place, they should encounter few
+in 6. If a wandering monster does appear, determine the               wandering monsters.
+creature involved randomly unless some factor makes it                The Role of the Party Caller (Optional): If there are many
+obvious what the party has met.                                       players in the party, some groups like to designate one
+Some dungeon levels have special provisions for wan-                  player as “Caller,” or party spokesman, and filter com-
+dering monsters affecting the frequency of checks, the                munication through that single player. This role should
+chance of an encounter, or both. For example, in the first            not default to a “party leader” who gives the other play-
+level of the Pod Caverns of the Sinister Shroom, the chance           ers orders and reduces them to spectators! Rather, some
+of meeting a wandering monster is only 1 in 10.                       groups may find that by having a single player speak for
+                                                                      the whole group, potential chaos of each player compet-
+Wandering monsters in dungeons should be appropriate                  ing for the GM’s attention is reduced and the game should
+to the environment both in type of creatures encountered              run more smoothly, improving the play-experience for all
+and encounter difficulty. Traditionally dungeons are or-              involved. Therefore, if a caller is used, he or she should
+ganised such that the deeper the dungeon level, the more              consult with the other players and then report the party’s
+numerous and deadly the creatures encountered—so a                    actions quickly and accurately to the GM.
+group of first level characters exploring the first level of
+a dungeon should tend to encounter first level monsters,              The caller can be anyone and need not be limited to, for
+with maybe the occasional second level one, whereas on                instance, the character with the highest charisma or social
+the sixth dungeon level, characters might expect to meet              standing. In fact, we suggest that if the party uses a caller,
+third or fourth level monsters. This pattern varies from              the role should rotate among the players from session to
+dungeon to dungeon, however. For example, in the Red                  session, giving each a turn.
+Mausoleum, an adventure designed for characters level 12              Movement during dungeon exploration: Is at the rates
+and higher, most monsters are extremely powerful even                 listed at the beginning of Chapter III. This slow, cautious
+on the very first level!                                              move rate (which works out at a tenth the speed characters
+At the GM’s option, wandering monster checks may be                   move in combat) allows the characters to make a map of
+made less often or even skipped entirely, but before do-              their progress, if they wish. When passing through familiar
+ing so it is important to think about the reasons behind the          areas or following a map, characters can move at up to five
+rules, and particularly what the wandering monster check              times the normal per-turn move rate (so that a character
+should accomplish. The first purpose served by wandering              with a normal move rate of 60 ft could move up to 300 ft
+monster checks is to create an impression of complexity in a          per turn if passing through known territory).
+“living dungeon” environment without GM needing to cre-               Characters fleeing from an encounter may run at ten times
+ate activity schedules or account for every creature in the           their normal per-turn move rate (i.e. at full combat speed).
+dungeon at every moment. Monsters in the dungeon will                 No mapping is possible while fleeing in this manner and
+have various reasons for leaving their lairs: some may be on          a double rest period (see below) is necessary at the end
+patrol, others looking for food, and still others exploring           of the pursuit. Since parties will typically want to remain
+the dungeon just like the player characters; all of the above         together, movement speed will necessarily be limited to
+and more are represented by the wandering monster die.                that of the slowest character in the party.
+The other purpose of wandering monsters has nothing to                The players should establish, and the party caller inform
+do with verisimilitude and is purely a rules construct, but           the GM of, the party’s “marching order”, i.e. which charac-
+an important one: wandering monsters discourage play-                 ters are in front, the middle, and bringing up the rear. In
+ers from wasting time. If there is no chance of meeting a             a standard 10 ft wide dungeon corridor, up to three char-
+wandering monster, there is no incentive for the players              acters may walk abreast, though if any are wielding large
+to keep the game moving no reason why they shouldn’t                  weapons such as flails or two-handed swords, this may be
+hold long conversations about their course of action and              reduced to two characters or even one. Characters in the
+methodically check every inch of floor, walls, and ceiling            second rank may only attack with a long weapon, such as
+

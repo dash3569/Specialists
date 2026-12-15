@@ -1,0 +1,62 @@
+                                                                   147                               How to Play The First Time
+
+a spear or pole arm, or if they are firing missiles over the             moderation. However, if the pace of play slows consider-
+head of a shorter character such as a gnome or halfling.                 ably, diminishing the excitement and reducing the adven-
+There are various ways of keeping track of marching order.               ture to dice-rolling, the GM should discourage the players
+If miniature figures are in use, they can be placed on some              from endless listening attempts. Emphasise the inconven-
+board to indicate where each character is. If miniatures                 ience of donning and doffing helmets and headgear while
+are not in play, most GMs will ask the party to show their               the rest of the party stands around doing nothing; and if
+marching order on paper. Sensible parties tend to hand the               play is still slow, employ tricks that circumvent listening,
+GM a default marching order upon entering the dungeon,                   e.g. silent monsters or phantom noises (perhaps due to
+and may have standard positions and procedures for other                 strange acoustics in the dungeon or magic). In extreme
+common circumstances as well. A well-organised group                     cases the GM can place traps and monsters that specifically
+might say to the GM, “this is our formation when opening                 target listening characters, but before it gets to that, the
+a door,” or “in 20 foot wide passages we move like this,”                GM should speak frankly to the players and explain that
+and so forth.                                                            while some degree of caution is good play, carrying things
+                                                                         to extremes only makes the game less fun.
+If the party’s position is for some reason unclear to the GM,
+he or she is well within his or her rights to determine who              Balance this against the lethality of the dungeon. In ex-
+is where by means of a die roll.                                         tremely dangerous areas, the players should not be pun-
+                                                                         ished for taking due care.
+Listening: May be performed in most places, often at
+doors before opening them. Unless the entire party is still              Opening doors: Is not normally difficult; the player (or
+and quiet (no chattering or clanging around), and unless                 party caller) states the action and the door is opened.
+headgear such as helms are doffed, the listener will not                 However, in some dungeons many doors are stuck and
+detect any noise save the very loudest.                                  must be forced open. Doors may be locked, braced,
+                                                                         jammed, spiked shut or otherwise held fast (by means of
+Thieves and assassins have an enhanced chance to hear                    a wizard lock spell, for example). Stuck doors may be forced
+noise (see “thief skills” in Chapter I). Characters of all other         by brute strength (see the strength ability in Chapter I for
+classes have a base 10% chance. This should be modified                  chances of success). Locked doors will need a key, a thief
+by race; elves, gnomes, halflings, and half-orcs have a base             or assassin to pick the lock, or some may be broken down
+15% chance.                                                              with axes or battering rams. When designing the dungeon,
+Normally the GM rolls this die in secret, because the player             the GM should note which doors are normal, stuck, locked,
+has no way of knowing whether no noise was heard be-                     etc. as well as the locations of any keys.
+cause of the roll or because there was no noise to hear.                 Attempting to force a stuck door takes one round per at-
+A character who fails (or thinks he or she has failed) to                tempt and, depending on the size of the door, more than
+hear noise may try again, each attempt taking one round.                 one character may try at once. Thus, two characters could
+However, no more than three attempts may be made the                     simultaneously try to force a 6 ft wide door—each char-
+same character before the strain becomes too great and                   acter makes a check and success by either indicates the
+no further listening attempts will succeed until the char-               door opens. If the first attempt fails, additional tries may be
+acter has rested for at least one turn.                                  made at no penalty except for time and noise. Attempting
+If the check is successful, the GM should decide whether                 to force a stuck door, and particularly multiple attempts on
+there is in fact any noise to be heard. Some monsters, such              the same door, is noisy and may increase the odds of meet-
+as bugbears, are stealthy and cannot be detected by listen-              ing a wandering monster. In any event, a failed attempt to
+ing. However, generally if there is some monster in the area             open a stuck door will prevent surprise on any creature on
+and a “hear noise” check is passed, the party should gain                the other side of the door.
+some clue about what it is. Clever players whose characters              Lock-picking attempts by thieves and assassins are handled
+speak various monster languages may gain valuable infor-                 in Chapter I and take between 1 round and 1 turn per at-
+mation from overhearing snatches of conversation—but                     tempt (depending on the complexity of the lock). 1-4 rounds
+the GM should be careful only to describe what characters                are typical.
+can actually hear. So the GM would not normally say “you
+hear a giant spider,” but rather “you hear a scuttling, rat-             Chopping down a door with axes or by other means is
+tling sound” as the creature climbs to a suitable spot from              time-consuming and noisy. It takes a full turn at least to
+which to ambush the party.                                               chop down a standard-size door, during which time sev-
+                                                                         eral wandering monster checks should be made. Naturally,
+Don’t forget, monsters can hear the party in the same way                the party will have no chance of surprising any creature
+as the party can hear them!                                              on the other side.
+Listening for noise as often as possible, at every door and              Furthermore, once a door is opened, it is usually difficult to
+intersection, is an understandably common tactic, be-                    keep it open, or for that matter to keep it closed. OSRIC has
+cause it’s one of the easiest ways for players to improve                a double-standard that while adventurers may have a hard
+the odds in their favour—so as to be able to make better-                time opening doors in dungeons, monsters have no such
+informed decisions about their actions. This is fine in
+

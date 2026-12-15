@@ -1,0 +1,60 @@
+                                                                   153                                How to Play The First Time
+
+By that stage, the authors hope, the GM will be sufficiently                 A crude playing table is covered with a pair of knuckle
+experienced to cope with the situation and indeed enjoy                      bone dice, 24 sp and 7 gp.
+rising to the challenge.                                                  2. Common Sleeping Area: All orcs live here unless oc-
+The authors would like, in the fullness of time, to release                  cupied elsewhere. Enough sleeping skins and cots are
+an optional supplement or supplements about the planes,                      present for the entire contingent. A central fireplace
+but this will not form part of the OSRIC core rules.                         creates a smoky atmosphere. This common area is
+                                                                             filled with long rough tables, captured tapestries (4
+                                                                             worth 50 gp each; the rest are worthless), assorted
+AN EXAMPLE DUNGEON                                                           silverware and other utensils worth a total of 250 gp,
+                                                                             and the stuffed and mounted head of a manticore (the
+                                                                             orc leader claims to have slain the creature single-
+                                                                             handedly; in actuality he found it already dead from
+                                                                             old age and took the head as a trophy... the astute PC
+                                                                             will notice the head has no teeth).
+                                                                             12 orcs (hp 8, 8, 7, 7, 6, 6, 5, 5, 5, 4, 4, and 4) stay here
+                                                                             when not on duty in the GUARD CAVE or needed
+                                                                             elsewhere. Of these, ten wear leather armour. Six are
+                                                                             armed with spears and hand axes, four are armed with
+                                                                             short swords and spears, and the two orcs with 8 hp
+                                                                             are armed with broad swords and wearing chainmail
+                                                                             armour and carry shields. The two toughest orcs keep
+EXAMPLE DUNGEON KEY                                                          on their persons 3d20 gp and 4d8 sp each. The re-
+A band of marauding orcs have been sporadically attack-                      mainder possess 2d6 gp and 2d20 cp each.
+ing merchant wagons in this area for two months, and the                   3. Arsenal: Assorted arms captured on raids and not
+local authorities have hired the party to track down and                      used by the orcs will be stacked in here. The inventory
+deal with the creatures once and for all.                                     is as follows: 1 stack of 25 spears, 1 pile of 6 daggers, 1
+Based on the range of the attacks and the local terrain, the                  pile of 5 short bows, 2 piles of 5 quivers each (one pile
+orcs are believed to be based somewhere in the nearby                         has all quivers fully filled; the second pile has quivers
+foothills. The hills are dotted with mostly uncharted cav-                    in various states of capacity), 1 stack of 8 short swords,
+erns and crevices that are home to creatures of all sorts.                    and 1 stack of 5 halberds.
+After days of searching and tracking, the party has traced                4. Dog Kennel: The orcs keep 4 war dogs (hp 6, 5, 5, 5)
+the orcs to a small cave at the southern end of the foot-                    here behind a crude wooden fence, and will retrieve
+hills. A small stream flows into the cave and there is much                  them if any invading force totals four or more. Various
+evidence of foot traffic going in and out.                                   bones, both animal and sapient, can be found scat-
+                                                                             tered through this den, but there is nothing of value
+The party will find the stream is initially shallow and follows              to be found.
+the depths of the cave deeper into the hills. As it travels
+downward, the cave narrows into a tight passageway rough-                  5. Goods Storage: the orcs keep in this cave all the as-
+ly four ft wide and seven ft in height. Ninety ft in, the stream              sorted goods taken during raids. If the party has time,
+becomes about three ft in depth and flows through Room 1.                     a thorough perusal of the contents will reveal: 3 barrels
+                                                                              of oil, 200 lbs of various cloths in bolt form (worth 50 gp
+Map Key                                                                       total), 30 various iron pots and pans, 14 books on various
+  1. Guard Cave: The stream continues through this area                       themes (none magical), 1500 lbs of lumber cut in various
+     and flows out through a smaller tunnel to the north.                     sizes and shapes, 1 keg of large nails, and 4 mounted
+     Attempts to follow the stream will be difficult, if not                  animal heads (2 large deer, an ogre, and a Pegasus).
+     impossible, as the tunnel rapidly narrows until it is
+     filled by the rushing water.                                        SAMPLE PLAY SESSION
+    This cave is occupied by 6 orcs (hp 6, 6, 5, 5, 3, 3)                Background: A party of stalwart adventurers, consisting
+    each armed with spears and hand axes. Unless the                     of Hogarth, human fighter and party caller (player: Bob),
+    party takes extreme caution, any entrance through                    Alice, human magic user (player: Mary), Friar Chuck, human
+    the stream tunnel will cause ripples thus alerting the               cleric (player: Chuck), Groin, dwarf fighter (player: Jason),
+    guards. They will attempt to surprise and attack the                 Floppinjay, elf thief (player: Eric), and Hap, normal man
+    first PC to enter by hurling hand axes and then attack-              mule-tender (NPC). They are searching for a way down to the
+    ing with spear thrusts. Each guard carries 2d6 sp and                ancient ruins of the Temple of the Serpent-Men, long sought
+    2d8 cp on him. This room is occupied with sleeping                   and thought by most sensible folk to be only a legend until
+    skins, food of the most terrible sort, and water skins.              a recent earthquake opened a deep crevasse and turned
+                                                                         up some unusual objects of unmistakably ancient origin.
+

@@ -1,0 +1,58 @@
+How to Play The First Time                                       148
+
+trouble and can open doors automatically unless the play-              The players may show you their map and ask if it is correct.
+ers prevent them. The usual way to hold a dungeon-door                 Comply only if there is a major error that would be obvious
+open or closed is to wedge it with iron spikes. Even then              to someone in the dungeon (such as a triangular-shaped
+there is a small chance (at the GM’s discretion but often              room where the party entered via the apex but drew their
+around 20-30%) that a spiked door will slip.                           map as if they’d entered from the base) or if your descrip-
+Mapping: A key element of dungeon exploration; but it is               tion was faulty—and in the latter case try to make your
+one of the most controversial and misunderstood aspects                descriptions more accurate in future.
+of the game. If not handled carefully, mapping has huge                In a particularly complicated setup—a room with lots of
+potential to slow down the game and mire it in frustration.            odd angles, for instance—a quick GM-drawn sketch may
+When designing the dungeon, the GM should map it out                   be helpful. Do this rarely, and never directly on the play-
+on sheets of graph paper, showing the rooms, chambers,                 ers’ map.
+corridors, stairways, doors, traps, and other features in              The players’ map represents an actual in-game object. If
+relation to one another. As the party moves through the                the players at the table are making a map, then a charac-
+dungeon the GM describes to them what they see and,                    ter must also be making one. This has several corollaries:
+assuming they have light and proper equipment and are                  the party must have light (they can only map what they
+not moving too quickly, the players may choose to draw a               see) and mapping supplies (something to write with and
+map of their own based on the GM’s descriptions.                       something to write on), they must be moving slowly and
+It is important to understand the purpose of the players’              methodically (no more than standard exploration speed),
+map. The goal is not to create an exact copy of the GM’s               and measuring the size of a room takes time (1 turn per
+map, but to keep a record of which areas are explored and              20 × 20 ft area is suggested). Perhaps most importantly,
+which not, to allow the party to find their way back to the            if something happens to the map in-game, it happens to
+entrance and, on subsequent expeditions, find their way                the players’ map as well! If the mapping character dies
+back to where they left off. If the dungeon is small or sim-           and his or her body is left behind, if the characters are
+ple in layout the players may not need a map. Even if the              captured and stripped of their equipment, or if a jet of
+dungeon is larger or more complex, a “trailing map” with               acid or a green slime destroys the map, the GM should
+lines for corridors and squares for rooms and chambers,                confiscate it. If the party wants backup copies, the players
+maybe with marginal markings showing length or size, is                must actually draw them. If the entire party dies in the
+almost always enough. Only in the most labyrinthine of                 dungeon, the only way their maps will survive is if copies
+dungeon levels, with rooms and corridors tightly packed                were left on the surface.
+together, are players likely to find making a strictly accu-           Clever GMs will see adventure-creating potential here.
+rate map rewarding.                                                    Maps are a valuable asset for NPCs as well as PCs; map-
+On such levels an accurate map can help the players                    buying, selling and trading could be rife, and maps found
+deduce the locations of secret rooms, show them when                   in treasure hoards potentially more valuable than gold.
+they’re circling back into areas they’ve already explored by           Searching for hidden treasure, traps, secret doors, and
+a different route, or even alert them to some trick—a tel-             whatnot: A common activity. Looking for secret doors is a
+eporter, shifting room or wall, sloping passage, or the like.          time-consuming process, taking a full turn for each 10 × 10
+Parties keeping a trailing map, or no map at all, may miss             ft area searched. Even so the chance of success is small: 1 in
+hidden treasures or not realise they have gone astray until            6 for most characters, with elves and half-elves having an
+hopelessly lost, but careful mapping might quickly reveal              innate advantage (translating to a 2 in 6 chance). Searching
+something is amiss, allowing the party to backtrack and                for traps is best done by dwarfs, gnomes, thieves, or as-
+correct their course or search for a solution. These areas are         sassins—chances for success are as described in Chapter
+the most difficult to map, but also the most rewarding and             I. A search for traps generally takes 1-4 rounds, but it is
+fun, since mapping this sort of level can lead to tangible             also limited to a specific object or small (no more than 5
+positive results.                                                      × 5 ft) location specified by the player: “I search for traps
+Many players hate mapping, considering it a fun-killing                on the door”, “I search for traps on the treasure chest”, “I
+burden, and these players will often try to get the GM to              search the area directly in front of the throne for traps,” etc.
+design simpler dungeons or even to draw the map for                    The GM may allow “negotiation-based” searching for se-
+them. The OSRIC GM should avoid these “solutions”; play                cret doors or traps, in which, through careful questioning
+goes quicker if a player maps. Encourage the players to                and described actions, the players may achieve a bonus,
+map appropriately—i.e. only when necessary and use a                   or even an automatic success, on a search. For instance,
+trailing map where possible.                                           players may tap along a section of wall listening for the
+The GM should make mapping easier by giving effective                  echo of a hollow space. If such a space is discovered, the
+verbal descriptions: quick, accurate, and reporting only               players may describe their attempts to find and trigger
+what the party actually sees. Visualise the dungeon in your            the secret door they know is there—perhaps looking
+mind. Describe things in distances rather than squares.                for loose or ill-fitting stones, suspicious indentations or
+

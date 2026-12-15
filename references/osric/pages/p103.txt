@@ -1,0 +1,72 @@
+                                                                  91                                                          Spells
+
+itself is not affected by the caster’s level, only the range at        Range:                   20 ft/ level
+which the caster may cause the bolt to originate.                      Duration:                1 round/ level
+All items hit by the full force of the bolt must make item             Area of Effect:          See below
+saving throws or be destroyed. The force of the bolt is of-            Components:              V,S,M
+ten sufficient to blast doors into smouldering ruin. If the            Casting Time:            2 segments
+bolt strikes an object that does not conduct electricity,              Saving Throw:            None
+such as a stone wall, it will be deflected backward toward             Other than as noted above, this spell is identical to the
+the caster (potentially inflicting a second shock upon those           clerical spell locate object.
+in the target area). Note that the length of a deflected bolt
+is not increased; the bolt will only rebound for the distance          Lower Water (Reversible)
+remaining in its original area of effect.
+                                                                       Arcane Transmutation/ Alteration
+Limited Wish                                                           Level:                   Magic user 6
+Arcane Conjuration/ Summoning                                          Range:                   80 ft
+                                                                       Duration:                5 rounds/ level
+Level:                   Magic user 7                                  Area of Effect:          5 × 5 ft square area/ level
+Range:                   Unlimited                                     Components:              V,S,M
+Duration:                Instantaneous                                 Casting Time:            1 turn
+Area of Effect:          See below                                     Saving Throw:            None
+Components:              V
+Casting Time:            See below                                     Except as may be noted above, this spell is identical to the
+Saving Throw:            See below                                     clerical spell lower water. The spell’s reverse can raise water
+                                                                       no more than 5 ft / level.
+Limited wish is a powerful spell, allowing the caster to
+reshape reality in accordance with his or her desire, but              Mage’s Faithful Hound
+only to a limited degree. The spell may be used to grant
+                                                                       Arcane Conjuration/ Summoning
+minor wishes (undoing curses, granting small quantities
+of gold, duplicating the effects of lower level spells, etc.)          Level:                   Magic user 5
+The effects of the spell will be permanent for most minor              Range:                   10 ft
+requests, particularly when used to duplicate a lower-level            Duration:                2 rounds/ level
+spell that has a permanent or instantaneous duration.                  Area of Effect:          See below
+                                                                       Components:              V,S,M
+However, a limited wish is not powerful enough to make
+                                                                       Casting Time:            5 segments
+major changes in reality. It cannot bring the dead back to
+                                                                       Saving Throw:            None
+life, grant a level, or permanently change ability scores.
+In many cases, the GM will be called upon to determine                 This spell summons an invisible watchdog to guard an
+whether the caster’s wish is within the power of a limited             area. The hound is invisible to all but the caster, who may
+wish spell or whether the results of the request will suf-             order it to keep watch over a particular area. The area must
+fer from flaws due to the spell’s limitations. Flaws would             be close to the caster, however, for if the caster is more
+include limited durations or partial results. The guidelines           than 30 ft from the area the hound guards, it will return to
+set forth above should give the GM some assistance in                  the spirit realm. The hound can detect virtually any crea-
+making such determinations.                                            ture that enters the area: it can detect invisibility (which
+In the case of unreasonable wishes, the GM may decide                  includes creatures on the astral and æthereal planes), can
+to follow the wording of the spell precisely but pervert               see creatures that are moving between dimensions, and
+the intent, limit the duration of the spell to a very limited          can detect virtually any other method that might be em-
+time (perhaps mere seconds!) or simply rule that the whole             ployed to sneak into an area. If any creature larger than
+spell fails.                                                           a cat or small dog enters the area, the hound will begin
+                                                                       baying with its echoing, supernatural bark. Moreover, it
+The guideline here is that wishes are granted by someone
+                                                                       will seek to attack intruders from behind (it does not make
+or something, which may or may not be kindly disposed to
+                                                                       frontal assaults) and can attack as a monster of 10 HD for
+the player characters. The more greedy or selfish a wish,
+                                                                       3d6 damage, even if the opponent requires up to a +3
+the greater the chance that a mischievous or actually evil
+                                                                       magical weapon to be hit. The hound cannot be harmed
+power will take the opportunity to teach this upstart mor-
+                                                                       by any means other than by dispelling it.
+tal a lesson.
+                                                                       Mage’s Sword
+Locate Object
+                                                                       Arcane Evocation
+Arcane Divination
+                                                                       Level:                   Magic user 7
+Level:                   Magic user 2
+                                                                       Range:                   30 ft
+

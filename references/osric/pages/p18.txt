@@ -1,0 +1,66 @@
+Creating a Character                                              6
+
+• Constitution         8/18                                           Racial Limitations:
+• Intelligence         7/18                                           Minimum/Maximum ability scores (after adjustment for
+• Wisdom               3/18                                           race); if the ability scores rolled do not fall within these
+                                                                      limits, then the race of half-elf is not a valid choice for the
+• Charisma             3/18
+                                                                      character:
+Level Limitations:                                                    • Strength             3/18
+• Assassin             8                                              • Dexterity            6/18
+• Cleric               7                                              • Constitution         6/18
+• Druid                N/A                                            • Intelligence         4/18
+• Fighter              6 (Str 18), 5 (Str 17 and below)               • Wisdom               3/18
+• Illusionist          7 (One of Dex or Int 18+ and                   • Charisma             3/18
+                       the other 17+), 6 (Dex and Int 17),
+                       5 (Dex or Int under 17)                        Level Limitations:
+• Magic User           N/A
+                                                                      • Assassin             11
+• Paladin              N/A
+                                                                      • Cleric               5
+• Ranger               N/A
+                                                                      • Druid                N/A
+• Thief                Unlimited
+                                                                      • Fighter              8 (Str 18), 7 (Str 17 and below),
+                                                                                             6 (Str 16 and below)
+HALF ELVES
+                                                                      • Illusionist          N/A
+It is possible for elves and humans to interbreed, although
+elven fastidiousness makes this a fairly uncommon occur-              • Magic User           8 (Int 18+), 7 (Int 17),
+rence. Half elves do not have a separate culture or civili-                                  6 (Int 16 and below)
+sation of their own, usually assimilating into the elven or           • Paladin              N/A
+human society in which they were raised.
+                                                                      • Ranger               8 (Str 18), 7 (Str 17 and below),
+Summary of half-elven racial abilities:                                                      6 (Str 16 and below)
+
+• 30% resistance to sleep and charm spells                            • Thief                Unlimited
+
+Secret doors: When searching, a half-elf character can                HALFLINGS
+detect secret doors on a 2 in 6 and concealed doors on
+a 3 in 6. When passing within 10ft of a concealed door, a             Halflings are a small and unprepossessing race, often living
+half-elf will notice it on a 1 in 6.                                  near human settlements at an agreeable remove from the
+                                                                      bustle and hurriedness characteristic of humans. Halfling
+Languages: Common, elven, gnoll, gnome, goblin, hal-                  society is comfortable and staid, rooted in polite, placid,
+fling, hobgoblin, orcish.                                             well-fed life. Halfling adventurers are thought aberrant,
+Multi-class restrictions: The less restrictive of any class           even lunatic, but also dashing and heroic figures, a charm-
+requirements apply to multi-classed half-elven characters,            ing and amusing contradiction of logic.
+except that thieving abilities can only be used while wear-           Halflings value learning and craftsmanship, as long as
+ing armour permitted to thieves.                                      nothing is taken to an embarrassing extreme. They are
+Permitted Class Options: Assassin, Cleric, Fighter, Magic             capable of moving very quietly and are excellent marks-
+user, Ranger, Thief, Cleric/Fighter, Cleric/Ranger, Cleric/           men; given the right personality, halflings can become
+Magic user, Fighter/Magic user, Fighter/Thief, Magic user/            excellent thieves. Halflings live to be 150 or more years old.
+Thief, Cleric/Fighter/ Magic user, or Fighter/Magic user/Thief.
+                                                                      Summary of halfling racial abilities:
+Infravision: 60 ft
+                                                                      • -1 Str, +1 Dex
+Movement Rate: 120 ft
+                                                                      • +1 bonus per 3.5 points of Con to saves against magic
+Starting Age:                                                           (both aimed magic items and spells) and poison.
+• Cleric               40 + 2d4                                       • +3 bonus to attacks with a bow or sling
+• Fighter              22+3d4
+                                                                      Surprise: 4 in 6 chance to surprise when travelling in non-
+• Magic User           30+2d8                                         metal armour and alone, or more than 90 ft in advance of
+• Thief                22+3d8                                         others, or with a party entirely consisting of elves and/or
+                                                                      halflings. If a door must be opened (or some similar task),
+                                                                      the chance of surprise drops to 2 in 6.
+

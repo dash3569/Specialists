@@ -1,0 +1,58 @@
+
+===== 2026-12-14 19:34: continue crypt_runner =====
+19:34:57  Builder: stage 1 of 4: Window, grid rendering, and player movement
+  Builder (stage 1): 294s, 1 words written
+  Builder (stage 1): 354s, 138 words written
+  Builder (stage 1): 414s, 169 words written
+  Builder (stage 1): 474s, 208 words written
+  Builder (stage 1): 534s, 413 words written
+  Builder (stage 1): 594s, 564 words written
+  Builder (stage 1): 655s, 760 words written
+  Builder (stage 1): 715s, 953 words written
+  Builder (stage 1): 775s, 1,174 words written
+  Builder (stage 1): 835s, 1,316 words written
+  Builder (stage 1): done in 13 min 59 s (4,895 tokens, 9.0/s)                    
+19:48:57    Builder: done
+19:48:57    Testing the program (10 seconds of simulated play, in the sandbox)...
+19:49:09    Failed: Shapes keep piling up on the canvas: 36340 to 81761 in 6 seconds, of which 34822 to 80242 are exact copies stacked on top of an identical shape. Something is being drawn again (each frame, each click, or each update) without deleting the shapes drawn before, so old copies pile up underneath: the screen shows stale things and the game gets slower and slower. Delete the old shapes (canvas.delete with the saved ids or a tag) before drawing new ones, or move them with canvas.coords instead of drawing them again. Shapes on screen each second: 24228, 36340, 48453, 57537, 66621, 74191, 81761; stacked copies: 22710, 34822, 46934, 56018, 65102, 72672, 80242.
+19:49:09  Fixer: stage 1, attempt 1
+  Fixer (fix, stage 1): 360s, 1 words written
+  Fixer (fix, stage 1): 420s, 239 words written
+  Fixer (fix, stage 1): done in 7 min 3 s (588 tokens, 9.3/s)                    
+19:56:12    Fixer: The cause is that `draw_level()` and `draw_entities()` never tag the shapes they create, so `canvas.delete("level")` and `canvas.delete("entities")` delete nothing, and shapes pile up every frame. I added `tags="level"` to every shape in the drawing functions called from those methods.
+19:56:12    Testing the program (10 seconds of simulated play, in the sandbox)...
+19:56:23    Passed: Ran 10 seconds with simulated input, no errors.
+19:56:23  Builder: stage 2 of 4: Items, doors, and level progression
+  Builder (stage 2): 176s, 1 words written
+  Builder (stage 2): 236s, 186 words written
+  Builder (stage 2): 296s, 216 words written
+  Builder (stage 2): 356s, 249 words written
+  Builder (stage 2): 416s, 440 words written
+  Builder (stage 2): 476s, 673 words written
+  Builder (stage 2): 537s, 824 words written
+  Builder (stage 2): 597s, 1,012 words written
+  Builder (stage 2): 657s, 1,185 words written
+  Builder (stage 2): 717s, 1,441 words written
+  Builder (stage 2): 777s, 1,657 words written
+  Builder (stage 2): 837s, 1,832 words written
+  Builder (stage 2): done in 14 min 36 s (6,373 tokens, 9.1/s)                    
+20:11:00    Builder: I built stage 2: added item rendering/pickup (food, treasure, keys, bomb potions), locked door mechanics, exit tile progression, and 3 level maps with proper layout. Items are drawn each frame and collected on player contact. Doors consume keys when walked into. Exit advances to next level, looping with speed multiplier after the last level.
+20:11:00    Testing the program (10 seconds of simulated play, in the sandbox)...
+20:11:11    Passed: Ran 10 seconds with simulated input, no errors.
+20:11:11  Builder: stage 3 of 4: Monsters, spawners, and combat
+  Builder (stage 3): 222s, 1 words written
+  Builder (stage 3): 282s, 158 words written
+  Builder (stage 3): 343s, 191 words written
+  Builder (stage 3): 403s, 242 words written
+  Builder (stage 3): 463s, 462 words written
+  Builder (stage 3): 523s, 680 words written
+  Builder (stage 3): 583s, 917 words written
+  Builder (stage 3): 644s, 1,085 words written
+  Builder (stage 3): 704s, 1,272 words written
+  Builder (stage 3): 764s, 1,484 words written
+  Builder (stage 3): 824s, 1,666 words written
+  Builder (stage 3): 884s, 1,908 words written
+  Builder (stage 3): 945s, 2,135 words written
+
+===== 2026-12-14 21:17: continue crypt_runner =====
+21:17:05  Builder: stage 3 of 4: Monsters, spawners, and combat

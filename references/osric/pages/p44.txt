@@ -1,0 +1,57 @@
+Creating a Character                                     32
+
+
+                   Item            Weight      Cost                              Item                      Weight              Cost
+Pot, iron                     10            5 sp              Shoes, common                           1                    5 sp
+Pouch, belt, large            2 (empty)     4 sp              Shoes, noble                            1                    30+ gp
+Pouch, belt, small            1 (empty)     2 sp              Shovel                                  8                    2 gp
+Quill (pen)                   -             1 sp              Signal whistle                          -                    8 sp
+Quiver (holds 12 arrows)      1 (empty)     1 gp              Skillet                                 5                    1 gp
+Quiver (holds 24 arrows)      2 (empty)     25 sp             Soap (per lb)                           1                    5 sp
+Quiver (holds 12 bolts)       1 (empty)     12 sp             Spell book (blank)                      5                    25 gp
+Quiver (holds 24 bolts)       2 (empty)     3 gp              Tent                                    20                   10 gp
+Rations, standard (per day)   2             2 gp              Thieves’ Tools                          1                    30 gp
+Rations, trail (per day)      1             6 gp              Torch                                   1                    1 cp
+Reins, bit and bridle         5             2 gp              Tunic, woollen                          1                    5 cp
+Robe, linen                   1             3 gp              Tunic, banqueting                       1                    10+ gp
+Robe, silk                    1             60+ gp            Twine, linen (per 100 ft)               ½                    8 cp
+Rope, hemp (per 50 ft)        10            1 gp              Vellum (per sheet)                      -                    3 sp
+Rope, silk (per 50 ft)        5             10 gp             Wagon, small                            N/A                  100 gp
+Sack, small                   ½ (empty)     9 cp              Wagon, large                            N/A                  250 gp
+Sack, large                   1 (empty)     15 cp             Water, holy (per vial)                  ½                    25 gp
+Saddle and stirrups           20            10 gp             Waterskin (3 pint)                      1 (empty)            1 gp
+Satchel                       5 (empty)     1 gp              Whetstone                               ½                    2 cp
+Scrollcase, bone              ½             4 gp              Wine, pint                              1                    5 sp
+Scrollcase, leather           ½             1 gp
+
+Master Weapon Table
+                              Damage vs               Damage vs
+        Weapon type             S or M                   L                          Encumbrance                        Cost
+Arrows                           1d6                     1d6                          4 (per dozen)               2 gp (per dozen)
+Axe, battle                      1d8                     1d8                                7                            5 gp
+Axe, hand                        1d6                     1d4                                5                            1 gp
+Bolt, heavy crossbow            1d6+1                   1d6+1                         4 (per dozen)               4 gp (per dozen)
+Bolt, light crossbow            1d4+1                   1d4+1                         2 (per dozen)               2 gp (per dozen)
+Club                             1d4                     1d3                                3                            2 cp
+Dagger                           1d4                     1d3                                1                            2 gp
+Dart                             1d3                     1d2                                ½                            2 sp
+Flail, heavy                    1d6+1                    2d4                               10                            3 gp
+Flail, light                    1d4+1                   1d4+1                               4                            6 gp
+Halberd                          1d10                    2d6                               18                            9 gp
+Hammer, war, heavy              1d6+1                    1d6                               10                            7 gp
+Hammer, war, light              1d4+1                    1d4                                5                            1 gp
+Javelin*                         1d6                     1d4                                4                            5 sp
+Lance*                          2d4+1                    3d6                               15                            6 gp
+Mace, heavy                     1d6+1                    1d6                               10                           10 gp
+Mace, light                     1d4+1                   1d4+1                               5                            4 gp
+Morning star                     2d4                    1d6+1                              12                            5 gp
+Pick, heavy                     1d6+1                    2d4                               10                            8 gp
+Pick, light                     1d4+1                    1d4                                4                            5 gp
+Pole arm*                       1d6+1                    1d10                               8                            6 gp
+Sling bullet                    1d4+1                   1d6+1                         4 (per dozen)               1 gp (per dozen)
+Sling stone                      1d4                     1d4                          2 (per dozen)                     Free
+Spear*                           1d6                     1d8                                5                            1 gp
+Staff                            1d6                     1d6                                5                           Free
+Sword, claymore/bastard          2d4                     2d8                               10                           25 gp
+Sword, broad                     2d4                    1d6+1                               8                           10 gp
+

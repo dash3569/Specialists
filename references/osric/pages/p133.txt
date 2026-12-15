@@ -1,0 +1,70 @@
+                                                               121                                                          Spells
+
+Suggestion                                                           Ventriloquism
+Phantasmal Enchantment/ Charm                                        Phantasmal Illusion
+Level:                  Illusionist 3                                Level:                    Illusionist 2
+Range:                  30 ft                                        Range:                    10 ft/ level, to a maximum of 90 ft
+Duration:               4 turns + 4 turns/ level                     Duration:                 4 rounds + 1 round/ level
+Area of Effect:         One creature                                 Area of Effect:           One object
+Components:             V,M                                          Components:               V,M
+Casting Time:           3 segments                                   Casting Time:             2 segments
+Saving Throw:           Negates                                      Saving Throw:             None
+
+Except as noted above, this spell is identical to the magic          Except as may be noted above, this spell is identical to the
+user spell of the same name.                                         magic user spell of the same name.
+
+Summon Shadow                                                        Vision
+Phantasmal Conjuration/ Summoning                                    Phantasmal Divination
+Level:                  Illusionist 5                                Level:                    Illusionist 7
+Range:                  10 ft                                        Range:                    Caster
+Duration:               1 round + 1 round/ level                     Duration:                 See below
+Area of Effect:         Summoned shadows                             Area of Effect:           Caster
+Components:             V,S,M                                        Components:               V,S,M
+Casting Time:           5 segments                                   Casting Time:             7 segments
+Saving Throw:           None                                         Saving Throw:             None
+
+This spell summons 1 undead shadow per caster level from             By means of this spell, the illusionist gazes beyond reality
+the shadow planes. The shadows are under the illusionist’s           itself, seeking patterns that will give him or her the an-
+command and will do his or her bidding. If turned, they will         swer to a question. 3d6 are rolled, and if the result is 10
+return to the shadow plane whence they came.                         or higher, he or she gains significant insights about the
+                                                                     answer to the question. Gazing into the patterns beyond
+True Sight                                                           reality is a risky proposition, however; if the result of the
+Phantasmal Divination                                                die roll is from 2-6, the illusionist becomes obsessed with
+                                                                     performing a task, and is treated as being under a geas
+Level:                  Illusionist 6
+                                                                     spell until the random task is completed. If the roll is from
+Range:                  Touch
+                                                                     7-9 there is no result at all from the divination; the illusion-
+Duration:               1 round/ level
+                                                                     ist discerns no useful patterns, and suffers no ill effects
+Area of Effect:         60 ft
+                                                                     from the attempt.
+Components:             V,S
+Casting Time:           3 segments
+Saving Throw:           None
+                                                                     Wall of Fog
+                                                                     Phantasmal Transmutation/ Alteration
+This spell is identical in function (other than as may be            Level:                    Illusionist 1
+noted above) to the clerical spell true seeing, except that          Range:                    30 ft
+the illusionist cannot discern alignments, for this spell is         Duration:                 2d4 rounds + 1round/ level
+not of a spiritual nature.                                           Area of Effect:           20 ft/ level cube
+                                                                     Components:               V,S,M
+Veil                                                                 Casting Time:             1 segment
+Phantasmal Illusion                                                  Saving Throw:             None
+Level:                  Illusionist 6
+                                                                     The illusionist creates a curtain of obscuring fog in the
+Range:                  10 ft/ level
+                                                                     area of effect. Vision of all kinds is reduced to 2 ft through
+Duration:               1 turn/ level
+                                                                     the swirling vapour. The fog can be affected by normal or
+Area of Effect:         20 × 20 ft/ level
+                                                                     magical wind and breezes.
+Components:             V,S
+Casting Time:           3 segments
+Saving Throw:           None
+
+Veil is an extremely powerful spell of the same type as hal-
+lucinatory terrain, which alters the appearance of an area
+and everything in it, including people and other creatures.
+The illusion will fool even the sense of touch.
+

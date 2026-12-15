@@ -1,0 +1,57 @@
+                                                                  33                                     Creating a Character
+
+
+                                   Damage vs                 Damage vs
+      Weapon type                    S or M                     L                      Encumbrance                    Cost
+Sword, long                             1d8                      1d12                         7                       15 gp
+Sword, scimitar                         1d8                      1d8                          5                       15 gp
+Sword, short                            1d6                      1d8                          3                        8 gp
+Sword, two-handed                       1d10                     3d6                         25                       30 gp
+Trident*                               1d6+1                     3d4                          5                        4 gp
+* Long-hafted, pointed weapons, such as the spear, lance (when used dismounted), pole arm, or trident, inflict double damage when
+set to receive a charge and the foe actually charges. The lance inflicts double damage when used by a character riding a charging
+heavy warhorse or similar animal; if the attacker is mounted on a normal riding or cavalry horse, the damage should be reduced.
+
+Missile Weapon Table
+                        Damage vs          Damage vs         Rate of Fire Range (-2 to hit/
+  Weapon Type             S or M              L           (in shots/round)  increment)             Encumbrance            Cost
+Axe, hand                    1d6                  1d4             1                 10 ft                5                 1 gp
+Bow, long †                  1d6                  1d6             2                 70 ft               12                60 gp
+Bow, short †                 1d6                  1d6             2                 50 ft                8                15 gp
+Club                         1d4                  1d3             1                 10 ft                3                 2 cp
+Composite bow,               1d6                  1d6             2                 60 ft               13               100 gp
+long †
+Composite bow,               1d6                  1d6             2                 50 ft                9                75 gp
+short †
+Crossbow, heavy*           1d6+1             1d6+1                ½                 60 ft               12                20 gp
+Crossbow, light            1d4+1             1d4+1                1                 60 ft                4                12 gp
+Dagger                      1d4               1d4                 2                 10 ft                1                 2 gp
+Dart                        1d3               1d2                 3                 15 ft               ½                  2 sp
+Hammer                     1d4+1              1d4                 1                 10 ft                5                 1gp
+Javelin                     1d6               1d4                 1                 20 ft                2                 5 sp
+Sling                   1d4+1 or 1d4      1d6+1 or 1d4            1                 35 ft               ½                  5 sp
+Spear                       1d6               1d8                 1                 15 ft                5                 1 gp
+* Heavy crossbows may not be used from horseback; only a footman can brace them correctly before firing.
+† Some specially-made bows (sold at special cost if at all—GM’s discretion) permit the user to add his or her strength bonus to damage
+inflicted with the weapon. Otherwise the strength damage bonus with missile weapons is restricted to hurled weapons (axes, hammers,
+clubs, darts, javelins and spears).
+
+ARMOUR
+Armour Table 1
+        Armour Type                 Encumbrance*             Max Move Rate        Effect on AC (base AC 10)            Cost
+Banded                                   35 lbs                   90 ft                       -6                      90 gp
+Mail hauberk or byrnie (chain)           30 lbs                   90 ft                       -5                      75 gp
+Mail, elfin (chain)                      15 lbs                   120 ft                      -5                     Not sold
+Leather                                  15 lbs                   120 ft                      -2                       5 gp
+Padded gambeson                          10 lbs                   90 ft                       -2                       4 gp
+Plate                                    45 lbs                   60 ft                       -7                     400 gp
+Ring                                     35 lbs                   90 ft                       -3                      30 gp
+Scale or lamellar                        40 lbs                   60 ft                       -4                      45 gp
+Shield, large                            10 lbs                    N/A                        -1                      15 gp
+Shield, medium                            8 lbs                    N/A                        -1                      12 gp
+Shield, small                             5 lbs                    N/A                        -1                      10 gp
+Splint                                   40 lbs                   60 ft                       -6                      80 gp
+Studded                                  20 lbs                   90 ft                       -3                      15 gp
+* For non-magic armour. Magic armour is un-encumbering, and allows a maximum move rate 30 ft faster than normal (up to 120 ft).
+Magic shields weigh as much as normal shields of the same type.
+

@@ -1,0 +1,166 @@
+Spells
+
+60
+
+The spell affects precipitation, temperature, and wind speed.
+Existing weather conditions cannot be utterly changed by
+the force of this spell, but druids are able to cause more of
+a change than clerics can with the same spell; effectively
+twice the amount of change is possible for a druid. The druid
+could not bring heavy rain forth on a clear day, but could
+change the weather from clear to partly cloudy, and then
+to fully cloudy (with light rain, perhaps), all in the course of
+one casting. By comparison, a cleric would only have been
+able to bring about partial clouds. Hot weather can be made
+cool, and a strong wind can be raised from calm air. This spell
+may be cast more than once in succession to bring about
+a dramatic change, moving, for example, from a calm to a
+strong wind, then from the strong wind to a full-scale storm.
+
+Control Winds
+Druidic Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 5
+Caster
+1 turn/ caster level (see below)
+40 ft radius/ caster level
+V,S,M
+7 segments
+None
+
+By the power of this spell, the druid can increase or decrease the force of the winds. For every caster level, the druid may change the speed of the wind by 3 miles per hour.
+An eye of calm with a radius of 40 ft remains around the
+druid and travels with him or her. The wind force increases
+(or decreases) at a rate of 3 miles per hour every round until
+the end of the spell’s duration, at which time it will return to
+normal, also at a rate of 3 miles per hour per turn.
+Winds can be extremely destructive; ships are at great risk
+of sinking if wind speed reaches 60 miles per hour, and
+wind speeds of 75+ mph are as a full-fledged hurricane.
+
+Create Water
+Druidic Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 2
+10 ft
+Instantaneous (permanent)
+Up to 1 cubic ft/ caster level
+V,S
+1 turn
+None
+
+Other than as described above, this spell is similar to the
+clerical spell create water. Note that the druidic spell has no
+reverse version; the druid may create, but not destroy, water.
+
+Creeping Doom
+Druidic Conjuration/Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+
+Druid 7
+0
+4 rounds/ level
+See below
+V,S,M
+
+Casting Time:
+Saving Throw:
+
+9 segments
+None
+
+The terrifying creeping doom spell causes a massive swarm
+of insects, spiders, and centipedes to boil forth from the
+ground in front of the caster, marching in whatever direction he or she orders, destroying and killing all that stands
+in their way. The swarm is composed of (1d6+4) ×100 nonflying vermin, each of which inflicts 1 hp damage against an
+opponent before dying. Only as many insects as are needed
+to kill an opponent will die, and once the target is dead the
+swarm will move on. If the druid allows the swarm to get
+more than 80 ft away from his or her person, 50 insects for
+every 10 ft beyond this range will depart the swarm. The
+druid can order the swarm to attack specific targets and/
+or to change direction. Although the spell can be devastating (potentially causing as much as 1,000 hp of damage in
+total), many means can be used to counter it—the most obvious being a fireball or other area-of-effect damage spell.
+
+Cure Disease (Reversible)
+Druidic Necromancy
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 3
+Touch
+Instantaneous (permanent)
+Creature touched
+V,S,M
+1 round
+None (neg.)
+
+This spell, with the exception of any distinctions noted
+above, is identical to the clerical spell cure disease.
+
+Cure Critical Wounds (Reversible)
+Druidic Necromancy
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 6
+Touch
+Instantaneous (permanent)
+One creature
+V,S,M
+8 segments
+None (neg.)
+
+Except as may be noted above, this spell is identical to the
+clerical spell of the same name.
+
+Cure Light Wounds (Reversible)
+Druidic Necromancy
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 2
+Touch
+Instantaneous (permanent)
+Creature touched
+V,S,M
+4 segments
+None (neg.)
+
+The druidic cure light wounds is, except as described above,
+identical to the clerical spell of the same name.
+
+

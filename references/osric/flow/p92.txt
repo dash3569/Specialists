@@ -1,0 +1,163 @@
+Spells
+
+80
+
+ESP
+Arcane Divination
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 2
+Caster
+1 round/ level
+5 ft radius/ level, maximum 90 ft
+V,S,M
+2 segments
+None
+
+This spell allows the caster to overhear the surface
+thoughts of any thinking being in the spell’s radial area
+of effect. The caster need not be able to see the creature
+whose thoughts he is reading; the spell can be used to
+listen beyond a closed door. The spell cannot penetrate
+more than two ft of stone or more than two inches of any
+metal, and it is foiled by even a thin sheet of lead.
+
+Explosive Runes
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 3
+Touch
+Permanent until triggered
+One object
+V,S
+3 segments
+See below
+
+This spell creates a magical trap in the form of traceries and
+sigils placed upon a piece of writing that create a magical
+detonation when they are read. It is possible to detect the
+presence of explosive runes without detonating them: a
+magic user has a 5% chance per level to notice their presence, and a thief has a 1% chance per level.
+When the runes are read, the resulting explosion causes
+6d4+6 points of damage (half with a successful saving
+throw) to any creature within a 10 ft radius. The reader of
+the runes does not receive a saving throw. The caster and any
+other magic user with whom the caster has made familiar
+the secret pattern of the runes can read the protected document or tome without danger, and the caster can erase them
+at will. Otherwise, only a dispel magic or similar enchantment
+will remove the runes before they are triggered.
+Note that the item upon which the runes are scribed, if it is
+not resistant to fire, will undoubtedly be destroyed when
+the runes detonate.
+
+Extension I
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 4
+Caster
+See below
+See below
+V
+2 segments
+None
+
+The arcane words of an extension I spell act to lengthen the
+duration of another spell previously cast by the magic user
+by 50%. The previous spell must still be active and may
+only be of level 1, 2, or 3.
+
+Extension II
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 5
+Caster
+See below
+See below
+V
+4 segments
+None
+
+Except as noted, this spell is identical to the spell extension
+I, but may be used to extend by 50% the duration of any
+spell up to and including fourth-level spells.
+
+Extension III
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 6
+Caster
+See below
+See below
+V
+5 segments
+None
+
+This spell functions in the same manner as extension I, but
+it doubles the duration of spells level 1-3, and extends the
+duration of spells level 4 or 5 by 50%.
+
+False Trap
+Arcane Illusion/Phantasm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 2
+Touch
+Permanent
+One object
+V,S,M
+3 rounds
+None
+
+By means of this spell, the mage weaves an illusion around
+an object, making it appear trapped to any normal inspection (such as by a thief). Any such examiner has an 80%
+chance of finding and believing the false trap. This likelihood decreases by 3% per level of experience of the thief.
+Furthermore, if a thief attempts to remove the illusory trap,
+believing it to be real, there is only a 20% likelihood that
+the illusion will be dispelled or exposed by these efforts.
+In this case, the thief, seeing the illusion unchanged, will
+usually conclude that the attempt to remove the “trap”
+has failed. Only one false trap may be placed within a 50
+ft radius, and if two items bearing this illusion come within
+50 ft of each other, both will be dispelled.
+
+

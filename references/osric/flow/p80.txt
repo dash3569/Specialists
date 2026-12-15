@@ -1,0 +1,169 @@
+Spells
+
+68
+
+This spell allows the druid to speak with all animals of a
+particular type or species that are within 40 ft of him or her
+when the spell’s casting is complete. In all other respects,
+except as denoted above, the spell is identical to the second level cleric spell speak with animals.
+
+Speak With Plants
+Druidic Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 4
+Caster
+2 rounds/ caster level
+40 ft radius around caster
+V,S,M
+1 turn
+None
+
+Other than as noted above, this spell is identical to the
+clerical spell speak with plants.
+
+Sticks to Snakes (Reversible)
+Druidic Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 5
+40 ft
+2 rounds/ caster level
+5 ft radius
+V,S,M
+7 segments
+None
+
+Except as may be noted above, this spell is identical to the
+clerical spell of the same name.
+
+Stone Shape
+Druidic Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 3
+Touch
+Instantaneous
+3 cubic ft + 1/ caster level
+V,S,M
+1 round
+None
+
+This spell is identical to the magic user spell of the same
+name, except as noted above.
+
+Summon Insects
+Druidic Conjuration/ Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 3
+30 ft
+1 round/ caster level
+See below
+V,S,M
+1 round
+None
+
+When the druid completes the intonations and gestures
+of this spell, a swarm of insects appears from nearby or
+from the thin air to attack the druid’s enemies. There is
+
+a 70% chance that the swarm will be composed of flying
+insects, 30% chance that the insects will be ants or other
+non-airborne biting vermin. A flying swarm can move tremendously fast, but a crawling swarm is limited to movement of 12 ft/ round. In either case, the insects automatically inflict 2 hp damage per round against their target,
+and the unfortunate victim will be so thickly covered as to
+be incapable of any action, including movement. The druid
+may redirect the swarm to attack another opponent, but
+the command will cause 1 round of confusion within the
+swarm as it reorients itself toward the new target.
+
+Transmute Metal to Wood
+Druidic Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 7
+80 ft
+Instantaneous (permanent)
+One metal object
+V,S,M
+9 segments
+See below
+
+Using this spell, the druid may select a single object of
+metal and change its substance to wood. The spell affects
+up to 8 lbs of metal per caster level. The item is not entitled
+to a saving throw, but magic items have a flat 90% chance
+of being unaffected by the spell.
+
+Transmute Rock to Mud (Reversible)
+Druidic Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 5
+160 ft
+See below
+20 ft cube/ caster level
+V,S,M
+7 segments
+None
+
+This spell transforms solid rock into mud, the volume transformed being proportionate to the caster’s level. Any volume of mud will sink until its depth is equal to about one
+half the pool’s diameter. If this spell is cast upon a ceiling,
+the resulting volume of mud will immediately collapse,
+possibly trapping or suffocating those caught beneath.
+Similarly, if a floor is turned to mud, creatures standing in
+the area will sink and may be trapped. If dispel magic is cast
+upon the mud before it eventually dries into dirt, the mud
+will return to stone, but in the shape and location of the
+mud (i.e., a collapsed ceiling will not return to its original
+place; it will be frozen back into stone where it collapsed).
+The spell’s reverse transforms mud into sandstone or a
+similar sedimentary rock.
+
+Transport via Plants
+Druidic Transmutation/ Alteration
+Level:
+Range:
+Duration:
+
+Druid 6
+Touch
+See below
+
+

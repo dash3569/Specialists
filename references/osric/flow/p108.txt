@@ -1,0 +1,188 @@
+Spells
+
+96
+
+d10
+8
+9
+10
+
+Monster Summoned
+Spider, huge
+Spider, large
+Weasel, giant
+
+Monster Summoning IV
+Arcane Conjuration/ Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 6
+60 ft
+5 rounds + 1/ level
+Summoned creatures
+V,S,M
+6 segments
+None
+
+This spell functions in the same manner as monster summoning I, but calls 1d4 creatures as determined on the
+following table:
+d10
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+
+Monster Summoned
+Blink dog
+Gargoyle
+Ghast
+Hell hound
+Hydra, five headed
+Lycanthrope, werewolf
+Owlbear
+Shadow
+Snake, giant constrictor
+Grey ooze
+
+Monster Summoning V
+Arcane Conjuration/ Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 7
+70 ft
+6 rounds + 1 round/ level
+Summoned creatures
+V,S,M
+6 segments
+None
+
+This spell functions in the same manner as monster summoning I, but calls 1d2 creatures as determined on the
+following table, the monsters appearing in 1d3 rounds:
+d6
+1
+2
+3
+4
+5
+6
+
+Monster Summoned
+Cockatrice
+Doppelgänger
+Hydra (7 heads)
+Lycanthrope (wereboar)
+Minotaur
+Snake, giant poisonous
+
+Monster Summoning VI
+Arcane Conjuration/ Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 8
+80 ft
+7 rounds + 1 round/ level
+Summoned creatures
+V,S,M
+8 segments
+None
+
+This spell functions in the same manner as monster summoning I, but calls 1d2 creatures as determined on the
+following table, the monsters appearing in 1d3 rounds:
+d10
+
+Monster Summoned
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+
+Devil, Erinyes
+Hydra, 8 headed
+Manticore
+Ogre Mage
+Rakshasa
+Troll
+Wight
+Wraith
+Wyvern
+Lycanthrope, weretiger
+
+Monster Summoning VII
+Arcane Conjuration/ Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 9
+90 ft
+8 rounds + 1 round/ level
+Summoned creatures
+V,S,M
+9 segments
+None
+
+This spell functions in the same manner as monster summoning I, but calls 1d2 creatures as determined on the following table, the monsters appearing in 1 round:
+d20
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+
+Monster Summoned
+Chimæra
+Demon (Class A)
+Demon (Class B)
+Demon (Class C)
+Demon, succubus
+Devil, barbed
+Devil, bone
+Ettin
+Giant, fire
+Giant, frost
+Giant, hill
+Giant, stone
+
+

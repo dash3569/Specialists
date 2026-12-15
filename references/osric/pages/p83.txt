@@ -1,0 +1,62 @@
+                                                                71                                                        Spells
+
+This spell transforms water or other non-magical liquids             Antipathy/Sympathy
+into a bubble of air in the area surrounding the caster. The         Arcane Enchantment/ Charm
+bubble has the same density as water and will not support
+the magic user in the water; he or she will sink or float            Level:                   Magic user 8
+as normal, surrounded by the bubble’s atmosphere. The                Range:                   30 ft
+oxygen content of the air in the bubble does not run out             Duration:                12 turns/ level
+until the spell expires.                                             Area of Effect:          Area 10 ft cube/ level, or a single
+                                                                                              object.
+Animal Growth (Reversible)                                           Components:              V,S,M
+                                                                     Casting Time:            6 turns
+Arcane Transmutation/ Alteration
+                                                                     Saving Throw:            See below
+Level:                  Magic user 5
+Range:                  60 ft                                        This spell affects an area or an object with a magical aura
+Duration:               1 round/ level                               that repels or attracts a certain, specified type of being.
+Area of Effect:         Up to 8 animals in a 20 ft square            Either a race of creature or an alignment must be specified.
+                        area                                         Note that if the spell is cast upon an object rather than an
+Components:             V,S                                          area, the targeted type of creature will have a penalty of
+Casting Time:           5 segments                                   –2 on the saving throw. If the magic user creates an antipa-
+Saving Throw:           None                                         thy for the area or object, the targeted creature type will
+                                                                     feel an intense desire to stay away from it. A saving throw
+Other than as noted above, this spell is identical to the            applies, permitting the creature to remain, or to touch
+druidic spell animal growth.                                         the object, but even if the saving throw is successful the
+                                                                     creature will feel extremely uncomfortable in its presence.
+Animate Dead                                                         Creatures that are able to remain in the area or near the
+Arcane Necromancy                                                    object will begin to lose 1 point of dexterity per round
+Level:                  Magic user 5                                 (maximum 4 points) from discomfort.
+Range:                  10 ft                                        If the magic user creates sympathy for an object or area,
+Duration:               Permanent                                    on the other hand, the targeted creature type will feel at-
+Area of Effect:         See below                                    tracted to the area or object, pleased to remain in the vicin-
+Components:             V,S,M                                        ity, or covetous of the “precious” item. If the creature does
+Casting Time:           5 rounds                                     not make a saving throw, it will do whatever is in its power
+Saving Throw:           None                                         to stay in contact with the area or the enchanted object.
+Other than as noted above, this spell is identical to the            Astral Spell
+clerical spell animate dead.
+                                                                     Arcane Evocation
+Anti-Magic Shell                                                     Level:                   Magic user 9
+Arcane Abjuration                                                    Range:                   Touch
+                                                                     Duration:                See below
+Level:                  Magic user 6                                 Area of Effect:          See below
+Range:                  Caster                                       Components:              V,S
+Duration:               1 turn/ level                                Casting Time:            9 segments
+Area of Effect:         5 ft radius/ level globe                     Saving Throw:            None
+Components:             V,S
+Casting Time:           1 segment                                    Other than as described above, this spell is identical to the
+Saving Throw:           None                                         clerical spell of the same name.
+An anti-magic shell is a bubble of space around the magic            Audible Glamour
+user that completely prevents all magic from operating
+                                                                     Arcane Illusion/Phantasm
+within its confines. Spell effects do not enter or function
+within the shell, providing the caster with complete pro-            Level:                   Magic user 2
+tection from gaze attacks, hostile spells, and even the              Range:                   60 ft + 10 ft/ level
+entrance of conjured or summoned creatures into his                  Duration:                2 rounds/ level
+or her vicinity. The drawback of an anti-magic shell, of             Area of Effect:          Hearing distance from targeted
+course, is that the caster him- or herself cannot cast spells                                 point
+or avail him- or herself of magic items while inside. Magic          Components:              V,M
+weapons, armour, and the like do not gain their bonuses              Casting Time:            2 segments
+or abilities while inside the shell, but would still function        Saving Throw:            See below
+as non-magical weapons or armour.
+

@@ -1,0 +1,63 @@
+Spells                                                           84
+
+Forget                                                                caster level, it will explode at the time its duration ends.
+Arcane Enchantment/ Charm                                             The material component for this use is also a gem worth
+                                                                      1,000 gp.
+Level:                   Magic user 2
+Range:                   30 ft                                        Friends
+Duration:                Instantaneous (permanent)
+                                                                      Arcane Enchantment/ Charm
+Area of Effect:          1-4 creatures in a 20 ft square
+                         area                                         Level:                  Magic user 1
+Components:              V,S,M                                        Range:                  Caster
+Casting Time:            2 segments                                   Duration:               1 round/ caster level
+Saving Throw:            Negates                                      Area of Effect:         10 ft radius + 10 ft/ caster level
+                                                                      Components:             V,S,M
+This extremely potent spell causes the victims to forget              Casting Time:           1 segment
+events of the immediate past. The spell obliterates mem-              Saving Throw:           See below
+ory of the last round plus one additional round per three
+caster levels. The caster decides which creatures in the              This spell increases the magic user’s charisma in the eyes
+spell’s area to affect, and these must make saving throws             of all creatures within the area of effect that fail saving
+or suffer the loss of memory. The caster may designate 1-4            throws. For these creatures, the magic user’s charisma will
+creatures as the targets of the spell. If one is targeted, the        effectively be increased by 2d4 (one roll for all). For those
+saving throw is made with a –2 penalty; if two are targeted,          who succeed in making the saving throw, the caster’s cha-
+the penalty is –1; and if 3 or 4 creatures are targeted they          risma will effectively be lowered by 1d4.
+suffer no penalty to the saving throw. Lost memories can              Unless the exact numbers are required for some purpose,
+only be restored by heal, restoration, or wish; the spell’s           the normal result of the spell will be that those who failed
+effect is not subject to being merely dispelled.                      the saving throw will be well-disposed and friendly toward
+                                                                      the caster, and those that succeeded in making the save
+Freezing Sphere                                                       will find him or her distasteful and somewhat suspect.
+Arcane Transmutation/ Alteration
+Level:                   Magic user 6                                 Fumble
+Range:                   See below                                    Arcane Enchantment/ Charm
+Duration:                See below                                    Level:                  Magic user 4
+Area of Effect:          See below                                    Range:                  10 ft/ level
+Components:              V,S,M                                        Duration:               1 round/ level
+Casting Time:            6 segments                                   Area of Effect:         One creature
+Saving Throw:            See below                                    Components:             V,S,M
+                                                                      Casting Time:           4 segments
+This spell may be employed in one of three different forms,
+                                                                      Saving Throw:           Half
+depending upon the words and material component used
+during casting. At the time of memorisation, the magic                This enchantment causes intense clumsiness in the affect-
+user need not specify which will be used; these are alter-            ed creature. Attempting to run will result in an immediate
+nate uses of the same spell, not different versions of it.            fall to a prone position, and anything held in hand (or claw,
+Ice seed: conjures a sphere of an intensely cold magical              etc.) will be dropped. A successful saving throw allows the
+substance that freezes water to a depth of 6 inches over              affected creature to act as if under the influence of a slow
+a surface area 100 square ft/ caster level. The ice is thick          spell in order to avoid the spell’s full effects.
+enough to walk upon without fear of falling through. The
+duration of the ice is 1 round/ level. The material compo-            Gate
+nent for this use is a piece of crystal.                              Arcane Conjuration/ Summoning
+Ice ray: a ray of cold lances from the caster’s hand, inflict-        Level:                  Magic user 9
+ing 4 hp/ caster level against anything in its path. A suc-           Range:                  30 ft
+cessful saving throw results in no damage. Even if the ray            Duration:               See below
+strikes an object, it continues on the other side until it has        Area of Effect:         One summoned creature
+extended 10 ft/ caster level or is stopped by a thickness             Components:             V,S
+of stone of 1 ft or more. The material component for this             Casting Time:           9 segments
+use is a gem worth 1,000 gp.                                          Saving Throw:           None
+Shattering globe: the spell forms a globe one inch in di-             A gate spell creates an opening between the material
+ameter, cold but not uncomfortable to the touch. When                 plane and another plane of existence, summoning forth
+this sphere is thrown (by hand or sling), it will explode             a being from the other plane. The caster must know the
+upon impact for 4d6 hit points of damage within a 10 ft               name of the creature he or she is attempting to summon,
+radius (half if save vs spells). If not used within 1 round/          or the spell will fail. The particular creature named in the
+

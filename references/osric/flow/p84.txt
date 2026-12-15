@@ -1,0 +1,143 @@
+Spells
+
+72
+
+This spell is, as its name suggests, the creation of illusory
+sounds. The caster designates a focal point for the spell,
+which must, of course, be within the spell’s range. The focal point can be moved by the caster at will until the spell’s
+duration expires. The spell can create any type of sound,
+but the maximum volume of the noise depends upon the
+caster’s level. A third level caster can produce the noise
+of 4 people shouting (or acting more quietly). Each additional caster level allows the caster to add the sound of
+four more people into the illusion. As a benchmark, the
+sound of an explosion or landslide would require a caster
+level of approximately 8th. Listeners are only entitled to
+saving throws if they have cause to doubt the apparent
+sounds. Players must state such disbelief, while the GM will
+make such determinations for monsters and NPCs based
+on the plausibility of the audible glamour.
+
+Blink
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 3
+Caster
+1 round/ level
+Caster
+V,S
+1 segment
+None
+
+This spell is a weak and rather unreliable form of one of
+the true mage’s most powerful capabilities: teleportation
+magic. For the duration of the spell, the magic user teleports 2 ft in a random direction once per round. The segment in which the magic user disappears and reappears is
+determined on 2d4, while the compass direction is rolled
+on a d8. If the direction roll would result in the caster being
+teleported into a solid object, the caster will blink a second
+time, for a distance of no more than 10 ft. If this second
+blink also results in the caster occupying a solid object, the
+spell will end, marooning the caster in the æthereal plane
+of existence. During and after the segment in which the
+teleportation occurs, the magic user’s sudden change of
+location prevents any direct attacks upon him or her. The
+caster may only be attacked directly if the attack is made
+before the blink takes place. If the caster teleports both
+from and into an area which is affected by an area of effect spell, he will suffer its effects. The constant changes of
+location take a toll upon the caster, who has a 25% chance
+of failing at attempts to cast spells, use most magic items,
+or take any action beyond making physical attacks.
+
+Burning Hands
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+
+Magic user 1
+Caster
+1 round
+Fan of flame 3 ft long in a
+120-degree arc
+V,S
+
+Casting Time:
+Saving Throw:
+
+1 segment
+None
+
+While casting this spell, the magic user touches his or her
+thumbs together, and a sheet of flame explodes from his
+or her fingers to burn opponents within the spell’s short (3
+ft) range. The flames inflict 1 hp of damage per caster level
+(no saving throw applies). Any combustible items caught
+in the sheet of flame must pass a saving throw against
+normal fire or be destroyed.
+
+Cacodemon
+Arcane Conjuration/ Summoning
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 7
+10 ft
+See below
+One summoned creature
+V,S,M
+5 hours
+See below
+
+This spell summons a demon or other fiend (such as a devil)
+from the lower planes of existence into the material planes.
+In order to cast the spell, the caster must know the fiend’s
+true name, but such information is often contained in forbidden tomes of lost lore. The spell cannot summon the
+lesser sorts of demons that have no personal names, nor is
+it powerful enough to summon members of the demonic
+or diabolical nobility. The spell provides no protection whatsoever against the wrath of the summoned creature—and
+make no mistake, the summoned creature will be extremely
+resentful of the caster’s temerity.
+In general, this spell is cast only with multiple protections
+against the summoned fiend, such as a pentacle to contain
+the demon and a magic circle to protect the magic user.
+The exact nature of any discussions or negotiations with
+creatures of the nether planes is, of course, a matter to be
+handled in the course of the game, with the GM deciding
+what the fiend is thinking and how it acts.
+It is treacherous in the extreme to deal with demons, for
+they are intelligent and ruthless. They are not, however,
+unreliable; since the caster knows the fiend’s true name,
+it is compelled to abide by any agreements it might make,
+although it might be able to twist the spirit of the agreement while still abiding to the letter of it.
+Certain spells (spirit-rack or trap the soul, for example) can
+be (and often are) used to strengthen the magic user’s
+hand in any negotiations with a demon.
+
+Charm Monster
+Arcane Enchantment/ Charm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+
+Magic user 4
+60 ft
+See below
+See below
+V,S
+
+

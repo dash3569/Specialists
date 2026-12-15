@@ -1,0 +1,128 @@
+{
+  "recipe": "tkinter_game",
+  "pause": "none",
+  "phase": "done",
+  "stages": [
+    {
+      "title": "Window, background, static scene, crosshair",
+      "text": "Build the 800\u00d7600 window with the sky gradient, stars, crescent moon, ground polygon with hills, and bottom dark strip. Draw the three bases (trapezoid shapes with blue missile-bar rectangles) and six cities (building rectangles with lit windows) at the reference positions. Draw the green crosshair that follows mouse motion. Draw the HUD text (score, wave, high score) and the bottom instruction line. The program opens, shows the full static scene, and the crosshair moves with the mouse. No game logic yet."
+    },
+    {
+      "title": "Enemy missiles and player missiles",
+      "text": "Add enemy missile spawning: missiles appear at random x positions along the top and travel toward random city/base targets at a steady speed. Each frame, move all active enemy missiles and redraw them (red trail line + glowing tip using canvas tags for efficiency). Add player missile firing on left-click: find the base closest to the click x-position that has missiles remaining; decrement that base's count; create a player missile that flies from the base toward the crosshair point. Draw player missiles as dashed light-blue lines. When a player missile reaches its target point, remove it and trigger an explosion (Stage 3 placeholder: just remove the missile for now). Run the game loop with `after(16, ...)` for ~60 fps."
+    },
+    {
+      "title": "Explosions, collisions, scoring, city/base destruction",
+      "text": "Implement explosions: when a player missile arrives, create a layered explosion (orange \u2192 yellow \u2192 light-yellow \u2192 white circles) that grows over ~8 frames then shrinks over ~8 frames, then disappears. Each frame, check whether any enemy missile tip overlaps any explosion radius; if so, destroy that enemy missile (score +100) and create a new explosion at its position (chain reaction). Check whether an enemy missile reaches its target city or base: if so, destroy that city (draw rubble) or base (mark destroyed, stop firing). Update score display. When all enemies in the current wave are destroyed or have landed, transition to wave-clear state."
+    },
+    {
+      "title": "Waves, splitting, city rebuild, game over, restart",
+      "text": "Implement wave progression: each new wave increases enemy count and speed. In later waves (wave \u2265 3), some enemy missiles split into 2\u20133 missiles mid-air at a random height. Between waves, award bonus points for surviving cities and unused base missiles, refill all bases to 10 missiles, and start the next wave. Rebuild one destroyed city every 10,000 points. When all six cities are destroyed, show \"GAME OVER \u2014 Click to play again\" centered on screen. On click, reset everything to initial state (score 0, wave 1, all cities and bases restored). Update high score display."
+    },
+    {
+      "title": "Polish and edge cases",
+      "text": "Ensure base missile bars update visually as missiles are fired (remove bar rectangles as count decreases). Ensure destroyed bases cannot fire and the firing logic falls through to the next closest base. Verify explosion chain reactions feel satisfying. Confirm smooth 60 fps by using canvas tag-based movement (move existing items rather than delete-and-redraw where possible). Make sure the crosshair is drawn on top of everything. Test that clicking when no base can fire does nothing. Confirm the visual style matches the reference exactly: colors, shapes, sizes, dash patterns, font choices."
+    }
+  ],
+  "stage": 5,
+  "fixes": 0,
+  "fix_for": "stage",
+  "review_round": 1,
+  "step": 9,
+  "problems": [
+    {
+      "stage": 4,
+      "found_by": "test",
+      "problem": "The program crashed before its window started.",
+      "error": "SyntaxError: name 'high_score' is used prior to global declaration",
+      "fixes": [
+        "The cause is that `high_score` is read on line 462 (inside the `if` condition) before the `global high_score` declaration on line 464. Moving the `global` declaration to the top of the function fixes it."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "who": "Planner",
+      "what": "plan",
+      "seconds": 356,
+      "prompt_tokens": 2673,
+      "answer_tokens": 1702,
+      "cut_off": false
+    },
+    {
+      "step": 2,
+      "who": "Builder",
+      "what": "stage 1",
+      "seconds": 270,
+      "prompt_tokens": 5016,
+      "answer_tokens": 1397,
+      "cut_off": false
+    },
+    {
+      "step": 3,
+      "who": "Builder",
+      "what": "stage 2",
+      "seconds": 363,
+      "prompt_tokens": 6435,
+      "answer_tokens": 2688,
+      "cut_off": false
+    },
+    {
+      "step": 4,
+      "who": "Builder",
+      "what": "stage 3",
+      "seconds": 561,
+      "prompt_tokens": 7692,
+      "answer_tokens": 4139,
+      "cut_off": false
+    },
+    {
+      "step": 5,
+      "who": "Builder",
+      "what": "stage 4",
+      "seconds": 729,
+      "prompt_tokens": 9128,
+      "answer_tokens": 5259,
+      "cut_off": false
+    },
+    {
+      "step": 6,
+      "who": "Fixer",
+      "what": "fix, stage 4",
+      "seconds": 286,
+      "prompt_tokens": 10206,
+      "answer_tokens": 179,
+      "cut_off": false
+    },
+    {
+      "step": 7,
+      "who": "Builder",
+      "what": "stage 5",
+      "seconds": 765,
+      "prompt_tokens": 10215,
+      "answer_tokens": 5400,
+      "cut_off": false
+    },
+    {
+      "step": 8,
+      "who": "Reviewer",
+      "what": "review 1",
+      "seconds": 345,
+      "prompt_tokens": 10753,
+      "answer_tokens": 582,
+      "cut_off": false
+    },
+    {
+      "step": 9,
+      "who": "Lesson writer",
+      "what": "lessons",
+      "seconds": 84,
+      "prompt_tokens": 3112,
+      "answer_tokens": 99,
+      "cut_off": false
+    }
+  ],
+  "created": "2026-12-14 00:39",
+  "runs": 6
+}

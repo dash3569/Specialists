@@ -1,0 +1,184 @@
+Spells
+
+54
+
+Components:
+Casting Time:
+Saving Throw:
+
+V,S,M
+1 turn
+None
+
+the cleric to persuade them into a course of action, such
+as drawing aside to allow passage, or even attacking an
+enemy citadel.
+
+By casting speak with dead, the cleric opens a mystical channel to the afterworld, permitting him or her to ask a dead
+creature several questions. As with most spells that concern
+the afterlife, the length of time that the soul has departed is
+a factor—the longer the creature has been dead, the more
+powerful the casting cleric must be to initiate contact. The
+cleric must be able to speak the dead creature’s language
+and must have some portion of its bodily remains available
+as the focus of the spell.
+Caster
+level
+
+Spell
+duration
+
+Max number
+of questions
+
+Max time
+since death
+
+5-6
+7-8
+9-12
+13-15
+16-20
+21+
+
+1 round
+3 rounds
+1 turn
+2 turns
+3 turns
+1 hour
+
+2
+3
+4
+5
+6
+7
+
+1 week
+1 month
+1 year
+1 decade
+1 century
+1 æon
+
+Speak with Monsters
+Clerical Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 6
+Caster
+1 round/ caster level
+30 ft radius
+V,S
+9 segments
+None
+
+Within the spell’s area of effect, the caster becomes capable of communicating with any kind of creature provided
+it has some form of intelligence. The spell does not make
+the target friendly to the caster; for this, the caster must
+rely upon his or her charisma.
+
+Speak with Plants
+Clerical Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 4
+Caster
+1 round/ caster level
+Caster
+V,S,M
+1 turn
+None
+
+The cleric becomes able to hold converse with living plant
+matter. He or she may pose questions and understand the
+answers given, although any conclusions or opinions the
+plant provides will be based on the plant’s level of intelligence. Even a normal plant, however, will be able to convey information about events that have transpired near it.
+If the plants are capable of motion, it will be possible for
+
+Spiritual Weapon
+Clerical Invocation
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 2
+30 ft
+1 round/ level
+Hammer-shaped divine force
+V,S,M
+5 segments
+None
+
+To cast this spell, the cleric throws a real war hammer into
+the air, invoking the power of his or her god(s). The real
+hammer disappears, replaced with a mist-like shape of
+divine force that attacks at the cleric’s will while the cleric
+concentrates upon maintaining it (limited, of course, to
+the duration of the spell). The hammer strikes as a magical weapon for purposes of affecting creatures hit only by
+magic weapons (as if it were a +1 weapon, with an additional +1 per three levels of the caster), but it has no actual
+bonus on to hit rolls. The spiritual weapon attacks as if it
+were wielded by the cleric, at the cleric’s level and with any
+appropriate to hit and damage bonuses (or penalties). The
+weapon does damage as a normal war hammer.
+
+Sticks to Snakes (Reversible)
+Clerical Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 4
+30 ft
+2 rounds/ caster level
+10 ft cube
+V,S,M
+7 segments
+None
+
+This spell enables the cleric to transform sticks into serpents that attack at the cleric’s will. The snakes may be
+ordered to take other actions if the cleric can speak with
+them, but this spell alone does not grant the power to
+communicate with the snakes, only to will them to attack
+particular opponents. The spell transforms one stick per
+caster level, and each snake has a 5% chance per caster
+level of being venomous. The reverse of the spell will
+change snakes into harmless sticks and can work such a
+transformation upon snakes created by means of this spell.
+Sticks of a magical quality, such as wands or magic spears,
+are not affected by the spell.
+
+Stone Tell
+Clerical Divination
+Level:
+Range:
+Duration:
+Area of Effect:
+
+Cleric 6
+Touch
+1 turn
+1 cubic yard of stone
+
+

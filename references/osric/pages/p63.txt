@@ -1,0 +1,76 @@
+                                                                   51                                                        Spells
+
+Quest                                                                   immune. This use is treated the same as the reverse of
+Clerical Enchantment/Charm                                              the spell in terms of saving throws and damage.
+Level:                    Cleric 5                                      The reverse of the spell is referred to in hushed tones as
+Range:                    60 ft                                         slay living. The subject of this spell (which must be used
+Duration:                 See below                                     with extreme caution by good clerics, lest their alignment
+Area of Effect:           One creature                                  be altered) is entitled to a saving throw, and if the throw
+Components:               V,S,M                                         fails, the subject dies. If the saving throw succeeds, the
+Casting Time:             8 segments                                    target will still sustain 2d8+1 points of damage.
+Saving Throw:             Negates
+                                                                        Regenerate (Reversible)
+By means of a quest spell, the cleric enslaves the subject              Clerical Necromancy
+into fulfilling a task the cleric sets, forcing him or her to
+                                                                        Level:                  Cleric 7
+perform the task and return to the cleric with proof of its
+                                                                        Range:                  Touch
+completion. If the enchanted creature does not properly
+                                                                        Duration:               Instantaneous
+follow the letter and spirit of the quest, it will suffer a cu-
+                                                                        Area of Effect:         One creature
+mulative penalty of –1 to all saving throw rolls for each
+                                                                        Components:             V,S,M
+day the quest is neglected. This penalty, which is itself in
+                                                                        Casting Time:           3 rounds
+the nature of a curse, remains with the creature until the
+                                                                        Saving Throw:           None
+quest is completed or the curse is removed by the caster
+or by some other agency. Possible objectives for a quest                The powerful regeneration spell causes severed body parts
+are legion; they might include finding and bringing some                to reattach themselves in a single round, or to regrow
+valuable item to the cleric, capturing a castle, slaying a              within 2-8 turns. The spell’s reverse causes a touched ap-
+monster, or any number of other tasks.                                  pendage to wither and fall away to dust within 2-8 turns.
+                                                                        A successful attack must be made in order to cast the spell
+Raise Dead (Reversible)                                                 upon an unwilling victim, but the victim does not also re-
+Clerical Necromancy                                                     ceive a saving throw.
+Level:                    Cleric 5
+Range:                    30 ft                                         Remove Curse (Reversible)
+Duration:                 Instantaneous (permanent)                     Clerical Abjuration
+Area of Effect:           One person                                    Level:                  Cleric 3
+Components:               V,S                                           Range:                  Touch
+Casting Time:             1 round                                       Duration:               Instantaneous (permanent)
+Saving Throw:             See below                                     Area of Effect:         See below
+                                                                        Components:             V,S
+The eerie, keening incantation of this spell calls a soul back
+                                                                        Casting Time:           6 segments
+from the afterlife, literally bringing the dead back to life.
+                                                                        Saving Throw:           See below
+Elves, as they do not have souls, cannot be brought back
+to life in this manner, but humans, half-elves, half-orcs,              This spell allows the cleric to remove curses from persons
+gnomes, dwarfs, and halflings can all be raised from the                and objects, and the spell can have a variety of other appli-
+dead by means of this spell. The longer a soul has been de-             cations against evil manifestations. Magical items imbued
+parted from the material plane, the more difficult it is to call        with curses cannot be destroyed by the spell’s power, but
+it back; a cleric can summon back a soul that has been dead             use of the spell upon a person under the influence of such
+no more days than the cleric’s level. In other words, a cleric          an item will generally free the person from the curse and
+of tenth level can raise a person who has been dead no more             allow him or her to be rid of the item.
+than ten days, but an eleventh level cleric can raise a person
+                                                                        The spell’s reverse, bestow curse, inflicts the subject with
+who has been dead eleven days. The raised person must
+                                                                        a magical curse, the exact nature of which is not entirely
+survive a system shock saving throw in order to return to life,
+                                                                        within the caster’s control:
+and he or she will be unable to engage in strenuous activ-
+ity (such as combat, study, or spell casting) for a period of           Reduce one ability score to 3:                        50%
+time equal to one day for each day that he or she was dead.             Cause –4 penalty to hit and on saving throws:         25%
+                                                                        Cause victim (50% chance per turn) to drop any        25%
+Perhaps mercifully, the spell erases the returning charac-              objects it is holding (or in the case of an non-tool-
+ter’s memory concerning any places his or her soul may                  using creature, not act for one round):
+have visited following death.
+                                                                        With the GM’s agreement, the character may design a spe-
+Raise dead can instantly destroy most kinds of corporeal
+                                                                        cific curse to use with this spell other than the random
+undead creatures (exception: it does not destroy liches).
+                                                                        curse the spell normally unleashes. In order to bestow
+Incorporeal undead, such as ghosts or spectres, are
+                                                                        a curse, the cleric must successfully touch the intended
+

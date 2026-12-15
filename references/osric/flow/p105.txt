@@ -1,0 +1,170 @@
+Spells
+
+93
+
+the magic jar. The caster retains his or her own mind while
+possessing the other body, so if the body possesses the
+correct physical attributes the caster can continue to cast
+his or her spells from within the new body.
+
+Magic Missile
+
+Mass Invisibility
+
+Arcane Evocation
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 1
+60 ft + 10 ft/ caster level
+Instantaneous
+1+ creatures in a 10 × 10 ft area
+V,S
+1 segment
+None
+
+When this spell is cast, missiles of magical energy dart
+forth from the caster’s fingertips, striking unerringly at
+his or her intended target(s), even if the target(s) are in
+melee or are partially concealed. The missiles inflict 1d4+1
+points of damage each. For every two caster levels beyond
+first, the caster gains an additional missile; thus, a first-level
+magic user can cast one missile, a third-level caster may
+cast 2, a fifth-level caster may cast 3, and so on.
+
+Magic Mouth
+Arcane Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+This spell functions as does charm monster, but affects
+more than one creature. Total hit dice limits the number of
+creatures affected; the caster cannot affect a total number
+of hit dice more than twice his or her caster level. All of the
+target creatures must be within a 30 × 30 ft area.
+
+Magic user 2
+See below
+Permanent until triggered
+One object
+V,S,M
+2 segments
+None
+
+This spell is cast upon an object, so that when a set of
+particular conditions are met, a mouth will appear in the
+object and speak a specific message. The length of the
+message cannot exceed 25 words. The magic user can set
+any condition for the appearance of the magic mouth, but
+the caster’s power limits the range at which the mouth can
+detect the triggering events. The mouth can “perceive”
+events at a range of 5 ft/ caster level, but cannot detect
+invisible creatures. It has no perceptions other than visual,
+although it does not actually see. Obviously, a player cannot try to phrase conditions using game terms such as “hit
+dice,” “class,” “level,” etc. but must use terms that would
+be familiar to the character.
+
+Arcane Illusion/ Phantasm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 7
+10 ft/ level
+See below
+30 × 30 ft radius
+V,S,M
+7 segments
+None
+
+This spell acts in the same manner as an invisibility spell,
+but has an effective radius of 30 × 30 ft, possibly hiding as
+many as 300 medium-sized creatures if they are packed in
+close and do not jostle one another.
+
+Massmorph
+Arcane Illusion/ Phantasm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Magic user 4
+10 ft/ level
+See below
+10 × 10 ft square/ level
+V,S,M
+1 turn
+None (willing creatures only)
+
+This spell causes creatures of man size or smaller to appear
+like an innocent grove of trees to any observers. Up to 10
+creatures may be enchanted in this manner. The illusion
+is so powerful that it is maintained even if the massmorphed creatures are touched. The “tree’s” reaction to being
+stabbed or hacked at is fairly likely to indicate that it is no
+normal tree, of course, although the illusion is not actually
+dispelled by a successful attack. The illusion persists until
+the caster dies or dismisses it (or it is dispelled).
+
+Maze
+Arcane Conjuration/ Summoning
+
+Arcane Enchantment/ Charm
+
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+The targeted creature is trapped by this spell into an interdimensional reality similar to that created by the second
+level spell rope trick. This wormhole has an entrance, which
+closes immediately after the target is trapped, and an exit,
+which is difficult to find in the branching, twisting maze
+of the dimensional labyrinth. A creature’s intelligence
+
+Mass Charm
+Magic user 8
+5 ft/ level
+See below
+See below
+V
+8 segments
+Negates
+
+Magic user 8
+5 ft/ level
+See below
+One creature
+V,S
+3 segments
+None
+
+

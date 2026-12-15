@@ -1,0 +1,82 @@
+Dungeons, Towns and Wildernesses                      160
+
+
+ d%             Result     d%            Result               d%              Result            d%              Result
+ 15 candle snuffer         62 puff                           30-31 gown                         90 surcoat
+ 16 candlestick            63 quill                          32-34 hat                          91 toga
+ 17 walking cane           64 razor                           35 habit                         92-94 trousers
+ 18 case                   65 rope                           36-39 hood                        95-96 tunic
+ 19 small casket           66 salve                          40-41 hose                         97 veil
+ 20 chopper                67 saucer                         42-44 jerkin                      98-99 vest
+ 21 coffer                 68 scraper                        45-46 kerchief                     00 wrapper
+ 22 cologne                69 scroll
+ 23 comb                   70 shaker                        Food and Drink
+ 24 cup                    71 sifter                          d%              Result            d%              Result
+ 25 decanter               72 soap
+                                                             01-02 ale                         39-42 mead
+ 26 dipper                 73 spigot
+                                                              03 apricots                      43-46 grain meal
+ 27 dish                   74 spoon
+                                                             04-05 apples                      47-56 meat
+ 28 earspoon               75 stopper
+                                                              06 beans                          57 milk
+ 29 ewer                   76 statuette or figurine
+                                                             07-10 beer                         58 muffins
+ 30 flagon                 77 strainer
+                                                              11 berries                        59 mushrooms
+ 31 flask                  78 tankard
+                                                              12 biscuits                      60-62 nuts
+ 32 food                   79 thongs
+                                                              13 brandy                        63-64 onions
+ 33 fork                   80 thread
+                                                             14-18 bread                        65 pastries
+ 34 grater                81-84 tinderbox
+                                                              19 broth                          66 peaches
+ 35 grinder               85-86 towel
+                                                              20 butter                         67 pears
+ 36 hourglass              87 tray
+                                                              21 cakes                          68 peas
+ 37 jack (container)       88 trivet
+                                                             22-24 cheese                       69 pickles
+ 38 jar                    89 tureen
+                                                              25 cookies                        70 pie
+ 39 jug                   90-91 twine
+                                                              26 eggs                           71 plums
+ 40 kettle                 92 unguent
+                                                              27 fish                          72-74 porridge
+ 41 knife                  93 vase
+                                                              28 shellfish                      75 prunes
+ 42 knucklebones           94 vial
+                                                             29-30 fowl                         76 pudding
+ 43 ladle                  95 wallet
+                                                              31 grapes                         77 raisins
+44-45 lamp or lantern      96 washcloth
+                                                              32 greens                        78-80 soup
+ 46 masher                 97 whetstone
+                                                              33 gruel                         81-82 stew
+ 47 mirror                 98 wig
+                                                              34 honey                          83 sweetmeats
+ 48 mug                    99 wool
+                                                              35 jam                           84-87 tea
+49-50 needle and thread    00 yarn
+                                                              36 jelly                         88-89 tubers, roots
+Clothing and Footwear                                         37 leeks                         90-95 water
+                                                              38 lentils                       96-00 wine
+ d%             Result     d%            Result
+01-02 apron               47-48 kirtle                      Seasonings
+03-04 belt                49-50 leggings                      d%              Result            d%              Result
+ 05 blouse                51-54 linen drawers
+06-08 boots               55-58 linen undershirt             01-15 garlic                      56-58 pepper
+ 09 buskins                59 mantle                         16-50 herbs                       59-85 salt
+10-12 cap                  60 pantaloons                     51-55 mustard                     86-00 vinegar
+13-16 cloak               61-63 petticoat
+                                                            List of Formal Room Names
+17-18 coat                64-70 pouch or purse
+ 19 coif                  71-74 sandals                     Antechamber           Entry-                Secret-
+ 20 doublet               75-76 scarf                       Armoury               Gallery               Seraglio
+21-22 dress                77 shawl                         Audience-             Game Room             Shrine
+23-24 frock or pinafore   78-79 shift                       Aviary                Great Hall            Sitting Room
+25-26 gauntlets           80-83 slippers                    Banquet-              Guardroom             Smithy
+27-28 girdle              84-86 smock                       Barracks              Hall                  Solar
+ 29 gloves                87-89 stockings                   Bath                  Hallway               Stable
+

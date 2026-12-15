@@ -1,0 +1,74 @@
+                                                                  79                                                          Spells
+
+Enchant an Item                                                        With a touch of his or her hand, the magic user creates
+Arcane Conjuration/ Summoning                                          a weak and temporary enchantment upon a full-sized
+                                                                       weapon, or upon two smaller weapons such as arrows,
+Level:                   Magic user 6                                  bolts, or daggers. The enchantment lends no bonus to hit,
+Range:                   Touch                                         but may be used to strike creatures that can be hit only
+Duration:                See below                                     with a magical weapon. When the weapon hits success-
+Area of Effect:          One item                                      fully, the enchantment ends.
+Components:              V,S,M
+Casting Time:            1d8+2 days                                    Enlarge (Reversible)
+Saving Throw:            See below
+                                                                       Arcane Transmutation/ Alteration
+This spell is the culminating moment involved in the crea-             Level:                    Magic user 1
+tion of a true magic item, when the item is actually infused           Range:                    5 ft/ caster level
+with the magic properties it has been painstakingly pre-               Duration:                 1 turn/ caster level
+pared to hold. Before the spell can actually be cast, the              Area of Effect:           One creature or object
+magic user must engage in considerable time-consuming                  Components:               V,S,M
+and meticulous work, or the spell will certainly fail.                 Casting Time:             1 segment
+Firstly, the item itself must be of absolutely the finest qual-        Saving Throw:             Negates
+ity available, in terms of craftsmanship, although it need
+                                                                       This spell causes a creature or object to grow in size and
+not necessarily be fancy. In most cases, special compo-
+                                                                       weight. The spell increases a creature’s size and weight by
+nents such as powders or threads will be incorporated into
+                                                                       20% for each level of the caster (to a maximum increase of
+the item’s construction, costing not less than 100 gp. The
+                                                                       200%) or increases an object’s size and weight by 10% per
+casting of the spell takes 1d8+2 days, with the caster work-
+                                                                       caster level (to a maximum increase of 100%). The magic
+ing steadily upon the item for eight hours per day. No other
+                                                                       user’s power limits the volume of material that he or she
+spells may be cast during this period of time, nor can the
+                                                                       can enlarge; the mage can affect no more than 10 cubic ft
+magic user engage in any other meaningful work. When
+                                                                       of living matter, or 5 cubic ft of non-living matter, per level.
+the final words of the spell are spoken, the item makes a
+                                                                       A normal sized person doubled in size will generally have
+saving throw against spells at the same level as the magic
+                                                                       strength of 18, and tripled in size would have strength of
+user, but with success on the saving throw indicating that
+                                                                       20+. The spell’s reverse applies in the same ratios, but with
+the spell has succeeded. A natural result of 1 on this roll
+                                                                       the effect of reducing the size of an object or creature.
+always indicates failure of the spell. At this point, the magic
+                                                                       If the spell is cast on an unwilling recipient, a successful
+user may begin to infuse the item with enchantments,
+                                                                       saving throw will negate the spell, but willing recipients
+each of which requires 5d8 hours to complete. Most magic
+                                                                       may choose to forgo the save.
+items will require unusual components; dragon scales or
+blood for a sword with an unusually high bonus against
+dragons, for example. The GM will determine exactly what
+                                                                       Erase
+is required for any particular magic item.                             Arcane Transmutation/ Alteration
+This spell is not permanent unless a permanency spell is               Level:                    Magic user 1
+cast upon it; the duration of the enchantment may be for a             Range:                    30 ft
+year or more without a permanency spell, but the enchant-              Duration:                 Instantaneous
+ment will eventually fail if it is not locked in to the item.          Area of Effect:           Scroll or two pages of writing
+                                                                       Components:               V,S
+Enchanted Weapon (Reversible)                                          Casting Time:             1 segment
+                                                                       Saving Throw:             See below
+Arcane Transmutation/ Alteration
+Level:                   Magic user 4                                  This spell may be used to erase normal or magical writing
+Range:                   Touch                                         from an area about two pages wide. The base chance to
+Duration:                5 rounds/ level                               erase a magical writing is 50% + 2%/ caster level, and the
+Area of Effect:          See below                                     base chance to erase non-magical writing is 50% + 4%/
+Components:              V,S,M                                         caster level.
+Casting Time:            1 turn                                        Obviously, the main benefit of this spell is that the erasure
+Saving Throw:            None                                          can be made at a distance. The spell does not remove such
+                                                                       magical rune-traps as symbol, glyph of warding or explosive
+                                                                       runes (exception: the caster may use it to remove such
+                                                                       spells if he or she originally cast them him- or herself).
+

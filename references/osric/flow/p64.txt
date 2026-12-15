@@ -1,0 +1,165 @@
+Spells
+
+52
+
+victim, who is entitled to a saving throw. The duration of
+a bestowed curse is 1 turn/ caster level.
+
+Remove Fear (Reversible)
+Clerical Abjuration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 1
+Touch
+See below
+Creature touched
+V,S
+4 segments
+None
+
+This spell is a divine warding against fear, and it can also
+banish magical terror in someone already affected. In the
+latter case, the spell grants a second saving throw at a
+bonus of +1 per caster level. To a person not already affected by magical fear, the spell grants a bonus of +4 to
+fear saving throws for 1 turn.
+
+Resist Cold
+Clerical Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 1
+Touch
+1 turn/ level
+Creature touched
+V,S,M
+1 round
+None
+
+By touching the spell’s intended recipient and casting the
+spell, the cleric instills the recipient with a supernatural
+resistance to the effects of extreme cold. Normal cold,
+temperatures ranging down to zero degrees Fahrenheit,
+is perceived as normal temperature. The subject also gains
+a saving throw bonus of +3 against magical cold, taking
+one half damage if the save is not successful and one quarter damage if the save is successful. The saving throw is
+permitted even against attacks that would not ordinarily
+permit a saving throw (such as a magically cold sword).
+
+Resist Fire
+Clerical Transmutation/ Alteration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Cleric 2
+Touch
+1 turn/ caster level
+Creature touched
+V,S,M
+5 segments
+None
+
+When this spell is cast, the recipient gains resistance to
+fire and heat, being able to endure boiling temperatures
+without discomfort. A person under the influence of this
+spell can stand unharmed in the middle of a bonfire, and
+even gains a measure of resistance to magical fire. The subject gains a saving throw bonus of +3 against magical fire,
+taking one half damage if the save is not successful and
+
+one quarter damage if the save is successful. The saving
+throw is permitted even against attacks that would not
+ordinarily allow a saving throw.
+
+Restoration (Reversible)
+Clerical Necromancy
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+7
+Touch
+Instantaneous (permanent)
+One creature
+V,S
+3 rounds
+None
+
+By casting this spell, the cleric restores one lost level of
+experience to the spell’s target. Not necessarily all lost
+experience points are restored; an afflicted character will
+only regain enough experience points to regain the lost
+level, no more. A cleric can only restore a level lost within
+as many days as the cleric’s caster level. For example, a
+cleric of 12th level cannot restore an experience level lost
+13 or more days prior to the casting of the spell. The spell’s
+reverse causes the target to lose one experience level. No
+saving throw applies, but a successful attack is required.
+In addition to restoring lost levels, the spell can affect
+other sorts of magically-induced debilities. The effects of
+a feeblemind spell are reversed by restoration, for example.
+
+Resurrection (Reversible)
+Clerical Necromancy
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+7
+Touch
+Instantaneous (permanent)
+One person
+V,S,M
+1 turn
+None
+
+The awesome power of a resurrection spell brings the dead
+back to life. Unlike raise dead, a resurrection spell may be
+cast upon a person who has been dead for as many as 10
+years per caster level. Casting the spell requires the cleric
+to rest for one day per level of the person raised. Elves
+cannot be resurrected, having no souls, but humans and
+the rest of their ilk (half-elves, dwarfs, etc.) can be affected.
+As with raise dead, the recipient’s memory of whatever
+transpired between death and resurrection is erased.
+The reverse of the spell kills the subject and turns him or
+her to dust, requiring a successful attack roll to touch.
+
+Sanctuary
+Clerical Abjuration
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+
+Cleric 1
+Personal
+2 rounds + 1 round/ level
+Caster
+V,S,M
+
+

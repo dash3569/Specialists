@@ -1,0 +1,188 @@
+Creating a Character
+
+5
+
+doors when searching, and 3 in 6 chance to discover concealed doors when searching.
+Surprise: 4 in 6 chance to surprise when travelling in nonmetal armour and alone, or more than 90 ft in advance of
+others, or with a party entirely consisting of elves and/or
+halflings. If a door must be opened (or some similar task),
+the chance of surprise drops to 2 in 6.
+
+often seeking hilly lands where gems and precious metals
+may be found. On average, they are shorter and slimmer
+of build than dwarfs, with larger noses and longer beards.
+Like dwarfs, who are perhaps related to gnomes from some
+time in the distant and mythical past, gnomes are quite
+resistant to magic and sensitive to the nuances of construction. Gnomes can live to an age of 650 years or more.
+
+Multi-class restrictions: The less restrictive of any two
+class requirements apply to multi-classed elven characters,
+except that thieving abilities can only be used while wearing armour permitted to thieves.
+
+Summary of Gnomish Racial Abilities:
+
+Permitted Class Options: Assassin, Cleric, Fighter, Magic
+user, Thief, Fighter/Magic user, Fighter/Thief, Magic user/
+Thief, Fighter/ Magic user/Thief.
+
+• +1 to hit kobolds and goblins
+
+Movement Rate: 120 ft
+
+• +1 bonus per 3.5 points of Con to saves against magic
+and poison
+• -4 to attack rolls by bugbears, giants, gnolls, ogres, ogre
+mages, titans, and trolls.
+
+• Cleric:
+
+500 + 10d10
+
+• Fighter:
+
+130+5d6
+
+Languages: Common, dwarfish, gnomish, goblin, halfling, kobold. Gnomes may communicate with any normal burrowing animal. They may not learn more than
+two additional languages to those listed, regardless of
+intelligence.
+
+• Magic User:
+
+150+5d6
+
+Infravision: 60 ft
+
+• Thief:
+
+100+5d6
+
+Within ten ft, a gnome can detect certain facts concerning engineering, stonework, etc. Although no significant
+time is required, the character must deliberately observe
+his or her surroundings (i.e., the player must state that
+the gnome is using this particular talent in order to gain
+information).
+
+Starting Age:
+
+Racial Limitations:
+Minimum/Maximum ability scores (after adjustment
+for race); if the ability scores rolled do not fall within
+these limits, then the race of Elf is not a valid choice for
+the character:
+
+• Detect the existence of slopes or grades:
+
+80%
+
+• Strength
+
+3/18
+
+• Detect the existence of unsafe wall, ceiling, floor: 70%
+
+• Dexterity
+
+7/19
+
+• Determine depth underground:
+
+60%
+
+• Constitution
+
+8/17
+
+• Determine direction of north underground:
+
+50%
+
+• Intelligence
+
+8/18
+
+• Wisdom
+
+3/18
+
+• Charisma
+
+8/18
+
+Level Limitations:
+• Assassin
+
+10
+
+• Cleric
+
+7
+
+• Druid
+
+N/A
+
+• Fighter
+
+7 (Str 18), 6 (Str 17),
+5 (Str 16 and below)
+
+• Illusionist
+• Magic User
+
+Multi-class restrictions: Multi-classed gnomish characters may wear only leather armour, no better.
+Permitted Class Options: Assassin, Cleric, Fighter,
+Illusionist, Thief, Fighter/Illusionist, Fighter/Thief,
+Illusionist/Thief.
+Movement Rate: 90 ft
+Starting Age:
+• Cleric
+
+300 + 3d12
+
+• Fighter
+
+60+5d4
+
+N/A
+
+• Magic User
+
+100+2d12
+
+11 (Int 18+), 10 (Int 17),
+9 (Int 16 and below)
+
+• Thief
+
+80+5d4
+
+• Paladin
+
+N/A
+
+• Ranger
+
+N/A
+
+• Thief
+
+Unlimited
+
+GNOMES
+Gnomes are small folk imbued with the wilding power of
+illusion and misdirection. They are inveterate burrowers,
+
+Racial Limitations:
+Minimum/Maximum ability scores (after adjustment for
+race); if the ability scores rolled do not fall within these
+limits, then the race of gnome is not a valid choice for the
+character:
+• Strength
+
+6/18
+
+• Dexterity
+
+3/18
+
+

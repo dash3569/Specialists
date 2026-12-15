@@ -1,0 +1,54 @@
+                                                                   36
+
+                                                         CHAPTER II:
+                                                         SPELLS
+Arcane and phantasmal spells are acquired as a result of                In extreme cases (such as when a character casts a spell
+long study and diligent practice. To cast a spell, the illu-            from a scroll well above the level he or she could normally
+sionist or magic user must have the spell scribed in his or             memorise) the GM will assign a chance that the spell will
+her spell book and have prepared it for casting.                        fail.
+Clerical and druidic spells, on the other hand, are acquired            A character must be of the correct class to cast a spell from
+as a result of faithful religious service. To cast a spell, the         a scroll. Thus, only clerics or paladins may cast spells from
+cleric or druid must have spent time in prayer and medita-              clerical scrolls, only druids or rangers from druidic ones,
+tion to prepare it for casting.                                         and so on. (Exception: Thieves and assassins may attempt
+In either case, the procedure for memorising a spell is the             to cast arcane and phantasmal spells from scrolls.)
+same. Spell memorisation requires a minimum rest period
+of 4 hours, which must be spent in a quiet place without                EXPLANATORY NOTES CONCERNING
+interruption. Once this period has expired, it takes fifteen            THE SPELL DESCRIPTIONS
+minutes per level to memorise spells; in other words, a
+character memorising one 3rd, two 2nd and four 1st level                If the range of a spell is “0,” this indicates that the spell
+spells would require a further (45+30+30+15+15+15+15=)                  must be cast right at the caster’s location, but that it re-
+two hours and forty-five minutes of memorisation time.                  mains stationary (in other words, it does not travel). If the
+Spells, once cast, are lost from the casting character’s                range is “caster,” this indicates that the spell moves with
+memory and cannot be reused until the caster memo-                      the caster.
+rises them again. (Exception: It is possible to memorise                Spell duration refers to the length of time that the spell’s
+the same spell twice or even more times if the caster has               magic remains “magical.” Thus a permanent duration
+sufficient spell slots.)                                                means that the spell creates an enchantment (which can
+Under “saving throw” the notation “none (neg.)” indicates               probably be dispelled). A spell with instantaneous dura-
+the spell does not normally have a saving throw, but one                tion is a spell that causes a permanent change in the world,
+is permitted for the spell’s reverse. For example, cure light           but one that no longer requires a spell to maintain. The
+wounds has no saving throw, but its reverse cause light                 effect of a spell with instantaneous duration cannot later
+wounds does have one.                                                   be dispelled. The cleric’s cure spells are an excellent ex-
+                                                                        ample: once a wounded person is cured, the regained hit
+Also under “saving throw”, the notation “half” indicates                points cannot be removed with a dispel magic spell, but
+that if the saving throw is passed, the spell takes half-               they are not magically protected from being removed with
+effect. For example, with fireball if the saving throw                  a sword stroke, either. The spell is simply complete once it
+is halved, targets within the area of effect take half the              is cast, and no more magic is active after that point. Spells
+damage shown on the die.                                                marked with “Instantaneous (permanent)” under “dura-
+                                                                        tion” all have this property—they cannot be removed by
+SPELL SCROLLS                                                           being dispelled.
+                                                                        Spell components may be verbal (representing the words
+Spells are also sometimes found written on scrolls. It is               used to incant the spell), somatic (representing the ges-
+not possible to memorise a spell from a scroll, although                ture or gestures that must accompany the casting), and/or
+magic users and illusionists may copy the spell from the                material (representing physical components that are nor-
+scroll into their spell books, if they understand the spell.            mally consumed in the spell’s casting). Exception: Material
+This process always erases the scroll. This is the primary              components that are not normally consumed include a
+means by which magic users and illusionists will acquire                cleric’s holy symbol.
+new spells for their spell books.
+                                                                        Spells with a verbal component may not be cast within the
+Alternatively, the spell may be cast directly from the scroll,          area of effect of a silence spell or if the caster is gagged.
+in which case the scroll is erased as the spell is cast. In this        Spells with a somatic component will require that the
+case, it is not necessary for the caster to know the spell              caster has at least one hand free for the casting. Spells
+beforehand, and indeed it is possible to cast a spell from              with a material component will usually require two free
+a scroll even if the caster does not know the spell or is of            hands as well as the material component itself.
+insufficient level to use the magic.
+

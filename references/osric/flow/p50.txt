@@ -1,0 +1,200 @@
+Spells
+
+38
+
+DRUID SPELLS BY LEVEL
+Level One
+1 Animal Friendship
+2 Detect Magic
+3 Detect Pits and Snares
+4 Entangle
+5 Faerie Fire
+6 Invisibility to Animals
+7 Locate Animals
+8 Pass Without Trace
+9 Predict Weather
+10 Purify Water
+11 Shillelagh
+12 Speak with Animals
+
+Level Two
+
+Level Three
+
+1 Barkskin
+2 Charm Person or Mammal
+3 Create Water
+4 Cure Light Wounds
+5 Feign Death
+6 Fire Trap
+7 Heat Metal
+8 Locate Plants
+9 Obscurement
+10 Produce Flame
+11 Trip
+12 Warp Wood
+
+Level Four
+
+1 Call Lightning
+2 Cure Disease
+3 Hold Animal
+4 Neutralise Poison
+5 Plant Growth
+6 Protection From Fire
+7 Pyrotechnics
+8 Snare
+9 Stone Shape
+10 Summon Insects
+11 Tree
+12 Water Breathing
+
+1 Animal Summoning I
+2 Call Woodland Beings
+3 Control Temperature 100 ft r.
+4 Cure Serious Wounds
+5 Dispel Magic
+6 Hallucinatory Forest
+7 Hold Plant
+8 Plant Door
+9 Produce Fire
+10 Protection From Lightning
+11 Repel Insects
+12 Speak with Plants
+
+Level Five
+
+Level Six
+
+Level Seven
+
+1 Animal Growth
+2 Animal Summoning II
+3 Anti-Plant Shell
+4 Commune With Nature
+5 Control Winds
+6 Insect Plague
+7 Pass Plant
+8 Sticks to Snakes
+9 Transmute Rock to Mud
+10 Wall of Fire
+
+1 Animal Summoning III
+2 Anti-Animal Shell
+3 Conjure Fire Elemental
+4 Cure Critical Wounds
+5 Feeblemind
+6 Fire Seeds
+7 Transport via Plants
+8 Turn Wood
+9 Wall of Thorns
+10 Weather Summoning
+
+1 Animate Rock
+2 Chariot of Fire
+3 Confusion
+4 Conjure Earth Elemental
+5 Control Weather
+6 Creeping Doom
+7 Finger of Death
+8 Fire Storm
+9 Reincarnate
+10 Transmute Metal to Wood
+
+MAGIC USER SPELLS BY LEVEL
+Level One
+1 Affect Normal Fires
+2 Burning Hands
+3 Charm Person
+4 Comprehend Languages
+5 Dancing Lights
+6 Detect Magic
+7 Enlarge
+8 Erase
+9 Feather Fall
+10 Find Familiar
+11 Floating Disk
+12 Friends
+13 Hold Portal
+14 Identify
+15 Jump
+16 Light
+17 Magic Aura
+18 Magic Missile
+19 Mending
+20 Message
+21 Protection From Evil
+
+Level Two
+1 Audible Glamour
+2 Continual Light
+3 Darkness 15 ft Radius
+4 Detect Evil
+5 Detect Invisibility
+6 ESP
+7 Fool’s Gold
+8 Forget
+9 Invisibility
+10 Knock
+11 False Trap
+12 Levitate
+13 Locate Object
+14 Magic Mouth
+15 Mirror Image
+16 Pyrotechnics
+17 Ray of Enfeeblement
+18 Rope Trick
+19 Scare
+20 Shatter
+21 Stinking Cloud
+
+Level Three
+
+Level Four
+
+1 Blink
+2 Clairaudience
+3 Clairvoyance
+4 Dispel Magic
+5 Explosive Runes
+6 Feign Death
+7 Fireball
+8 Flame Arrow
+9 Fly
+10 Gust of Wind
+11 Haste
+12 Hold Person
+13 Infravision
+14 Invisibility 10 ft Radius
+15 Lightning Bolt
+16 Monster Summoning I
+17 Phantasmal Force
+18 Protection From Evil 10 ft r.
+19 Protection/Normal Missiles
+20 Slow
+21 Suggestion
+
+1 Charm Monster
+2 Confusion
+3 Dig
+4 Dimension Door
+5 Enchanted Weapon
+6 Extension I
+7 Fear
+8 Fire Charm
+9 Fire Shield
+10 Fire Trap
+11 Fumble
+12 Hallucinatory Terrain
+13 Ice Storm
+14 Massmorph
+15 Minor Globe of Invulnerability
+16 Mnemonic Enhancement
+17 Monster Summoning II
+18 Plant Growth
+19 Polymorph Other
+20 Polymorph Self
+21 Remove Curse
+(continued)
+
+

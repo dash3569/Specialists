@@ -1,0 +1,68 @@
+Spells                                                              56
+
+Casting Time:             1 segment                                      rune by any person other than the cleric will not affect the
+Saving Throw:             None                                           proper functioning of the spell. Transportation by means
+                                                                         of word of recall is instantaneous and not subject to error.
+By the utterance of a single word of power, the cleric                   The sanctuary may be of any distance from the cleric, and
+transports him- or herself infallibly to a prepared place of             may be above or below ground. The cleric may also trans-
+sanctuary. Before the spell can be cast with success, a place            port as much as 25 lbs of other material per level of experi-
+in the sanctuary must be inscribed with a rune correspond-               ence, including equipment or even another living being.
+ing to the cleric’s word of recall; any later elimination of this
+
+
+DRUID SPELLS
+Druidic spells draw upon the divine power of nature, and                 damage they inflict. The spell does not influence the ani-
+operate according to similar principles as clerical spells.              mals’ attitude toward the druid, so it is advisable to ensure
+Any druidic spell with a material component requires (at                 ahead of time that they are friendly. The reverse of the spell
+a minimum) the use of mistletoe, holly, or oak leaves as                 halves their size and damage inflicted.
+described under the Druid class.
+                                                                         Animal Summoning I
+Animal Friendship                                                        Druidic Conjuration/ Summoning
+Druidic Enchantment/ Charm                                               Level:                   Druid 4
+Level:                    Druid 1                                        Range:                   120 ft/ level
+Range:                    10 ft                                          Duration:                See below
+Duration:                 Permanent                                      Area of Effect:          See below
+Area of Effect:           One normal animal                              Components:              V,S,M
+Components:               V,S,M                                          Casting Time:            6 segments
+Casting Time:             6 turns                                        Saving Throw:            None
+Saving Throw:             Negates
+                                                                         A druid may use this spell to summon normal or giant ani-
+The animal friendship spell enchants a normal animal of                  mals of a specified type. The animals must be within the
+neutral alignment to become the druid’s faithful friend                  spell’s range to be summoned. Up to three summoning
+and companion. The animal to be enchanted must not be                    attempts may be made if animals of the specified type do
+completely unintelligent but cannot be of greater than ani-              not appear. Assuming that the summoned type of animal
+mal intelligence. If the animal fails its saving throw (made             is within the spell’s range, up to 8 animals will appear, of
+at the beginning of the spell’s casting), it will remain docile          no more than 4 hit dice each. These animals will assist the
+for the remainder of the casting time. Once the spell is                 druid with a specific mission: winning a battle, travelling
+complete, the animal will remain with the druid and can                  to a specific location, etc.
+learn tricks similar to those that could be taught to a well-
+trained domestic pet. Each trick takes a week to learn, and              Animal Summoning II
+after the animal has been with the druid for three months                Druidic Conjuration/ Summoning
+it will no longer be able to learn new tricks. During this
+                                                                         Level:                   Druid 5
+period, if the animal is left alone by the druid for more
+                                                                         Range:                   180 ft/ caster level
+than three days, the enchantment will be broken and the
+                                                                         Duration:                See below
+animal will revert to the wild. A druid may only have animal
+                                                                         Area of Effect:          See below
+friends with hit dice totalling twice his or her level. (The
+                                                                         Components:              V,S,M
+total hit dice can thus increase as the druid gains levels.)
+                                                                         Casting Time:            7 segments
+                                                                         Saving Throw:            None
+Animal Growth (Reversible)
+Druidic Transmutation/ Alteration                                        This spell is similar to animal summoning I, but is more
+Level:                    Druid 5                                        powerful. The spell will summon a maximum of six ani-
+Range:                    80 ft                                          mals, each no greater than 8 HD, or up to 12 animals, each
+Duration:                 2 rounds/ caster level                         no greater than 4 HD.
+Area of Effect:           Up to 8 animals in a 10 ft radius
+Components:               V,S,M                                          Animal Summoning III
+Casting Time:             7 segments                                     Druidic Conjuration/ Summoning
+Saving Throw:             None                                           Level:                   Druid 6
+                                                                         Range:                   240 ft/ caster level
+This spell causes up to 8 animals in the area of effect to
+                                                                         Duration:                See below
+grow to twice normal size, doubling their hit dice and the
+                                                                         Area of Effect:          See below
+

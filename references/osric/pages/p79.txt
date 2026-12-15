@@ -1,0 +1,65 @@
+                                                                 67                                                           Spells
+
+Humanoid Table                                                        spells to pass the barrier. Even if a giant insect should man-
+           Die Roll                  New Incarnation                  age to penetrate the barrier, it will sustain 1d6 hit points of
+                                                                      damage from doing so.
+            01-02                         Bugbear
+            03-05                          Dwarf                      Shillelagh
+            06-16                            Elf                      Druidic Transmutation/ Alteration
+            17-18                           Gnoll                     Level:                    Druid 1
+            19-31                         Gnome                       Range:                    Touch
+            32-33                          Goblin                     Duration:                 1 round/ caster level
+            34-36                         Half-elf                    Area of Effect:           1 oak club
+            37-39                         Halfling                    Components:               V,S,M
+            40-42                         Half-orc                    Casting Time:             1 segment
+            43-44                        Hobgoblin                    Saving Throw:             None
+            45-88                         Human
+                                                                      The druid imbues a club or billet of oak-wood with en-
+            89-91                          Kobold
+                                                                      chanted power, making it +1 to hit and capable of inflicting
+            92-93                           Ogre
+                                                                      2d4 points of damage against small and medium-sized
+            94-95                        Ogre Mage                    opponents, 1d4+1 against large opponents. The shillelagh
+            96-98                            Orc                      must be wielded by the druid in order for it to possess
+            99-00                           Troll                     these magical properties; in the hands of any other person
+                                                                      it will be no more than an ordinary wooden club.
+Animal Table
+           Die Roll                  New Incarnation                  Snare
+            01-05                         Badger                      Druidic Enchantment/ Charm
+            06-18                          Bear                       Level:                    Druid 3
+            19-24                          Boar                       Range:                    Touch
+            25-29                         Centaur                     Duration:                 Permanent (until triggered)
+            30-35                          Dryad                      Area of Effect:           10 ft radius + 6 ft/ caster level
+                                                                      Components:               V,S,M
+            36-43                          Eagle
+                                                                      Casting Time:             3 rounds
+            44-46                           Fox
+                                                                      Saving Throw:             None
+            47-52                          Hawk
+            53-57                          Lynx                       This spell is used to enchant a normal snare, making it hard
+            58-62                           Owl                       to detect and supernaturally effective. The spell is cast upon
+            63-68                          Pixie                      a rope, vine, or cord, which then blends perfectly with the
+            69-71                        Raccoon                      surroundings, becoming 90% undetectable to normal
+            72-76                          Faun                       (unenchanted) vision. When any creature steps into the
+            77-84                           Stag                      area bounded by the snare, the snare will whip closed and
+            85-92                          Wolf                       bind the victim tightly. Strength of 23 is required to break
+                                                                      the snare for one hour after the spell is triggered, and the
+            93-00                        Wolverine
+                                                                      strength required falls by one point per hour until 12 hours
+                                                                      have elapsed, at which time the spell ceases to have any
+Repel Insects                                                         effect. If the snare is attached to a suitably flexible tree, the
+Druidic Abjuration                                                    spell will magically bend the tree so that when the trap is
+Level:                   Druid 4                                      triggered it will snap the victim into the air for 1d6 points of
+Range:                   Caster                                       damage and hold it suspended from the branches.
+Duration:                1 turn/ caster level
+Area of Effect:          One creature                                 Speak With Animals
+Components:              V,S,M                                        Druidic Transmutation/ Alteration
+Casting Time:            1 round                                      Level:                    Druid 1
+Saving Throw:            See below                                    Range:                    0
+An invisible barrier forms around the spell’s recipient as the        Duration:                 2 rounds/ caster level
+caster completes the invocation, warding him or her from in-          Area of Effect:           One animal type within 40 ft of
+sects. Only true insects are affected by the spell, which does                                  the caster
+not repel spiders, scorpions, beetles or centipedes. Normal           Components:               V,S
+insects are completely hedged out by the spell, and giant             Casting Time:             3 segments
+varieties (2+ HD) must succeed in a saving throw against              Saving Throw:             None
+

@@ -1,0 +1,65 @@
+Spells                                                           58
+
+If there is an evil character in the druid’s party, the sum-          not undertake risks beyond those the creature might ordi-
+moned creatures gain an additional saving throw to avoid              narily take. The druid must be able to talk to the charmed
+the effects of the spell, at a bonus of +4. Creatures that may        creature if he or she is to make any sort of complex “re-
+be summoned by this spell include:                                    quest.” Charmed creatures are allowed periodic saving
+Centaurs                1d4                                           throws to break the charm, based on intelligence:
+Pixies                  1d8                                           19+               one saving throw/ day
+Fauns                   1d4                                           18                one saving throw/ 2 days
+Treant                  1                                             17                one saving throw/ 3 days
+Unicorn                 1                                             15-16             one saving throw/ week
+                                                                      13-14             one saving throw/ 2 weeks
+Chariot of Fire                                                       10-12             one saving throw/ 3 weeks
+Druidic Evocation                                                     7-9               one saving throw/ month
+                                                                      4-6               one saving throw/ 2 months
+Level:                   Druid 7
+                                                                      3 or less         one saving throw/ 3 months
+Range:                   10 ft
+Duration:                6 turns + 1 turn/ caster level               The charm will be broken automatically if the druid obvi-
+Area of Effect:          See below                                    ously tries to harm the charmed creature.
+Components:              V,S,M
+Casting Time:            1 turn                                       Commune With Nature
+Saving Throw:            None                                         Druidic Divination
+A chariot of fire, drawn by two flaming steeds, appears               Level:                  Druid 5
+with an echoing thunderclap when the druid completes                  Range:                  Caster
+the final words of this spell. The druid may, by touch, make          Duration:               See below
+up to 8 of his or her companions immune to the furnace-               Area of Effect:         See below
+like conveyance; anyone else within five ft of the horses or          Components:             V,S,M
+the chariot will sustain 2d4 hp of damage per round. The              Casting Time:           1 turn
+chariot can travel over land at a speed of 240 ft/ round and          Saving Throw:           None
+can fly at a speed of 480 ft/ round, obeying the caster’s
+                                                                      To cast this spell, the druid enters into a trance that
+shouted instructions. It is possible for the chariot and hors-
+                                                                      brings him or her into a state of oneness with the natural
+es to sustain damage from magical weapons or from water
+                                                                      surroundings.
+(which does only 1 hp of damage). Chariot and horses each
+have 30 hp and are AC 2; if a single horse is dispelled by            He or she gains knowledge of the area, learning one fact
+taking physical damage, the chariot’s speed will be halved.           for each of his or her caster levels. The radius of the area
+The chariot prevents normal fire from affecting its passen-           with which the druid can commune is a half-mile for every
+gers, but they may take damage from magical fire attacks.             caster level. Facts that the druid may divine include the
+The chariot and horses are themselves immune to all fire,             paths of water, inhabitants in a part of the region, etc.
+magical or otherwise.
+                                                                      Confusion
+Charm Person or Mammal                                                Druidic Enchantment/ Charm
+Druidic Enchantment/ Charm                                            Level:                  Druid 7
+Level:                   Druid 2                                      Range:                  80 ft
+Range:                   80 ft                                        Duration:               1 round/ level
+Duration:                See below                                    Area of Effect:         Up to a 20 ft radius
+Area of Effect:          One person or mammal                         Components:             V,S,M
+Components:              V,S                                          Casting Time:           9 segments
+Casting Time:            4 segments                                   Saving Throw:           See below
+Saving Throw:            Negates
+                                                                      This spell causes creatures to behave strangely and unpre-
+The powerful enchantment woven by this spell will affect              dictably. A certain number of creatures in the spell’s area
+any “person,” meaning character races (with the exception             of effect must make a saving throw each round in order to
+of elves) and other small to medium-sized bipeds analo-               avoid becoming confused. The base number of creatures
+gous to persons (orcs, goblins, etc.). The spell also affects         is 2d4, but additional creatures may be affected; if the
+mammalian animals of any kind, even those that are su-                druid’s caster level is higher than the HD of the strongest
+pernatural, giant, or monstrous. If the target creature fails         opponent, the difference is the number of additional crea-
+a saving throw, it will view the druid as a trusted friend,           tures that must make saving throws. This spell is extremely
+interpreting his or her every word in its most positive light.        powerful; all saving throws are made with a penalty of –2.
+Charmed creatures will place themselves into moderate                 Creatures that fail their saving throws (check each round)
+danger, including combat, on the druid’s behalf, but will             act randomly in accordance with the following table:
+

@@ -1,0 +1,136 @@
+How to Play The First Time
+
+the weapon will inflict double damage against a charging
+opponent. A charge is any attack that allows the attacker
+to move and attack, and thus includes leaping attacks
+that may be made by some monsters.
+Weapons that may be set against a charge include spears,
+lances (when used dismounted), most pole arms, and
+tridents.
+Unarmed Combat: Brawling attacks, such as those conducted with fist, foot, or dagger pommel, will normally inflict
+1d2 points of damage. All characters are automatically presumed to be proficient with such weapons, i.e. a proficiency
+slot is not required to make such an attack without penalty.
+Two other unarmed attack forms are possible: Grappling
+attacks and Overbearing attacks. A successful grappling attack inflicts 0-1 (1d2-1) points of damage, but also restrains
+the target and prevents him or her from fighting. The chance
+of breaking a successful grapple should be determined according to the relative strengths of the creatures concerned.
+(An ogre could restrain a kobold almost indefinitely, and
+would be able to break free of the kobold’s grasp at will.)
+Overbearing attacks are Grappling attacks exercised at the
+end of a Charge (see “Charge” above). If successful, the
+opponent is prone rather than restrained. Otherwise the
+attack is treated as a grapple.
+
+COMBAT MODIFIERS
+Concealment: Concealment is anything that obscures an
+opponent’s vision, such as tree limbs or smoke, but does
+not physically block incoming attacks (which would be
+considered Cover rather than Concealment; see below).
+The GM must decide whether the defender is about a
+quarter (-1 to AC), half (-2 to AC), three-quarters (-3 to AC),
+or nine tenths (-4 to AC) concealed.
+Cover: Cover is protection behind something that can
+actually block incoming attacks, such as a wall or arrow
+slit. Cover bonuses are as follows:
+25% cover: -2 AC
+50% cover: -4 AC
+75% cover: -7 AC
+90% cover -10 AC
+An attack from the unshielded flank denies the target any
+defensive advantages from a shield. An attack from the
+rear flank negates the defensive value of the shield and
+also negates any dexterity bonus.
+Invisible opponent: An invisible opponent can only be
+attacked if the general location is known, and the attack
+is at –4 to hit. If an opponent is invisible to the attacker, he
+or she cannot be attacked from behind (or from the flank).
+Note that more powerful monsters (those with sensitive
+smell or hearing, or more than six hit dice) will frequently
+be able to detect invisible opponents; the GM should
+determine the chance of this according to the creature
+concerned and the situation. Powerful magical monsters,
+or those with more than 11 hit dice, will almost always be
+able to see invisible creatures normally.
+
+128
+
+Prone Opponent: Attacks against a prone opponent
+negate the benefit of a shield, negate dexterity bonuses,
+and are made at +4 to hit.
+Rear Attack: An attack from directly behind an opponent
+negates the benefit of a shield, negates dexterity bonuses,
+and is made at +2 to hit.
+Sleeping Opponent: Sleeping opponents (natural sleep,
+not magical sleep) may be attacked with the same chance
+to kill as if the attacker were an assassin. The effect of magical sleep is described under the entry for the sleep spell.
+Stunned Opponent: A stunned opponent receives no
+shield or dexterity bonus, and may be attacked at +4.
+Two-Weapon Fighting: If a character desires to fight with
+one weapon in each hand, the off-hand weapon must be
+either a dagger or a hand axe. The weapon in the primary
+hand attacks with a –2 modifier, and the off-hand weapon
+attacks at –4. The character’s dexterity bonus (or penalty) for missile weapons is added to both attacks. Thus, a
+character with a dexterity of 3 would be attacking at -5/-7.
+However, although penalties can be offset, this rule can
+never result in a bonus to attacks! The off-hand weapon
+cannot be used to affect parrying.
+
+ATTACK AND SAVING THROW MATRICES
+FOR MONSTERS
+Most monsters use the attack matrices of fighters. The GM
+should convert the monster’s Hit Dice to a level equivalent
+according to the following guidelines:
+Monster HD
+
+Equivalent Level
+
+Up to 1-1
+1-1
+1
+1+1 to 2
+2+1 to 3
+3+1 to 4
+4+1 to 5
+5+1 to 6
+6+1 to 7
+7+1 to 8
+8+1 to 9
+9+1 to 10
+10+1 to 11
+11+1 to 12
+12+1 to 13
+13+1 to 14
+14+1 to 15
+15+1 to 16
+16+1 to 17
+17+1 to 18
+18+1 to 19
+19+1 or higher
+
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+
+The above table is also used to determine the monster’s
+saving throws. Most monsters will save as fighters, but
+
+

@@ -1,0 +1,163 @@
+Spells
+
+58
+
+If there is an evil character in the druid’s party, the summoned creatures gain an additional saving throw to avoid
+the effects of the spell, at a bonus of +4. Creatures that may
+be summoned by this spell include:
+Centaurs
+Pixies
+Fauns
+Treant
+Unicorn
+
+1d4
+1d8
+1d4
+1
+1
+
+Chariot of Fire
+Druidic Evocation
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 7
+10 ft
+6 turns + 1 turn/ caster level
+See below
+V,S,M
+1 turn
+None
+
+not undertake risks beyond those the creature might ordinarily take. The druid must be able to talk to the charmed
+creature if he or she is to make any sort of complex “request.” Charmed creatures are allowed periodic saving
+throws to break the charm, based on intelligence:
+19+
+18
+17
+15-16
+13-14
+10-12
+7-9
+4-6
+3 or less
+
+one saving throw/ day
+one saving throw/ 2 days
+one saving throw/ 3 days
+one saving throw/ week
+one saving throw/ 2 weeks
+one saving throw/ 3 weeks
+one saving throw/ month
+one saving throw/ 2 months
+one saving throw/ 3 months
+
+The charm will be broken automatically if the druid obviously tries to harm the charmed creature.
+
+Commune With Nature
+Druidic Divination
+
+A chariot of fire, drawn by two flaming steeds, appears
+with an echoing thunderclap when the druid completes
+the final words of this spell. The druid may, by touch, make
+up to 8 of his or her companions immune to the furnacelike conveyance; anyone else within five ft of the horses or
+the chariot will sustain 2d4 hp of damage per round. The
+chariot can travel over land at a speed of 240 ft/ round and
+can fly at a speed of 480 ft/ round, obeying the caster’s
+shouted instructions. It is possible for the chariot and horses to sustain damage from magical weapons or from water
+(which does only 1 hp of damage). Chariot and horses each
+have 30 hp and are AC 2; if a single horse is dispelled by
+taking physical damage, the chariot’s speed will be halved.
+The chariot prevents normal fire from affecting its passengers, but they may take damage from magical fire attacks.
+The chariot and horses are themselves immune to all fire,
+magical or otherwise.
+
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Charm Person or Mammal
+
+Druidic Enchantment/ Charm
+
+Druidic Enchantment/ Charm
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 2
+80 ft
+See below
+One person or mammal
+V,S
+4 segments
+Negates
+
+The powerful enchantment woven by this spell will affect
+any “person,” meaning character races (with the exception
+of elves) and other small to medium-sized bipeds analogous to persons (orcs, goblins, etc.). The spell also affects
+mammalian animals of any kind, even those that are supernatural, giant, or monstrous. If the target creature fails
+a saving throw, it will view the druid as a trusted friend,
+interpreting his or her every word in its most positive light.
+Charmed creatures will place themselves into moderate
+danger, including combat, on the druid’s behalf, but will
+
+Druid 5
+Caster
+See below
+See below
+V,S,M
+1 turn
+None
+
+To cast this spell, the druid enters into a trance that
+brings him or her into a state of oneness with the natural
+surroundings.
+He or she gains knowledge of the area, learning one fact
+for each of his or her caster levels. The radius of the area
+with which the druid can commune is a half-mile for every
+caster level. Facts that the druid may divine include the
+paths of water, inhabitants in a part of the region, etc.
+
+Confusion
+Level:
+Range:
+Duration:
+Area of Effect:
+Components:
+Casting Time:
+Saving Throw:
+
+Druid 7
+80 ft
+1 round/ level
+Up to a 20 ft radius
+V,S,M
+9 segments
+See below
+
+This spell causes creatures to behave strangely and unpredictably. A certain number of creatures in the spell’s area
+of effect must make a saving throw each round in order to
+avoid becoming confused. The base number of creatures
+is 2d4, but additional creatures may be affected; if the
+druid’s caster level is higher than the HD of the strongest
+opponent, the difference is the number of additional creatures that must make saving throws. This spell is extremely
+powerful; all saving throws are made with a penalty of –2.
+Creatures that fail their saving throws (check each round)
+act randomly in accordance with the following table:
+
+

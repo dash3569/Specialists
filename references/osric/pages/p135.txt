@@ -1,0 +1,60 @@
+                                                                       123                                How to Play The First Time
+
+a character. The bulk of listed armour and items is already                  Random Experience Variable (Optional Rule)*: If this
+taken into account for purposes of convenience.                              optional rule is used, the number of experience points
+However, keep in mind that a character wearing armour                        required to gain a level is somewhat variable, represent-
+has a maximum movement rate based on that armour,                            ing the vagaries of a character’s individual experiences as
+independent of all weight calculations (due to bulkiness).                   an adventurer. The base number required to gain a level
+Thus, armour sets a maximum movement rate and also                           of experience, shown in the description of each character
+affects the total weight a character carries.                                class, is modified for each level of experience by a random
+                                                                             factor. There is a 50% chance that the base number will be
+Weight Carried Max. Movement                       Surprise                  reduced, and a 50% chance that it will be increased. Roll a
+                                                                             d20 and multiply the result by the level to be attained to
+   up to 35lbs         120 ft/round     +1 (for armour lighter than          determine the exact amount by which the base number
+                                        chain mail only)                     will be adjusted.
+    36-70 lbs          90 ft/round      Normal bonuses apply                 * This optional rule is excluded from the Designation of Open
+    71-105 lbs         60 ft/round      No normal bonuses apply              Game Content.
+                                        (but penalties do)
+   106-150 lbs         30 ft/round      No normal bonuses apply              EXPERIENCE
+                                        (but penalties do); -1 extra         Experience points (“xp”) are awarded by the GM for slaying
+                                        penalty                              monsters and recovering treasure. The GM may also choose
+                                                                             to award additional experience points in any situation in
+No movement is possible if attempting to carry more than                     which he or she feels that the players deserve it, although
+150 lbs (as adjusted).                                                       the authors recommend that such instances should not be
+Note that the table above assumes that the character in                      overly frequent nor the awards made too large. For treasure
+question has a base 120 ft move. If the character is of small                recovered, the guideline is 1 xp to the party per gold piece
+race (such as a dwarf, gnome or halfling), a base move of                    value, assuming that the money in question is successfully
+90 ft may apply (deduct 30 ft from all movement rates,                       extracted from the adventure area and brought to a suit-
+with a minimum of 30 ft; but do NOT change the effect of                     able home base or town.
+encumbrance on surprise/ initiative).                                        An exception is magic items, which should result in an ex-
+Naturally, characters must have a container if they wish                     perience point award of no more than one tenth of their
+to carry liquids, large numbers of coins, etc. Capacities of                 gold piece value if kept. (Full experience may be awarded
+sample containers are as follows:                                            if such an item is sold to an NPC.) Award experience for
+                                                                             slaying monsters according to the table given hereafter.
+           Container                            Capacity                     Note that if the player character level vastly exceeds the
+Small Pouch or Purse              1/4 cu. ft. or 2.5 lbs                     monster level, a proportional reduction should be made.
+Large Pouch                       1/2 cu. ft. or 5 lbs                       Hence, for example, a tenth level fighter slaying an orc in
+Small Sack                        1 cu. ft. or 10 lbs                        single combat should expect no more than a single experi-
+Backpack                          3 cu. ft. or 30 lbs                        ence point for so doing. Monster levels may be calculated
+Large Sack                        4 cu. ft. or 40 lbs                        as follows:
+Waterskin                         3 pints
+                                                                                     Monster Level                  Experience Value
+                                                                                             1               20 xp or below
+GAINING LEVELS                                                                               2               21-60
+                                                                                             3               61-150
+Upon gaining the requisite number of experience points,                                      4               151-275
+a character may increase in level after completing a pe-                                     5               276-500
+riod of training under the tutelage of a more experienced
+                                                                                             6               501-1,100
+teacher or, at higher levels, by study or practice. In general,
+                                                                                             7               1,101-3,000
+the cost of training will be quite steep, even if the character
+                                                                                             8               3,001-5,250
+is high enough level not to need a tutor.
+                                                                                             9               5,251-10,000
+The cost of training will be approximately 1,500 gp per lev-                                10               10,001 or higher
+el, and will require 1d4 weeks to complete. Alternatively,
+the GM may assign a number of weeks of training based                        The “monster level” for experience point purposes should
+on his or her evaluation of the player’s and character’s                     not be confused with the creature’s equivalent level for
+performance.                                                                 combat purposes.
+

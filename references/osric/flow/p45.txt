@@ -1,0 +1,276 @@
+Creating a Character
+
+33
+
+Weapon type
+
+Damage vs
+S or M
+
+Damage vs
+L
+
+Encumbrance
+
+Cost
+
+1d8
+1d8
+1d6
+1d10
+1d6+1
+
+1d12
+1d8
+1d8
+3d6
+3d4
+
+7
+5
+3
+25
+5
+
+15 gp
+15 gp
+8 gp
+30 gp
+4 gp
+
+Sword, long
+Sword, scimitar
+Sword, short
+Sword, two-handed
+Trident*
+
+* Long-hafted, pointed weapons, such as the spear, lance (when used dismounted), pole arm, or trident, inflict double damage when
+set to receive a charge and the foe actually charges. The lance inflicts double damage when used by a character riding a charging
+heavy warhorse or similar animal; if the attacker is mounted on a normal riding or cavalry horse, the damage should be reduced.
+
+Missile Weapon Table
+Weapon Type
+Axe, hand
+Bow, long †
+Bow, short †
+Club
+Composite bow,
+long †
+Composite bow,
+short †
+Crossbow, heavy*
+Crossbow, light
+Dagger
+Dart
+Hammer
+Javelin
+Sling
+Spear
+
+Damage vs
+S or M
+
+Damage vs
+L
+
+Rate of Fire Range (-2 to hit/
+(in shots/round)
+increment)
+
+Encumbrance
+
+Cost
+
+1d6
+1d6
+1d6
+1d4
+1d6
+
+1d4
+1d6
+1d6
+1d3
+1d6
+
+1
+2
+2
+1
+2
+
+10 ft
+70 ft
+50 ft
+10 ft
+60 ft
+
+5
+12
+8
+3
+13
+
+1 gp
+60 gp
+15 gp
+2 cp
+100 gp
+
+1d6
+
+1d6
+
+2
+
+50 ft
+
+9
+
+75 gp
+
+1d6+1
+1d4+1
+1d4
+1d3
+1d4+1
+1d6
+1d4+1 or 1d4
+1d6
+
+1d6+1
+1d4+1
+1d4
+1d2
+1d4
+1d4
+1d6+1 or 1d4
+1d8
+
+½
+1
+2
+3
+1
+1
+1
+1
+
+60 ft
+60 ft
+10 ft
+15 ft
+10 ft
+20 ft
+35 ft
+15 ft
+
+12
+4
+1
+½
+5
+2
+½
+5
+
+20 gp
+12 gp
+2 gp
+2 sp
+1gp
+5 sp
+5 sp
+1 gp
+
+* Heavy crossbows may not be used from horseback; only a footman can brace them correctly before firing.
+† Some specially-made bows (sold at special cost if at all—GM’s discretion) permit the user to add his or her strength bonus to damage
+inflicted with the weapon. Otherwise the strength damage bonus with missile weapons is restricted to hurled weapons (axes, hammers,
+clubs, darts, javelins and spears).
+
+ARMOUR
+Armour Table 1
+Armour Type
+
+Encumbrance*
+
+Max Move Rate
+
+Effect on AC (base AC 10)
+
+Cost
+
+Banded
+Mail hauberk or byrnie (chain)
+Mail, elfin (chain)
+Leather
+Padded gambeson
+Plate
+Ring
+Scale or lamellar
+Shield, large
+Shield, medium
+Shield, small
+Splint
+Studded
+
+35 lbs
+30 lbs
+15 lbs
+15 lbs
+10 lbs
+45 lbs
+35 lbs
+40 lbs
+10 lbs
+8 lbs
+5 lbs
+40 lbs
+20 lbs
+
+90 ft
+90 ft
+120 ft
+120 ft
+90 ft
+60 ft
+90 ft
+60 ft
+N/A
+N/A
+N/A
+60 ft
+90 ft
+
+-6
+-5
+-5
+-2
+-2
+-7
+-3
+-4
+-1
+-1
+-1
+-6
+-3
+
+90 gp
+75 gp
+Not sold
+5 gp
+4 gp
+400 gp
+30 gp
+45 gp
+15 gp
+12 gp
+10 gp
+80 gp
+15 gp
+
+* For non-magic armour. Magic armour is un-encumbering, and allows a maximum move rate 30 ft faster than normal (up to 120 ft).
+Magic shields weigh as much as normal shields of the same type.
+
+

@@ -1,0 +1,88 @@
+                                                                     109                                                            Spells
+
+Duration:                 Permanent                                        instead shift the object into the æthereal plane, to be re-
+Area of Effect:           One creature                                     placed with shapeless stone. A dispel magic cast upon such
+Components:               V,S,M                                            stone will return the object to the material plane. Items
+Casting Time:             See below                                        that are part of larger structures, such as doors or windows,
+Saving Throw:             See below                                        may be caused to vanish.
+
+This spell traps a victim’s soul within a gem for eternity                 Ventriloquism
+unless the prisoner is rescued. The prison must be pre-
+                                                                           Arcane Illusion/Phantasm
+pared ahead of time, by the use of various spells and rituals
+costing 1,000 gp per level or hit die of the creature to be                Level:                    Magic user 1
+trapped. The trap may be sprung by either of two meth-                     Range:                    10 ft/ level (max. 60 ft)
+ods: either speaking the final word of the spell (which re-                Duration:                 2 rounds + 1 round/ level
+quires one segment and grants the target a saving throw)                   Area of Effect:           One object
+or persuading the victim to accept a pre-prepared trigger                  Components:               V,M
+item (in which case no saving throw is permitted—the                       Casting Time:             1 segment
+imprisonment is automatic). When a being is freed from                     Saving Throw:             See below
+imprisonment, even player characters, the being that has
+                                                                           The caster makes his or her voice (or any sound he or she
+performed the rescue may demand a service or task from
+                                                                           can vocalize) seem to issue from someplace else, such as
+the freed prisoner. For unknown reasons, the request af-
+                                                                           from another creature, a statue, from behind a door, down
+fects the prisoner in the same manner as a geas.
+                                                                           a passage, etc. For each point of intelligence of the listener
+                                                                           over 12, there is a cumulative 10% chance to correctly per-
+Unseen Servant                                                             ceive the source of the sound.
+Arcane Conjuration/ Summoning
+Level:                    Magic user 1                                     Wall of Fire
+Range:                    Caster                                           Arcane Evocation
+Duration:                 6 turns + 1 turn/ level
+                                                                           Level:                    Magic user 4
+Area of Effect:           30 ft radius around spell caster
+                                                                           Range:                    60 ft
+Components:               V,S,M
+                                                                           Duration:                 See below
+Casting Time:             1 segment
+                                                                           Area of Effect:           See below
+Saving Throw:             None
+                                                                           Components:               V,S,M
+By means of this spell, the caster summons a mindless magi-                Casting Time:             4 segments
+cal force to perform simple tasks. The servant can fetch and               Saving Throw:             None
+carry things, open doors, hold chairs, clean, mend, etc. It will
+                                                                           A magic user’s wall of fire does base damage of 2d6 hit
+continue at its assigned task until it is given another command.
+                                                                           points plus 1 hp/ level. If the wall is configured as a ring
+An unseen servant cannot exert force of more than twenty lbs.
+                                                                           its radius will be 10 ft + 3 ft/ level. In all other respects, the
+Unseen servants can neither attack nor move beyond the spell’s
+                                                                           spell resembles the druidic spell wall of fire.
+area of effect.
+                                                                           Wall of Force
+Vanish
+                                                                           Arcane Evocation
+Arcane Transmutation/ Alteration
+                                                                           Level:                    Magic user 5
+Level:                    Magic user 7
+                                                                           Range:                    30 ft
+Range:                    Touch
+                                                                           Duration:                 1 turn + 1 turn/ level
+Duration:                 Instantaneous or permanent—
+                                                                           Area of Effect:           20 ft square/ level
+                          see below
+                                                                           Components:               V,S,M
+Area of Effect:           One object
+                                                                           Casting Time:             5 segments
+Components:               V
+                                                                           Saving Throw:             None
+Casting Time:             2 segments
+Saving Throw:             None                                             A wall of force is a barrier of magical power, invisible but vir-
+                                                                           tually impervious to all attacks, blocking almost anything
+The caster’s magic words cause an object to vanish, either
+                                                                           from passing through it. The wall is utterly unaffected by
+being teleported away or shifted into the æthereal plane
+                                                                           physical attacks and spells, including dispel magic, and all
+and replaced with stone on the material plane. The caster
+                                                                           forms of energy, such as electricity, heat, and cold. The only
+can teleport an object that weighs no more than 50 lbs
+                                                                           way actually to destroy a wall of force is with a disintegrate
+per caster level to a location of his or her choice (subject
+                                                                           spell. The wall remains in place even if the ground beneath
+to the normal rules of a teleport spell). If the object is larger,
+                                                                           it is destroyed or transformed, hanging magically in place
+or if the caster chooses not to change its location, he may
+                                                                           where it was evoked.
+

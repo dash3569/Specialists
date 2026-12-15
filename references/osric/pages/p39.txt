@@ -1,0 +1,54 @@
+                                                                               27                                               Creating a Character
+
+
+                                                                           Hide in                                                   Read
+  Dexterity        Climb Walls         Find Traps    Hear Noise           Shadows             Move Quietly Open Locks Pick Pockets Languages
+        12               -                 -                   -             -                      -5%             -                  -                   -
+        13               -                 -                   -             -                        -             -                  -                   -
+        14               -                 -                   -             -                        -             -                  -                   -
+        15               -                 -                   -             -                        -             -                  -                   -
+        16               -                 -                   -             -                        -           +5%                  -                   -
+        17               -               +5%                   -           +5%                     +5%            +10%                 -                   -
+        18               -               +10%                  -           +10%                    +10%           +15%               +5%                   -
+        19               -               +15%                  -           +15%                    +15%           +20%               +15%                  -
+
+Thief Skills Table—Racial Adjustments
+                                                                           Hide in                                                   Read
+       Race        Climb Walls         Find Traps    Hear Noise           Shadows             Move Quietly Open Locks Pick Pockets Languages
+Dwarf                  -10%              +15%                  -             -                      -5%           +15%                  -              -5%
+Elf                     -5%              +5%                  +5%          +10%                    +5%             -5%               +5%              +10%
+Gnome                  -15%                -                  +5%            -                        -           +10%                  -                -
+Half-elf                  -                -                   -           +5%                        -              -               +10%                -
+Halfling               -15%                -                  +5%          +15%                    +15%              -               +5%               -5%
+Half-orc               +5%               +5%                  +5%            -                        -           +5%                 -5%             -10%
+Human                  +5%                 -                   -             -                        -           +5%                   -                -
+Note: Subject to the GM’s discretion, no combination of adjustments can reduce a thief’s chance of success in a thieving
+skill below 1% or increase it above 99%. In other words, there is always a small chance of success or risk of failure unless
+the GM decides the circumstances are exceptional.
+
+Thief Saving Throw Table
+                                                                         TYPE OF SAVING THROW
+                  Aimed Magic Items                                        Death, Paralysis,                   Petrifaction,           Spells for unlisted
+   Level        (e.g., rod, staff, wand)      Breath Weapons                   Poison                           Polymorph                 categories
+    1-4                      14                          16                              13                           12                         15
+    5-8                      12                          15                              12                           11                         13
+   9-12                      10                          14                              11                           10                         11
+   13-16                      8                          13                              10                            9                          9
+   17-20                      6                          12                               9                            8                          7
+    21+                       4                          11                               8                            7                          5
+
+Thief To Hit Table
+                                                              ROLL REQUIRED TO HIT ARMOUR CLASS
+Level -10        -9     -8        -7   -6    -5     -4        -3    -2    -1        0         1     2     3       4        5    6      7    8         9        10
+ 1-4       26    25    24         23   22    21     20        20    20    20        20        20    19    18     17        16   15    14    13        12       11
+ 5-8       24    23    22         21   20    20     20        20    20    20        19        18    17    16     15        14   13    12    11        10       9
+ 9-12 21         20    20         20   20    20     20        19    18    17        16        15    14    13     12        11   10     9    8         7        6
+13-16 20         20    20         20   20    19     18        17    16    15        14        13    12    11     10        9    8      7    6         5        4
+17-20 20         20    20         19   18    17     16        15    14    13        12        11    10    9       8        7    6      5    4         3        2
+ 21+ 20          19    18         17   16    15     14        13    12    11        10        9     8     7       6        5    4      3    2         1        0
+
+MULTI-CLASSING AND DUAL-CLASSING
+Multi-classing, which is an option available only to                                available only to human characters, is the ability to switch
+non-human characters, is simultaneous advancement                                   classes and begin advancing exclusively in a new charac-
+in two or more different classes. Dual-classing, an option                          ter class. Specific information about the interaction of the
+

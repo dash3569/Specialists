@@ -1,0 +1,59 @@
+                                                                  41                                                         Spells
+
+any creature (or not guarding it against certain creatures)            manifestation. While travelling in the astral plane, and after
+that might enter. The spell’s effects are permanent, but               a new physical manifestation has formed on a plane beyond
+can be dispelled by the use of dispel magic. Use of this spell         the astral, the character remains connected to his or her
+is inherently not in accordance with the good alignment                original body by a “silver cord,” an invisible, mystical link.
+and is seldom used by good clerics unless there is pressing            If the silver cord is broken or severed (some threats in the
+need. Moreover, casting the spell in the confines of a city            astral plane can cause this to happen), the character dies,
+may subject the caster to inquiry by secular and religious             both on the material plane and in astral form.
+authorities alike. A cleric may animate one zombie or skel-            Most magic items lose some or all of their power on the
+eton per caster level.                                                 astral plane. Unless an item’s magical qualities are imbued
+                                                                       so deeply as to exist in many planes, an astral traveller’s
+Animate Object                                                         physical manifestation on another plane will be equipped
+Clerical Transmutation/Alteration                                      with only the unenchanted substance of otherwise magic
+Level:                   Cleric 6                                      items and weapons.
+Range:                   30 ft
+Duration:                1 round/ caster level                         Atonement
+Area of Effect:          1 cubic ft/ caster level                      Clerical Abjuration
+Components:              V,S                                           Level:                   Cleric 5
+Casting Time:            9 segments                                    Range:                   Touch
+Saving Throw:            None                                          Duration:                Instantaneous (permanent)
+By means of this spell, the cleric “brings to life” an inani-          Area of Effect:          1 person
+mate object, allowing it to move and follow the cleric’s               Components:              V,S,M
+simple commands. The GM will determine an object’s                     Casting Time:            1 turn
+speed and combat specifics. An object’s mode of loco-                  Saving Throw:            None
+motion will determine its speed: rocking (a pedestal or                The atonement spell is a form of spiritual cleansing, removing
+bookshelf) at 10 ft/ round, slithering (rope, carpet) at 10-30         the stain of actions contrary to a character’s moral align-
+ft per round, walking (statue, table) at 40-80 ft/ round,              ment, but only for actions that the penitent took unwill-
+scampering (footstool) at 120 ft/ round. The object’s mode             ingly or unwittingly. The penitent must be truly repentant
+of attack (binding, striking, falling upon) and damage must            of the deed, unless he or she is affected in such a way that
+be adjudicated by the GM’s common sense, although as                   would preclude repentance (such as in the case of some-
+a guideline, an item of approximately human weight will                one whose alignment has been magically altered, or who is
+be able to strike for 2d4 hit points of damage.                        unconscious, charmed, or insane). In addition to removing
+                                                                       the effects and supernatural consequences of evil actions,
+Astral Spell                                                           this spell may be used to negate, undo, or dispel a magical
+Clerical Transmutation/Alteration                                      alignment change. Intentional misdeeds cannot be cleansed
+Level:                   Cleric 7                                      away by this spell. A cleric can, of course, use this spell to
+Range:                   Touch                                         perform atonements for unintentional acts of goodness as
+Duration:                See below                                     well as evil, or for violations of neutral alignment. However,
+Area of Effect:          See below                                     unless the GM rules otherwise based on circumstances, a
+Components:              V,S                                           cleric who is not true neutral cannot perform atonements
+Casting Time:            3 turns                                       for an alignment that the cleric does not, in some part, share.
+Saving Throw:            None
+                                                                       Augury
+Casting an astral spell allows the cleric and up to five com-          Clerical Divination
+panions to leave their material bodies and travel through
+the astral plane to other planes of existence. As the spell            Level:                   Cleric 2
+is cast, the character’s material body enters a trance-like            Range:                   Caster
+state of suspended animation while his or her consciousness            Duration:                Instantaneous
+enters the astral plane. The astral plane is a nexus with other        Area of Effect:          Caster
+planes of existence beyond, and the cleric may choose to               Components:              V,S,M
+enter these other planes of existence. If a character does             Casting Time:            2 rounds
+transcend from the astral into another plane, he or she be-            Saving Throw:            None
+comes a physical manifestation in that existence, forming              Casting an augury allows the cleric to discern minor
+a duplicate body identical to the one left in stasis back in           omens, indications of what might be in the future. The
+the material plane. It is possible to travel astrally to other         spell requires a focal point that will allow the omens to
+locations in the material plane, but a new body cannot be              manifest—a set of sticks made from dragon’s bone or gold
+formed in a plane where the character already has a physical           is the most common focus for the spell. It is possible to
+
