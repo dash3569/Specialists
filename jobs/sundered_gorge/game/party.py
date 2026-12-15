@@ -31,10 +31,10 @@ SPELL_WORDS = {
 # theirs to spend, and nobody starts with less than LEAST_GOLD.
 LEAST_GOLD = 5
 KITS = {
-    "fighter": {"armour": ["chain mail", "large shield"], "weapons": ["long sword"],
+    "fighter": {"armour": ["chain mail", "large shield"], "weapons": ["long sword", "short bow"],
                 "items": {"torch": 3, "rope": 1, "rations": 3}},
     "cleric": {"armour": ["chain mail"], "weapons": ["mace"], "items": {"holy symbol": 1, "torch": 2, "rations": 3}},
-    "magic-user": {"armour": [], "weapons": ["staff", "dagger"], "items": {"spell book": 1, "torch": 2, "rations": 3}},
+    "magic-user": {"armour": [], "weapons": ["staff", "dart (thrown)", "dagger"], "items": {"spell book": 1, "torch": 2, "rations": 3}},
     "thief": {"armour": ["leather"], "weapons": ["short sword", "sling"],
               "items": {"thieves' tools": 1, "torch": 2, "rations": 3}},
 }

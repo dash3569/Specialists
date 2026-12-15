@@ -308,14 +308,20 @@ class Battle:
         self.finish(piece)
         return True
 
-    def swap(self, piece):
-        """Take the next weapon in hand. Free, but not after attacking. Returns its name, or None."""
+    def next_weapon(self, piece):
+        """What swap() would take in hand, or None. Changing is free, but not after attacking."""
         character = piece.body.character
         usable = [weapon for weapon in character["weapons"] if character.may_wield(weapon["name"])]
         if piece.swings or len(usable) < 2:
             return None
         now = piece.weapon
-        new = usable[(next((i for i, weapon in enumerate(usable) if weapon is now), -1) + 1) % len(usable)]
+        return usable[(next((i for i, weapon in enumerate(usable) if weapon is now), -1) + 1) % len(usable)]
+
+    def swap(self, piece):
+        """Take the next weapon in hand. Returns its name, or None."""
+        character, new = piece.body.character, self.next_weapon(piece)
+        if not new:
+            return None
         for weapon in character["weapons"]:
             weapon["in_hand"] = weapon is new
         return new["name"]

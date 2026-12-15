@@ -61,8 +61,9 @@ for job in ("fighter", "cleric", "magic-user", "thief"):
         click("roll")
     click("class " + job)
     if job == "magic-user": click("spell sleep"); click("spell shield")
+    if job == "magic-user": shot("0_making")
     click("next")
-keys("Return"); town = w.screen
+shot("0_party"); keys("Return"); town = w.screen
 print("party:", [h["name"] for h in town.adventure.heroes])
 click("inn"); click("gate"); cave = w.screen
 assert w.sounds.music == "torch"
@@ -80,6 +81,10 @@ def square(spot):
 def play_fight(name):
     """Click on enemies that can be reached, and use Space for the rest."""
     keys("space"); settle(); turns = 0; pictures = 0
+    if name == "10_lookout":                                        # the fighter starts with the bow
+        while fight.battle.active.name != town.adventure.heroes[0]["name"].split()[0]: keys("Tab")
+        keys("w"); shot("9_bow"); square(fight.battle.monsters[0].at)
+        shot("9_bow_again"); settle()
     while fight.battle.turn != "over":
         turns += 1; assert turns < 400
         b, hero = fight.battle, fight.battle.active
@@ -108,6 +113,7 @@ for at, name in [((21, 9), "6_rats"), ((12, 4), "7_chief"), ((5, 10), "8_nest")]
 cave.cave.at = (12, 11); cave.cave.facing = 0; cave.stand(); keys("Up")          # the big den, and lose
 fight = w.screen; assert type(fight).__name__ == "FightScreen"
 for hero in town.adventure.heroes: hero["hit_points"] = 3
+for monster in fight.battle.monsters: monster.body.hp = monster.body.max_hp = 200
 assert play_fight("11_den") == "monsters"
 keys("space"); assert w.screen is town and town.adventure.day == 2; shot("12_carried_home")
 assert all(hero["hit_points"] == 60 for hero in town.adventure.heroes)

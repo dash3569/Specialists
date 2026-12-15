@@ -17,7 +17,8 @@ goes out again. Treasure carried home is experience (1 xp per gold piece).
 - **A new magic-user's spells:** the player picks any two of the four first-level spells. Ready-made Ilyen
   comes with sleep and magic missile, so that party can start right away.
 - **First gear:** each class starts with sensible gear, paid from its rolled starting gold; what is left is kept
-  (at least 5 gold). See KITS in party.py.
+  (at least 5 gold). See KITS in party.py. Fighters also carry a short bow, magic-users darts and thieves a sling;
+  clerics may only use blunt hand weapons. Ammunition isn't counted for now: decide when the shops are built.
 - **Fights:** the player controls all 4 characters, choosing every move and action. No auto-fight.
 - **Fight controls:** click a square to move, click a monster to attack, and one key repeats the last
   action. Keep groups of weak monsters small so easy fights stay quick.

@@ -26,6 +26,11 @@ def draw_face(window, x, y, look, race, char_class):
     window.picture(name, face(look, race, char_class), x + 3, y + 3)
 
 
+def called(name):
+    """A weapon's name for the player: "dart (thrown)" is a handful of darts."""
+    return name.replace(" (thrown)", "s")
+
+
 def describe(hero):
     return f"{hero['race'].capitalize()} {hero['class']} {hero['level']}"
 
@@ -53,10 +58,13 @@ def draw_cards(window, heroes, active=None, done=()):
             window.box(x + 108, y + 86, x + 108 + 150 * part, y + 94, GREEN if part > 0.7 else AMBER if part > 0.3
                        else RED)
         weapon = hero.weapon_in_hand()
-        words = weapon["name"].capitalize() if weapon else "Empty hands"
+        words = called(weapon["name"]).capitalize() if weapon else "Empty hands"
         if hero.spell_slots()[0]:
             words += f"   Spells {len(hero['spells_prepared'])}"
-        window.text_to_fit(x + 16, y + 112, words, 246, 14, theme.TEXT, theme.MONO, False)
+        window.text_to_fit(x + 16, y + 106, words, 246, 14, theme.TEXT, theme.MONO, False)
+        others = [called(other["name"]) for other in hero["weapons"] if other is not weapon]
+        if others:
+            window.text_to_fit(x + 16, y + 122, f"Also: {', '.join(others)}", 246, 12, theme.DIM, theme.MONO, False)
 
 
 def draw_keys(window, keys):

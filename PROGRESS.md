@@ -2,11 +2,12 @@
 
 Whoever is working updates this after every step. Newest notes at the top of the log.
 
-**Now:** milestone 2, step 3a is complete: walking into a room with enemies starts a fight on a grid. Start the game with
+**Now:** milestone 2, steps 3a and 3b are complete: fights on a grid, with ranged weapons. Start the game with
 `python3 jobs/sundered_gorge/game/main.py`.
 **Half done:** nothing. `settings.txt` shows as changed in git: that is the owner's own model choice, not a cut-off
 step. Leave it alone and keep it out of commits.
-**Next step:** when the owner says go: step 3b, first-level spells in fights (the owner said yes to this).
+**Next step:** when the owner says go: step 3c, first-level spells in fights, then step 3d, the character sheet (the owner
+agreed to this order).
 Stop after every step so the owner can check usage.
 
 ## Milestone 2: fighting in the warrens (plan shown to the owner on 2026-12-15, no changes asked for)
@@ -16,8 +17,11 @@ Stop after every step so the owner can check usage.
 - [x] 2. Gnawers and giant rats drawn in the first-person view (`gnawer()` in `mockup/draw_mockup.py` is approved)
 - [x] 3a. The fight screen: a grid; click a square to move and a monster to attack; one key repeats the last action;
       dice shown with the number needed
-- [ ] 3b. First-level spells in fights: sleep, magic missile, shield, burning hands, cure light wounds, bless,
+- [x] 3b. Ranged weapons for everyone but the cleric, and the spare weapons shown on the cards
+- [ ] 3c. First-level spells in fights: sleep, magic missile, shield, burning hands, cure light wounds, bless,
       protection from evil. Slots come back with a night in town
+- [ ] 3d. The character sheet, moved up from milestone 3 because the owner missed it: abilities, armour class, spells, gear;
+      change what is worn and in hand
 - [ ] 4. Monsters that think: move, gang up, and run when it goes badly (Gnawers are cowards). Now they walk straight at
       the nearest hero. Also the fighter's "hold the line" (see the design), and the party's retreat by
       the way it came in
@@ -97,6 +101,12 @@ Not needed for step 1. Ask before the step that needs them:
 - The sounds, except harsh or buzzy ones: the first door creak had to go. An AI can't hear, so ask.
 
 ## Log
+- 2026-12-15 (Claude): step 3b done. The owner played 3a and missed spells, a character pane and ranged weapons (only the
+  thief had one, and nothing said so). New characters now start with a short bow (fighter) or darts (magic-user), the
+  cards list spare weapons, and the W key says what it will take in hand.
+  Automatic fights with shooting at a distance: 89% won in the big den, 88% in the chief's den, 100% elsewhere (400 each).
+  A hero with a bow who is sent at an enemy beside them steps back first, then shoots, at no cost: the free-swing
+  question for step 4 decides whether that stays free.
 - 2026-12-15 (Claude): step 3a done. The owner decided: first-level spells in fights, -1 to hit for humans and elves in
   the warrens, dwarves' bonus counts against Gnawers. Step 3 was split so spells get their own step. My choices, told to
   the owner: changing weapons is free before attacking, nobody can shoot with an enemy next to them, a turn ends after

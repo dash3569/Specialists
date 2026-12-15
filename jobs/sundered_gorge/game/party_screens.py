@@ -6,7 +6,7 @@ import rules_tables as rules
 import theme
 from adventure import Adventure
 from menu import Button, Menu
-from parts import describe, draw_face, small
+from parts import called, describe, draw_face, small
 from thornwatch import Thornwatch
 
 TUMBLE = 5                       # how many ticks the dice roll before they stop
@@ -30,7 +30,7 @@ def draw_hero(window, x, hero, words):
         score = hero.strength_text() if ability == "STR" else str(hero["abilities"][ability])
         window.text(x + 140, y, score, 15, family=theme.MONO)
     window.box(x + 18, 386, x + 259, 388, theme.EDGE)
-    gear = [a["name"] for a in hero["armour"]] + [w["name"] for w in hero["weapons"]]
+    gear = [a["name"] for a in hero["armour"]] + [called(w["name"]) for w in hero["weapons"]]
     small(window, x + 18, 398, "\n".join(name.capitalize() for name in gear))
     small(window, x + 18, 480, f"{hero['gold']:g} gold", theme.GOLD)
     if hero.castable_spells():
@@ -325,7 +325,7 @@ class RollUp(Menu):
     def draw_kit(self, window, m):
         kit = party.KITS[m.job]
         window.text(526, 426, "First gear", 18, theme.GOLD)
-        small(window, 526, 460, "\n".join(name.capitalize() for name in kit["armour"] + kit["weapons"]))
+        small(window, 526, 460, "\n".join(called(name).capitalize() for name in kit["armour"] + kit["weapons"]))
         small(window, 740, 460, "\n".join(f"{name.capitalize()}{' x' + str(count) if count > 1 else ''}"
                                           for name, count in kit["items"].items()))
         small(window, 526, 560, "Paid for from their starting gold. They keep what is left.", theme.DIM, size=13)

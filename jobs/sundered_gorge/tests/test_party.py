@@ -113,7 +113,7 @@ class Making(unittest.TestCase):
 
     def test_gold_pays_for_the_gear(self):
         with mock.patch.object(rules, "starting_gold", return_value=150):
-            self.assertEqual(maker((12,) * 6, "human", "fighter").finish()["gold"], 150 - 75 - 15 - 15)
+            self.assertEqual(maker((12,) * 6, "human", "fighter").finish()["gold"], 150 - 75 - 15 - 15 - 15)
 
 
 class Faces(unittest.TestCase):

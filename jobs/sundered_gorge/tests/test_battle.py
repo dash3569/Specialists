@@ -124,6 +124,21 @@ class OnTheGrid(unittest.TestCase):
         self.assertEqual(made.swap(pip), "short sword")
         self.assertEqual(sum(weapon["in_hand"] for weapon in pip.body.character["weapons"]), 1)
 
+    def test_everyone_but_the_cleric_can_shoot_or_throw(self):
+        made = self.make()
+        foe = made.monsters[0]
+        foe.body.hp = 99
+        for name, weapon, shots in (("Bram", "short bow", 2), ("Ilyen", "dart (thrown)", 3), ("Pip", "sling", 1)):
+            piece = piece_of(made, name)
+            self.assertEqual(made.next_weapon(piece)["name"], weapon)
+            self.assertEqual(made.swap(piece), weapon)
+            for shot in range(shots):
+                self.assertFalse(piece.done)
+                self.hit(made, piece, foe)
+            self.assertTrue(piece.done)
+            self.assertIsNone(foe.foe)                              # a shot doesn't make it turn round
+        self.assertIsNone(made.next_weapon(piece_of(made, "Dorra")))
+
     def test_fighters_cut_down_several_weak_ones(self):
         made = self.make([("gnawer", "knife", 3, 1), ("gnawer", "knife", 4, 1), ("gnawer", "knife", 5, 1)])
         bram = piece_of(made, "Bram")

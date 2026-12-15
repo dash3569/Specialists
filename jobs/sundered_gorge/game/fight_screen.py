@@ -5,7 +5,7 @@ import theme
 from cave_art import dotted, light, stone
 from creatures import portrait
 from faces import face
-from parts import MAP, STORY, VIEW, draw_cards, draw_keys, draw_story, small
+from parts import MAP, STORY, VIEW, called, draw_cards, draw_keys, draw_story, small
 from pixels import Picture, times
 
 LEFT, TOP = VIEW[0] + 6, VIEW[1] + 6
@@ -231,7 +231,7 @@ class FightScreen:
     def swap(self):
         hero = self.battle.active
         name = self.battle.swap(hero)
-        self.say(hero.name, f"Takes the {name} in hand." if name else "Can't change weapons after attacking."
+        self.say(hero.name, f"Takes the {called(name)} in hand." if name else "Can't change weapons after attacking."
                  if hero.swings else "Has no other weapon.")
 
     def next_hero(self):
@@ -336,8 +336,9 @@ class FightScreen:
         if battle.turn in ("start", "over"):
             draw_keys(window, (("Space", "go on"), ("Esc", "main menu"), ("F10", "sound"), ("F11", "full screen")))
         else:
-            draw_keys(window, (("Click", "walk or attack"), ("Space", "same again"), ("Tab", "next hero"), ("W", "weapon"),
-                               ("B", "bandage"), ("E", "end turn"), ("Esc", "menu")))
+            other = battle.next_weapon(battle.active) if active else None
+            draw_keys(window, (("Click", "walk or attack"), ("Space", "same again"), ("Tab", "next hero"),
+                               ("W", f"take {called(other['name'])}" if other else "weapon"), ("B", "bandage"), ("E", "end turn"), ("Esc", "menu")))
 
     def clicked(self, spot):
         if self.battle.turn in ("start", "over") or self.next:
@@ -409,6 +410,8 @@ class FightScreen:
         small(window, x + 94, 78, "Both sides at once" if battle.tied else "Highest goes first", theme.DIM, size=13)
         now = {"heroes": f"{battle.active.name}'s turn" if battle.active else "", "monsters": "Their turn",
                "over": "It is over"}[battle.turn]
+        if battle.turn == "heroes" and battle.active and battle.active.swings:
+            now = f"{battle.active.name} can attack again"
         window.text_to_fit(x, 106, now, 258, 15, OURS if battle.turn == "heroes" else BAD, theme.MONO)
         for i, words in enumerate(battle.log[-8:]):
             recent = i >= len(battle.log[-8:]) - 2
