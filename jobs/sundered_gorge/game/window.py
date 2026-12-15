@@ -1,0 +1,157 @@
+"""The game's window: scaling, drawing helpers, and passing keys and clicks to the screen being shown.
+
+A screen is an object with:
+    draw(window)          draw everything, using the helpers below and the layout size in theme.py
+    key(window, name)     a key was pressed: "up", "return", "escape", "a"...
+    tick(window)          optional: called about 8 times a second, for things that move
+    wheel(window, steps)  optional: mouse wheel, -1 up or 1 down
+Anything clickable is made with button() or click_area().
+"""
+import tkinter as tk
+
+import theme
+
+TICK = 120                    # milliseconds
+
+
+class Window:
+    def __init__(self, first_screen):
+        self.root = tk.Tk()
+        self.root.title(theme.TITLE)
+        self.root.configure(bg=theme.BACK)
+        self.root.geometry(f"{theme.WIDTH}x{theme.HEIGHT}")
+        self.root.minsize(theme.WIDTH // 2, theme.HEIGHT // 2)
+        self.canvas = tk.Canvas(self.root, bg=theme.BACK, highlightthickness=0)
+        self.canvas.pack(fill="both", expand=True)
+        self.zoom, self.left, self.top = 1.0, 0, 0
+        self.size = None
+        self.full_screen = False
+        self.waiting = None
+        self.areas = []              # what can be clicked: (x0, y0, x1, y1, action, when_pointed_at)
+        self.images = {}             # name -> (zoom it was made for, Tk picture)
+        self.screen = first_screen
+        self.canvas.bind("<Configure>", self.resized)
+        self.canvas.bind("<Button-1>", self.clicked)
+        self.canvas.bind("<Motion>", self.pointed)
+        self.canvas.bind("<Button-4>", lambda event: self.wheel(-1))
+        self.canvas.bind("<Button-5>", lambda event: self.wheel(1))
+        self.canvas.bind("<MouseWheel>", lambda event: self.wheel(-1 if event.delta > 0 else 1))
+        self.root.bind("<KeyPress>", self.key)
+        self.canvas.focus_set()
+        self.maximize()
+        self.tick()
+
+    def maximize(self):
+        try:
+            self.root.attributes("-zoomed", True)        # Linux
+        except tk.TclError:
+            try:
+                self.root.state("zoomed")                # Windows and Mac
+            except tk.TclError:
+                pass
+
+    def run(self):
+        self.root.mainloop()
+
+    def close(self):
+        self.root.destroy()
+
+    # ---------- what happens ----------
+    def show(self, screen):
+        self.screen = screen
+        self.redraw()
+
+    def resized(self, event):
+        if (event.width, event.height) == self.size:
+            return
+        self.size = (event.width, event.height)
+        if self.waiting:
+            self.root.after_cancel(self.waiting)
+        self.waiting = self.root.after(60, self.fit)     # wait until the size stops changing
+
+    def fit(self):
+        self.waiting = None
+        width, height = self.size
+        self.zoom = theme.zoom_for(width, height)
+        self.left = max(0, round((width - theme.WIDTH * self.zoom) / 2))
+        self.top = max(0, round((height - theme.HEIGHT * self.zoom) / 2))
+        self.redraw()
+
+    def redraw(self):
+        self.canvas.delete("all")
+        self.areas = []
+        self.canvas.configure(cursor="")
+        self.screen.draw(self)
+
+    def tick(self):
+        if self.size and not self.waiting and hasattr(self.screen, "tick"):
+            self.screen.tick(self)
+        self.root.after(TICK, self.tick)
+
+    def key(self, event):
+        name = event.keysym.lower()
+        if name == "f11":
+            self.full_screen = not self.full_screen
+            self.root.attributes("-fullscreen", self.full_screen)
+            return
+        self.screen.key(self, {"kp_enter": "return", "prior": "pageup", "next": "pagedown"}.get(name, name))
+
+    def wheel(self, steps):
+        if hasattr(self.screen, "wheel"):
+            self.screen.wheel(self, steps)
+
+    def area_at(self, event):
+        x, y = (event.x - self.left) / self.zoom, (event.y - self.top) / self.zoom
+        for area in reversed(self.areas):                # the newest is on top
+            if area[0] <= x <= area[2] and area[1] <= y <= area[3]:
+                return area
+        return None
+
+    def clicked(self, event):
+        area = self.area_at(event)
+        if area:
+            area[4]()
+
+    def pointed(self, event):
+        area = self.area_at(event)
+        self.canvas.configure(cursor="hand2" if area else "")
+        if area and area[5]:
+            area[5]()
+
+    # ---------- drawing, in layout units ----------
+    def x(self, value):
+        return self.left + value * self.zoom
+
+    def y(self, value):
+        return self.top + value * self.zoom
+
+    def box(self, x0, y0, x1, y1, fill, tags=()):
+        self.canvas.create_rectangle(self.x(x0), self.y(y0), self.x(x1), self.y(y1), fill=fill, outline="", tags=tags)
+
+    def panel(self, x0, y0, x1, y1, fill=theme.PANEL, tags=()):
+        """A dark panel with a thin brass edge, like every panel in the mock-ups."""
+        for edge, colour in ((0, theme.EDGE_DARK), (2, theme.EDGE), (4, theme.EDGE_DARK), (6, fill)):
+            self.box(x0 + edge, y0 + edge, x1 - edge, y1 - edge, colour, tags)
+
+    def font(self, size, family=theme.SERIF, bold=True):
+        return (family, -max(6, round(size * self.zoom)), "bold" if bold else "normal")
+
+    def text(self, x, y, words, size=17, colour=theme.TEXT, family=theme.SERIF, bold=True, anchor="nw", width=None,
+             tags=()):
+        return self.canvas.create_text(self.x(x), self.y(y), text=words, fill=colour, anchor=anchor, tags=tags,
+                                       font=self.font(size, family, bold), width=width * self.zoom if width else 0)
+
+    def picture(self, name, art, x, y, tags=()):
+        """Show a pixels.Picture. The Tk copy is kept under its name until the window changes size."""
+        if self.images.get(name, (None,))[0] != self.zoom:
+            self.images[name] = (self.zoom, tk.PhotoImage(data=art.ppm(theme.PIXEL * self.zoom), format="ppm"))
+        self.canvas.create_image(self.x(x), self.y(y), image=self.images[name][1], anchor="nw", tags=tags)
+
+    def click_area(self, x0, y0, x1, y1, action, when_pointed_at=None):
+        self.areas.append((x0, y0, x1, y1, action, when_pointed_at))
+
+    def button(self, x0, y0, x1, y1, words, action, chosen=False, when_pointed_at=None, size=17):
+        self.box(x0, y0, x1, y1, theme.GOLD if chosen else theme.EDGE)
+        self.box(x0 + 2, y0 + 2, x1 - 2, y1 - 2, theme.KEY_BACK if chosen else theme.PANEL_DARK)
+        self.text((x0 + x1) / 2, (y0 + y1) / 2, words, size, theme.KEY_TEXT if chosen else theme.TEXT, anchor="center")
+        self.click_area(x0, y0, x1, y1, action, when_pointed_at)
