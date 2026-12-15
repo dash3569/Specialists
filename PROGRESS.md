@@ -2,16 +2,16 @@
 
 Whoever is working updates this after every step. Newest notes at the top of the log.
 
-**Now:** milestone 1, steps 1 to 4 are done. Start the game with `python3 jobs/sundered_gorge/game/main.py`.
+**Now:** milestone 1, steps 1 to 5 are done. Start the game with `python3 jobs/sundered_gorge/game/main.py`.
 **Half done:** nothing.
-**Next step:** Milestone 1, step 5 (the Gnawer warrens map). Waiting for the owner to say go.
+**Next step:** Milestone 1, step 6 (first-person view, moving and turning). Waiting for the owner to say go.
 
 ## Milestone 1: make a party and walk the Gnawer warrens (no fighting yet)
 - [x] 1. Game folder, main window, title screen, Credits / License screen
 - [x] 2. The character record (every field of the export format, `"format": 1`) in its own file, with tests
 - [x] 3. Making a party: roll your own, or the ready-made four
 - [x] 4. Thornwatch's menu (places not built yet say so)
-- [ ] 5. The Gnawer warrens map, designed by hand, with a test that every room can be reached
+- [x] 5. The Gnawer warrens map, designed by hand, with a test that every room can be reached
 - [ ] 6. First-person view in pixel art with torchlight; moving and turning
 - [ ] 7. The map that fills itself in
 - [ ] 8. Sounds, then a full check; the owner plays it
@@ -34,6 +34,9 @@ Whoever is working updates this after every step. Newest notes at the top of the
 - `parts.py`: the pieces of the main screen layout (party cards, key bar, story panel, map of the wilds, portraits).
 - `thornwatch.py`: the town menu. PLACES holds the texts; a place with a last text shows it as "not built yet".
   The gate is where the way to the warrens goes in (step 6). The inn already gives rumours, one a day.
+- `level.py`: `Level`, a cave drawn with letters (its top comment lists them), with rooms, groups, things and traps.
+  It never changes in play: doors opened, traps found and squares seen belong in `Adventure`.
+- `warrens.py`: the Gnawer warrens. Add later lairs to LEVELS in `tests/test_levels.py` to get the same checks.
 
 ## Later milestones (see "Build order" in the design)
 2 fighting; 3 shops, gear, character sheet, Grenn caves; 4 spells, Tusk hall, Coiled Dark;
@@ -46,6 +49,9 @@ None yet.
 None right now.
 
 ## Log
+- 2026-12-15 (Claude): step 5 done. The map is not in the game yet; step 6 shows it. For milestone 2: the design says
+  the tunnels are too low for tall characters to fight well, and no rule for that is written yet. The junk store's
+  key is not placed anywhere, so for now only a thief could open it (it is an extra, not needed to finish).
 - 2026-12-15 (Claude): step 4 done. The inn's rumours are written already (RUMOURS in adventure.py, six of them lies).
 - 2026-12-15 (Claude): the owner found the rolled scores too low, so each is now the best of three rolls of 3d6
   (OUR RULE in rules_tables.py).
