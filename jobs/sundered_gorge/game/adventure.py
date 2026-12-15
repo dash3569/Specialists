@@ -26,6 +26,7 @@ RUMOURS = (
 class Adventure:
     def __init__(self, heroes):
         self.heroes = heroes
+        self.spells = {hero["id"]: list(hero["spells_prepared"]) for hero in heroes}     # what each prepares every night
         self.day = 1
         self.heard = []              # numbers of the rumours heard so far, in order
         self.heard_on = 0            # the day of the last one
@@ -52,8 +53,10 @@ class Adventure:
         self.patch_up()
 
     def patch_up(self):
-        """FOR NOW, until resting and the chapel are built: a night in town heals everybody and wakes the dead."""
+        """FOR NOW, until resting and the chapel are built: a night in town heals everybody and wakes the dead.
+        Casters prepare the same spells again."""
         for hero in self.heroes:
+            hero["spells_prepared"] = list(self.spells[hero["id"]])
             hero["condition"], hero["hit_points"] = "alive", hero["max_hit_points"]
 
 

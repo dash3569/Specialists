@@ -6,6 +6,7 @@ from unittest.mock import patch
 import battle
 import fight
 import party
+import spells
 import rules_tables as rules
 from adventure import Adventure, Cave
 from battle import Battle, far
@@ -23,7 +24,7 @@ def piece_of(fight_now, name):
     return next(piece for piece in fight_now.heroes if piece.name == name)
 
 
-class OnTheGrid(unittest.TestCase):
+class Grid(unittest.TestCase):
     def make(self, foes=(("gnawer", "knife", 4, 1),), order=(6, 1), squares=ROOM, **more):
         """Bram, Dorra, Ilyen and Pip against some foes, with nobody surprised. order: the two sides' dice."""
         self.party = party.ready_made()
@@ -40,6 +41,8 @@ class OnTheGrid(unittest.TestCase):
         with patch.object(rules, "roll", side_effect=[die, damage]):
             return fight_now.attack(piece, target)
 
+
+class OnTheGrid(Grid):
     def test_the_front_two_stand_in_front_and_foes_keep_apart(self):
         made = self.make([("gnawer", "knife", 3, 6)] * 4)
         self.assertEqual({piece_of(made, "Bram").at, piece_of(made, "Dorra").at}, {(3, 6), (4, 6)})
@@ -235,6 +238,128 @@ class OnTheGrid(unittest.TestCase):
         self.assertEqual(made.turn, "monsters")
 
 
+class Magic(Grid):
+    def ready(self, made, name, *prepared):
+        hero = piece_of(made, name)
+        hero.body.character["spells_prepared"] = list(prepared)
+        made.active = hero
+        return hero
+
+    def cast(self, made, hero, name, spot, *dice):
+        with patch.object(rules, "roll", side_effect=dice), patch.object(rules, "percent", return_value=False):
+            return spells.cast(made, hero, name, spot)
+
+    def test_sleep_takes_the_weakest_and_one_blow_finishes_them(self):
+        made = self.make([("gnawer", "knife", 3, 1), ("gnawer", "knife", 4, 1), ("gnawer chief", "chief", 5, 1)])
+        a, b, chief = made.monsters
+        a.body.hp, b.body.hp, chief.body.hp = 5, 2, 9
+        ilyen = self.ready(made, "Ilyen", "sleep")
+        self.put(made, Ilyen=(4, 4))
+        self.cast(made, ilyen, "sleep", (4, 1), 1, 0)
+        self.assertEqual([foe.asleep for foe in (a, b, chief)], [False, True, False])
+        self.assertEqual((ilyen.done, ilyen.body.character["spells_prepared"]), (True, []))
+        bram = piece_of(made, "Bram")
+        self.put(made, Bram=(4, 2))
+        made.attack(bram, b)                                        # no dice at all
+        self.assertEqual(made.monsters, [a, chief])
+
+    def test_sleepers_do_nothing_until_they_wake(self):
+        made = self.make()
+        foe = made.monsters[0]
+        ilyen = self.ready(made, "Ilyen", "sleep")
+        self.put(made, Ilyen=(4, 3), Pip=(4, 2))
+        self.cast(made, ilyen, "sleep", (4, 1), 4)
+        pip = piece_of(made, "Pip")
+        self.assertFalse(made.risk(pip, [(4, 3)]))
+        made.swap(pip)
+        self.assertIsNone(made.why_not(pip, foe))                   # it isn't "too close" any more
+        with patch.object(rules, "roll", return_value=3):
+            for _ in range(4):
+                for piece in made.heroes:
+                    if not piece.done:
+                        made.end(piece)
+                self.assertTrue(foe.asleep)
+                self.assertEqual(made.turn, "heroes")
+            for piece in made.heroes:
+                made.end(piece)
+        self.assertFalse(foe.asleep)
+
+    def test_magic_missile_never_misses_but_needs_sight(self):
+        made = self.make()
+        foe, ilyen = made.monsters[0], self.ready(made, "Ilyen", "magic missile")
+        foe.body.hp = 9
+        made.squares = ROOM - {(x, 4) for x in range(8)}
+        self.assertEqual(spells.aims(made, ilyen, "magic missile"), set())
+        made.squares = ROOM
+        self.cast(made, ilyen, "magic missile", foe.at, 5)
+        self.assertEqual(foe.body.hp, 4)
+
+    def test_burning_hands_covers_three_squares(self):
+        made = self.make([("gnawer", "knife", 3, 1), ("gnawer", "knife", 4, 1), ("gnawer", "knife", 6, 1)])
+        ilyen = self.ready(made, "Ilyen", "burning hands")
+        self.put(made, Ilyen=(4, 2))
+        for foe in made.monsters:
+            foe.body.hp = 3
+        people = list(made.monsters)
+        self.cast(made, ilyen, "burning hands", (4, 1))
+        self.assertEqual([foe.body.hp for foe in people], [2, 2, 3])
+
+    def test_shield_bless_and_protection(self):
+        made = self.make()
+        foe, bram = made.monsters[0], piece_of(made, "Bram")
+        ilyen = self.ready(made, "Ilyen", "shield")
+        self.cast(made, ilyen, "shield", ilyen.at)
+        foe.at = (3, 5)
+        with patch.object(rules, "roll", side_effect=[10]):
+            self.assertEqual(fight.strike(foe.body, ilyen.body, **made.magic(foe, ilyen)).needed,
+                             rules.to_hit_needed("fighter", 0, 4))
+        foe.at = (4, 1)
+        dorra = self.ready(made, "Dorra", "bless")
+        self.cast(made, dorra, "bless", dorra.at)
+        self.assertEqual(made.magic(bram, foe)["extra"], 1)
+        dorra.swings, dorra.done = 0, False
+        dorra.body.character["spells_prepared"] = ["protection from evil"]
+        self.cast(made, dorra, "protection from evil", bram.at)
+        self.assertEqual(made.magic(foe, bram)["extra"], -2)
+        rat = battle.Piece(fight.Monster("giant rat"), "the rat", "rat", (0, 0), "monsters")
+        self.assertEqual(made.magic(rat, bram)["extra"], 0)         # a rat isn't evil, only hungry
+
+    def test_cure_gets_somebody_up_again(self):
+        made = self.make()
+        dorra, bram, pip = self.ready(made, "Dorra", "cure light wounds"), piece_of(made, "Bram"), piece_of(made, "Pip")
+        self.assertEqual(spells.aims(made, dorra, "cure light wounds"), set())      # nobody is hurt
+        bram.body.wound(bram.body.character["hit_points"] + 2)
+        pip.at = bram.at                                            # standing over the body
+        self.cast(made, dorra, "cure light wounds", bram.at, 8)
+        self.assertEqual((bram.body.character["hit_points"], bram.standing, bram.body.bleeding), (6, True, False))
+        self.assertNotEqual(bram.at, pip.at)
+
+    def test_being_hurt_stops_casting_until_the_next_round(self):
+        made = self.make()
+        ilyen = self.ready(made, "Ilyen", "sleep")
+        ilyen.body.character["hit_points"] = 4
+        made.land([fight.Harm(ilyen.body, 1)])
+        self.assertIn("concentrate", spells.why_not(ilyen))
+        with patch.object(rules, "roll", side_effect=[6, 1]):
+            made.new_round()
+        self.assertIsNone(spells.why_not(ilyen))
+
+    def test_a_night_in_town_brings_spells_back(self):
+        heroes = party.ready_made()
+        game = Adventure(heroes)
+        before = [list(hero["spells_prepared"]) for hero in heroes]
+        for hero in heroes:
+            hero["spells_prepared"] = []
+        game.back_to_town()
+        self.assertEqual([hero["spells_prepared"] for hero in heroes], before)
+
+    def test_every_spell_has_everything(self):
+        first = {name for name, spell in rules.SPELLS.items() if spell["level"] == 1}
+        self.assertEqual(first, set(spells.WORK))
+        self.assertEqual(first, set(spells.CHOOSE))
+        self.assertEqual(first, set(rules.SPELL_NUMBERS))
+
+
 class WholeFights(unittest.TestCase):
     def test_every_room_from_every_side_to_the_end(self):
         """Many fights with "the same again" and random other choices. Nobody may ever stand in rock or in each other."""
@@ -252,7 +377,11 @@ class WholeFights(unittest.TestCase):
                 if WARRENS.room_at(*spot) or not beside:
                     continue
                 for _ in range(3):
-                    made = Battle.in_room(cave, room, spot, party.ready_made())
+                    heroes = party.ready_made()
+                    for hero in heroes:
+                        mine = [name for name in spells.WORK if rules.SPELLS[name]["class"] == hero["class"]]
+                        hero["spells_prepared"] = random.choices(mine, k=3) if mine else []
+                    made = Battle.in_room(cave, room, spot, heroes)
                     self.assertEqual(len(made.monsters), len(people))
                     made.begin()
                     self.play(made)
@@ -276,6 +405,12 @@ class WholeFights(unittest.TestCase):
             if made.tendable(hero):
                 made.tend(hero, made.tendable(hero)[0])
                 continue
+            if random.random() < .5 and not spells.why_not(hero):
+                name = random.choice(sorted(spells.prepared(hero)))
+                spots = sorted(spells.aims(made, hero, name))
+                if spots:
+                    spells.cast(made, hero, name, random.choice(spots))
+                    continue
             if random.random() < .2:
                 made.swap(hero)
             if random.random() < .2 and made.ways(hero) and not hero.swings:
@@ -335,13 +470,37 @@ class OnScreen(unittest.TestCase):
     def test_losing_means_being_carried_home_and_patched_up(self):
         for hero in self.game.heroes:
             hero["hit_points"] = 1
-        with patch.dict(fight.MONSTERS, {"gnawer": fight.Kind(6, 0, -5, "1d6", 90, None)}):
+        with patch.dict(fight.MONSTERS, {"gnawer": fight.Kind(6, 0, -5, "1d6", 90, None, True)}):
             screen = self.window.screen
             for monster in screen.battle.monsters:
                 monster.body = fight.Monster("gnawer")
             self.assertEqual(self.play().battle.winner, "monsters")
         self.assertEqual((self.home, self.game.day), ([True], 2))
         self.assertTrue(all(h["hit_points"] == h["max_hit_points"] and h["condition"] == "alive" for h in self.game.heroes))
+
+    def test_casting_with_keys_and_clicks(self):
+        self.press("space")
+        screen = self.window.screen
+        while screen.battle.turn != "heroes":
+            self.window.wait()
+        ilyen = piece_of(screen.battle, "Ilyen")
+        ilyen.hurt, ilyen.swings, screen.battle.active = False, 0, ilyen
+        self.press("c")
+        self.assertEqual(screen.casting, "choose")
+        self.press("space")                                         # must not attack while the list is open
+        self.assertEqual(screen.casting, "choose")
+        self.press("1")
+        self.assertEqual(screen.casting, "sleep")
+        self.press("escape")
+        self.assertEqual((screen.casting, screen.leaving), (None, False))
+        self.press("c")
+        self.press("1")
+        spot = sorted(spells.aims(screen.battle, ilyen, "sleep"))[0]
+        screen.point(spot)
+        screen.clicked(spot)
+        self.window.wait()
+        self.assertEqual(ilyen.body.character["spells_prepared"], [])
+        self.assertIsNone(screen.casting)
 
     def test_keys(self):
         self.press("space")

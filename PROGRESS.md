@@ -2,12 +2,11 @@
 
 Whoever is working updates this after every step. Newest notes at the top of the log.
 
-**Now:** milestone 2, steps 3a and 3b are complete: fights on a grid, with ranged weapons. Start the game with
+**Now:** milestone 2, steps 3a to 3c are complete: fights on a grid, with ranged weapons and first-level spells. Start the game with
 `python3 jobs/sundered_gorge/game/main.py`.
 **Half done:** nothing. `settings.txt` shows as changed in git: that is the owner's own model choice, not a cut-off
 step. Leave it alone and keep it out of commits.
-**Next step:** when the owner says go: step 3c, first-level spells in fights, then step 3d, the character sheet (the owner
-agreed to this order).
+**Next step:** when the owner says go: step 3d, the character sheet (the owner agreed to this order).
 Stop after every step so the owner can check usage.
 
 ## Milestone 2: fighting in the warrens (plan shown to the owner on 2026-12-15, no changes asked for)
@@ -18,10 +17,11 @@ Stop after every step so the owner can check usage.
 - [x] 3a. The fight screen: a grid; click a square to move and a monster to attack; one key repeats the last action;
       dice shown with the number needed
 - [x] 3b. Ranged weapons for everyone but the cleric, and the spare weapons shown on the cards
-- [ ] 3c. First-level spells in fights: sleep, magic missile, shield, burning hands, cure light wounds, bless,
+- [x] 3c. First-level spells in fights: sleep, magic missile, shield, burning hands, cure light wounds, bless,
       protection from evil. Slots come back with a night in town
 - [ ] 3d. The character sheet, moved up from milestone 3 because the owner missed it: abilities, armour class, spells, gear;
-      change what is worn and in hand
+      change what is worn and in hand. Also choose which spells to prepare (keep `Adventure.spells` in step with it), and
+      perhaps cast cure light wounds outside a fight
 - [ ] 4. Monsters that think: move, gang up, and run when it goes badly (Gnawers are cowards). Now they walk straight at
       the nearest hero. Also the fighter's "hold the line" (see the design), and the party's retreat by
       the way it came in
@@ -78,6 +78,8 @@ Stop after every step so the owner can check usage.
 - `battle.py` is one fight on the grid (no tkinter): turns, walking, sight, who is behind whom, "the same again", simple
   monsters. Its top comment says how a round goes. Each cave square is 2 x 2 fight squares. `Cave.beaten` holds the
   rooms that were won. `creatures.residents()` says who fights in a room and where they stand.
+- `spells.py` casts the first-level spells (its top comment says how); numbers in `rules_tables.SPELL_NUMBERS`.
+  `Piece.effects` holds the spells working on somebody. `Adventure.spells` is what each hero prepares every night.
 - `fight_screen.py` shows a Battle and passes it keys and clicks. Things that happen after a pause go through after();
   Space skips the pause. `explore.py` starts fights (meet, start_fight).
 
@@ -101,6 +103,11 @@ Not needed for step 1. Ask before the step that needs them:
 - The sounds, except harsh or buzzy ones: the first door creak had to go. An AI can't hear, so ask.
 
 ## Log
+- 2026-12-15 (Claude): step 3c done, all seven first-level spells. My choices, told to the owner: these spells only touch
+  those they are meant for; a caster hurt earlier in the round can't cast until the next one, but loses no spell. Which
+  spells are prepared can't be changed yet, so clerics only have cure light wounds ready: that comes with the sheet.
+  Automatic fights with sleep, full health and spells in every room (400 each): 99% to 100% won everywhere. Sleep comes
+  once a day, so a whole trip is harder than that.
 - 2026-12-15 (Claude): free swings done (the owner said yes). Red dots show where leaving costs one. Clicking an enemy or
   using Space never takes such a way by itself; the player has to walk it.
 - 2026-12-15 (Claude): step 3b done. The owner played 3a and missed spells, a character pane and ranged weapons (only the

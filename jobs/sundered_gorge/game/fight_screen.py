@@ -1,12 +1,14 @@
 """The fight screen: the grid, the dice, and whose turn it is. battle.py knows the rules; this shows it and asks it."""
 import math
 
+import spells
 import theme
 from battle import far
 from cave_art import dotted, light, stone
 from creatures import portrait
 from faces import face
-from parts import MAP, STORY, VIEW, called, draw_cards, draw_keys, draw_story, small
+from fight import Harm
+from parts import MAGIC, MAP, STORY, VIEW, called, draw_cards, draw_keys, draw_story, small
 from pixels import Picture, times
 
 LEFT, TOP = VIEW[0] + 6, VIEW[1] + 6
@@ -72,6 +74,8 @@ class FightScreen:
         self.roll = None             # (title, Strike, notes): shown in place of the story
         self.next = None             # what happens by itself after a pause; nothing can be chosen meanwhile
         self.leaving = False
+        self.casting = None          # "choose" while the list of spells is open, then the spell being aimed
+        self.pointed = None          # the square under the mouse, while aiming
         self.shown = {}              # piece -> the square to draw it on while it walks
         xs, ys = [x for x, _ in battle.squares], [y for _, y in battle.squares]
         across, down = max(xs) - min(xs) + 1, max(ys) - min(ys) + 1
@@ -120,7 +124,14 @@ class FightScreen:
     def key(self, window, name):
         self.window = window
         battle = self.battle
-        if name == "escape":
+        if self.casting and not self.next and battle.turn == "heroes" and name in "escape c 1 2 3 4 5 6 7".split():
+            ready = list(spells.prepared(battle.active))
+            if name.isdigit():
+                if self.casting == "choose" and int(name) <= len(ready):
+                    self.aim(ready[int(name) - 1])
+                return
+            self.stop_casting()
+        elif name == "escape":
             if self.leaving:
                 window.show(self.title_screen)
                 return
@@ -135,16 +146,22 @@ class FightScreen:
             if name in ("space", "return"):
                 self.go_on()
             return
+        elif self.casting and name in ("space", "return"):
+            return
         elif name in ("space", "return"):
             self.again()
             return
+        elif name == "c":
+            self.open_spells()
         elif name in ARROWS:
             x, y = battle.active.at
             self.choose((x + ARROWS[name][0], y + ARROWS[name][1]))
             return
         elif name == "tab":
+            self.casting = None
             self.next_hero()
         elif name == "w":
+            self.casting = None
             self.swap()
         elif name == "e":
             self.end()
@@ -173,6 +190,9 @@ class FightScreen:
         """A square was clicked: strike who is there, bandage them, take over that hero, or walk there."""
         battle = self.battle
         if self.next or battle.turn != "heroes":
+            return
+        if self.casting:
+            self.cast_at(spot)
             return
         hero, there, down = battle.active, battle.standing_at(spot), battle.fallen_at(spot)
         self.leaving = False
@@ -227,7 +247,13 @@ class FightScreen:
         self.show_walk(hero, came_from, way, lambda: self.strike(hero, target))
 
     def strike(self, piece, target):
-        self.show_roll(piece, target, self.battle.tied, self.battle.attack(piece, target))
+        tied, asleep = self.battle.tied, target.asleep
+        blow = self.battle.attack(piece, target)
+        if asleep and isinstance(blow, Harm):
+            self.window.play("dice")
+            self.say(piece.name, f"{cap(target.name)} never wakes up.")
+        else:
+            self.show_roll(piece, target, tied, blow)
         self.carry_on()
 
     def show_roll(self, piece, target, tied, blow, doing="attacks"):
@@ -244,6 +270,49 @@ class FightScreen:
         self.battle.tend(hero, ally)
         self.say(hero.name, f"Ties a bandage round {ally.name}'s wounds. The bleeding stops.")
         self.carry_on()
+
+    # ---------- spells ----------
+    def open_spells(self):
+        reason = spells.why_not(self.battle.active)
+        if reason:
+            self.say("No spell now", reason)
+        else:
+            self.casting, self.roll = "choose", None
+
+    def stop_casting(self):
+        self.casting = self.pointed = None
+
+    def aim(self, name):
+        hero = self.battle.active
+        if spells.CHOOSE[name] is None:
+            self.cast(name, hero.at)
+        elif not spells.aims(self.battle, hero, name):
+            self.stop_casting()
+            self.say(cap(name), "There is nobody it would help." if name == "cure light wounds" else
+                     "There is nobody in reach and in sight.")
+        else:
+            self.casting, self.pointed = name, None
+        self.window.redraw()
+
+    def cast_at(self, spot):
+        """A square was chosen while the spells are open. Choosing one that can't be reached does nothing."""
+        if self.casting != "choose" and spot in spells.aims(self.battle, self.battle.active, self.casting):
+            self.cast(self.casting, spot)
+
+    def cast(self, name, spot):
+        hero, tied = self.battle.active, self.battle.tied
+        self.stop_casting()
+        self.window.play("room")
+        words = spells.cast(self.battle, hero, name, spot)
+        if tied and name in ("magic missile", "burning hands"):
+            words += "\n\nBoth sides act at once: the damage lands when everybody has acted."
+        self.say(f"{hero.name} casts {name}", words)
+        self.carry_on()
+
+    def point(self, spot):
+        if self.casting not in (None, "choose") and spot != self.pointed:
+            self.pointed = spot
+            self.window.redraw()
 
     def swap(self):
         hero = self.battle.active
@@ -328,7 +397,7 @@ class FightScreen:
         window.panel(*VIEW)
         window.picture(self.name, self.floor, LEFT, TOP)
         choosing = battle.turn == "heroes" and not self.next
-        if choosing:
+        if choosing and not self.casting:
             self.draw_choices(window)
         for piece in battle.heroes:
             if not piece.standing:
@@ -336,32 +405,68 @@ class FightScreen:
         for piece in battle.monsters + battle.heroes:
             if piece.standing:
                 self.draw_piece(window, piece)
+        if choosing and self.casting not in (None, "choose"):
+            self.draw_aim(window)
         for spot in battle.squares:
             x, y = self.corner(spot)
             window.click_area(x, y, x + self.size * theme.PIXEL, y + self.size * theme.PIXEL,
-                              lambda spot=spot: self.clicked(spot))
+                              lambda spot=spot: self.clicked(spot), lambda spot=spot: self.point(spot))
         self.draw_turn(window)
         if self.leaving:
             draw_story(window, *LEAVE)
+        elif choosing and self.casting:
+            self.draw_spells(window)
         elif self.roll:
             self.draw_roll(window)
         else:
             draw_story(window, *self.story)
         active = battle.active.body.character if battle.turn == "heroes" and battle.active else None
         done = [piece.body.character for piece in battle.heroes if piece.done] if battle.turn == "heroes" else []
-        draw_cards(window, self.adventure.heroes, active, done)
+        draw_cards(window, self.adventure.heroes, active, done, {
+            piece.body.character["id"]: ", ".join(cap(f"{name} ({left})") for name, left in piece.effects.items())
+            for piece in battle.heroes if piece.standing and piece.effects})
         if battle.turn in ("start", "over"):
             draw_keys(window, (("Space", "go on"), ("Esc", "main menu"), ("F10", "sound"), ("F11", "full screen")))
         else:
             other = battle.next_weapon(battle.active) if active else None
-            draw_keys(window, (("Click", "walk or attack"), ("Space", "same again"), ("Tab", "next hero"),
-                               ("W", f"take {called(other['name'])}" if other else "weapon"), ("B", "bandage"), ("E", "end turn"), ("Esc", "menu")))
+            magic = (("C", "cast"),) if active and spells.prepared(battle.active) else ()
+            draw_keys(window, (("Click", "walk, attack"), ("Space", "again"), ("Tab", "next hero"),
+                               ("W", f"take {called(other['name'])}" if other else "weapon"), *magic, ("B", "bandage"), ("E", "end"), ("Esc", "menu")))
 
     def clicked(self, spot):
         if self.battle.turn in ("start", "over") or self.next:
             self.key(self.window, "space")
         else:
             self.choose(spot)
+
+    def draw_spells(self, window):
+        """The list of spells ready to cast, or what to do with the one chosen."""
+        hero = self.battle.active
+        if self.casting != "choose":
+            words = spells.CHOOSE[self.casting]
+            if self.pointed in spells.aims(self.battle, hero, self.casting):
+                people = spells.touched(self.battle, hero, self.casting, self.pointed)
+                words += f"\n\nHere it reaches {spells.names(people)}." if people else "\n\nNobody is there."
+            draw_story(window, cap(self.casting), words + "\n\n(Esc to choose something else)")
+            return
+        draw_story(window, f"{hero.name}'s spells", "")
+        x, y = STORY[0] + 20, STORY[1] + 44
+        for i, (name, count) in enumerate(spells.prepared(hero).items()):
+            words = f"{i + 1}  {cap(name)}" + (f" x{count}" if count > 1 else "")
+            window.button(x, y + i * 34, x + 258, y + i * 34 + 28, words, lambda name=name: self.aim(name), size=14)
+        small(window, x, STORY[3] - 34, "(Esc to do something else)", theme.DIM, size=12)
+
+    def draw_aim(self, window):
+        """Blue dots where the spell may go, and a blue frame round everything it covers under the mouse."""
+        battle, hero, half = self.battle, self.battle.active, self.size * theme.PIXEL / 2
+        allowed = spells.aims(battle, hero, self.casting)
+        for spot in allowed:
+            x, y = self.corner(spot)
+            window.box(x + half - 4, y + half - 4, x + half + 4, y + half + 4, "#101828")
+            window.box(x + half - 3, y + half - 3, x + half + 3, y + half + 3, MAGIC)
+        if self.pointed in allowed:
+            for spot in spells.squares(battle, hero, self.casting, self.pointed):
+                self.frame(window, spot, MAGIC, 3)
 
     def draw_choices(self, window):
         """Dots where the active hero can walk: gold ones for a backstab, red ones where leaving gives a free swing.
@@ -391,7 +496,7 @@ class FightScreen:
         fits = (wide - 4) * window.zoom / max(art.width, art.height)
         pixel = (int(fits) if fits >= 2 else fits) / window.zoom       # whole dots, unless they would be very small
         if piece.side == "monsters":
-            struck = battle.turn == "heroes" and not self.next and battle.way_to(battle.active, piece) is not None
+            struck = battle.turn == "heroes" and not self.next and not self.casting and battle.way_to(battle.active, piece) is not None
             self.frame(window, spot, "#f0603c" if struck else THEIRS, 4 if struck else 2)
         elif piece.standing:
             active = battle.turn == "heroes" and piece is battle.active
@@ -403,6 +508,11 @@ class FightScreen:
             for a, b in (((0, 0), (1, 1)), ((1, 0), (0, 1))):
                 window.line([(x + 6 + a[0] * (wide - 12), y + 6 + a[1] * (wide - 12)),
                              (x + 6 + b[0] * (wide - 12), y + 6 + b[1] * (wide - 12))], "#c03428", 2)
+            return
+        if piece.asleep:
+            for dx, dy, size in ((.62, .2, 13), (.78, .02, 17)):
+                window.text(x + wide * dx + 1, y + wide * dy + 1, "z", size, "#101828")
+                window.text(x + wide * dx, y + wide * dy, "z", size, MAGIC)
             return
         dx, dy = piece.facing                        # a small arrowhead on the side they face
         n, half = math.hypot(dx, dy), wide / 2

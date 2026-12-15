@@ -503,3 +503,20 @@ SPELLS = {
         "duration": "3 + 1 per caster level", "save": None,
         "effect": "Targets move twice as far and attack twice as often (not cast spells faster)."},
 }
+
+# The numbers of the spells that work in fights so far, for the code (SPELLS above says the same in words).
+# (a, b) means a + b per caster level: range in squares, rounds in battle rounds. reach: squares round the middle one.
+# OUR RULE: these first-level spells only touch the enemies (or the friends) they are meant for.
+# OUR RULE: a caster who was hurt earlier in the round can't concentrate and can't cast until the next one. This stands
+# in for points 2 and 4 of the battle round: nobody has to choose a spell before initiative, and no spell is lost.
+SPELL_NUMBERS = {
+    "cure light wounds": {"range": (1, 0), "heals": "1d8"},
+    "bless": {"range": (6, 0), "reach": 2, "rounds": (6, 0), "to_hit": 1},
+    "protection from evil": {"range": (1, 0), "rounds": (0, 3), "enemy_to_hit": -2},
+    "magic missile": {"range": (6, 1), "damage": "1d4+1", "missiles": {1: 1, 3: 2, 5: 3}},
+    "sleep": {"range": (3, 1), "reach": 1, "rounds": (0, 5),       # how many: (up to these hit dice, plus), dice
+              "how_many": (((1, 0), "4d4"), ((2, 0), "2d4"), ((3, 0), "1d4"), ((4, 0), "1d2"), ((4, 4), "1d2-1"))},
+    "shield": {"rounds": (0, 5), "armour_class": 4},               # 4 is against blows; 2 thrown, 3 arrows
+    "burning hands": {"range": (1, 0), "damage_per_level": 1},
+}
+HELPLESS_DIES_UP_TO = 4         # hit dice: one blow kills a sleeper this big or smaller

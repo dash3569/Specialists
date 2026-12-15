@@ -12,6 +12,7 @@ STORY = (848, 308, 1146, 526)
 CARDS_TOP = 534
 KEYS_TOP = 686
 GREEN, AMBER, RED = "#5eaa54", "#d6a032", "#ce4234"
+MAGIC = "#8fb8f0"
 
 
 def small(window, x, y, words, colour=theme.TEXT, width=None, size=14):
@@ -35,8 +36,9 @@ def describe(hero):
     return f"{hero['race'].capitalize()} {hero['class']} {hero['level']}"
 
 
-def draw_cards(window, heroes, active=None, done=()):
-    """The four characters along the bottom. In a fight: whose turn it is, and who has finished for this round."""
+def draw_cards(window, heroes, active=None, done=(), effects=None):
+    """The four characters along the bottom. In a fight: whose turn it is, who has finished for this round, and the
+    spells working on them, {id: words}."""
     for i, hero in enumerate(heroes):
         x, y = 10 + i * 286, CARDS_TOP
         window.panel(x, y, x + 278, y + 144)
@@ -63,7 +65,10 @@ def draw_cards(window, heroes, active=None, done=()):
             words += f"   Spells {len(hero['spells_prepared'])}"
         window.text_to_fit(x + 16, y + 106, words, 246, 14, theme.TEXT, theme.MONO, False)
         others = [called(other["name"]) for other in hero["weapons"] if other is not weapon]
-        if others:
+        working = (effects or {}).get(hero["id"])
+        if working:
+            window.text_to_fit(x + 16, y + 122, working, 246, 12, MAGIC, theme.MONO, False)
+        elif others:
             window.text_to_fit(x + 16, y + 122, f"Also: {', '.join(others)}", 246, 12, theme.DIM, theme.MONO, False)
 
 

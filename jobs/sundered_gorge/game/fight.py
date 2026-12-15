@@ -9,13 +9,14 @@ import rules_tables as rules
 
 
 # move: feet a turn, like a character's. sort: what "to_hit_bonus_vs" in rules.RACES looks at, or None.
-Kind = namedtuple("Kind", "hd plus ac damage move sort")
+# evil: "protection from evil" works against it.
+Kind = namedtuple("Kind", "hd plus ac damage move sort evil")
 
 MONSTERS = {
-    "giant rat": Kind(1, -4, 8, "1d3", 120, None),
-    "gnawer": Kind(1, -2, 7, "1d4", 90, "goblin-kind"),
-    "gnawer guard": Kind(1, 0, 6, "1d6", 90, "goblin-kind"),
-    "gnawer chief": Kind(2, 0, 5, "1d6+1", 90, "goblin-kind"),
+    "giant rat": Kind(1, -4, 8, "1d3", 120, None, False),
+    "gnawer": Kind(1, -2, 7, "1d4", 90, "goblin-kind", True),
+    "gnawer guard": Kind(1, 0, 6, "1d6", 90, "goblin-kind", True),
+    "gnawer chief": Kind(2, 0, 5, "1d6+1", 90, "goblin-kind", True),
 }
 
 
@@ -60,6 +61,16 @@ class Hero:
     def wound(self, damage):
         if damage > 0 and self.character["condition"] == "alive":
             self._lose_hp(damage, fatal=self.unconscious)
+
+    def heal(self, amount):
+        """Returns how many hit points came back. It stops the bleeding too."""
+        hero = self.character
+        if hero["condition"] != "alive":
+            return 0
+        before = hero["hit_points"]
+        hero["hit_points"] = min(hero["max_hit_points"], before + amount)
+        self.bleeding = False
+        return hero["hit_points"] - before
 
     def bleed(self):
         """Once per round while down. Blood loss isn't a new wound."""
@@ -109,6 +120,10 @@ def attacks_per_round(hero, target):
     return 1
 
 
+# Damage without a roll to hit, for apply_phase: magic, or a blow at somebody asleep.
+Harm = namedtuple("Harm", "target damage")
+
+
 class Strike(namedtuple("Strike", "target die needed bonus damage_roll multiplier damage_bonus")):
     __slots__ = ()
 
@@ -124,8 +139,9 @@ class Strike(namedtuple("Strike", "target die needed bonus damage_roll multiplie
 
 
 def strike(attacker, target, *, rear=False, unaware=False, busy=False,
-           prone=False, stunned=False, invisible=False, distance_ft=0, low_roof=False):
-    """Roll without applying damage. All warrens targets are man-sized or smaller."""
+           prone=False, stunned=False, invisible=False, distance_ft=0, low_roof=False, extra=0, shielded=False):
+    """Roll without applying damage. All warrens targets are man-sized or smaller.
+    extra: to-hit bonus from spells. shielded: the target has cast shield."""
     if not attacker.standing or not target.standing:
         raise ValueError("Both sides of a strike must be standing.")
     multiplier = 1
@@ -133,6 +149,8 @@ def strike(attacker, target, *, rear=False, unaware=False, busy=False,
     if isinstance(attacker, Monster):
         job, level = "fighter", attacker.level
         ac = target.character.armour_class(from_behind=rear or prone or stunned)
+        if shielded:
+            ac = min(ac, rules.SPELL_NUMBERS["shield"]["armour_class"])
         dice = attacker.kind.damage
         bonus = damage_bonus = 0
     else:
@@ -161,6 +179,7 @@ def strike(attacker, target, *, rear=False, unaware=False, busy=False,
             bonus += rules.LOW_ROOF_TO_HIT
         damage_bonus += weapon["magic"]
 
+    bonus += extra
     mods = rules.ATTACK_MODIFIERS
     if rear:
         bonus += mods["backstab" if backstab else "rear attack"]

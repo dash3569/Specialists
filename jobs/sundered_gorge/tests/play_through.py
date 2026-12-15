@@ -80,7 +80,8 @@ def square(spot):
     w.canvas.event_generate("<Button-1>", x=int(w.x(x + half)), y=int(w.y(y + half))); root.update()
 def play_fight(name):
     """Click on enemies that can be reached, and use Space for the rest."""
-    keys("space"); settle(); turns = 0; pictures = 0
+    if fight.battle.turn == "start": keys("space"); settle()
+    turns = 0; pictures = 0
     if name == "10_lookout":                                        # the fighter starts with the bow
         while fight.battle.active.name != town.adventure.heroes[0]["name"].split()[0]: keys("Tab")
         keys("w"); shot("9_bow"); square(fight.battle.monsters[0].at)
@@ -124,6 +125,23 @@ cave.cave.at = (12, 11); cave.cave.facing = 0; cave.stand(); keys("Up")         
 fight = w.screen; assert type(fight).__name__ == "FightScreen"
 for hero in town.adventure.heroes: hero["hit_points"] = 3
 for monster in fight.battle.monsters: monster.body.hp = monster.body.max_hp = 200
+keys("space"); settle()                                             # magic first
+import spells
+b = fight.battle
+while b.turn != "over" and not any(p.asleep for p in b.monsters):
+    mage = b.heroes[2]; mage.body.character["spells_prepared"] = ["sleep", "magic missile", "shield", "burning hands"]
+    if not mage.standing: mage.body.character["hit_points"] = 3; mage.body.bleeding = False
+    mage.hurt = False
+    if mage.done: keys("e"); settle(); continue
+    while b.active is not mage: keys("Tab")
+    keys("c"); shot("11_den_spells"); keys("3" if "shield" not in mage.effects else "1")
+    if fight.casting:
+        spot = max(spells.aims(b, mage, "sleep"), key=lambda s: len(spells.touched(b, mage, "sleep", s)))
+        (x, y), half = fight.corner(spot), fight.size * 1.5
+        w.canvas.event_generate("<Motion>", x=int(w.x(x + half)), y=int(w.y(y + half))); root.update(); shot("11_den_aim")
+        square(spot); shot("11_den_asleep")
+    settle()
+fight.roll = None
 assert play_fight("11_den") == "monsters"
 keys("space"); assert w.screen is town and town.adventure.day == 2; shot("12_carried_home")
 assert all(hero["hit_points"] == 60 for hero in town.adventure.heroes)

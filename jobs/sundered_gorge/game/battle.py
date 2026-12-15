@@ -9,7 +9,7 @@ On tied dice both sides act before any blow lands: they wait in `pending`. log h
 """
 import rules_tables as rules
 from creatures import residents
-from fight import Hero, Monster, apply_phase, attacks_per_round, initiative, strike, surprise
+from fight import Harm, Hero, Monster, apply_phase, attacks_per_round, initiative, strike, surprise
 
 SPLIT = 2
 ROUND_ABOUT = [(x, y) for y in (-1, 0, 1) for x in (-1, 0, 1) if x or y]
@@ -25,11 +25,17 @@ class Piece:
         self.unaware = False         # taken by surprise, and the first round isn't over
         self.steps, self.swings, self.done = 0, 0, True
         self.free = True             # can still take a free swing at somebody who turns away, this round
+        self.effects = {}            # spells working on them: {name: rounds left}
+        self.hurt = False            # wounded this round, so no casting
         self.last = None             # what repeat() does: ("attack", piece) or ("end", None)
 
     @property
     def standing(self):
         return self.body.standing
+
+    @property
+    def asleep(self):
+        return "sleep" in self.effects
 
     @property
     def weapon(self):
@@ -100,7 +106,14 @@ class Battle:
     def new_round(self, ours=False, theirs=False):
         self.round += 1
         for piece in self.heroes + self.monsters:
-            piece.free = True
+            piece.free, piece.hurt = True, False
+            for spell, left in list(piece.effects.items()):
+                piece.effects[spell] = left - 1
+                if left <= 1:
+                    del piece.effects[spell]
+                    if piece.standing:
+                        self.log.append(f"{piece.name[0].upper()}{piece.name[1:]} " + (
+                            "wakes up!" if spell == "sleep" else f"loses the {spell}."))
         if self.round > 1:
             for piece in self.monsters:
                 piece.unaware = False
@@ -118,7 +131,7 @@ class Battle:
     def next_side(self):
         while self.coming:
             self.turn = self.coming.pop(0)
-            ready = [piece for piece in getattr(self, self.turn) if piece.standing]
+            ready = [piece for piece in getattr(self, self.turn) if piece.standing and not piece.asleep]
             for piece in ready:
                 feet = piece.body.character.move() if self.turn == "heroes" else piece.body.kind.move
                 piece.steps, piece.swings, piece.done = feet // rules.MOVE_FT_PER_SQUARE, 0, False
@@ -135,7 +148,11 @@ class Battle:
         """Damage is done, and whoever can't take it falls."""
         up = [piece for piece in self.heroes + self.monsters if piece.standing]
         apply_phase(blows)
+        wounded = [blow.target for blow in blows if blow.damage]
         for piece in up:
+            if any(piece.body is one for one in wounded):
+                piece.hurt = True
+                piece.effects.pop("sleep", None)
             if not piece.standing:
                 piece.done = True
                 if piece.side == "monsters":
@@ -196,7 +213,7 @@ class Battle:
     def leaving(self, piece, spot, to):
         """The enemies who get a free swing when this one steps from spot to the next square."""
         return [foe for foe in (self.monsters if piece.side == "heroes" else self.heroes)
-                if far(foe.at, spot) == 1 and foe.standing and foe.free and not foe.unaware and not self.falling(foe)
+                if far(foe.at, spot) == 1 and foe.standing and foe.free and not foe.unaware and not foe.asleep and not self.falling(foe)
                 and (foe.side == "monsters" or foe.weapon and not foe.shoots())
                 and foe.at in self.steps_from(spot) and foe.at not in self.steps_from(to)]
 
@@ -218,12 +235,12 @@ class Battle:
         """Would a blow from this spot come from behind? Only if the target isn't free to turn round."""
         busy = self.busy(target, attacker)
         side = (spot[0] - target.at[0]) * target.facing[0] + (spot[1] - target.at[1]) * target.facing[1]
-        return side < 0 and (busy or target.unaware)
+        return side < 0 and not target.asleep and (busy or target.unaware)
 
     def busy(self, target, attacker):
         """Fighting somebody else who is still next to them."""
         foe = target.foe
-        return bool(foe and foe is not attacker and foe.standing and foe.at in self.steps_from(target.at))
+        return bool(foe and foe is not attacker and foe.standing and not foe.asleep and foe.at in self.steps_from(target.at))
 
     def falling(self, piece):
         """Tied round: enough blows are on their way to bring this one down."""
@@ -243,7 +260,7 @@ class Battle:
             if piece.swings and piece.swings >= attacks_per_round(piece.body, target.body):
                 return f"{piece.name} has already attacked."
             if piece.shoots(weapon):
-                if any(foe.at in self.steps_from(spot) for foe in self.monsters):
+                if any(foe.at in self.steps_from(spot) and not foe.asleep for foe in self.monsters):
                     return f"An enemy is too close for {piece.name} to shoot."
                 return None if self.in_sight(spot, target.at) else f"{piece.name} can't see that one from here."
         return None if target.at in self.steps_from(spot) else "Too far away."
@@ -295,7 +312,8 @@ class Battle:
     def free_swing(self, piece, target):
         """A blow at the back of somebody who turns away."""
         piece.free = False
-        blow = strike(piece.body, target.body, rear=True, **({"low_roof": self.low_roof} if piece.side == "heroes" else {}))
+        blow = strike(piece.body, target.body, rear=True, **self.magic(piece, target),
+                      **({"low_roof": self.low_roof} if piece.side == "heroes" else {}))
         self.face(piece, target.at)
         self.tell(piece, "swings at", target, blow)
         return blow
@@ -304,10 +322,7 @@ class Battle:
         """Write a blow in the log, and let it land (now, or at the end of a tied round)."""
         self.log.append(f"{piece.name[0].upper()}{piece.name[1:]} {doing} {target.name}"
                         + (f" for {blow.damage}." if blow.hit else "." if doing != "swings at" else " and misses."))
-        if self.tied:
-            self.pending.append(blow)
-        else:
-            self.land([blow])
+        self.harm([blow])
 
     def end_if_stuck(self, piece):
         """Move on by itself when there is nothing left to do."""
@@ -316,16 +331,18 @@ class Battle:
             self.finish(piece)
 
     def attack(self, piece, target):
-        """One blow at somebody who can be struck (see why_not). Returns the Strike."""
+        """One blow at somebody who can be struck (see why_not). Returns the Strike, or a Harm if they were asleep."""
         reason = self.why_not(piece, target)
         if reason:
             raise ValueError(reason)
+        if target.asleep and target.body.kind.hd <= rules.HELPLESS_DIES_UP_TO:
+            return self.finish_off(piece, target)
         shot = piece.shoots()
         behind = self.behind(target, piece.at, piece) and not shot
         options = {"rear": behind, "unaware": target.unaware, "busy": self.busy(target, piece)}
         if piece.side == "heroes":
             options.update(distance_ft=far(piece.at, target.at) * rules.SQUARE_FT, low_roof=self.low_roof)
-        blow = strike(piece.body, target.body, **options)
+        blow = strike(piece.body, target.body, **options, **self.magic(piece, target))
         self.face(piece, target.at)
         if not shot:
             piece.foe = target
@@ -341,6 +358,32 @@ class Battle:
         if piece.side == "monsters" or not self.targets(piece):
             self.finish(piece)
         return blow
+
+    def magic(self, piece, target):
+        """What spells change about a blow."""
+        extra = rules.SPELL_NUMBERS["bless"]["to_hit"] if "bless" in piece.effects else 0
+        if "protection from evil" in target.effects and piece.side == "monsters" and piece.body.kind.evil:
+            extra += rules.SPELL_NUMBERS["protection from evil"]["enemy_to_hit"]
+        return {"extra": extra, "shielded": "shield" in target.effects}
+
+    def finish_off(self, piece, target):
+        """One blow is enough for somebody asleep."""
+        blow = Harm(target.body, target.body.hp)
+        self.face(piece, target.at)
+        piece.swings += 1
+        piece.steps, piece.last = 0, ("attack", target)
+        self.log.append(f"{piece.name} strikes {target.name} in its sleep.")
+        self.harm([blow])
+        if not self.targets(piece):
+            self.finish(piece)
+        return blow
+
+    def harm(self, blows):
+        """Damage lands now, or at the end of a tied round."""
+        if self.tied:
+            self.pending.extend(blows)
+        else:
+            self.land(blows)
 
     def tendable(self, piece):
         near = self.steps_from(piece.at) + [piece.at]
