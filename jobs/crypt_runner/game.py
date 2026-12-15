@@ -50,6 +50,26 @@ COLS, ROWS = 32, 22
 FIELD_W, FIELD_H = COLS * TILE, ROWS * TILE
 BAR_H = 50
 WIN_W, WIN_H = FIELD_W, FIELD_H + BAR_H
+ZOOM = 1.0                   # how much bigger everything is drawn; choose_zoom() sets it to suit the screen
+
+
+def choose_zoom(screen_w, screen_h):
+    """The biggest size that fits, in half steps so the pixel art stays even. Leaves room for the title and taskbar."""
+    return max(1.0, int(min(screen_w / WIN_W, (screen_h - 90) / WIN_H) * 2) / 2)
+
+
+class ZoomedCanvas(tk.Canvas):
+    """A canvas the game draws on as if it were WIN_W x WIN_H; everything comes out ZOOM times bigger."""
+
+    def _create(self, kind, args, options):
+        args = [a * ZOOM for a in args]
+        if "width" in options:
+            options["width"] = options["width"] * ZOOM
+        if "font" in options:
+            family, size, *style = options["font"]
+            options["font"] = (family, round(size * ZOOM), *style)
+        return super()._create(kind, args, options)
+
 
 # ---------- rules of the game (speeds in pixels per second, times in seconds) ----------
 MAX_HEALTH = 1000
@@ -67,6 +87,8 @@ SPAWNER_HITS = 3
 SPAWN_EVERY = 3.0
 MAX_MONSTERS = 12
 MAX_BOLTS = 3
+SOLID = "#DG"                # walls, locked doors and spawners stop everyone
+SPECIAL = "FTKBX"            # food, treasure, keys, potions and the exit stop monsters and bolts, not the hero
 BOLT_SPEED = 400
 BOLT_RANGE = 230
 BOLT_EVERY = 0.22            # shortest time between shots while Space is held
@@ -366,16 +388,20 @@ def art(text, tint=None, alpha=255):
 
 
 def picture(lines, width, channels, scale=2):
-    """Make a Tk picture from lines of raw pixels (bytes), each pixel drawn scale x scale big."""
-    raw = bytearray()
-    for line in lines:
-        if scale > 1:
-            line = b"".join(line[i:i + channels] * scale for i in range(0, len(line), channels))
-        raw += (b"\0" + line) * scale
+    """Make a Tk picture from lines of raw pixels (bytes), each pixel drawn scale x scale big (times ZOOM)."""
+    scale *= ZOOM
+    wide, high = round(width * scale), round(len(lines) * scale)
+    columns = [min(width - 1, int(x / scale)) * channels for x in range(wide)]
+    rows = [min(len(lines) - 1, int(y / scale)) for y in range(high)]
+    raw, made, made_from = bytearray(), b"", None
+    for row in rows:
+        if row != made_from:
+            made, made_from = b"\0" + b"".join([lines[row][i:i + channels] for i in columns]), row
+        raw += made
 
     def chunk(kind, data):
         return (struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data)))
-    header = struct.pack(">IIBBBBB", width * scale, len(lines) * scale, 8, 6 if channels == 4 else 2, 0, 0, 0)
+    header = struct.pack(">IIBBBBB", wide, high, 8, 6 if channels == 4 else 2, 0, 0, 0)
     data = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + chunk(b"IDAT", zlib.compress(bytes(raw), 1)) + chunk(b"IEND", b"")
     return tk.PhotoImage(data=base64.b64encode(data))
 
@@ -791,9 +817,13 @@ class Game:
     def __init__(self):
         self.root = tk.Tk()
         self.root.title("Crypt Runner")
-        self.root.resizable(False, False)
-        self.canvas = tk.Canvas(self.root, width=WIN_W, height=WIN_H, bg=VOID, highlightthickness=0)
-        self.canvas.pack()
+        global ZOOM
+        ZOOM = choose_zoom(self.root.winfo_screenwidth(), self.root.winfo_screenheight())
+        self.root.configure(bg=VOID)
+        self.canvas = ZoomedCanvas(self.root, width=int(WIN_W * ZOOM), height=int(WIN_H * ZOOM), bg=VOID,
+                                   highlightthickness=0)
+        self.canvas.pack(expand=True)        # in the middle of the window
+        self.maximize()
         self.canvas.create_text(WIN_W / 2, WIN_H / 2, text="Entering the crypt...", fill=TEXT, font=(FONT, 16))
         self.root.update()
         self.sounds = make_sounds(self.root)
@@ -812,6 +842,15 @@ class Game:
         self.new_game()
         self.last_tick = time.perf_counter()
         self.tick()
+
+    def maximize(self):
+        try:
+            self.root.attributes("-zoomed", True)        # Linux
+        except tk.TclError:
+            try:
+                self.root.state("zoomed")                # Windows and Mac
+            except tk.TclError:
+                pass
 
     def new_game(self):
         self.hero = new_hero(HERO_1_CONTROLS)
@@ -906,18 +945,18 @@ class Game:
         r, c = int(y // TILE), int(x // TILE)
         return self.grid[r][c] if 0 <= r < ROWS and 0 <= c < COLS else "#"
 
-    def is_free(self, x, y, size):
-        return all(self.tile_at(x + dx, y + dy) not in "#DG" for dx in (-size, size) for dy in (-size, size))
+    def is_free(self, x, y, size, solid=SOLID):
+        return all(self.tile_at(x + dx, y + dy) not in solid for dx in (-size, size) for dy in (-size, size))
 
-    def slide(self, thing, dx, dy, size):
+    def slide(self, thing, dx, dy, size, solid=SOLID):
         """Move as far as the walls allow, each direction on its own, so things slide along walls."""
-        if dx and self.is_free(thing["x"] + dx, thing["y"], size):
+        if dx and self.is_free(thing["x"] + dx, thing["y"], size, solid):
             thing["x"] += dx
-        if dy and self.is_free(thing["x"], thing["y"] + dy, size):
+        if dy and self.is_free(thing["x"], thing["y"] + dy, size, solid):
             thing["y"] += dy
 
     def find_distances(self):
-        """Steps to the hero from every tile the hero could walk to: monsters follow the numbers down."""
+        """Steps to the hero from every tile a monster could walk to: monsters follow the numbers down."""
         start = (int(self.hero["y"] // TILE), int(self.hero["x"] // TILE))
         if start == self.distance_from:
             return
@@ -927,7 +966,7 @@ class Game:
         while todo:
             r, c = todo.popleft()
             for r2, c2 in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
-                if (r2, c2) not in self.distance and self.grid[r2][c2] not in "#DG":
+                if (r2, c2) not in self.distance and self.grid[r2][c2] not in SOLID + SPECIAL:
                     self.distance[(r2, c2)] = self.distance[(r, c)] + 1
                     todo.append((r2, c2))
 
@@ -995,6 +1034,7 @@ class Game:
         elif tile == "B":
             hero["potions"] += 1
         self.grid[r][c] = "."
+        self.distance_from = None            # the way is clear now: work out the monsters' paths again
         self.canvas.delete(f"item_{r}_{c}")
         self.sounds.play({"F": "food", "T": "treasure", "K": "key", "B": "potion"}[tile])
         return False
@@ -1068,7 +1108,7 @@ class Game:
                 self.add_score(hero, SPAWNER_POINTS, s["x"], s["y"])
                 self.sounds.play("spawner_die")
             return True
-        if tile in "#D":
+        if tile in "#D" + SPECIAL:
             self.explode(b["x"], b["y"], 12, 0.2)
             return True
         return False
@@ -1081,7 +1121,7 @@ class Game:
                 continue
             s["timer"] += SPAWN_EVERY
             places = [(s["r"] + dr, s["c"] + dc) for dr in (-1, 0, 1) for dc in (-1, 0, 1) if dr or dc]
-            places = [(r, c) for r, c in places if self.grid[r][c] not in "#DG"]
+            places = [(r, c) for r, c in places if self.grid[r][c] not in SOLID + SPECIAL]
             if len(self.monsters) >= MAX_MONSTERS or not places:
                 continue
             r, c = random.choice(places)
@@ -1109,7 +1149,7 @@ class Game:
                 m["look"] = "right" if hero["x"] > m["x"] else "left"
             if far > 0.5 and gap > 12:
                 step = min(far, MONSTERS[m["kind"]]["speed"] * faster * dt)
-                self.slide(m, dx / far * step, dy / far * step, 7)
+                self.slide(m, dx / far * step, dy / far * step, 7, SOLID + SPECIAL)
             if gap < 19 and m["bite"] <= 0:
                 m["bite"] = CONTACT_EVERY
                 hero["flash"] = 0.12
@@ -1123,8 +1163,8 @@ class Game:
                     if gap < 0.1:
                         dx, dy, gap = 1.0, 0.0, 1.0
                     push = 30 * dt
-                    self.slide(a, -dx / gap * push, -dy / gap * push, 7)
-                    self.slide(b, dx / gap * push, dy / gap * push, 7)
+                    self.slide(a, -dx / gap * push, -dy / gap * push, 7, SOLID + SPECIAL)
+                    self.slide(b, dx / gap * push, dy / gap * push, 7, SOLID + SPECIAL)
 
     def next_level(self):
         self.level += 1
