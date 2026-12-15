@@ -20,11 +20,12 @@ class Files(unittest.TestCase):
     def test_rules_and_license_are_unchanged_copies(self):
         for name in ("rules_tables.py", "OGL.txt"):
             self.assertEqual((GAME / name).read_bytes(), (RULES / name).read_bytes(), name)
+        self.assertEqual((GAME / "soundkit.py").read_bytes(), (GAME.parents[2] / "tools" / "soundkit.py").read_bytes())
 
     def test_only_drawing_files_use_tkinter_and_nothing_needs_installing(self):
         allowed = {"array", "base64", "collections", "copy", "json", "math", "os", "random", "re", "sys", "textwrap", "time", "soundkit"}
         own = {p.stem for p in GAME.glob("*.py")}
-        for path in GAME.glob("*.py"):
+        for path in set(GAME.glob("*.py")) - {GAME / "soundkit.py"}:         # the kit has its own rules
             for node in ast.walk(ast.parse(path.read_text())):
                 names = ([a.name for a in node.names] if isinstance(node, ast.Import)
                          else [node.module] if isinstance(node, ast.ImportFrom) else [])

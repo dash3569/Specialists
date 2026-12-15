@@ -15,6 +15,9 @@ class FakeWindow:
     def show(self, screen):
         self.shown = screen
 
+    def play(self, name, gap=0.0):
+        pass
+
     def redraw(self):
         pass
 

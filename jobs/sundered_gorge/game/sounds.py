@@ -1,0 +1,128 @@
+"""Makes the game's sounds from waves and noise (nothing is downloaded).
+
+soundkit.py (an unchanged copy of tools/soundkit.py) plays them. Its own beeps are too plain for a cave, so these are
+made here in layers and handed to it as finished .wav files. To add a sound, add it to make_all() and to NAMES.
+A screen plays one with window.play("door"). A sound that repeats while a screen is showing is that screen's "loop".
+"""
+import math
+import os
+import random
+
+from soundkit import RATE, Sounds, write_wav
+
+NAMES = ("click", "page", "dice", "step1", "step2", "bump", "door", "stuck", "locked", "room", "town", "torch")
+
+
+def layers(*parts):
+    """Put sounds on top of each other. Each part is (start in seconds, loudness, samples)."""
+    out = [0.0] * max(int(start * RATE) + len(samples) for start, _, samples in parts)
+    for start, loud, samples in parts:
+        for i, s in enumerate(samples, int(start * RATE)):
+            out[i] += s * loud
+    return out
+
+
+def tone(start_hz, end_hz, seconds, fade=4.0, overtones=(1.0,), wobble=0.0, attack=0.004):
+    """A note that may slide and fades away. overtones: how strong each higher part is. wobble: roughness."""
+    n, out, turn = int(seconds * RATE), [], 0.0
+    for i in range(n):
+        t = i / n
+        hz = start_hz * (end_hz / start_hz) ** t
+        if wobble:
+            hz *= 1 + wobble * math.sin(i / RATE * 45)
+        turn += math.tau * hz / RATE
+        level = min(1.0, i / (attack * RATE)) * math.exp(-fade * t) * min(1.0, (n - i) / 200)
+        out.append(level * sum([a * math.sin(turn * k) for k, a in enumerate(overtones, 1) if a]))
+    return out
+
+
+def rush(seconds, start_hz, end_hz, fade=4.0, attack=0.004, seed=1):
+    """Soft noise: gravel, paper, air. The two pitches say how bright it is at the start and the end."""
+    rng, n, out, a, b = random.Random(seed), int(seconds * RATE), [], 0.0, 0.0
+    for i in range(n):
+        t = i / n
+        k = 1 - math.exp(-math.tau * start_hz * (end_hz / start_hz) ** t / RATE)
+        a += k * (rng.uniform(-1, 1) - a)
+        b += k * (a - b)
+        out.append(b * min(1.0, i / (attack * RATE)) * math.exp(-fade * t) * min(1.0, (n - i) / 200)
+                   * min(6.0, 1 / math.sqrt(k)))
+    return out
+
+
+def echo(samples, gap, keep, times=3):
+    """Repeats that get quieter, like a cave."""
+    return layers((0, 1.0, samples), *((gap * i * (1 + 0.07 * (i % 2)), keep ** i, samples) for i in range(1, times + 1)))
+
+
+def peak(samples, height):
+    top = max(abs(s) for s in samples) or 1.0
+    return [s / top * height for s in samples]
+
+
+def footstep(seed, hz):
+    """A boot on stone: a soft thump, then grit under the sole."""
+    return echo(layers((0, 1.0, tone(hz, hz * 0.55, 0.09, 5)), (0, 0.5, rush(0.05, 1500, 500, 5, seed=seed)),
+                       (0.05, 0.35, rush(0.12, 2600, 1300, 4, 0.03, seed + 9))), 0.11, 0.22, 2)
+
+
+def creak():
+    """An old hinge: many tiny slips, faster and then slower."""
+    r, parts, at = random.Random(3), [], 0.0
+    while at < 0.75:
+        t = at / 0.75
+        hz = 420 + 260 * math.sin(t * 3.1) + r.uniform(-25, 25)
+        parts.append((at, 0.5 + 0.5 * math.sin(t * math.pi), tone(hz, hz * 0.93, 0.035, 5, (1, 0.6, 0.45, 0.2))))
+        at += 0.028 - 0.016 * math.sin(t * math.pi)
+    return layers(*parts)
+
+
+def burning():
+    """Eight seconds of a torch: a breath of air, and crackles. Quiet at both ends, so it can repeat."""
+    r, seconds = random.Random(12), 8.0
+    n, out, air = int(seconds * RATE), [], 0.0
+    for i in range(n):
+        air += 0.05 * (r.uniform(-1, 1) - air)
+        edge = min(1.0, i / RATE, (n - i) / RATE)
+        out.append(air * edge * (0.5 + 0.2 * math.sin(i / RATE * 5.3) + 0.15 * math.sin(i / RATE * 8.9 + 1)))
+    for k in range(70):
+        loud, length, at = r.uniform(0.1, 1) ** 2, r.choice((25, 50, 110)), int(r.uniform(0.2, seconds - 0.3) * RATE)
+        for j in range(length):
+            out[at + j] += loud * r.uniform(-1, 1) * (1 - j / length)
+    return out
+
+
+def make_all():
+    """name -> samples. The last number of each is how loud it is, 0 to 1."""
+    bell, box = (1.0, 0.0, 0.5, 0.0, 0.25), (1.0, 0.6, 0.3)
+    r = random.Random(5)
+    rattle = [(t, v, layers((0, 1, rush(0.02, 5000, 2500, 5, seed=i)), (0, 0.8, tone(hz, hz * 0.9, 0.03, 5, box))))
+              for i, (t, v, hz) in enumerate([(0.02 + k * 0.075 + r.uniform(0, 0.03), r.uniform(0.4, 1),
+                                               r.uniform(700, 1500)) for k in range(9)])]
+    thud = layers((0, 1.0, tone(120, 55, 0.2, 5)), (0, 0.5, rush(0.12, 900, 200, 5)))
+    return {
+        "click": peak(layers((0, 1, tone(520, 380, 0.05, 5, box)), (0, 0.4, rush(0.02, 3000, 1200, 5))), 0.16),
+        "page": peak(layers((0, 0.7, rush(0.16, 1800, 5200, 1.5, 0.06, 2)), (0.15, 1, rush(0.12, 5200, 1500, 4, 0.02, 3))), 0.16),
+        "dice": peak(layers(*rattle), 0.30),
+        "step1": peak(footstep(1, 105), 0.26),
+        "step2": peak(footstep(2, 92), 0.24),
+        "bump": peak(layers((0, 1, tone(140, 70, 0.1, 5)), (0, 0.6, rush(0.1, 1100, 300, 5))), 0.22),
+        "door": peak(echo(layers((0, 0.5, rush(0.03, 3500, 1500, 5)), (0.05, 0.6, creak()), (0.85, 1.6, thud)), 0.14, 0.28), 0.36),
+        "stuck": peak(echo(layers((0, 1, thud), (0.17, 0.8, thud), (0.02, 0.2, creak()[:int(RATE * 0.2)])), 0.13, 0.25, 2), 0.36),
+        "locked": peak(layers(*((t, v, layers((0, 0.8, tone(hz, hz * 0.97, 0.07, 5, (1, 0.2, 0.6, 0.1, 0.4))),
+                                              (0, 0.6, rush(0.03, 4500, 2000, 5, seed=i))))
+                                for i, (t, v, hz) in enumerate(((0, 1, 900), (0.09, 0.8, 1120), (0.2, 1, 870), (0.29, 0.6, 1040))))), 0.26),
+        "room": peak(echo(layers((0, 0.8, tone(147, 147, 1.0, 4, (1, 0.5, 0.25), attack=0.03)),
+                                 (0.16, 0.6, tone(220, 220, 1.0, 4, (1, 0.4, 0.2), attack=0.03)),
+                                 (0.34, 0.5, tone(262, 262, 1.2, 4, (1, 0.3, 0.2), attack=0.03))), 0.19, 0.3), 0.24),
+        "town": peak(echo(layers((0, 1, tone(392, 391, 1.4, 4, bell)), (0.42, 0.9, tone(330, 329, 1.6, 4, bell))), 0.23, 0.25), 0.24),
+        "torch": peak(burning(), 0.10),
+    }
+
+
+def make_sounds(root):
+    """The kit, loaded with every sound of the game."""
+    kit = Sounds(root, {name: [("rest", 0.01)] for name in NAMES})
+    for name, samples in make_all().items():
+        write_wav(os.path.join(kit.folder, name + ".wav"), samples)
+        kit.lengths[name] = len(samples) / RATE
+    return kit

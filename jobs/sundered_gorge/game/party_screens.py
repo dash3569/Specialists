@@ -97,6 +97,7 @@ class LookOver(Menu):
         self.window.show(self.before)
 
     def go(self):
+        self.window.play("town")
         self.window.show(Thornwatch(Adventure(self.heroes), self.title_screen))
 
     def draw_page(self, window):
@@ -172,7 +173,7 @@ class RollUp(Menu):
             return
         self.number += 1
         if self.number == len(self.makers):
-            self.makers.append(party.Maker())
+            self.makers.append(party.Maker([m.name for m in self.makers]))
             self.tumbling = TUMBLE
         self.at = "roll"
         self.redraw()
@@ -205,6 +206,8 @@ class RollUp(Menu):
     # ---------- drawing ----------
     def tick(self, window):
         if self.tumbling and not self.note:
+            if self.tumbling == TUMBLE:
+                window.play("dice")
             self.tumbling -= 1
             if self.tumbling:
                 self.draw_dice(window)

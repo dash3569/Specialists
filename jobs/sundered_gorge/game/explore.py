@@ -22,6 +22,7 @@ EMPTY = "\n\n(Nobody to see yet: they come when fighting is built.)"
 
 
 class Explore:
+    loop = "torch"                   # the sound that goes on all the time
     painter = None                   # made the first time it is needed, then kept
 
     def __init__(self, adventure, level, go_home, title_screen):
@@ -36,6 +37,7 @@ class Explore:
         self.waiting = None          # a key pressed meanwhile
         self.leaving = False
         self.big_map = False         # the whole map is open, in place of the view
+        self.left_foot = False
         self.flicker = 0
         self.rows = None
         self.story = (level.name, "You light a torch and duck inside.")
@@ -76,6 +78,7 @@ class Explore:
 
     def show_map(self, big):
         self.big_map = big
+        self.window.play("page")
         self.window.redraw()
 
     def turn(self, name, way):
@@ -87,6 +90,8 @@ class Explore:
         (x, y, turn, _), room = self.pose, self.cave.room()
         happened = self.cave.step(name == "up")
         if happened == "moved":
+            self.left_foot = not self.left_foot
+            self.window.play("step1" if self.left_foot else "step2")
             nx, ny = self.cave.at[0] + 0.5, self.cave.at[1] + 0.5
             self.look_round(room)
             self.go(name, [(x + (nx - x) * i / FRAMES, y + (ny - y) * i / FRAMES, turn, BOB[i - 1])
@@ -94,7 +99,10 @@ class Explore:
         elif happened == "out":
             self.adventure.back_to_town()
             self.go_home()
+        elif happened == "rock":
+            self.window.play("bump", 0.5)
         elif happened in SAID:
+            self.window.play({"opened": "door", "jammed": "stuck", "locked": "locked"}[happened], 0.6)
             self.story = SAID[happened]
             self.rows = None
             self.window.redraw()
@@ -109,6 +117,7 @@ class Explore:
                 self.story = (title, "You have been here before.")
             else:
                 cave.visited.add(room.name)
+                self.window.play("room")
                 lived_in = any(group.room == room.name for group in cave.level.groups)
                 self.story = (title, room.arrive + (EMPTY if lived_in else ""))
         elif not room:
@@ -163,7 +172,7 @@ class Explore:
         draw_story(window, *(LEAVE if self.leaving else self.story))
         draw_cards(window, self.adventure.heroes)
         ends = (("M", "close the map"),) if self.big_map else (("M", "map"), ("Esc", "main menu"))
-        draw_keys(window, (("Up Down", "walk"), ("Left Right", "turn"), *ends, ("F11", "full screen")))
+        draw_keys(window, (("Up Down", "walk"), ("Left Right", "turn"), *ends, ("F10", "sound"), ("F11", "full screen")))
 
     def draw_first_person(self, window):
         window.panel(*VIEW)

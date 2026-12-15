@@ -2,9 +2,10 @@
 
 Whoever is working updates this after every step. Newest notes at the top of the log.
 
-**Now:** milestone 1, steps 1 to 7 are done. Start the game with `python3 jobs/sundered_gorge/game/main.py`.
+**Now:** milestone 1 is built (all 8 steps); the owner is to play it. Start the game with `python3 jobs/sundered_gorge/game/main.py`.
 **Half done:** nothing.
-**Next step:** Milestone 1, step 8 (sounds, then a full check and the owner plays). Waiting for the owner to say go.
+**Next step:** fix what the owner finds while playing. Then milestone 2 (fighting), only after the owner says go:
+split it into small steps here first, as for milestone 1. Waiting for the owner to say go.
 
 ## Milestone 1: make a party and walk the Gnawer warrens (no fighting yet)
 - [x] 1. Game folder, main window, title screen, Credits / License screen
@@ -14,7 +15,7 @@ Whoever is working updates this after every step. Newest notes at the top of the
 - [x] 5. The Gnawer warrens map, designed by hand, with a test that every room can be reached
 - [x] 6. First-person view in pixel art with torchlight; moving and turning
 - [x] 7. The map that fills itself in
-- [ ] 8. Sounds, then a full check; the owner plays it
+- [x] 8. Sounds, then a full check (the owner still has to play it)
 
 ## How the code is laid out (jobs/sundered_gorge/game/)
 - `main.py` starts it. `window.py` is the only file that imports tkinter: scaling, drawing helpers, keys, clicks.
@@ -43,6 +44,8 @@ Whoever is working updates this after every step. Newest notes at the top of the
   Monsters in the view (milestone 2) go over the rows that `paint()` returns; it doesn't keep wall distances yet.
 - `maps.py` draws the corner map and the big one (M) from `Cave.seen`, which `Cave.look()` fills in. Call `look()`
   again after anything that opens the way, such as forcing a door or finding a secret one (add it to `Cave.opened`).
+- `sounds.py` makes the sounds; `soundkit.py` is an unchanged copy of `tools/soundkit.py` that plays them. Screens use
+  `window.play("door")`; a screen's `loop` repeats while it shows. F10 is sound on and off (M is the map).
 
 ## Later milestones (see "Build order" in the design)
 2 fighting; 3 shops, gear, character sheet, Grenn caves; 4 spells, Tusk hall, Coiled Dark;
@@ -55,6 +58,8 @@ None yet.
 None right now.
 
 ## Log
+- 2026-12-15 (Claude): step 8 done, milestone 1 complete. Played through from title to warrens and home by script on an
+  invisible screen. Nobody has listened to the sounds yet: loudness and character are guesses until the owner hears them.
 - 2026-12-15 (Claude): step 7 done. The torch maps the whole room and 3 squares along each tunnel (LIGHT).
 - 2026-12-15 (Claude): step 6 done. Going to the gorge and back takes one day (my choice, told to the owner). Not built
   yet, and the game says so for the first two: forcing doors, picking locks, traps going off, finding secret doors.

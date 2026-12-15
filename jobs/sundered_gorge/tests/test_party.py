@@ -65,6 +65,11 @@ class Making(unittest.TestCase):
             self.assertEqual(rules.roll_ability_dice(), {a: [6, 5, 4] for a in rules.ABILITIES})
         self.assertIsNone(next(rolls, None))                 # nine dice were rolled for each
 
+    def test_new_names_are_not_like_the_others(self):
+        others = ["Petra Harrow", "Petra Oakes", "Tobin Marsh"]
+        for _ in range(300):
+            self.assertFalse(set(party.random_name("human", others).split()) & set(" ".join(others).split()))
+
     def test_reasons(self):
         m = maker((12, 12, 12, 12, 10, 12))
         self.assertEqual(m.why_not_race("dwarf"), "needs Constitution 12 or more")

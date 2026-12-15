@@ -14,9 +14,13 @@ class FakeWindow:
     """Stands in for the real window. Time passes only when wait() is called."""
     def __init__(self):
         self.screen, self.todo, self.pictures = None, [], 0
+        self.played = []
 
     def show(self, screen):
         self.screen = screen
+
+    def play(self, name, gap=0.0):
+        self.played.append(name)
 
     def redraw(self):
         pass
@@ -139,6 +143,16 @@ class Screen(unittest.TestCase):
             self.screen.key(self.window, name)
         self.window.wait()
         self.assertEqual((self.screen.cave.at, self.screen.cave.facing), ((12, 16), 1))
+
+    def test_sounds(self):
+        self.press("up", "up", "left", "up", "up", "m", "m")
+        self.assertEqual(self.window.played, ["step1", "step2", "room", "step1", "bump", "page", "page"])
+        self.window.played.clear()
+        for at, sound in (((12, 6), "door"), ((20, 7), "stuck"), ((21, 12), "locked")):
+            self.screen.cave.at, self.screen.cave.facing = at, 2 if sound == "locked" else 0
+            self.screen.stand()
+            self.press("up")
+            self.assertEqual(self.window.played.pop(), sound)
 
     def test_the_big_map(self):
         self.press("m", "up", "right")                   # walking goes on with the map open

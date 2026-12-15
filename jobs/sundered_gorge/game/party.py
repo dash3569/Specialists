@@ -65,10 +65,12 @@ def random_look(race, char_class):
             "clothes": random.choice(CLOTHES[char_class])}
 
 
-def random_name(race):
+def random_name(race, others=()):
+    """A first name and surname that nobody in others has."""
+    taken = set(" ".join(others).split())
     while True:
         name = f"{random.choice(NAMES[race].split())} {random.choice(SURNAMES[race].split())}"
-        if len(name) <= MAX_NAME:
+        if len(name) <= MAX_NAME and not taken & set(name.split()):
             return name
 
 
@@ -104,7 +106,8 @@ def prepare_first_spells(hero, first="cure light wounds"):
 class Maker:
     """One character being made. Everything the player can do on that screen is a method here."""
 
-    def __init__(self):
+    def __init__(self, other_names=()):
+        self.other_names = other_names           # of those already in the party
         self.race = self.job = None
         self.name, self.own_name = "", False     # own_name: the player typed it, so don't replace it
         self.spells = []
@@ -175,7 +178,7 @@ class Maker:
 
     def new_name(self):
         if self.race:
-            self.name, self.own_name = random_name(self.race), False
+            self.name, self.own_name = random_name(self.race, self.other_names), False
 
     def new_look(self):
         if self.race:

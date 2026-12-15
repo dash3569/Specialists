@@ -37,7 +37,12 @@ class Menu:
         self.note = (title, words)
         self.redraw()
 
+    def press(self, button):
+        self.window.play("click")
+        button.action()
+
     def close_note(self):
+        self.window.play("click")
         self.note = None
         self.redraw()
 
@@ -53,7 +58,7 @@ class Menu:
         if buttons and self.at not in [b.name for b in buttons]:
             self.at = buttons[0].name
         for b in self.buttons():
-            window.button(b.x0, b.y0, b.x1, b.y1, b.words, b.action, b.chosen, lambda name=b.name: self.go_to(name),
+            window.button(b.x0, b.y0, b.x1, b.y1, b.words, lambda b=b: self.press(b), b.chosen, lambda name=b.name: self.go_to(name),
                           b.size, b.enabled, b.name == self.at)
         if self.note:
             window.areas = []
@@ -74,7 +79,7 @@ class Menu:
         elif not here:
             return
         elif name in ("return", "space"):
-            here.action()
+            self.press(here)
         elif name in ("tab", "iso_left_tab"):
             step = 1 if name == "tab" else -1
             self.go_to(buttons[(buttons.index(here) + step) % len(buttons)].name)

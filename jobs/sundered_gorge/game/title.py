@@ -34,6 +34,10 @@ class TitleScreen:
             self.sure = True
             self.window.redraw()
 
+    def press(self, number):
+        self.window.play("click")
+        self.choices()[number][1]()
+
     def choose(self, number):
         if number != self.chosen:
             self.chosen, self.sure = number, False
@@ -43,7 +47,7 @@ class TitleScreen:
         if name in ("left", "up", "right", "down"):
             self.choose((self.chosen + (1 if name in ("right", "down") else -1)) % 3)
         elif name in ("return", "space"):
-            self.choices()[self.chosen][1]()
+            self.press(self.chosen)
         elif name == "escape" and self.sure:
             self.sure = False
             window.redraw()
@@ -64,9 +68,10 @@ class TitleScreen:
             window.text(theme.WIDTH / 2 + dx, 46 + dy, theme.TITLE, 56, "#1c1018", anchor="center")
         window.text(theme.WIDTH / 2, 46, theme.TITLE, 56, "#f0c870", anchor="center")
         window.panel(198, 672, 958, 736)
-        for i, (words, action) in enumerate(self.choices()):
+        for i, (words, _) in enumerate(self.choices()):
             x = 214 + i * 246
-            window.button(x, 686, x + 236, 722, words, action, i == self.chosen, lambda i=i: self.choose(i))
+            window.button(x, 686, x + 236, 722, words, lambda i=i: self.press(i), i == self.chosen,
+                          lambda i=i: self.choose(i))
 
     def draw_progress(self, window):
         window.canvas.delete("progress")
@@ -107,6 +112,7 @@ class CreditsScreen:
         self.window = None
 
     def back(self):
+        self.window.play("click")
         self.window.show(self.back_to)
 
     def scroll(self, window, lines):

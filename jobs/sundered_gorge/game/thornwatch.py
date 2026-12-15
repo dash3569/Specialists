@@ -45,11 +45,13 @@ class Thornwatch(Menu):
     def visit(self, name):
         self.at, self.leaving = name, False
         if name == "inn":
+            self.window.play("door")
             words = self.adventure.rumour()
             self.story = ("At the Crooked Lamp", f"Somebody leans over and says:\n\n\"{words}\"\n\nIs it true? Hard to say.")
             self.redraw()
             return
         if name == "gate":
+            self.window.play("door")
             self.window.show(Explore(self.adventure, WARRENS, self.come_home, self.title_screen))
             return
         for one, sign, _, not_yet in PLACES:
@@ -58,6 +60,7 @@ class Thornwatch(Menu):
 
     def come_home(self):
         self.story = BACK_AGAIN
+        self.window.play("town")
         self.window.show(self)
 
     def back(self):
@@ -83,4 +86,4 @@ class Thornwatch(Menu):
         draw_wilds(window, "Thornwatch")
         draw_story(window, *self.story)
         draw_cards(window, self.adventure.heroes)
-        draw_keys(window, (("Arrows", "choose"), ("Enter", "go in"), ("Esc", "main menu"), ("F11", "full screen")))
+        draw_keys(window, (("Arrows", "choose"), ("Enter", "go in"), ("Esc", "main menu"), ("F10", "sound"), ("F11", "full screen")))

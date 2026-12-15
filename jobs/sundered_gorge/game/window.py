@@ -5,13 +5,16 @@ A screen is an object with:
     key(window, name)     a key was pressed: "up", "return", "escape", "a"...
     tick(window)          optional: called about 8 times a second, for things that move
     wheel(window, steps)  optional: mouse wheel, -1 up or 1 down
+    loop                  optional: the name of a sound that repeats while this screen is showing
     typed(window, letter) optional: while screen.typing is True, letters go here and not to key()
 Anything clickable is made with button() or click_area().
 """
+import time
 import tkinter as tk
 import tkinter.font as tkfont
 
 import theme
+from sounds import make_sounds
 
 TICK = 120                    # milliseconds
 
@@ -33,6 +36,8 @@ class Window:
         self.images = {}             # name -> (zoom it was made for, Tk picture)
         self.moving = {}             # name -> Tk picture, see dots
         self.widths = {}             # (font, words) -> width, see text_width
+        self.sounds = make_sounds(self.root)
+        self.heard = {}              # sound -> when it was last played
         self.screen = first_screen
         self.canvas.bind("<Configure>", self.resized)
         self.canvas.bind("<Button-1>", self.clicked)
@@ -62,8 +67,21 @@ class Window:
 
     # ---------- what happens ----------
     def show(self, screen):
+        loop = getattr(screen, "loop", None)
+        if loop != getattr(self.screen, "loop", None):
+            if loop:
+                self.sounds.start_music(loop)
+            else:
+                self.sounds.stop_music()
         self.screen = screen
         self.redraw()
+
+    def play(self, name, gap=0.0):
+        """Play a sound from sounds.py. gap: not again within this many seconds, for when a key is held down."""
+        now = time.monotonic()
+        if now - self.heard.get(name, -100) >= gap:
+            self.heard[name] = now
+            self.sounds.play(name)
 
     def resized(self, event):
         if (event.width, event.height) == self.size:
@@ -88,6 +106,8 @@ class Window:
             self.images.clear()
         self.canvas.configure(cursor="")
         self.screen.draw(self)
+        if self.sounds.is_muted():
+            self.text(theme.WIDTH - 16, theme.HEIGHT - 7, "Sound off (F10)", 11, theme.WARM, theme.MONO, anchor="e")
 
     def tick(self):
         if self.size and not self.waiting and hasattr(self.screen, "tick"):
@@ -99,6 +119,10 @@ class Window:
         if name == "f11":
             self.full_screen = not self.full_screen
             self.root.attributes("-fullscreen", self.full_screen)
+            return
+        if name == "f10":
+            self.sounds.toggle_mute()
+            self.redraw()
             return
         if getattr(self.screen, "typing", False) and event.char and event.char.isprintable():
             self.screen.typed(self, event.char)
