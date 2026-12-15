@@ -2,13 +2,13 @@
 
 Whoever is working updates this after every step. Newest notes at the top of the log.
 
-**Now:** milestone 1, step 1 is done. Start the game with `python3 jobs/sundered_gorge/game/main.py`.
+**Now:** milestone 1, steps 1 and 2 are done. Start the game with `python3 jobs/sundered_gorge/game/main.py`.
 **Half done:** nothing.
-**Next step:** Milestone 1, step 2 (the character record). Waiting for the owner to say go.
+**Next step:** Milestone 1, step 3 (making a party). Waiting for the owner to say go.
 
 ## Milestone 1: make a party and walk the Gnawer warrens (no fighting yet)
 - [x] 1. Game folder, main window, title screen, Credits / License screen
-- [ ] 2. The character record (every field of the export format, `"format": 1`) in its own file, with tests
+- [x] 2. The character record (every field of the export format, `"format": 1`) in its own file, with tests
 - [ ] 3. Making a party: roll your own, or the ready-made four
 - [ ] 4. Thornwatch's menu (places not built yet say so)
 - [ ] 5. The Gnawer warrens map, designed by hand, with a test that every room can be reached
@@ -23,6 +23,9 @@ Whoever is working updates this after every step. Newest notes at the top of the
 - `pixels.py` is the replacement for Pillow: a Picture to paint on, shown with `window.picture()`.
 - `title_art.py` paints the title picture (a bigger version of the outdoor mock-up, under half a second). The
   gorge screen in milestone 5 can reuse its parts. `title.py` is the title and credits screens.
+- `character.py` is the character record. Its top comment lists every field. Use `create()` for a new character,
+  `classes_allowed()` for what a set of scores permits, and `Character.from_json()` / `to_json()` for files.
+  `tests/character_format_1.json` is a saved example that must load for ever: never edit it.
 - "New game" only shows a "not built yet" note until step 3.
 
 ## Later milestones (see "Build order" in the design)
@@ -36,6 +39,8 @@ None yet.
 None right now.
 
 ## Log
+- 2026-12-15 (Claude): step 2 done. Not decided yet, for step 3: which spells a new magic-user knows, and what
+  gear the ready-made four start with (the mock-up shows Bram AC 4, Dorra AC 5, Ilyen AC 9, Pip AC 6).
 - 2026-12-15 (Claude): step 1 done. Opens maximized, scales to any window size, F11 for full screen. Tested on an
   invisible 1920 x 1080 screen with a window manager, and with tools/check_game.py; not on the owner's real desktop.
 - 2026-12-15 (Claude): owner decided humans get a little extra experience; set to 10% in rules_tables.py.

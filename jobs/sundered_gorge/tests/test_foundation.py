@@ -22,7 +22,7 @@ class Files(unittest.TestCase):
             self.assertEqual((GAME / name).read_bytes(), (RULES / name).read_bytes(), name)
 
     def test_only_drawing_files_use_tkinter_and_nothing_needs_installing(self):
-        allowed = {"array", "base64", "json", "math", "os", "random", "re", "sys", "textwrap", "time", "soundkit"}
+        allowed = {"array", "base64", "copy", "json", "math", "os", "random", "re", "sys", "textwrap", "time", "soundkit"}
         own = {p.stem for p in GAME.glob("*.py")}
         for path in GAME.glob("*.py"):
             for node in ast.walk(ast.parse(path.read_text())):

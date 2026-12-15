@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "00112233445566ff",
+  "name": "Test Fighter",
+  "race": "human",
+  "class": "fighter",
+  "level": 2,
+  "experience": 1950,
+  "abilities": {"STR": 18, "INT": 10, "WIS": 9, "DEX": 16, "CON": 17, "CHA": 12},
+  "exceptional_strength": 100,
+  "hit_points": 15,
+  "max_hit_points": 20,
+  "hit_points_by_level": [13, 7],
+  "condition": "alive",
+  "armour": [
+    {"name": "chain mail", "magic": 1, "worn": true},
+    {"name": "large shield", "magic": 0, "worn": true},
+    {"name": "leather", "magic": 0, "worn": false}
+  ],
+  "weapons": [
+    {"name": "long sword", "magic": 1, "in_hand": true},
+    {"name": "short bow", "magic": 0, "in_hand": false}
+  ],
+  "items": [{"name": "torch", "count": 6}],
+  "gold": 37.52,
+  "spells_known": [],
+  "spells_prepared": [],
+  "look": {"hair": "brown"},
+  "adventure": "The Sundered Gorge",
+  "adventures_finished": [],
+  "from_a_later_game": {"fame": 3}
+}
