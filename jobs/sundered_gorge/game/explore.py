@@ -10,7 +10,7 @@ LEFT, TOP = VIEW[0] + 6, VIEW[1] + 6
 
 TUNNELS = ("In the tunnels", "Low, narrow and dark. The torch hisses, and small things scurry away from the light.")
 SAID = {
-    "opened": ("The door", "It swings open with a long, loud creak."),
+    "opened": ("The door", "The latch lifts, and it swings heavily open."),
     "jammed": ("A jammed door", "It is swollen tight in its frame. Somebody strong could break it down, with a lot of "
                                 "noise.\n\n(Forcing doors isn't built yet.)"),
     "locked": ("A locked door", "A good lock, and well oiled. Somebody cares about what is in there.\n\n"

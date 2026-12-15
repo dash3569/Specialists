@@ -58,6 +58,8 @@ None yet.
 None right now.
 
 ## Log
+- 2026-12-15 (Claude): the owner played milestone 1 and liked it, except the door sound. Replaced the creak with a
+  latch, a soft rub and a thump; waiting to hear if that is better.
 - 2026-12-15 (Claude): step 8 done, milestone 1 complete. Played through from title to warrens and home by script on an
   invisible screen. Nobody has listened to the sounds yet: loudness and character are guesses until the owner hears them.
 - 2026-12-15 (Claude): step 7 done. The torch maps the whole room and 3 squares along each tunnel (LIGHT).

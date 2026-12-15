@@ -65,15 +65,12 @@ def footstep(seed, hz):
                        (0.05, 0.35, rush(0.12, 2600, 1300, 4, 0.03, seed + 9))), 0.11, 0.22, 2)
 
 
-def creak():
-    """An old hinge: many tiny slips, faster and then slower."""
-    r, parts, at = random.Random(3), [], 0.0
-    while at < 0.75:
-        t = at / 0.75
-        hz = 420 + 260 * math.sin(t * 3.1) + r.uniform(-25, 25)
-        parts.append((at, 0.5 + 0.5 * math.sin(t * math.pi), tone(hz, hz * 0.93, 0.035, 5, (1, 0.6, 0.45, 0.2))))
-        at += 0.028 - 0.016 * math.sin(t * math.pi)
-    return layers(*parts)
+def heavy_door():
+    """The latch lifts, the wood rubs softly over the stone, and the door comes to rest. No creak: the owner disliked it."""
+    latch = layers((0, 1.0, tone(310, 250, 0.05, 5, (1, 0.5, 0.2))), (0, 0.4, rush(0.03, 2200, 900, 5)))
+    rub = rush(0.5, 260, 420, 1.0, 0.15, 7)
+    rest = layers((0, 1.0, tone(88, 48, 0.28, 4)), (0, 0.3, rush(0.14, 500, 150, 5, 0.008)))
+    return echo(layers((0, 0.45, latch), (0.09, 0.3, latch), (0.16, 0.3, peak(rub, 1.0)), (0.6, 1.0, rest)), 0.14, 0.2, 2)
 
 
 def burning():
@@ -106,8 +103,8 @@ def make_all():
         "step1": peak(footstep(1, 105), 0.26),
         "step2": peak(footstep(2, 92), 0.24),
         "bump": peak(layers((0, 1, tone(140, 70, 0.1, 5)), (0, 0.6, rush(0.1, 1100, 300, 5))), 0.22),
-        "door": peak(echo(layers((0, 0.5, rush(0.03, 3500, 1500, 5)), (0.05, 0.6, creak()), (0.85, 1.6, thud)), 0.14, 0.28), 0.36),
-        "stuck": peak(echo(layers((0, 1, thud), (0.17, 0.8, thud), (0.02, 0.2, creak()[:int(RATE * 0.2)])), 0.13, 0.25, 2), 0.36),
+        "door": peak(heavy_door(), 0.32),
+        "stuck": peak(echo(layers((0, 1, thud), (0.17, 0.8, thud)), 0.13, 0.25, 2), 0.36),
         "locked": peak(layers(*((t, v, layers((0, 0.8, tone(hz, hz * 0.97, 0.07, 5, (1, 0.2, 0.6, 0.1, 0.4))),
                                               (0, 0.6, rush(0.03, 4500, 2000, 5, seed=i))))
                                 for i, (t, v, hz) in enumerate(((0, 1, 900), (0.09, 0.8, 1120), (0.2, 1, 870), (0.29, 0.6, 1040))))), 0.26),
