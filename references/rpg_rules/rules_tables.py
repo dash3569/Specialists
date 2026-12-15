@@ -96,6 +96,8 @@ CLERIC_SPELL_FAILURE = {9: 15, 10: 10, 11: 5, 12: 1}
 # ---------------------------------------------------------------- races
 # adjust: added to the rolled scores. limits: (lowest, highest) allowed AFTER adjusting.
 # A race is only allowed if every score is inside its limits.
+# OUR RULE: no race has a highest level in any class (the rulebook limits non-humans), so every
+# level_limit is empty and race_level_limit() always gives 99.
 # save_bonus_per_3_5_con: +1 to saves against magic (spells, wands, staves, rods) and against
 # poison for every full 3.5 points of constitution (CON 14 gives +4).
 
@@ -108,7 +110,7 @@ RACES = {
         "adjust": {"CON": 1, "CHA": -1},
         "limits": {"STR": (8, 18), "DEX": (3, 17), "CON": (12, 19), "INT": (3, 18), "WIS": (3, 18), "CHA": (3, 16)},
         "classes": ["fighter", "cleric", "thief"], "move": 90, "infravision": 60,
-        "level_limit": {"fighter": {18: 9, 17: 8, 0: 7}, "cleric": 8},
+        "level_limit": {},
         "save_bonus_per_3_5_con": True,
         "to_hit_bonus_vs": {"goblin-kind": 1},      # goblins, hobgoblins, orcs and their like
         "attacked_penalty_from": {"giant-kind": -4},  # giants, ogres, trolls and their like hit dwarfs at -4
@@ -117,7 +119,7 @@ RACES = {
         "adjust": {"DEX": 1, "CON": -1},
         "limits": {"STR": (3, 18), "DEX": (7, 19), "CON": (8, 17), "INT": (8, 18), "WIS": (3, 18), "CHA": (8, 18)},
         "classes": ["fighter", "cleric", "magic-user", "thief"], "move": 120, "infravision": 60,
-        "level_limit": {"fighter": {18: 7, 17: 6, 0: 5}, "cleric": 7, "magic-user": {18: 11, 17: 10, 0: 9}},
+        "level_limit": {},
         "resist_sleep_charm": 90,                    # percent chance to shrug off sleep and charm magic
         "weapon_to_hit": {"bow": 1, "long sword": 1, "short sword": 1},
         "notes": "Sees in the dark 60 ft. Finds secret doors 2 in 6 when searching (1 in 6 just passing)."},
@@ -125,7 +127,7 @@ RACES = {
         "adjust": {"STR": -1, "DEX": 1},
         "limits": {"STR": (6, 17), "DEX": (8, 19), "CON": (10, 18), "INT": (6, 18), "WIS": (3, 17), "CHA": (3, 18)},
         "classes": ["fighter", "thief"], "move": 90, "infravision": 60,
-        "level_limit": {"fighter": 4},
+        "level_limit": {},
         "save_bonus_per_3_5_con": True,
         "weapon_to_hit": {"bow": 3, "sling": 3},
         "notes": "Sees in the dark 60 ft. Excellent shots with bows and slings."},
@@ -281,7 +283,7 @@ ATTACK_MODIFIERS = {
     "target prone": 4,         # also ignores shield and DEX bonus
     "target stunned": 4,       # also ignores shield and DEX bonus
     "target invisible": -4,
-    "backstab": 4,             # thief, from behind, target unaware
+    "backstab": 4,             # thief, from behind, target unaware OR (OUR RULE) busy fighting another character
 }
 # A sleeping (magic sleep) or held target is hit automatically and takes full damage
 # (OUR RULE: in this game one such blow kills it outright if it has 4 hit dice or less).
@@ -359,11 +361,12 @@ DEATH_AT = -10
 
 # ---------------------------------------------------------------- experience
 # Experience comes from defeated monsters and from treasure: 1 xp per gold piece of treasure
-# carried back to town. Experience is shared equally by the surviving party members.
+# carried back to town. OUR RULE: experience is shared equally by the whole
+# party, including characters who died on the trip.
 # OUR RULE: experience always keeps counting (nothing is lost, even past level 6, so characters carried
-# into a later expansion can catch up). Levelling up happens by paying for training in town:
-# 1,500 gold per level being reached, one level per visit, and never above MAX_LEVEL in this adventure.
-TRAINING_COST_PER_LEVEL = 1500
+# into a later expansion can catch up). Levelling up is free: rest in town with enough
+# experience and the character goes up, one level per rest, and never above MAX_LEVEL in this adventure.
+TRAINING_COST_PER_LEVEL = 0
 
 
 # ---------------------------------------------------------------- monsters (the game makes its own)

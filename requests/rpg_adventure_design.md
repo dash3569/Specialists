@@ -4,13 +4,69 @@
 The party arrives at **Thornwatch**, the last walled waystation on a wild frontier. Half a day's
 march away lies the **Sundered Gorge**, a split in the hills whose walls are riddled with caves.
 Rival clans of monsters live in them, each in its own lair, and something worse waits at the top.
-The party goes out, fights, comes back to Thornwatch to heal, sell loot, train and buy gear, then
+The party goes out, fights, comes back to Thornwatch to heal, sell loot, level up and buy gear, then
 goes out again. Treasure carried home is experience (1 xp per gold piece).
+
+## The party
+- **Size:** 4 characters.
+- **Making the party:** a new game offers both: roll your own characters (dice, then race, class and name),
+  or take a ready-made party of 4 and start right away.
+- **The ready-made party:** Bram Holloway (human fighter), Dorra Flint (dwarf cleric), Ilyen Vale (elf
+  magic-user) and Pip Tansy (halfling thief).
+- **Fights:** the player controls all 4 characters, choosing every move and action. No auto-fight.
+- **Fight controls:** click a square to move, click a monster to attack, and one key repeats the last
+  action. Keep groups of weak monsters small so easy fights stay quick.
+- **Look:** pixel art in first person: stone walls, torchlight fading into the dark, drawn monsters.
+  Not plain lines and flat colours.
+- **Map:** fills itself in as the party explores; a key shows it.
+- **Dice you can see:** rolls show on screen (the d20 to hit, damage, saving throws) with the number
+  needed and the bonuses, so the player sees how close it was.
+- **Character sheet:** one per character, styled like an old paper sheet: abilities, armour class, hit
+  points, experience, spells and gear. The player equips weapons, armour and items from it, and armour
+  class and damage update straight away. Gear a class can't use says so.
+- **No level limits by race:** dwarves, elves and halflings can go as high as humans in any class they may take.
+- **Death:** a character who dies can be brought back at Thornwatch's chapel at no cost.
+- **Experience:** shared equally by all 4, including anyone who died on the trip.
+- **If all 4 die:** the Thornwatch guards carry them back and they are revived, but they lose half the
+  treasure they found on that trip. Gold and gear they already had are safe.
+
+## The thief gets plenty to do
+The player's favourite class. Use the thief skill chances in rules_tables.py. A failed roll should
+usually make things more interesting (noise, a chase, a worse position), not just stop the party.
+- **Scout ahead:** the thief can sneak on alone, look at the next room and come back to report. If the
+  roll fails, the thief is alone until the party catches up.
+- **Backstab (OUR RULE, looser than the book):** the thief must be behind the target, and the target must
+  either not know the thief is there or be busy fighting another party member. Bonus and damage as in
+  rules_tables.py. So a fighter holding a monster's attention sets up the thief.
+- **Pick pockets:** keys from sleeping guards, letters from people at the inn. Getting caught has
+  consequences.
+- **Traps:** once one is found, the player chooses: disarm it, go around it, or lure a monster into it.
+- **Listen at doors:** hear what is on the other side before opening. It takes time but makes no noise.
+- **A thief's way through:** every lair has at least one secret way in or hidden stash that only a thief is
+  likely to find. The adventure can still be finished without it.
+- **The traitor:** one way to expose them is for the thief to sneak into a room at Thornwatch and find the
+  cult's letters.
+
+## What the other classes get
+These come on top of what rules_tables.py already gives each class.
+- **Fighter:** many attacks against the weakest monsters (one per level, in the rules).
+  - Hold the line: monsters can't simply walk past a fighter to reach the characters behind.
+  - Force doors: break down stuck doors. It makes noise, so it calls for a wandering monster roll.
+- **Cleric:** healing, blessing, turning undead (in the rules).
+  - Sense evil: a bad feeling near the cult's places and things.
+  - Respected: some people at Thornwatch tell a priest things they won't tell anyone else.
+- **Magic-user:** sleep, magic missile and the rest (in the rules).
+  - Read the strange stuff: old writing, magic items and the cult's books.
+  - Find new spells: copy spells from scrolls into the spell book.
+- **Each class has a place to shine:** fighter in the Gnawer warrens (crowds of weak rat-folk), thief in the
+  Grenn caves (past the lookout), magic-user in the Coiled Dark (magic to fool the wyrm's hearing), cleric
+  in the Shrine of the Drowned Lantern (the risen dead). None of these is the only way through.
 
 ## Thornwatch (the safe base)
 - Gate and walls: safe resting. The night watch closes the gates at dark.
 - Shops: smithy (weapons and armour), general store (rope, torches, oil, rations), healer's chapel
-  (paid healing, potions), trainer's yard (level up for gold, see rules_tables.py).
+  (paid healing, potions, and bringing the dead back for free), no trainer is needed.
+- **Levelling up is free:** rest at Thornwatch with enough experience and the character goes up a level.
 - The Crooked Lamp inn: rumours. Each visit gives one random rumour; some are true, some are lies.
 - A traitor lives inside the walls, passing news to the cult. Clues in the gorge can expose them.
 
@@ -36,6 +92,29 @@ The lairs are lower near the mouth and more dangerous further up.
 6. **The Shrine of the Drowned Lantern** (hardest, at the top): the cult behind the raids. Its
    members are acolytes, their risen dead (undead, so the cleric's turning matters), and the
    Lantern-Keeper, a priest who casts hold person and keeps the traitor's letters.
+
+### The shrine is the major dungeon: three levels deep
+Too big to clear in one trip; the party goes in, falls back to Thornwatch and returns.
+1. **The upper shrine:** the cult's halls, with acolytes on their rounds.
+2. **The crypts:** the risen dead, traps, and old tombs worth robbing (cleric and thief both busy).
+3. **The drowned level:** half-flooded caves and black water, with the Lantern-Keeper at the bottom.
+A shortcut, once found, lets the party skip the upper level on later trips.
+
+### The random cave (only after the main quest)
+- A crack in the gorge wall that stays shut until the Lantern-Keeper is beaten and the traitor exposed.
+  The ending opens it. Before that the party can see the crack but not get in.
+- It is rolled as the party explores, using the solo dungeon tables (see endless_dungeon_idea.md), and then
+  stays the same (layout, map, cleared rooms, treasure left behind) when the party goes home and returns.
+- A new cave is rolled only when this one is cleared, or when the player chooses to give up on it. The
+  current cave is part of the save game.
+- The six main lairs are designed by hand, not rolled.
+- Optional: treasure, fights and experience for a party that wants to keep playing. No story clues in it.
+- **Levelling goes on here:** once the main quest is done, characters can go past level 6 (still free, by
+  resting at Thornwatch). Each new cave is rolled to suit the party's level: tougher monsters, better
+  treasure. A cave keeps the level it was rolled at until it is cleared or given up.
+- To do before building it: rules_tables.py stops at level 6 and spell level 3. Add the higher levels
+  (experience, hit points, attacks, saves, thief skills, turning, spells) and higher monsters.
+- Also a tryout for the endless dungeon game.
 
 ## Wandering monsters in the lairs
 Every lair has wandering monsters, as well as the random encounters in the wilds.
@@ -79,7 +158,8 @@ the characters from this one.
   current hit points, the hit points rolled at each level, armour, weapons, items, gold, spells known
   and prepared, and which adventure it came from. New fields can be added later; existing ones are
   never renamed or removed.
-- **Levels in this adventure stop at 6** (as in rules_tables.py). Experience keeps counting past that
+- **Levels stop at 6 during the main quest** (as in rules_tables.py); the random cave afterwards goes
+  higher. Experience keeps counting past 6
   so nothing is lost, and the expansion's training hall lets the character catch up on levels.
 - **Imported characters:** this adventure can also import exported characters (for example to
   replay it), but it gives them no experience or treasure beyond what they had, so it can't be
@@ -91,6 +171,8 @@ the characters from this one.
   exporting later need no changes to it.
 - Milestone 2 (grid combat): fights in the warrens, including its wandering monsters. Each later lair
   adds its own wandering monster list when it is built.
-- Milestone 3 (items, shop, XP): Thornwatch's shops and trainer, plus the Grenn caves.
+- Milestone 3 (items, shop, XP): Thornwatch's shops and levelling up, plus the Grenn caves.
 - Milestone 4 (spells): the Tusk hall and the Coiled Dark.
-- Milestone 5 (story, saving, the rest): the wilds, the Mire-folk, the shrine, the traitor and the ending.
+- Milestone 5 (story, saving, the rest): the wilds, the Mire-folk, the shrine (three levels, one at a time), the
+  traitor and the ending.
+- Milestone 6 (after the ending): the random cave.
