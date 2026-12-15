@@ -4,6 +4,7 @@ import random
 import theme
 import title_art
 from license_text import credit_lines
+from party_screens import ChooseParty
 
 
 class TitleScreen:
@@ -12,7 +13,6 @@ class TitleScreen:
         self.painting = title_art.paint()
         self.done = 0.0              # how much of the picture is painted
         self.art = None
-        self.note = False            # the "not built yet" message
         self.sure = False            # Quit was chosen once
         self.window = None
 
@@ -22,8 +22,7 @@ class TitleScreen:
 
     # ---------- choosing ----------
     def new_game(self):
-        self.note = True
-        self.window.redraw()
+        self.window.show(ChooseParty(self))
 
     def credits(self):
         self.window.show(CreditsScreen(self))
@@ -35,20 +34,13 @@ class TitleScreen:
             self.sure = True
             self.window.redraw()
 
-    def close_note(self):
-        self.note = False
-        self.window.redraw()
-
     def choose(self, number):
         if number != self.chosen:
             self.chosen, self.sure = number, False
             self.window.redraw()
 
     def key(self, window, name):
-        if self.note:
-            if name in ("return", "space", "escape"):
-                self.close_note()
-        elif name in ("left", "up", "right", "down"):
+        if name in ("left", "up", "right", "down"):
             self.choose((self.chosen + (1 if name in ("right", "down") else -1)) % 3)
         elif name in ("return", "space"):
             self.choices()[self.chosen][1]()
@@ -75,8 +67,6 @@ class TitleScreen:
         for i, (words, action) in enumerate(self.choices()):
             x = 214 + i * 246
             window.button(x, 686, x + 236, 722, words, action, i == self.chosen, lambda i=i: self.choose(i))
-        if self.note:
-            self.draw_note(window)
 
     def draw_progress(self, window):
         window.canvas.delete("progress")
@@ -93,18 +83,9 @@ class TitleScreen:
             left, top = (x + dx) * theme.PIXEL - 1, (y + dy) * theme.PIXEL
             window.box(left, top, left + wide * theme.PIXEL, top + high * theme.PIXEL, colour, "flame")
 
-    def draw_note(self, window):
-        window.areas = []
-        window.panel(328, 270, 828, 470)
-        window.text(578, 302, "The gates are still shut", 22, theme.GOLD, anchor="center")
-        window.text(578, 358, "Making your party is being built. It comes in a later step.", 15, family=theme.MONO,
-                    bold=False, anchor="center", width=440)
-        window.button(498, 408, 658, 444, "Back", self.close_note, True)
-
     def tick(self, window):
         if self.art:
-            if not self.note:
-                self.draw_flame(window)
+            self.draw_flame(window)
             return
         try:
             for _ in range(12):

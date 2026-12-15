@@ -2,14 +2,14 @@
 
 Whoever is working updates this after every step. Newest notes at the top of the log.
 
-**Now:** milestone 1, steps 1 and 2 are done. Start the game with `python3 jobs/sundered_gorge/game/main.py`.
+**Now:** milestone 1, steps 1 to 3 are done. Start the game with `python3 jobs/sundered_gorge/game/main.py`.
 **Half done:** nothing.
-**Next step:** Milestone 1, step 3 (making a party). Waiting for the owner to say go.
+**Next step:** Milestone 1, step 4 (Thornwatch's menu). Waiting for the owner to say go.
 
 ## Milestone 1: make a party and walk the Gnawer warrens (no fighting yet)
 - [x] 1. Game folder, main window, title screen, Credits / License screen
 - [x] 2. The character record (every field of the export format, `"format": 1`) in its own file, with tests
-- [ ] 3. Making a party: roll your own, or the ready-made four
+- [x] 3. Making a party: roll your own, or the ready-made four
 - [ ] 4. Thornwatch's menu (places not built yet say so)
 - [ ] 5. The Gnawer warrens map, designed by hand, with a test that every room can be reached
 - [ ] 6. First-person view in pixel art with torchlight; moving and turning
@@ -26,7 +26,11 @@ Whoever is working updates this after every step. Newest notes at the top of the
 - `character.py` is the character record. Its top comment lists every field. Use `create()` for a new character,
   `classes_allowed()` for what a set of scores permits, and `Character.from_json()` / `to_json()` for files.
   `tests/character_format_1.json` is a saved example that must load for ever: never edit it.
-- "New game" only shows a "not built yet" note until step 3.
+- `menu.py`: base every screen with buttons on its `Menu` (mouse, arrow keys, Tab, Enter, Escape, pop-up notes).
+- `party.py` has the rules for making a party (`Maker`), the first gear (`KITS`), names and `ready_made()`;
+  `faces.py` draws portraits from a record's "look"; `party_screens.py` has the three screens.
+- `LookOver.go()` ("Go to Thornwatch") only shows a "still being built" note until step 4. It has the four
+  characters in `self.heroes`. Nothing is saved yet, so a party is gone when the game closes.
 
 ## Later milestones (see "Build order" in the design)
 2 fighting; 3 shops, gear, character sheet, Grenn caves; 4 spells, Tusk hall, Coiled Dark;
@@ -39,6 +43,8 @@ None yet.
 None right now.
 
 ## Log
+- 2026-12-15 (Claude): step 3 done. First gear is chosen for each class and paid from the rolled starting gold
+  (nobody starts with less than 5 gold): my choice, told to the owner, who may want it changed.
 - 2026-12-15 (Claude): step 2 done. The owner decided a new magic-user's player picks any two
   first-level spells (see the design). Still to choose in step 3: what gear the ready-made four start with (the mock-up shows Bram AC 4, Dorra AC 5, Ilyen AC 9, Pip AC 6).
 - 2026-12-15 (Claude): step 1 done. Opens maximized, scales to any window size, F11 for full screen. Tested on an

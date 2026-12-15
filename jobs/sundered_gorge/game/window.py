@@ -5,6 +5,7 @@ A screen is an object with:
     key(window, name)     a key was pressed: "up", "return", "escape", "a"...
     tick(window)          optional: called about 8 times a second, for things that move
     wheel(window, steps)  optional: mouse wheel, -1 up or 1 down
+    typed(window, letter) optional: while screen.typing is True, letters go here and not to key()
 Anything clickable is made with button() or click_area().
 """
 import tkinter as tk
@@ -80,6 +81,8 @@ class Window:
     def redraw(self):
         self.canvas.delete("all")
         self.areas = []
+        if len(self.images) > 40:        # old portraits: they are made again if they are needed
+            self.images.clear()
         self.canvas.configure(cursor="")
         self.screen.draw(self)
 
@@ -93,6 +96,9 @@ class Window:
         if name == "f11":
             self.full_screen = not self.full_screen
             self.root.attributes("-fullscreen", self.full_screen)
+            return
+        if getattr(self.screen, "typing", False) and event.char and event.char.isprintable():
+            self.screen.typed(self, event.char)
             return
         self.screen.key(self, {"kp_enter": "return", "prior": "pageup", "next": "pagedown"}.get(name, name))
 
@@ -150,8 +156,13 @@ class Window:
     def click_area(self, x0, y0, x1, y1, action, when_pointed_at=None):
         self.areas.append((x0, y0, x1, y1, action, when_pointed_at))
 
-    def button(self, x0, y0, x1, y1, words, action, chosen=False, when_pointed_at=None, size=17):
-        self.box(x0, y0, x1, y1, theme.GOLD if chosen else theme.EDGE)
+    def button(self, x0, y0, x1, y1, words, action, chosen=False, when_pointed_at=None, size=17, enabled=True,
+               pointed_at=None):
+        """chosen: filled in. pointed_at: gold edge (the same as chosen if not given). Not enabled: grey."""
+        edge = chosen if pointed_at is None else pointed_at
+        self.box(x0, y0, x1, y1, theme.GOLD if edge else theme.EDGE if enabled else "#453a2c")
         self.box(x0 + 2, y0 + 2, x1 - 2, y1 - 2, theme.KEY_BACK if chosen else theme.PANEL_DARK)
-        self.text((x0 + x1) / 2, (y0 + y1) / 2, words, size, theme.KEY_TEXT if chosen else theme.TEXT, anchor="center")
-        self.click_area(x0, y0, x1, y1, action, when_pointed_at)
+        self.text((x0 + x1) / 2, (y0 + y1) / 2, words, size, theme.KEY_TEXT if chosen else theme.TEXT if enabled
+                  else "#6c6256", anchor="center")
+        if enabled:
+            self.click_area(x0, y0, x1, y1, action, when_pointed_at)
