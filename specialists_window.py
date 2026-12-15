@@ -5,6 +5,7 @@ look at the plan, the artist's look and sounds, test screenshots, and play the r
 It runs specialists.py underneath, exactly as the terminal commands do, so the two
 can be mixed freely. Start it with:  python3 specialists_window.py
 """
+import ctypes
 import json
 import os
 import re
@@ -115,6 +116,241 @@ def live_line(name):
     return ""
 
 
+# ---------- the terminal at the bottom ----------
+
+class RawClick(ctypes.Structure):
+    """The start of X's XIRawEvent: enough to see which mouse button was pressed."""
+    _fields_ = [("type", ctypes.c_int), ("serial", ctypes.c_ulong), ("send_event", ctypes.c_int),
+                ("display", ctypes.c_void_p), ("extension", ctypes.c_int), ("evtype", ctypes.c_int),
+                ("time", ctypes.c_ulong), ("deviceid", ctypes.c_int), ("sourceid", ctypes.c_int),
+                ("detail", ctypes.c_int)]
+
+
+class ClickMask(ctypes.Structure):
+    _fields_ = [("deviceid", ctypes.c_int), ("mask_len", ctypes.c_int), ("mask", ctypes.c_char_p)]
+
+
+class ClickCookie(ctypes.Structure):
+    _fields_ = [("type", ctypes.c_int), ("serial", ctypes.c_ulong), ("send_event", ctypes.c_int),
+                ("display", ctypes.c_void_p), ("extension", ctypes.c_int), ("evtype", ctypes.c_int),
+                ("cookie", ctypes.c_uint), ("data", ctypes.c_void_p)]
+
+
+class XHelper:
+    """The few things Tk can't do for another program's window inside ours: resize it, give it the
+    keyboard, and tell when it is clicked. Only watches clicks; it never blocks the mouse or keyboard."""
+
+    def __init__(self):
+        self.x, self.xi = ctypes.CDLL("libX11.so.6"), ctypes.CDLL("libXi.so.6")
+        x, ptr, ulong, num = self.x, ctypes.c_void_p, ctypes.c_ulong, ctypes.c_int
+        for name, result, args in (
+                ("XOpenDisplay", ptr, [ctypes.c_char_p]), ("XSetErrorHandler", ptr, [ptr]),
+                ("XDefaultRootWindow", ulong, [ptr]), ("XConnectionNumber", num, [ptr]),
+                ("XQueryTree", num, [ptr, ulong] + [ptr] * 4), ("XFree", num, [ptr]),
+                ("XQueryPointer", num, [ptr, ulong] + [ptr] * 7), ("XSync", num, [ptr, num]),
+                ("XMoveResizeWindow", num, [ptr, ulong, num, num, ctypes.c_uint, ctypes.c_uint]),
+                ("XSetInputFocus", num, [ptr, ulong, num, ulong]), ("XPending", num, [ptr]),
+                ("XNextEvent", num, [ptr, ptr]), ("XGetEventData", num, [ptr, ptr]),
+                ("XFreeEventData", None, [ptr, ptr])):
+            getattr(x, name).restype, getattr(x, name).argtypes = result, args
+        self.xi.XISelectEvents.argtypes = [ptr, ulong, ptr, num]
+        self.xi.XIQueryVersion.argtypes = [ptr, ptr, ptr]
+        self.display = x.XOpenDisplay(None)
+        if not self.display:
+            raise OSError("no X display")
+        self.root = x.XDefaultRootWindow(self.display)
+        self.fd = x.XConnectionNumber(self.display)
+        # The terminal can close at any moment; X's normal answer to that would end this whole program
+        self.ignore = ctypes.CFUNCTYPE(num, ptr, ptr)(lambda _d, _e: 0)
+        major, minor = num(2), num(0)
+        self.xi.XIQueryVersion(self.display, ctypes.byref(major), ctypes.byref(minor))
+        mask = ClickMask(1, 2, bytes([0, 1 << 7]))        # all mice, XI_RawButtonPress (15)
+        self.xi.XISelectEvents(self.display, self.root, ctypes.byref(mask), 1)
+        x.XSync(self.display, 0)
+
+    def safely(self, action):
+        previous = self.x.XSetErrorHandler(ctypes.cast(self.ignore, ctypes.c_void_p))
+        try:
+            result = action()
+            self.x.XSync(self.display, 0)
+            return result
+        finally:
+            self.x.XSetErrorHandler(previous)
+
+    def child(self, window):
+        root, parent, count = ctypes.c_ulong(), ctypes.c_ulong(), ctypes.c_uint()
+        children = ctypes.POINTER(ctypes.c_ulong)()
+        ok = self.safely(lambda: self.x.XQueryTree(
+            self.display, window, *map(ctypes.byref, (root, parent, children, count))))
+        if not ok or not count.value:
+            return None
+        found = children[0]
+        self.x.XFree(children)
+        return found
+
+    def resize(self, window, width, height):
+        self.safely(lambda: self.x.XMoveResizeWindow(self.display, window, 0, 0, max(width, 1), max(height, 1)))
+
+    def focus(self, window):
+        self.safely(lambda: self.x.XSetInputFocus(self.display, window, 2, 0))     # 2 = RevertToParent
+
+    def windows_under_mouse(self):
+        """Every window under the mouse, outermost first (a window covered by another isn't included)."""
+        found, window = [], self.root
+        while window and len(found) < 30:
+            child, r = ctypes.c_ulong(), [ctypes.c_ulong()] + [ctypes.c_int() for _ in range(5)]
+            ok = self.safely(lambda: self.x.XQueryPointer(
+                self.display, window, ctypes.byref(r[0]), ctypes.byref(child), *map(ctypes.byref, r[1:])))
+            window = child.value if ok else 0
+            if window:
+                found.append(window)
+        return found
+
+    def clicked(self):
+        """True if a mouse button (not the wheel) was pressed since the last call."""
+        event, hit = (ctypes.c_long * 24)(), False
+        while self.x.XPending(self.display):
+            self.x.XNextEvent(self.display, event)
+            if self.x.XGetEventData(self.display, event):
+                data = ctypes.cast(event, ctypes.POINTER(ClickCookie)).contents.data
+                hit |= ctypes.cast(data, ctypes.POINTER(RawClick)).contents.detail in (1, 2, 3)
+                self.x.XFreeEventData(self.display, event)
+        return hit
+
+
+class Terminal(tk.Frame):
+    """A real terminal (xterm) living inside the window, so full-screen programs such as Claude Code work."""
+
+    KEYS = ("Ctrl Shift <Key>C: copy-selection(CLIPBOARD) \\n"
+            "Ctrl Shift <Key>V: insert-selection(CLIPBOARD) \\n"
+            "Shift <Key>Insert: insert-selection(CLIPBOARD)")
+
+    def __init__(self, parent):
+        super().__init__(parent, bg=BG)
+        self.proc = None
+        self.holder = None
+        self.fit_timer = None
+        self.has_keyboard = False
+        try:
+            self.x = XHelper()
+            self.tk.createfilehandler(self.x.fd, tk.READABLE, lambda *_: self.mouse_clicked())
+        except (OSError, AttributeError):
+            self.x = None      # the terminal still works, but keeps its first size
+        self.winfo_toplevel().bind("<FocusIn>", self.window_focused, add="+")
+        self.note = tk.Frame(self, bg=PANEL)
+        self.message = tk.Label(self.note, bg=PANEL, fg=DIM, font=FONT)
+        self.message.pack(pady=(24, 8))
+        ttk.Button(self.note, text="Open terminal", command=self.start).pack()
+
+    def start(self):
+        if self.running():
+            return
+        if not shutil.which("xterm"):
+            self.show_note("The terminal needs xterm. Install it with:  sudo apt install xterm")
+            return
+        self.note.pack_forget()
+        # A fresh holder each time: X destroys the old one's contents when a terminal ends
+        if self.holder:
+            self.holder.destroy()
+        self.holder = tk.Frame(self, bg=PANEL)
+        self.holder.pack(fill="both", expand=True)
+        self.holder.bind("<Configure>", self.resized)
+        self.update_idletasks()
+        self.proc = subprocess.Popen(
+            ["xterm", "-into", str(self.holder.winfo_id()), "-tn", "xterm-256color", "-u8",
+             "-fa", MONO[0], "-fs", str(MONO[1]), "-bg", PANEL, "-fg", TEXT, "-cr", ACCENT,
+             "-b", "6", "-bw", "0", "-sl", "5000", "+sb", "-geometry", "300x80",
+             "-xrm", "XTerm*selectToClipboard: true",
+             "-xrm", "XTerm*VT100.translations: #override " + self.KEYS],
+            cwd=str(HOME), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.after(500, self.watch)
+        for delay in (400, 1200, 3000):      # xterm takes a moment to appear; then fit it to the panel
+            self.after(delay, self.fit)
+
+    def resized(self, _event=None):
+        if self.fit_timer:
+            self.after_cancel(self.fit_timer)
+        self.fit_timer = self.after(80, self.fit)
+
+    def fit(self):
+        """Make xterm fill the panel. Tk doesn't pass size changes on to it, so ask X directly."""
+        self.fit_timer = None
+        xterm = self.xterm()
+        if xterm:
+            self.x.resize(xterm, self.holder.winfo_width(), self.holder.winfo_height())
+
+    def xterm(self):
+        """xterm's own window inside the panel, once it has appeared."""
+        return self.x.child(self.holder.winfo_id()) if self.x and self.holder and self.running() else None
+
+    def mouse_clicked(self):
+        """Clicking the terminal gives it the keyboard until you click somewhere else in the window."""
+        if not self.x.clicked() or not self.holder:
+            return
+        under, xterm = self.x.windows_under_mouse(), self.xterm()
+        if xterm and xterm in under:
+            self.take_keyboard()
+        elif self.winfo_toplevel().winfo_id() in under:
+            if self.has_keyboard:
+                self.has_keyboard = False
+                self.winfo_toplevel().focus_force()
+
+    def take_keyboard(self):
+        xterm = self.xterm()
+        if xterm and self.winfo_viewable():
+            self.has_keyboard = True
+            self.x.focus(xterm)
+
+    def window_focused(self, event):
+        # Coming back to this window (Alt+Tab, say): carry on typing in the terminal if that's where you were
+        if self.has_keyboard and event.widget is self.winfo_toplevel():
+            self.after(50, lambda: self.has_keyboard and self.take_keyboard())
+
+    def watch(self):
+        if self.running():
+            self.after(500, self.watch)
+        elif self.proc:
+            self.proc = None
+            self.lose_keyboard()
+            self.show_note("The terminal was closed.")
+
+    def lose_keyboard(self):
+        if self.has_keyboard:
+            self.has_keyboard = False
+            self.winfo_toplevel().focus_force()
+
+    def show_note(self, text):
+        if self.holder:
+            self.holder.destroy()
+            self.holder = None
+        self.message.config(text=text)
+        self.note.pack(fill="both", expand=True)
+
+    def running(self):
+        return self.proc is not None and self.proc.poll() is None
+
+    def busy_with(self):
+        """Name of the program running in the terminal, or "" if it is just sitting at the prompt."""
+        def children(pid):
+            try:
+                return Path(f"/proc/{pid}/task/{pid}/children").read_text().split()
+            except OSError:
+                return []
+        if not self.running():
+            return ""
+        for shell in children(self.proc.pid):
+            for program in children(shell):
+                return read_text(f"/proc/{program}/comm").strip() or "a program"
+        return ""
+
+    def stop(self):
+        if self.x:
+            self.tk.deletefilehandler(self.x.fd)
+        if self.running():
+            self.proc.terminate()
+        self.proc = None
+
+
 # ---------- the window ----------
 
 class Window:
@@ -124,12 +360,14 @@ class Window:
         self.images = {}
         self.shown = {}          # tab -> what is shown, so text isn't reset while you scroll
         root.title("Specialists")
-        root.geometry("1240x780")
+        root.geometry("1240x960")
         root.minsize(900, 560)
         root.configure(bg=BG)
         self.style()
         self.build()
         self.refresh()
+        root.protocol("WM_DELETE_WINDOW", self.close)
+        root.after(300, self.terminal.start)
 
     def style(self):
         s = ttk.Style()
@@ -156,9 +394,15 @@ class Window:
         self.busy = tk.Label(top, text="", font=FONT, bg=BG, fg=DIM)
         self.busy.pack(side="left", padx=16)
         ttk.Button(top, text="New game…", style="Accent.TButton", command=self.new_job).pack(side="right")
+        self.terminal_button = ttk.Button(top, text="Hide terminal", command=self.toggle_terminal)
+        self.terminal_button.pack(side="right", padx=8)
 
-        body = tk.PanedWindow(self.root, orient="horizontal", bg=BG, sashwidth=6, bd=0)
-        body.pack(fill="both", expand=True, padx=12, pady=(4, 12))
+        self.rows = tk.PanedWindow(self.root, orient="vertical", bg=BG, sashwidth=8, bd=0)
+        self.rows.pack(fill="both", expand=True, padx=12, pady=(4, 12))
+        body = tk.PanedWindow(self.rows, orient="horizontal", bg=BG, sashwidth=6, bd=0)
+        self.rows.add(body, minsize=260, stretch="always")
+        self.terminal = Terminal(self.rows)
+        self.rows.add(self.terminal, minsize=100, height=280, stretch="never")
 
         left = tk.Frame(body, bg=BG)
         self.tree = ttk.Treeview(left, columns=("status", "time"), show="tree headings", selectmode="browse")
@@ -233,6 +477,29 @@ class Window:
         label.pack(anchor="nw", padx=10, pady=10)
         self.tabs.add(frame, text=name)
         return label
+
+    # ----- the terminal -----
+
+    def toggle_terminal(self):
+        hide = str(self.terminal) in [str(p) for p in self.rows.panes()]
+        if hide:
+            self.terminal_height = self.terminal.winfo_height()
+            self.terminal.lose_keyboard()
+            self.rows.forget(self.terminal)      # only hidden: whatever runs in it keeps running
+        else:
+            self.rows.add(self.terminal, minsize=100, height=self.terminal_height, stretch="never")
+            self.root.after(200, self.terminal.take_keyboard)
+        self.terminal_button.config(text="Show terminal" if hide else "Hide terminal")
+
+    def close(self):
+        program = self.terminal.busy_with()
+        if program and not messagebox.askyesno(
+                "Something is running in the terminal",
+                f"Closing this window also closes the terminal, which is running: {program}\n\n"
+                "(Jobs started with the window's own buttons keep going.)\n\nClose anyway?"):
+            return
+        self.terminal.stop()
+        self.root.destroy()
 
     # ----- refreshing -----
 

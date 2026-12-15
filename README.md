@@ -27,6 +27,11 @@ picture, the sounds (click to listen), the latest test screenshot, the play log 
 the summary. Buttons: New game, Continue, Report problem, Stop, Play, Accept lessons,
 and Folder. It runs the same commands as the terminal, so you can use either.
 
+A terminal (xterm) sits along the bottom, opened in this folder. Click it to type; drag the
+divider above it to resize; **Hide terminal** hides it without stopping what runs in it. Copy and
+paste with Ctrl+Shift+C / Ctrl+Shift+V. Closing the window closes the terminal too (it asks first
+if something is running there). Needs `sudo apt install xterm`.
+
 ## How a job runs
 
 1. **Planner** writes `plan.md`: stages, everything that changes, and a checklist.
