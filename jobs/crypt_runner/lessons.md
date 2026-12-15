@@ -1,0 +1,3 @@
+- Level maps: every row must be exactly the same length, with walls all round. Check each map with a flood fill from the start: the exit and every key and item must be reachable, and each door's key must come before the door.
+- Use every tile type the request lists (for example locked doors and spawners) in the maps, not just in the code.
+- In SOUNDS, put ("volume", n) before the parts it applies to; after them it does nothing.

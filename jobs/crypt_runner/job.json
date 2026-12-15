@@ -1,7 +1,7 @@
 {
   "recipe": "tkinter_game",
   "pause": "after_plan",
-  "phase": "build",
+  "phase": "done",
   "stages": [
     {
       "title": "Window, grid rendering, and player movement",
@@ -20,7 +20,7 @@
       "text": "Add pause (P key) that freezes game loop. Add game over screen when health reaches 0, showing \"GAME OVER\" and \"Press Enter to play again\"; Enter restarts from level 1 keeping high score. Add warning message in status bar when health < 200. Add the sounds from the look reference using the team's sound kit (no winsound, no beeps, no other sound code): shooting, hits, monster deaths, pickups, doors, bombs, hurt, game over, and the background music; right-click or M toggles sound. Style everything dark and atmospheric: dark grays, muted colors, glowing effects for items. Organize hero state into a dict/object for future extensibility."
     }
   ],
-  "stage": 2,
+  "stage": 4,
   "fixes": 0,
   "fix_for": "stage",
   "review_round": 0,
@@ -33,6 +33,33 @@
       "error": "",
       "fixes": [
         "The cause is that `draw_level()` and `draw_entities()` never tag the shapes they create, so `canvas.delete(\"level\")` and `canvas.delete(\"entities\")` delete nothing, and shapes pile up every frame. I added `tags=\"level\"` to every shape in the drawing functions called from those methods."
+      ]
+    },
+    {
+      "stage": 3,
+      "found_by": "Claude",
+      "problem": "The three level maps had rows of the wrong length, no locked doors, no spawners in levels 2 and 3, and exits that could not be reached.",
+      "error": "",
+      "fixes": [
+        "New maps, each checked by a program: the exit, every key and every item can be reached."
+      ]
+    },
+    {
+      "stage": 3,
+      "found_by": "Claude",
+      "problem": "The whole maze (about 1,500 shapes) was drawn again every frame.",
+      "error": "",
+      "fixes": [
+        "The maze is drawn once per level; only moving things are redrawn."
+      ]
+    },
+    {
+      "stage": 3,
+      "found_by": "Claude",
+      "problem": "Each sound's volume came after the sound, where the sound kit ignores it.",
+      "error": "",
+      "fixes": [
+        "The volume now comes first."
       ]
     }
   ],
@@ -84,5 +111,6 @@
     }
   ],
   "created": "2026-12-14 16:26",
-  "runs": 3
+  "runs": 5,
+  "play_file": "/home/al/Projects/Specialists/jobs/crypt_runner/crypt_runner.py"
 }

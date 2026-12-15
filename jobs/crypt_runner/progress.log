@@ -24,3 +24,12 @@
 20:11:11  Builder: stage 3 of 4: Monsters, spawners, and combat
 21:17:05  Builder: stage 3 of 4: Monsters, spawners, and combat
 21:30:43  Builder: stage 3 of 4: Monsters, spawners, and combat
+23:32:46  Claude (not the specialists): wrote stages 3 and 4 and replaced the level maps, at the user's request. The version before is versions/06_before_claude.py
+23:32:46    Testing the program (10 seconds of simulated play, in the sandbox)...
+23:32:59    Passed: Ran 10 seconds with simulated input, no errors.
+23:33:04    Testing the program (10 seconds of simulated play, in the sandbox)...
+23:33:16    Passed: Ran 10 seconds with simulated input, no errors.
+23:33:23  Done. Play it with: python3 /home/al/Projects/Specialists/jobs/crypt_runner/crypt_runner.py
+23:47:30  Claude: new pixel art graphics and new sounds, at the user's request. The version before is versions/07_before_new_graphics.py
+23:47:30    Testing the program (10 seconds of simulated play, in the sandbox)...
+23:47:46    Passed: Ran 10 seconds with simulated input, no errors.
