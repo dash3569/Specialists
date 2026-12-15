@@ -28,6 +28,7 @@ None yet.
 - Are the Crooked Lamp, the gate and the shops wanted as pictures, or is a plain menu fine?
 
 ## Log
+- 2026-12-15 (Claude): drew an outdoor mock-up of the gorge; the owner likes it too.
 - 2026-12-15 (Claude): drew a mock-up of the warrens screen; the owner likes it. It is the look to match.
 - 2026-12-15 (Claude): design decisions recorded, this file and AGENTS.md written,
   `tools/check_game.py` added.

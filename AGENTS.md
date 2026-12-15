@@ -25,9 +25,10 @@ other. You can't see each other's conversations, so everything that matters must
 ## The RPG: The Sundered Gorge
 - Design: `requests/rpg_adventure_design.md`. The owner decided what is in it. Don't change or drop
   anything there without asking.
-- Look: match `jobs/sundered_gorge/mockup/mockup.png`, which the owner approved. `draw_mockup.py` beside it
-  shows how it was drawn (stone, torchlight, Gnawers, faces). It uses Pillow, which the game must not:
-  redo the drawing with tkinter only, and keep each step quick (the mock-up takes about a second).
+- Look: match `mockup.png` (caves) and `mockup_outdoors.png` (outdoors) in `jobs/sundered_gorge/mockup/`,
+  which the owner approved. The `draw_*.py` files beside them
+  show how they were drawn (stone, torchlight, Gnawers, faces). They use Pillow, which the game must not:
+  redo the drawing with tkinter only, and keep each step quick (a mock-up takes a second or more).
 - Rules numbers: `references/rpg_rules/rules_tables.py`. Lines marked OUR RULE are on purpose.
 - The game goes in `jobs/sundered_gorge/game/`, starting with `main.py`, all `.py` files in that one
   folder. Its tests go in `jobs/sundered_gorge/tests/` (python unittest, files named `test_*.py`).

@@ -19,7 +19,10 @@ goes out again. Treasure carried home is experience (1 xp per gold piece).
 - **Look:** pixel art in first person: stone walls, torchlight fading into the dark, drawn monsters.
   Not plain lines and flat colours. The owner approved `jobs/sundered_gorge/mockup/mockup.png`: match its
   style, colours and screen layout (view, map, dice and story, four characters, keys along the bottom).
-- **Moving:** one square at a time, turning in quarter turns, like the old dungeon games.
+- **Outdoors:** the owner also approved `jobs/sundered_gorge/mockup/mockup_outdoors.png`. The party travels
+  on the map of the wilds from place to place, and each place has its own picture. At the gorge, click a
+  cave to enter it. The sky changes with the time of day, so the player can see the gates will soon close.
+- **Moving (in the caves):** one square at a time, turning in quarter turns, like the old dungeon games.
 - **Map:** fills itself in as the party explores; a key shows it.
 - **Dice you can see:** rolls show on screen (the d20 to hit, damage, saving throws) with the number
   needed and the bonuses, so the player sees how close it was.
