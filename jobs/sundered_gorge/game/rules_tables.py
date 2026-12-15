@@ -36,12 +36,19 @@ def percent(chance):
 
 
 # ---------------------------------------------------------------- ability scores
-# Scores are 3d6 each, in order (OUR RULE: the player may re-roll the whole set as often as they like).
+# Scores are 3d6 each, in order. OUR RULE: each score is rolled three times and the best one is kept, and the
+# player may re-roll the whole set as often as they like.
+ABILITY_TRIES = 3
 
 ABILITIES = ["STR", "INT", "WIS", "DEX", "CON", "CHA"]
 
+def roll_ability_dice():
+    """The three dice kept for each ability: the best of ABILITY_TRIES rolls of 3d6."""
+    return {a: max(([roll("1d6") for _ in range(3)] for _ in range(ABILITY_TRIES)), key=sum) for a in ABILITIES}
+
+
 def roll_abilities():
-    return {a: roll("3d6") for a in ABILITIES}
+    return {a: sum(dice) for a, dice in roll_ability_dice().items()}
 
 
 # Strength: (to-hit bonus, damage bonus). Only fighters roll exceptional strength:

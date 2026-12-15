@@ -11,6 +11,7 @@ goes out again. Treasure carried home is experience (1 xp per gold piece).
 - **Size:** 4 characters.
 - **Making the party:** a new game offers both: roll your own characters (dice, then race, class and name),
   or take a ready-made party of 4 and start right away.
+- **Rolling scores:** each score is rolled three times (3d6) and the best is kept. Re-roll as often as you like.
 - **The ready-made party:** Bram Holloway (human fighter), Dorra Flint (dwarf cleric), Ilyen Vale (elf
   magic-user) and Pip Tansy (halfling thief).
 - **A new magic-user's spells:** the player picks any two of the four first-level spells. Ready-made Ilyen

@@ -43,6 +43,8 @@ None yet.
 None right now.
 
 ## Log
+- 2026-12-15 (Claude): the owner found the rolled scores too low, so each is now the best of three rolls of 3d6
+  (OUR RULE in rules_tables.py).
 - 2026-12-15 (Claude): step 3 done. First gear is chosen for each class and paid from the rolled starting gold
   (nobody starts with less than 5 gold): my choice, told to the owner, who may want it changed.
 - 2026-12-15 (Claude): step 2 done. The owner decided a new magic-user's player picks any two

@@ -59,6 +59,12 @@ class Making(unittest.TestCase):
                     self.assertIsNotNone(hero.weapon_in_hand())
                     self.assertEqual(bool(hero["spells_prepared"]), job in ("cleric", "magic-user"))
 
+    def test_each_score_is_the_best_of_three_rolls(self):
+        rolls = iter([1, 1, 1, 6, 5, 4, 2, 2, 2] * 6)
+        with mock.patch.object(rules, "roll", side_effect=lambda dice: next(rolls)):
+            self.assertEqual(rules.roll_ability_dice(), {a: [6, 5, 4] for a in rules.ABILITIES})
+        self.assertIsNone(next(rolls, None))                 # nine dice were rolled for each
+
     def test_reasons(self):
         m = maker((12, 12, 12, 12, 10, 12))
         self.assertEqual(m.why_not_race("dwarf"), "needs Constitution 12 or more")

@@ -112,9 +112,9 @@ class Maker:
         self.roll()
 
     def roll(self):
-        """Three dice for each ability, rolled again until at least one race and class is possible."""
+        """The best of three rolls for each ability, all done again until at least one race and class is possible."""
         while True:
-            self.dice = {a: [rules.roll("1d6") for _ in range(3)] for a in rules.ABILITIES}
+            self.dice = rules.roll_ability_dice()
             if any(classes_allowed(self.rolled(), race) for race in rules.RACES):
                 break
         if self.race and not classes_allowed(self.rolled(), self.race):
