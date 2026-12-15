@@ -17,7 +17,9 @@ goes out again. Treasure carried home is experience (1 xp per gold piece).
 - **Fight controls:** click a square to move, click a monster to attack, and one key repeats the last
   action. Keep groups of weak monsters small so easy fights stay quick.
 - **Look:** pixel art in first person: stone walls, torchlight fading into the dark, drawn monsters.
-  Not plain lines and flat colours.
+  Not plain lines and flat colours. The owner approved `jobs/sundered_gorge/mockup/mockup.png`: match its
+  style, colours and screen layout (view, map, dice and story, four characters, keys along the bottom).
+- **Moving:** one square at a time, turning in quarter turns, like the old dungeon games.
 - **Map:** fills itself in as the party explores; a key shows it.
 - **Dice you can see:** rolls show on screen (the d20 to hit, damage, saving throws) with the number
   needed and the bonuses, so the player sees how close it was.
