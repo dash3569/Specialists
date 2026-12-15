@@ -19,7 +19,8 @@ Stop after every step so the owner can check usage.
 - [ ] 3b. First-level spells in fights: sleep, magic missile, shield, burning hands, cure light wounds, bless,
       protection from evil. Slots come back with a night in town
 - [ ] 4. Monsters that think: move, gang up, and run when it goes badly (Gnawers are cowards). Now they walk straight at
-      the nearest hero. Also the fighter's "hold the line" (see the design), and how the party can run from a fight
+      the nearest hero. Also the fighter's "hold the line" (see the design), and the party's retreat by
+      the way it came in
 - [ ] 5. After a fight: experience, treasure, resting, death and what happens if all four fall. Replace
       `Adventure.patch_up()`, which for now heals everybody and wakes the dead whenever the party is back in town
 - [ ] 6. Wandering monsters, and forcing jammed doors (noise can attract them)
@@ -85,7 +86,8 @@ None yet.
 
 ## Questions for the owner
 Not needed for step 1. Ask before the step that needs them:
-- Before step 4: how should the party run from a fight? There is no way out of one yet except winning or losing.
+- Before step 4: the owner decided the party retreats from a fight the same way it came in (in the design, not built yet).
+  Still to confirm: do enemies get a free swing at a hero who turns away from them? (Claude suggested yes.)
 - Before step 6: there is no rule in `rules_tables.py` for forcing a door. Suggest one (by Strength) and ask.
 
 ## What the owner likes
