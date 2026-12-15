@@ -1,6 +1,7 @@
 """Fight rules. The grid supplies position, range, and the player's chosen actions.
-Call strike for each attack in a phase, then apply_phase once for the whole phase.
-On tied initiative BOTH sides share that phase, so neither loses a return blow.
+When one side acts alone, call apply_phase([blow]) straight after each strike, so a beaten monster falls at once and
+nobody wastes a blow on it. On tied initiative BOTH sides share the phase: collect every strike from both sides, then
+call apply_phase once, so neither loses a return blow.
 """
 from collections import namedtuple
 
@@ -34,10 +35,11 @@ class Monster:
 
 
 class Hero:
-    """Keep one wrapper per character during combat. Wounds go straight onto the record."""
+    """Keep one wrapper per character during combat. Wounds go straight onto the record.
+    Anyone already down when a fight starts was bandaged after the last one, so they don't bleed."""
     def __init__(self, character):
         self.character = character
-        self.bleeding = self.unconscious
+        self.bleeding = False
 
     @property
     def standing(self):
@@ -115,7 +117,9 @@ class Strike(namedtuple("Strike", "target die needed bonus damage_roll multiplie
 
     @property
     def damage(self):
-        return max(0, self.damage_roll * self.multiplier + self.damage_bonus) if self.hit else 0
+        if not self.hit:
+            return 0
+        return max(rules.LEAST_DAMAGE, self.damage_roll * self.multiplier + self.damage_bonus)
 
 
 def strike(attacker, target, *, rear=False, unaware=False, busy=False,
@@ -169,7 +173,7 @@ def strike(attacker, target, *, rear=False, unaware=False, busy=False,
 
 
 def apply_phase(strikes):
-    """Simultaneous blows land together, before anyone newly unconscious can bleed."""
+    """Land one blow, or all the blows of a tied phase together, before anyone newly unconscious can bleed."""
     totals = {}
     for blow in strikes:
         totals[blow.target] = totals.get(blow.target, 0) + blow.damage

@@ -63,7 +63,8 @@ Stop after every step so the owner can check usage.
   `window.play("door")`; a screen's `loop` repeats while it shows. F10 is sound on and off (M is the map).
 
 - `fight.py` holds MONSTERS and the fight rules. Wrap each character in Hero once per fight. Roll surprise once
-  per side, then initiative each round. Collect strike results for both sides together on ties, then apply_phase.
+  per side, then initiative each round. Land each blow at once with apply_phase([blow]); only on ties collect both
+  sides' strikes and apply them together. When a fight ends, anyone still bleeding counts as bandaged (step 5).
   The grid must check positions and action counts, and call bleed once per round for untended fallen heroes.
 
 ## Later milestones (see "Build order" in the design)
@@ -79,6 +80,7 @@ Not needed for step 1. Ask before the step that needs them:
   design puts spells in milestone 4, but until then a magic-user or cleric has little to do in a fight.
 - Before step 3 or 4: the design says the warrens are too low for tall characters to fight well. Who counts as tall,
   and what should it cost them?
+- Before step 3: dwarves get +1 to hit "goblin-kind" (rules_tables.py). Do Gnawers count? fight.py ignores it so far.
 - Before step 6: there is no rule in `rules_tables.py` for forcing a door. Suggest one (by Strength) and ask.
 
 ## What the owner likes
@@ -88,6 +90,10 @@ Not needed for step 1. Ask before the step that needs them:
 - The sounds, except harsh or buzzy ones: the first door creak had to go. An AI can't hear, so ask.
 
 ## Log
+- 2026-12-15 (Claude): checked Codex's steps 1 and 2 (good) and fixed three things in the fight rules: blows land at
+  once unless initiative is tied, a bandaged hero doesn't bleed again in the next fight, and a hit does at least 1
+  damage (OUR RULE, LEAST_DAMAGE). Three new tests. Level 1 fights may be hard (heroes hit Gnawers 35-41% of the
+  time, 8 in the big den): judge it when a fight can be played.
 - 2026-12-15 (Codex): milestone 2 step 2 done. Gnawers based on the approved drawing, chief with a flowered
   hat, unarmed nest residents and giant rats. Fixed positions chosen for the preview. Full check passed (78 tests),
   including room counts and the larder door hiding rats. Inspected screenshot and all eight play-through pictures.

@@ -91,3 +91,25 @@ class Combat(unittest.TestCase):
         for hero in (self.bram, self.dorra):
             self.assertEqual(hero.character["condition"], "dead")
             self.assertFalse(hero.bleeding)
+
+    def test_blow_lands_before_the_next_swing(self):
+        self.bram.character["level"] = 3
+        self.foe.hp = 1
+        fight.apply_phase([self.roll_strike(self.bram, self.foe, 20)])
+        self.assertFalse(self.foe.standing)
+        with self.assertRaises(ValueError):
+            fight.strike(self.bram, self.foe)
+
+    def test_bandaged_hero_does_not_bleed_in_the_next_fight(self):
+        self.pip.wound(self.pip.character["hit_points"] + 2)
+        self.assertTrue(self.bram.tend(self.pip, adjacent=True))
+        again = fight.Hero(self.pip.character)
+        again.bleed()
+        self.assertEqual(again.character["hit_points"], -2)
+        again.wound(1)
+        self.assertEqual(again.character["condition"], "dead")
+
+    def test_weak_hit_still_hurts(self):
+        self.ilyen.character["abilities"]["STR"] = 5
+        self.assertEqual(self.roll_strike(self.ilyen, self.foe, 20, damage=1).damage, 1)
+        self.assertEqual(self.roll_strike(self.ilyen, self.foe, 1).damage, 0)

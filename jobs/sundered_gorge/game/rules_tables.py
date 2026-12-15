@@ -369,6 +369,7 @@ SURPRISED_UP_TO = 2
 ATTACK_DIE = "d20"
 RANGE_PENALTY = -2
 BLEED_PER_ROUND = 1
+LEAST_DAMAGE = 1         # OUR RULE: a hit always does at least this much, however weak the attacker
 FULL_HIT_DIE = (1, 0)  # (hit dice, extra points)
 DEATH_AT = -10
 
