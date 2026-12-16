@@ -50,6 +50,8 @@ class Adventure:
     def back_to_town(self):
         """Half a day's march there and half a day back, so it is the next day."""
         self.day += 1
+        for cave in self.caves.values():
+            cave.survivors.clear()   # a half-cleared room fills up again while the party is away
         self.patch_up()
 
     def patch_up(self):
@@ -72,6 +74,8 @@ class Cave:
         self.visited = set()         # names of rooms the party has been in
         self.seen = set()            # squares on the map
         self.beaten = set()          # names of rooms where the party has won its fight
+        self.survivors = {}          # rooms the party ran from: {name: who is left, see Battle.survivors()}
+        self.fled = []               # the kinds of monsters that got away from a fight, for the wandering ones later
         self.look()
 
     def room(self):
@@ -99,6 +103,20 @@ class Cave:
         self.at = spot
         self.look()
         return "moved"
+
+    def after_fight(self, room, battle, came_from):
+        """The party won, or ran back to the square it came from."""
+        self.fled += [piece.body.name for piece in battle.fled]
+        self.opened |= {spot for spot in battle.doors_used if self.level.tile(*spot) == DOOR}     # they left them open
+        if battle.winner == "fled":
+            (x, y), (a, b) = self.at, came_from
+            self.survivors[room] = battle.survivors()
+            self.at = came_from
+            self.facing = WAYS.index((a - x, b - y)) if (a - x, b - y) in WAYS else self.facing     # their backs to it
+        else:
+            self.beaten.add(room)
+            self.survivors.pop(room, None)
+        self.look()
 
     def look(self):
         """Put on the map what the torch shows from here: the room, and a little way along each tunnel."""

@@ -2,14 +2,14 @@
 
 Whoever is working updates this after every step. Newest notes at the top of the log.
 
-**Now:** milestone 2, step 3 is complete: fights on a grid with ranged weapons and first-level spells, and the
-character sheet. Start the game with
+**Now:** milestone 2, step 4 is complete: monsters that think and lose their nerve, the fighter holds the line, and the
+party can run from a fight. Start the game with
 `python3 jobs/sundered_gorge/game/main.py`.
 **Half done:** nothing. `settings.txt` shows as changed in git: that is the owner's own model choice, not a cut-off
 step. Leave it alone and keep it out of commits.
 **Not part of the RPG, and not cut off:** on 2026-12-15 the owner had Star Swarm (`jobs/star_swarm/`) rewritten, and
 `tools/harness.py` now clicks Start in the games it tests. Finished, tested and committed.
-**Next step:** when the owner says go: step 4, monsters that think, "hold the line", and the party's retreat.
+**Next step:** when the owner says go: step 5, what happens after a fight (experience, treasure, resting, death).
 Stop after every step so the owner can check usage.
 
 ## Milestone 2: fighting in the warrens (plan shown to the owner on 2026-12-15, no changes asked for)
@@ -25,9 +25,8 @@ Stop after every step so the owner can check usage.
 - [x] 3d. The character sheet, moved up from milestone 3 because the owner missed it: abilities, armour class, spells, gear;
       change what is worn and in hand. Also choose which spells to prepare (keep `Adventure.spells` in step with it), and
       cast cure light wounds outside a fight
-- [ ] 4. Monsters that think: move, gang up, and run when it goes badly (Gnawers are cowards). Now they walk straight at
-      the nearest hero. Also the fighter's "hold the line" (see the design), and the party's retreat by
-      the way it came in
+- [x] 4. Monsters that think: pick their target, gang up, go round each other, and run when their nerve breaks. The
+      fighter's "hold the line", and the party's retreat by the way it came in (R)
 - [ ] 5. After a fight: experience, treasure, resting, death and what happens if all four fall. Replace
       `Adventure.patch_up()`, which for now heals everybody and wakes the dead whenever the party is back in town
 - [ ] 6. Wandering monsters, and forcing jammed doors (noise can attract them)
@@ -81,6 +80,10 @@ Stop after every step so the owner can check usage.
 - `battle.py` is one fight on the grid (no tkinter): turns, walking, sight, who is behind whom, "the same again", simple
   monsters. Its top comment says how a round goes. Each cave square is 2 x 2 fight squares. `Cave.beaten` holds the
   rooms that were won. `creatures.residents()` says who fights in a room and where they stand.
+- `tactics.py` is how monsters choose whom to strike; the weights are at its top. Nerve, held squares, run() and leave() are
+  in `battle.py`. Somebody who left the fight has gone=True and at=None: check `standing` before using `at`.
+- After a fight `Cave.after_fight()` writes down what changed: `beaten`, `survivors` (a room the party ran from keeps who is
+  left, with their wounds, until the party goes to town) and `fled` (kinds that got away: use it in steps 5 and 6).
 - `sheet.py` is the character sheet, opened with C or by clicking a card: from town, the cave, or a fight (only to look).
 - `spells.py` casts the first-level spells (its top comment says how); numbers in `rules_tables.SPELL_NUMBERS`.
   `Piece.effects` holds the spells working on somebody. `Adventure.spells` is what each hero prepares every night.
@@ -96,8 +99,7 @@ None yet.
 
 ## Questions for the owner
 Not needed for step 1. Ask before the step that needs them:
-- Before step 4: the owner decided the party retreats from a fight the same way it came in (in the design, not built yet).
-  Enemies get a free swing at whoever turns away (decided and built; it works for both sides, so fleeing monsters get it too).
+- Before step 5: do monsters that ran away give experience? (They are in `Battle.fled`.)
 - Before step 6: there is no rule in `rules_tables.py` for forcing a door. Suggest one (by Strength) and ask.
 
 ## What the owner likes
@@ -107,6 +109,13 @@ Not needed for step 1. Ask before the step that needs them:
 - The sounds, except harsh or buzzy ones: the first door creak had to go. An AI can't hear, so ask.
 
 ## Log
+- 2026-12-15 (Claude): step 4 done. The owner decided: the fallen are dragged along in a retreat, and Gnawers run on the
+  ordinary 6 or less on a d20. My choices, told to the owner: each hero runs on their own with R and the fight ends when
+  all who can walk are out; nobody follows the party; a monster stops when it comes next to a fighter with a hand weapon;
+  rats go for the nearest, Gnawers for the easiest target; monsters with no way out fight on.
+  Automatic fights, old monsters against new (150 each, the ready-made four at full health): big den 90% to 89% won with
+  spells, 79% to 75% without; chief's den 85% both with spells, 81% to 77% without; the other three 99% to 100%.
+  Played by script on an invisible screen; nobody has played it by hand yet.
 - 2026-12-15 (Claude): step 3d done, the character sheet. Spells are chosen in town only; clerics can heal between fights
   from their sheet in a cave. Not there yet: giving things to each other (the shops step may want it). Bows and big
   weapons don't make you put your shield away: there is no rule for that, ask the owner if it matters.

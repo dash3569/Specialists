@@ -7,10 +7,11 @@ import battle
 import fight
 import party
 import spells
+import tactics
 import rules_tables as rules
 from adventure import Adventure, Cave
 from battle import Battle, far
-from creatures import residents
+from creatures import inhabitants, residents
 from explore import Explore
 from fight_screen import FightScreen
 from level import DOOR, JAMMED, LOCKED, SECRET
@@ -238,6 +239,184 @@ class OnTheGrid(Grid):
         self.assertEqual(made.turn, "monsters")
 
 
+class Nerve(Grid):
+    """Monsters that think and run, the fighter's line, and the party's retreat."""
+    EXITS = {(4, 0): ((2, -1), (0, -1))}
+
+    def test_half_down_and_a_bad_roll_makes_them_run(self):
+        for die, runs in ((rules.MORALE_FLEES_UP_TO, True), (rules.MORALE_FLEES_UP_TO + 1, False)):
+            made = self.make([("gnawer", "knife", x, 1) for x in (2, 4, 6)], exits=self.EXITS)
+            for foe in made.monsters:
+                foe.body.hp = foe.body.max_hp = 4
+            with patch.object(rules, "roll", side_effect=[die]) as roll:
+                made.land([fight.Harm(made.monsters[0].body, 9)])
+                self.assertEqual(roll.call_count, 0)                # one of three is not half
+                made.land([fight.Harm(made.monsters[0].body, 9)])
+                self.assertEqual(roll.call_count, 1)
+            self.assertEqual([foe.fleeing for foe in made.monsters], [runs])
+            self.assertIn(f"rolled {die}", made.take_news())
+            self.assertEqual(made.take_news(), "")
+
+    def test_one_badly_hurt_tests_its_own_nerve_once(self):
+        made = self.make([("gnawer chief", "chief", x, 1) for x in (2, 4, 6)], exits=self.EXITS)
+        foe = made.monsters[0]
+        foe.body.hp = foe.body.max_hp = 12
+        with patch.object(rules, "roll", side_effect=[20]):
+            made.land([fight.Harm(foe.body, 10)])
+            made.land([fight.Harm(foe.body, 1)])                    # no second roll
+        self.assertFalse(foe.fleeing)
+
+    def test_the_cornered_fight_on(self):
+        made = self.make([("gnawer", "knife", 3, 1), ("gnawer", "knife", 4, 1)])
+        with patch.object(rules, "roll", side_effect=[]):
+            made.land([fight.Harm(made.monsters[0].body, 9)])
+        self.assertFalse(made.monsters[0].fleeing)
+
+    def test_running_away_is_open_to_a_swing_and_ends_the_fight(self):
+        made = self.make(order=(1, 6), exits=self.EXITS)
+        foe, bram = made.monsters[0], piece_of(made, "Bram")
+        foe.fleeing, foe.at, foe.body.hp = True, (4, 2), 9
+        self.put(made, Bram=(4, 3), Dorra=(0, 7))
+        with patch.object(rules, "roll", side_effect=[20, 1]):
+            piece, way, swings = made.monster_moves()
+        self.assertEqual((piece, len(way), way[-1], [one[0] for one in swings]), (foe, 2, (4, 0), [bram]))
+        self.assertEqual((foe.gone, foe.body.hp, made.monsters, made.fled), (True, 7, [], [foe]))
+        self.assertEqual((made.turn, made.winner, made.doors_used), ("over", "heroes", {(2, -1)}))
+        self.assertIsNone(made.monster_strikes(foe))
+
+    def test_a_swing_can_bring_down_a_runner(self):
+        made = self.make([("gnawer", "knife", 4, 1), ("gnawer", "knife", 7, 1)], order=(1, 6), exits=self.EXITS)
+        foe = made.monsters[0]
+        foe.fleeing, foe.at, foe.body.hp = True, (4, 2), 1
+        made.band = 9
+        made.nerve_tested = True
+        self.put(made, Bram=(4, 3))
+        with patch.object(rules, "roll", side_effect=[20, 1]):
+            _, way, swings = made.monster_moves()
+        self.assertEqual((way, len(swings), foe.standing, foe.gone), ([], 1, False, False))
+        self.assertIsNone(made.monster_strikes(foe))
+        self.assertEqual((made.turn, made.monsters[0].done), ("monsters", False))       # the other one goes on
+
+    def test_runners_show_their_backs_and_give_no_free_swings(self):
+        made = self.make()
+        foe, pip = made.monsters[0], piece_of(made, "Pip")
+        foe.fleeing, foe.facing, foe.body.hp = True, (0, -1), 9
+        self.put(made, Pip=(4, 2))
+        self.assertTrue(made.behind(foe, pip.at, pip))
+        self.assertFalse(made.risk(pip, [(4, 3)]))
+        self.assertEqual(self.hit(made, pip, foe).bonus, rules.ATTACK_MODIFIERS["rear attack"])
+        self.assertEqual(foe.facing, (0, -1))
+
+    def test_a_blocked_runner_fights(self):
+        made = self.make(order=(1, 6), exits=self.EXITS)
+        foe = made.monsters[0]
+        foe.fleeing = True
+        made.squares = {(4, y) for y in range(8)}
+        self.put(made, Bram=(4, 0), Dorra=(4, 5), Ilyen=(4, 6), Pip=(4, 7))
+        self.assertEqual(made.monster_moves()[1:], ([], []))
+        with patch.object(rules, "roll", side_effect=[1]):
+            self.assertEqual(made.monster_strikes(foe)[0].name, "Bram")
+
+    def test_the_fighter_holds_the_line(self):
+        hall = {(x, y) for x in range(3) for y in range(8)}
+        made = self.make([("gnawer", "knife", 1, 1)], order=(1, 6), squares=hall)
+        foe, bram = made.monsters[0], piece_of(made, "Bram")
+        self.put(made, Bram=(1, 4), Dorra=(0, 7), Ilyen=(2, 6), Pip=(1, 7))
+        foe.at, foe.steps = (2, 2), 4
+        self.assertNotIn((2, 5), made.ways(foe))
+        self.assertIn((2, 5), made.ways(foe, held=False))
+        self.assertIs(tactics.choose(made, foe)[0], bram)           # it can only get at him
+        foe.fleeing = True
+        self.assertIn((2, 5), made.ways(foe))                       # somebody running for their life isn't stopped
+        foe.fleeing = False
+        made.swap(bram)                                             # a bow holds nobody
+        self.assertIn((2, 5), made.ways(foe))
+        made.swap(bram)
+        bram.body.character["hit_points"] = 0
+        self.assertIn((2, 5), made.ways(foe))
+
+    def test_gnawers_pick_the_weakest_and_rats_the_nearest(self):
+        picks = {}
+        for kind in ("gnawer", "giant rat"):
+            made = self.make([(kind, "knife", 4, 1)], order=(1, 6))
+            made.monsters[0].at = (4, 3)
+            self.put(made, Dorra=(4, 4), Ilyen=(6, 4), Bram=(0, 7), Pip=(1, 7))
+            picks[kind] = tactics.choose(made, made.monsters[0])[0].name
+        self.assertEqual(picks, {"gnawer": "Ilyen", "giant rat": "Dorra"})
+
+    def test_they_go_round_each_other(self):
+        made = self.make([("gnawer", "knife", 4, 1), ("gnawer", "knife", 4, 2)], order=(1, 6))
+        lane = {(4, y) for y in range(8)} | {(x, y) for x in (5, 6) for y in range(1, 6)}
+        made.squares = lane
+        self.put(made, Bram=(4, 5), Dorra=(4, 6), Ilyen=(4, 7), Pip=(5, 5))
+        first, second = made.monsters
+        first.at, second.at = (4, 4), (4, 3)
+        made.squares -= {(5, 4)}
+        self.assertEqual(tactics.closer(made, second)[-1][0], 6)    # the long way, not waiting behind the first
+
+    def test_the_party_gets_away_one_by_one(self):
+        made = self.make(out={(3, 7), (4, 7)})
+        made.heroes[0].body.character["hit_points"] = 0             # out cold, and dragged along
+        made.active = made.heroes[1]
+        for hero in made.heroes[1:]:
+            self.assertEqual(made.turn, "heroes")
+            way, swings = made.run(hero)
+            self.assertEqual((hero.gone, hero.standing, hero.at, swings), (True, False, None, []))
+        self.assertEqual((made.turn, made.winner), ("over", "fled"))
+        self.assertEqual(len(made.survivors()), 1)
+
+    def test_running_past_an_enemy_gives_it_a_swing(self):
+        made = self.make(out={(4, 7)})
+        dorra, foe = piece_of(made, "Dorra"), made.monsters[0]
+        foe.at = (5, 6)
+        self.put(made, Dorra=(4, 6), Pip=(0, 7))
+        made.active = dorra
+        self.assertEqual(made.run_risk(dorra, made.run_way(dorra)), {foe})
+        with patch.object(rules, "roll", side_effect=[1]):
+            _, swings = made.run(dorra)
+        self.assertEqual((len(swings), dorra.gone, made.again(piece_of(made, "Bram"))), (1, True, None))
+
+    def test_no_way_past(self):
+        made = self.make(out={(4, 0)})
+        made.squares = {(4, y) for y in range(8)}
+        self.put(made, Bram=(4, 3), Dorra=(4, 4), Ilyen=(4, 5), Pip=(4, 6))
+        self.assertIsNone(made.run_way(piece_of(made, "Bram")))
+
+    def test_ways_out_of_the_real_rooms(self):
+        cave, found = Cave(WARRENS), {}
+        for room, spot in (("the lookout", (12, 16)), ("the chief's den", (12, 5)), ("the larder", (17, 8)),
+                           ("the big den", (12, 11)), ("the bone hall", (17, 3))):
+            exits, out = battle.ways_out(cave, room, spot)
+            found[room] = {beyond for beyond, _ in exits.values()}
+            self.assertTrue(out and not out & set(exits))
+            made = Battle.in_room(cave, room, spot, party.ready_made())
+            self.assertLessEqual(set(exits) | out, made.squares)
+        self.assertEqual(found["the lookout"], {(12, 13)})
+        self.assertEqual(found["the chief's den"], {(15, 3)})       # the secret door is not given away
+        self.assertEqual(found["the larder"], {(21, 10)})
+        self.assertEqual(found["the big den"], {(7, 8), (17, 8), (12, 6)})
+        self.assertEqual(found["the bone hall"], set())             # the only other door is jammed
+
+    def test_who_is_left_is_remembered_until_the_party_goes_home(self):
+        game = Adventure(party.ready_made())
+        cave = game.enter(WARRENS)
+        cave.at = (12, 15)
+        made = Battle.in_room(cave, "the lookout", (12, 16), game.heroes)
+        made.begin()
+        made.monsters[1].body.hp = 0
+        made.monsters[2].body.hp, made.monsters[2].body.max_hp = 2, 5
+        made.monsters = [foe for foe in made.monsters if foe.standing]
+        made.winner = "fled"
+        cave.after_fight("the lookout", made, (12, 16))
+        self.assertEqual((cave.at, cave.facing, cave.beaten), ((12, 16), 2, set()))
+        again = Battle.in_room(cave, "the lookout", (12, 16), game.heroes)
+        self.assertEqual([foe.number for foe in again.monsters], [0, 2])
+        self.assertEqual((again.monsters[1].body.hp, again.monsters[1].body.max_hp), (2, 5))
+        self.assertEqual(len(inhabitants(WARRENS, survivors=cave.survivors)), len(inhabitants(WARRENS)) - 1)
+        game.back_to_town()
+        self.assertEqual(len(Battle.in_room(cave, "the lookout", (12, 16), game.heroes).monsters), 3)
+
+
 class Magic(Grid):
     def ready(self, made, name, *prepared):
         hero = piece_of(made, name)
@@ -384,13 +563,13 @@ class WholeFights(unittest.TestCase):
                     made = Battle.in_room(cave, room, spot, heroes)
                     self.assertEqual(len(made.monsters), len(people))
                     made.begin()
-                    self.play(made)
+                    self.play(made, retreat_after=random.choice((1, 2, 4, 99, 99, 99)))
                     winners.add(made.winner)
                 fought.add(room)
         self.assertEqual(fought, {"the lookout", "the big den", "the larder", "the bone hall", "the chief's den"})
-        self.assertEqual(winners, {"heroes", "monsters"})
+        self.assertEqual(winners, {"heroes", "monsters", "fled"})
 
-    def play(self, made):
+    def play(self, made, retreat_after):
         for _ in range(3000):
             standing = [piece.at for piece in made.heroes + made.monsters if piece.standing]
             self.assertEqual(len(standing), len(set(standing)))
@@ -402,6 +581,9 @@ class WholeFights(unittest.TestCase):
                 continue
             hero = made.active
             self.assertTrue(hero.standing and not hero.done)
+            if made.round > retreat_after and made.run_way(hero) is not None and not hero.swings:
+                made.run(hero)
+                continue
             if made.tendable(hero):
                 made.tend(hero, made.tendable(hero)[0])
                 continue
@@ -477,6 +659,43 @@ class OnScreen(unittest.TestCase):
             self.assertEqual(self.play().battle.winner, "monsters")
         self.assertEqual((self.home, self.game.day), ([True], 2))
         self.assertTrue(all(h["hit_points"] == h["max_hit_points"] and h["condition"] == "alive" for h in self.game.heroes))
+
+    def test_running_back_into_the_tunnel_with_r(self):
+        for hero in self.game.heroes:
+            hero["hit_points"] = hero["max_hit_points"] = 500
+        self.press("space")
+        screen = self.window.screen
+        for _ in range(200):
+            if screen.battle.turn == "over":
+                break
+            self.press("r")
+        self.assertEqual((screen.battle.winner, screen.story[0]), ("fled", "You got away"))
+        self.press("space")
+        self.assertIs(self.window.screen, self.cave_screen)
+        self.assertEqual((self.cave_screen.cave.at, self.cave_screen.cave.facing), ((12, 16), 2))
+        self.assertEqual(self.cave_screen.pose[:2], (12.5, 16.5))
+        self.press("down")                                          # backwards into the room: the fight starts again
+        self.assertIsInstance(self.window.screen, FightScreen)
+        self.assertEqual(len(self.window.screen.battle.monsters), 3)
+
+    def test_r_warns_before_a_free_swing(self):
+        self.press("space")
+        screen = self.window.screen
+        while screen.battle.turn != "heroes":
+            self.window.wait()
+        made = screen.battle
+        hero, foe = made.active, made.monsters[0]
+        hero.body.character["hit_points"] = 500
+        foe.at = next(spot for spot in made.steps_from(hero.at) if not made.standing_at(spot))
+        foe.free, foe.unaware = True, False
+        self.press("r")
+        self.assertEqual((screen.story[0], hero.gone, hero.done), ("Run for it?", False, False))
+        self.press("w")                                             # anything else takes it back
+        self.press("w")
+        self.press("r")
+        self.assertEqual(screen.story[0], "Run for it?")
+        self.press("r")
+        self.assertTrue(hero.gone or hero.done or made.round > 1)
 
     def test_casting_with_keys_and_clicks(self):
         self.press("space")

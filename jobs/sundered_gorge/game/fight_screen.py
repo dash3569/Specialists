@@ -17,6 +17,7 @@ WIDE, HIGH = (VIEW[2] - VIEW[0] - 12) // theme.PIXEL, (VIEW[3] - VIEW[1] - 12) /
 WALK, READ, GLANCE = 70, 900, 250    # milliseconds: for one square, to read a roll, when nothing much happened
 ARROWS = {"up": (0, -1), "right": (1, 0), "down": (0, 1), "left": (-1, 0)}
 OURS, THEIRS = "#6f97c8", "#a8402f"
+WAY_OUT = "#7fb069"
 GOOD, BAD = "#82d26e", "#e0705c"
 LEAVE = ("Leave the game?", "Your party will be lost: the game can't save yet.\n\nPress Esc again to leave, or any "
                             "other key to stay.")
@@ -75,6 +76,7 @@ class FightScreen:
         self.roll = None             # (title, Strike, notes): shown in place of the story
         self.next = None             # what happens by itself after a pause; nothing can be chosen meanwhile
         self.leaving = False
+        self.sure = None             # the hero who was warned about running past an enemy, and may press R again
         self.casting = None          # "choose" while the list of spells is open, then the spell being aimed
         self.pointed = None          # the square under the mouse, while aiming
         self.shown = {}              # piece -> the square to draw it on while it walks
@@ -125,6 +127,7 @@ class FightScreen:
     def key(self, window, name):
         self.window = window
         battle = self.battle
+        sure, self.sure = self.sure, None
         if self.casting and not self.next and battle.turn == "heroes" and name in "escape c 1 2 3 4 5 6 7".split():
             ready = list(spells.prepared(battle.active))
             if name.isdigit():
@@ -166,6 +169,10 @@ class FightScreen:
             self.swap()
         elif name == "e":
             self.end()
+            return
+        elif name == "r":
+            self.casting = None
+            self.run(sure is battle.active)
             return
         elif name == "b":
             ally = next(iter(battle.tendable(battle.active)), None)
@@ -239,6 +246,40 @@ class FightScreen:
             self.say(hero.name, "Can't walk that far this round." if hero.steps else "Has no steps left this round.")
             self.window.redraw()
 
+    def run(self, sure=False):
+        """Make for the way out. If that gives somebody a free swing, say so first."""
+        battle, hero = self.battle, self.battle.active
+        way = battle.run_way(hero) if not hero.swings else None
+        if way is None:
+            self.say(hero.name, "Has attacked already, and can't run until the next round." if hero.swings else
+                     "There is no getting past them to the way out.")
+            self.window.redraw()
+            return
+        risk = len(battle.run_risk(hero, way))
+        if risk and not sure:
+            self.sure = hero
+            self.say("Run for it?", f"{hero.name} has to turn away from {'an enemy' if risk == 1 else f'{risk} enemies'}, "
+                                    "who can swing from behind.\n\nPress R again to run anyway.")
+            self.window.redraw()
+            return
+        came_from, tied = hero.at, battle.tied
+        way, swings = battle.run(hero)
+        if hero.gone:
+            words = "Gets away down the tunnel."
+            if battle.turn != "over":
+                words += " The fight goes on until everybody on their feet is out."
+        else:
+            words = "Runs for the way out." if way else "Can't get any further this round."
+        self.say(hero.name, words)
+        told = self.story
+        self.shown[hero] = came_from
+
+        def then():
+            if hero.body.standing:
+                self.say(*told)
+            self.show_walk(hero, came_from, way, self.carry_on)
+        self.show_swings(hero, swings, tied, then)
+
     def show_swings(self, hero, swings, tied, then):
         """The free swings at somebody who turned away, one after the other."""
         if not swings:
@@ -259,18 +300,21 @@ class FightScreen:
         blow = self.battle.attack(piece, target)
         if asleep and isinstance(blow, Harm):
             self.window.play("dice")
-            self.say(piece.name, f"{cap(target.name)} never wakes up.")
+            self.say(piece.name, f"{cap(target.name)} never wakes up.\n\n{self.battle.take_news()}".strip())
         else:
             self.show_roll(piece, target, tied, blow)
         self.carry_on()
 
     def show_roll(self, piece, target, tied, blow, doing="attacks"):
         self.window.play("dice")
-        notes = [f"{target.name} turned away: a free swing from behind."] if doing == "swings at" else []
+        notes = [f"{cap(target.name)} turned away: a free swing from behind."] if doing == "swings at" else []
         if blow.multiplier > 1:
             notes.append(f"From behind: the damage dice count {blow.multiplier} times!")
         if tied and blow.hit:
             notes.append("Both sides act at once: the blow lands when everybody has acted.")
+        news = self.battle.take_news()
+        if news:
+            notes.append(news)
         self.roll = (f"{cap(piece.name)} {doing} {target.name}", blow, " ".join(notes))
 
     def tend(self, ally):
@@ -314,6 +358,9 @@ class FightScreen:
         words = spells.cast(self.battle, hero, name, spot)
         if tied and name in ("magic missile", "burning hands"):
             words += "\n\nBoth sides act at once: the damage lands when everybody has acted."
+        news = self.battle.take_news()
+        if news:
+            words += "\n\n" + news
         self.say(f"{hero.name} casts {name}", words)
         self.carry_on()
 
@@ -346,7 +393,9 @@ class FightScreen:
             self.window.redraw()
             return
         doing, target, way = plan
-        if doing == "attack":
+        if doing == "run":
+            self.run()
+        elif doing == "attack":
             self.go_and_strike(hero, target, way)
         elif doing == "walk":
             came_from = hero.at
@@ -369,27 +418,34 @@ class FightScreen:
 
     def monster(self):
         battle = self.battle
-        came_from = next(piece for piece in battle.monsters if not piece.done).at
-        piece, way = battle.monster_moves()
+        came_from, was_tied = next(piece for piece in battle.monsters if not piece.done).at, battle.tied
+        piece, way, swings = battle.monster_moves()
 
         def strikes():
             tied = battle.tied
             struck = battle.monster_strikes(piece)
             if struck:
                 self.show_roll(piece, struck[0], tied, struck[1])
-            self.carry_on(READ if struck else GLANCE)
-        self.show_walk(piece, came_from, way, strikes)
+            elif piece.gone:
+                self.say(cap(piece.name), "Bolts into the dark, and is gone.")
+            self.carry_on(READ if struck or piece.gone else GLANCE)
+        self.shown[piece] = came_from
+        self.show_swings(piece, swings, was_tied, lambda: self.show_walk(piece, came_from, way, strikes))
 
     def tell_the_end(self):
-        if self.battle.winner == "heroes":
+        if self.battle.winner in ("heroes", "fled"):
             down = [piece.name for piece in self.battle.heroes if piece.body.unconscious]
             dead = [piece.name for piece in self.battle.heroes if piece.body.character["condition"] == "dead"]
-            words = "The last of them falls, and it is quiet."
+            ran = len(self.battle.fled)
+            words = "The last of them falls, and it is quiet." if not ran else \
+                f"It is quiet. {'One of them' if ran == 1 else f'{ran} of them'} got away into the dark."
+            if self.battle.winner == "fled":
+                words = "You stumble back down the tunnel. Nobody comes after you."
             if down:
-                words += f"\n\nBandaged, but out cold: {', '.join(down)}."
+                words += f"\n\n{'Dragged along' if self.battle.winner == 'fled' else 'Bandaged'}, but out cold: {', '.join(down)}."
             if dead:
                 words += f"\n\nDead: {', '.join(dead)}."
-            self.say("You have won!", words + "\n\n(Space to go on)")
+            self.say("You got away" if self.battle.winner == "fled" else "You have won!", words + "\n\n(Space to go on)")
         else:
             self.say("Everybody is down", "The torch rolls away and goes out.\n\n(Space to go on)")
         self.window.redraw()
@@ -404,14 +460,16 @@ class FightScreen:
         battle = self.battle
         window.panel(*VIEW)
         window.picture(self.name, self.floor, LEFT, TOP)
+        self.draw_ways_out(window)
         choosing = battle.turn == "heroes" and not self.next
         if choosing and not self.casting:
             self.draw_choices(window)
         for piece in battle.heroes:
-            if not piece.standing:
+            if not piece.body.standing and piece.at:
                 self.draw_piece(window, piece)
-        for piece in battle.monsters + battle.heroes:
-            if piece.standing:
+        running = [piece for piece in self.shown if piece.gone or not piece.standing and piece.side == "monsters"]
+        for piece in battle.monsters + battle.heroes + running:         # running: gone already, but still being shown
+            if piece.standing or piece in running:
                 self.draw_piece(window, piece)
         if choosing and self.casting not in (None, "choose"):
             self.draw_aim(window)
@@ -430,16 +488,18 @@ class FightScreen:
             draw_story(window, *self.story)
         active = battle.active.body.character if battle.turn == "heroes" and battle.active else None
         done = [piece.body.character for piece in battle.heroes if piece.done] if battle.turn == "heroes" else []
-        draw_cards(window, self.adventure.heroes, active, done, {
-            piece.body.character["id"]: ", ".join(cap(f"{name} ({left})") for name, left in piece.effects.items())
-            for piece in battle.heroes if piece.standing and piece.effects}, self.open_sheet)
+        notes = {piece.body.character["id"]: ", ".join(cap(f"{name} ({left})") for name, left in piece.effects.items())
+                 for piece in battle.heroes if piece.standing and piece.effects}
+        notes.update({piece.body.character["id"]: "Got away" for piece in battle.heroes if piece.gone})
+        draw_cards(window, self.adventure.heroes, active, done, notes, self.open_sheet)
         if battle.turn in ("start", "over"):
             draw_keys(window, (("Space", "go on"), ("Esc", "main menu"), ("F10", "sound"), ("F11", "full screen")))
         else:
             other = battle.next_weapon(battle.active) if active else None
             magic = (("C", "cast"),) if active and spells.prepared(battle.active) else ()
             draw_keys(window, (("Click", "walk, attack"), ("Space", "again"), ("Tab", "next hero"),
-                               ("W", f"take {called(other['name'])}" if other else "weapon"), *magic, ("B", "bandage"), ("E", "end"), ("Esc", "menu")))
+                               ("W", f"take {called(other['name'])}" if other else "weapon"), *magic, ("B", "bandage"),
+                               ("R", "run"), ("E", "end"), ("Esc", "menu")))
 
     def clicked(self, spot):
         if self.battle.turn in ("start", "over") or self.next:
@@ -490,6 +550,21 @@ class FightScreen:
             window.box(x - r - 1, y - r - 1, x + r + 1, y + r + 1, "#1a1210")
             window.box(x - r, y - r, x + r, y + r, "#e8604a" if battle.risk(hero, way) else theme.GOLD if sneaky else "#cbb48c")
 
+    def draw_ways_out(self, window):
+        """Green squares: the party gets away there. Dark red arrows: where the monsters can run."""
+        wide = self.size * theme.PIXEL
+        for spot in self.battle.out:
+            x, y = self.corner(spot)
+            for a, b in ((0, 0), (1, 0), (0, 1), (1, 1)):                 # just the corners of the square
+                cx, cy, sx, sy = x + a * wide, y + b * wide, 1 - 2 * a, 1 - 2 * b
+                window.box(min(cx, cx + sx * 12), min(cy, cy + sy * 2), max(cx, cx + sx * 12), max(cy, cy + sy * 2), WAY_OUT)
+                window.box(min(cx, cx + sx * 2), min(cy, cy + sy * 12), max(cx, cx + sx * 2), max(cy, cy + sy * 12), WAY_OUT)
+        for spot, (_, (dx, dy)) in self.battle.exits.items():
+            x, y = self.corner(spot)
+            mx, my = x + wide / 2 + dx * (wide / 2 + 3), y + wide / 2 + dy * (wide / 2 + 3)
+            window.polygon([(mx + dx * 10, my + dy * 10), (mx - dy * 9, my + dx * 9), (mx + dy * 9, my - dx * 9)],
+                           THEIRS, "#140c0a", 1)
+
     def frame(self, window, spot, colour, thick):
         (x, y), wide = self.corner(spot), self.size * theme.PIXEL
         for box in ((x, y, x + wide, y + thick), (x, y + wide - thick, x + wide, y + wide), (x, y, x + thick, y + wide),
@@ -506,12 +581,12 @@ class FightScreen:
         if piece.side == "monsters":
             struck = battle.turn == "heroes" and not self.next and not self.casting and battle.way_to(battle.active, piece) is not None
             self.frame(window, spot, "#f0603c" if struck else THEIRS, 4 if struck else 2)
-        elif piece.standing:
+        elif piece.body.standing:
             active = battle.turn == "heroes" and piece is battle.active
             self.frame(window, spot, theme.GOLD if active else OURS, 4 if active else 2)
         px, py = x + (wide - art.width * pixel) / 2, y + (wide - art.height * pixel) / 2
         window.picture(name, art, px, py, pixel=pixel)
-        if not piece.standing:
+        if not piece.body.standing:
             self.frame(window, spot, "#4a4038", 2)
             for a, b in (((0, 0), (1, 1)), ((1, 0), (0, 1))):
                 window.line([(x + 6 + a[0] * (wide - 12), y + 6 + a[1] * (wide - 12)),

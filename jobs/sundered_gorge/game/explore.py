@@ -21,6 +21,7 @@ SAID = {
                                 "(Picking locks isn't built yet.)"),
 }
 WON = "The fight is won.\n\n(Experience and treasure aren't built yet.)"
+RAN = "You catch your breath. They are still in there, and they know you now."
 
 
 class Explore:
@@ -32,7 +33,7 @@ class Explore:
         if not Explore.painter:
             Explore.painter = Painter()
         self.adventure, self.cave = adventure, adventure.enter(level)
-        self.figures = inhabitants(level, self.cave.beaten)
+        self.figures = inhabitants(level, self.cave.beaten, self.cave.survivors)
         self.go_home, self.title_screen = go_home, title_screen
         self.window = None
         self.coming = []             # the pictures still to show: (x, y, turn, bob)
@@ -152,9 +153,10 @@ class Explore:
                 self.adventure.back_to_town()
                 self.go_home(True)
                 return
-            self.cave.beaten.add(room)
-            self.figures = inhabitants(self.cave.level, self.cave.beaten)
-            self.story, self.rows = (self.story[0], WON), None
+            self.cave.after_fight(room, battle, came_from)
+            self.figures = inhabitants(self.cave.level, self.cave.beaten, self.cave.survivors)
+            self.story = ("Back in the tunnel", RAN) if winner == "fled" else (self.story[0], WON)
+            self.stand()
             self.window.show(self)
         title, words = self.story
         self.window.show(FightScreen(self.adventure, battle, (title, words + "\n\n(Space to fight)"), is_over,

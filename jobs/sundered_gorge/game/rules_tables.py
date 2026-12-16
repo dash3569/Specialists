@@ -372,6 +372,10 @@ LOW_ROOF_TO_HIT = -1
 # OUR RULE: whoever steps away from an enemy next to them turns their back: that enemy gets a free swing from behind
 # (ATTACK_MODIFIERS "rear attack"). Each fighter gets one free swing a round, and needs a hand weapon for it.
 # OUR RULE: nobody can shoot or throw while an enemy is next to them.
+# OUR RULE (hold the line): a monster that comes next to a fighter with a hand weapon goes no further that round, unless it
+# is running away.
+# OUR RULE (retreat): heroes run for the way they came in. Once everybody on their feet is out the fight is over, and they
+# have dragged the fallen along.
 SIDE_DIE = "d6"
 SURPRISED_UP_TO = 2
 ATTACK_DIE = "d20"
@@ -434,7 +438,11 @@ def monster_xp(hit_dice, plus, hit_points, specials=0, exceptionals=0):
 
 # OUR RULE (morale): a monster group checks morale when half of it is down, and a single monster
 # when it is below a quarter of its hit points: roll d20; on 1-6 (1-3 for brave or mindless
-# monsters, never for undead) it flees. Fleeing monsters can be attacked from the rear.
+# monsters, never for undead) it flees. Fleeing monsters can be attacked from the rear. Monsters with no way out fight on.
+# Gnawers, rats, guards and the chief all use the ordinary number (the owner's choice).
+MORALE_DIE = "d20"
+MORALE_FLEES_UP_TO = 6
+MORALE_HURT_BELOW = 1 / 4
 
 
 # ---------------------------------------------------------------- spells (levels 1-3 only)

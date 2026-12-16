@@ -23,7 +23,10 @@ goes out again. Treasure carried home is experience (1 xp per gold piece).
 - **Fight controls:** click a square to move, click a monster to attack, and one key repeats the last
   action. Keep groups of weak monsters small so easy fights stay quick.
 - **First-level spells work in fights from milestone 2** (the later ones come with milestone 4).
-- **Running from a fight:** the party retreats the same way it came in.
+- **Running from a fight:** the party retreats the same way it came in. Anybody lying on the floor is dragged along, as
+  long as at least one hero gets out.
+- **Monsters losing their nerve:** when half of them are down they roll once, and 3 times in 10 they run. Gnawers use this
+  ordinary number too (the owner chose it over making them worse cowards).
 - **Turning your back:** whoever steps away from an enemy next to them gives that enemy a free swing from behind.
 - **Low tunnels:** in the Gnawer warrens humans and elves get -1 to hit; dwarves and halflings fight as usual.
 - **Gnawers count as goblin-kind**, so dwarves get their +1 to hit against them.

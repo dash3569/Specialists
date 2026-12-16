@@ -2,17 +2,22 @@
 
 Every square of the cave becomes SPLIT x SPLIT fight squares, so a spot here is (cave x * SPLIT + 0 or 1, ...).
 How a round goes: the sides act in the order of their dice. turn says who acts now: "heroes", "monsters" or "over".
-    heroes:   walk(), attack(), tend(), swap(), end() and repeat() for any hero who isn't done. The last one to finish
-              hands over to the other side.
+    heroes:   walk(), attack(), tend(), swap(), run(), end() and repeat() for any hero who isn't done. The last one to
+              finish hands over to the other side.
     monsters: call monster_moves(), then monster_strikes(), again and again until turn changes.
 On tied dice both sides act before any blow lands: they wait in `pending`. log holds what happened, in plain words.
+It ends when one side is gone. winner: "heroes", "monsters", or "fled" when the party got away the way it came in (`out`).
+Monsters can lose their nerve and run for the other ways out of the room (`exits`); those who make it are in `fled`.
 """
 import rules_tables as rules
+import tactics
 from creatures import residents
+from level import DOOR, DOORS, JAMMED, LOCKED, ROCK, SECRET
 from fight import Harm, Hero, Monster, apply_phase, attacks_per_round, initiative, strike, surprise
 
 SPLIT = 2
 ROUND_ABOUT = [(x, y) for y in (-1, 0, 1) for x in (-1, 0, 1) if x or y]
+DEAD_END = 4                 # a tunnel with fewer cave squares than this is no way to escape
 APART = 3                    # nobody starts closer to the party than this
 
 
@@ -27,11 +32,16 @@ class Piece:
         self.free = True             # can still take a free swing at somebody who turns away, this round
         self.effects = {}            # spells working on them: {name: rounds left}
         self.hurt = False            # wounded this round, so no casting
-        self.last = None             # what repeat() does: ("attack", piece) or ("end", None)
+        self.last = None             # what repeat() does: ("attack", piece), ("run", None) or ("end", None)
+        self.fleeing = False         # a monster whose nerve has broken
+        self.tested = False          # a monster that has already checked its own nerve
+        self.plan = None             # what a monster is about to do: the hero it goes for, or "run"
+        self.gone = False            # out of the fight on their own feet; at is None then
+        self.number = None           # a monster's place in creatures.residents()
 
     @property
     def standing(self):
-        return self.body.standing
+        return self.body.standing and not self.gone
 
     @property
     def asleep(self):
@@ -60,14 +70,45 @@ def ground(cave, room, came_from):
     behind = [(came_from[0] + dx, came_from[1] + dy) for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0))]
     squares.update(spot for spot in behind if cave.looks_like(*spot) in ("open", "doorway"))
 
-    def split(spot):
-        return [(spot[0] * SPLIT + i, spot[1] * SPLIT + j) for j in range(SPLIT) for i in range(SPLIT)]
     return {small for spot in squares for small in split(spot)}, split(came_from)
 
 
+def split(spot):
+    """The fight squares of a cave square."""
+    return [(spot[0] * SPLIT + i, spot[1] * SPLIT + j) for j in range(SPLIT) for i in range(SPLIT)]
+
+
+def ways_out(cave, room, came_from):
+    """(exits, out). exits: where monsters can run, {fight square: (the cave square beyond it, the direction)}. They
+    don't run past the party, through stuck doors, through a secret door the party hasn't found, or into a dead end.
+    out: the fight squares where a hero who runs leaves the fight."""
+    left, top, right, bottom = cave.level.rooms[room].corners
+    exits, inside = {}, {(x, y) for x in range(left, right + 1) for y in range(top, bottom + 1)}
+    opened = {cave.level.tile(*spot) for spot in cave.opened}
+    shut = "".join(letter for letter in JAMMED + LOCKED + SECRET if letter not in opened)
+    for x in range(left, right + 1):
+        for y in range(top, bottom + 1):
+            for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+                beyond = (x + dx, y + dy)
+                tile = cave.level.tile(*beyond)
+                if beyond in inside or beyond == came_from or tile == ROCK \
+                        or tile in DOORS and tile != DOOR and beyond not in cave.opened \
+                        or len(cave.level.reach(beyond, shut, inside | {came_from})) < DEAD_END:
+                    continue
+                for spot in split((x, y)):
+                    if (spot[0] + dx, spot[1] + dy) in split(beyond):
+                        exits[spot] = beyond, (dx, dy)
+    tunnel = [(came_from[0] + dx, came_from[1] + dy) for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0))]
+    tunnel = [(x, y) for x, y in tunnel if cave.looks_like(x, y) in ("open", "doorway")
+              and (x, y) not in inside] or [came_from]
+    return exits, {small for spot in tunnel for small in split(spot)}
+
+
 class Battle:
-    def __init__(self, heroes, foes, squares, start, low_roof=False):
-        """heroes: characters. foes: [(kind, look, x, y)] in fight squares. start: the party's squares."""
+    def __init__(self, heroes, foes, squares, start, low_roof=False, exits=None, out=()):
+        """heroes: characters. foes: [(kind, look, x, y)] in fight squares. start: the party's squares.
+        exits, out: see ways_out()."""
+        self.exits, self.out = exits or {}, set(out)
         self.squares, self.low_roof = squares, low_roof
         middle = (sum(x for x, _ in squares) / len(squares), sum(y for _, y in squares) / len(squares))
         front = sorted(start, key=lambda s: (s[0] - middle[0]) ** 2 + (s[1] - middle[1]) ** 2)
@@ -82,6 +123,9 @@ class Battle:
         for piece in self.heroes + self.monsters:
             others = self.monsters if piece.side == "heroes" else self.heroes
             self.face(piece, min(others, key=lambda other: far(piece.at, other.at)).at)
+        self.band, self.nerve_tested = len(self.monsters), False
+        self.fled, self.doors_used = [], set()       # monsters who got away, and the cave squares they left through
+        self.news = ""               # something the player should be told with the next roll: see take_news()
         self.round, self.dice, self.tied = 0, (0, 0), False
         self.coming, self.pending, self.log = [], [], []
         self.turn, self.winner, self.active = "start", None, None
@@ -89,8 +133,19 @@ class Battle:
     @classmethod
     def in_room(cls, cave, room, came_from, heroes):
         squares, start = ground(cave, room, came_from)
-        foes = [(kind, role, int(x * SPLIT), int(y * SPLIT)) for kind, role, x, y in residents(cave.level, room)]
-        return cls(heroes, foes, squares, start, cave.level.low_roof)
+        people, left = residents(cave.level, room), cave.survivors.get(room)
+        numbers = range(len(people)) if left is None else sorted(left)
+        foes = [(people[n][0], people[n][1], int(people[n][2] * SPLIT), int(people[n][3] * SPLIT)) for n in numbers]
+        made = cls(heroes, foes, squares, start, cave.level.low_roof, *ways_out(cave, room, came_from))
+        for n, piece in zip(numbers, made.monsters):
+            piece.number = n
+            if left is not None:                     # the party ran from these before
+                piece.body.hp, piece.body.max_hp = left[n]
+        return made
+
+    def survivors(self):
+        """Who is still in the room, for Cave.survivors: {number: (hit points, most hit points)}."""
+        return {piece.number: (piece.body.hp, piece.body.max_hp) for piece in self.monsters}
 
     # ---------- rounds ----------
     def begin(self):
@@ -118,7 +173,7 @@ class Battle:
             for piece in self.monsters:
                 piece.unaware = False
             for piece in self.heroes:
-                if piece.body.bleeding:
+                if piece.body.bleeding and not piece.gone:
                     piece.body.bleed()
                     dead = piece.body.character["condition"] == "dead"
                     self.log.append(f"{piece.name} {'has bled to death.' if dead else 'is bleeding!'}")
@@ -160,10 +215,85 @@ class Battle:
                 else:
                     self.log.append(f"{piece.name} {'is dead!' if piece.body.character['condition'] == 'dead' else 'falls!'}")
         self.monsters = [piece for piece in self.monsters if piece.standing]
-        if not any(piece.standing for piece in self.heroes):
+        if not any(piece.body.standing for piece in self.heroes):
             self.turn, self.winner = "over", "monsters"
         elif not self.monsters:
             self.turn, self.winner = "over", "heroes"
+        elif not any(piece.standing for piece in self.heroes):
+            self.turn, self.winner = "over", "fled"          # they drag along whoever is lying there
+        else:
+            self.test_nerve()
+
+    # ---------- nerve, and running away ----------
+    def test_nerve(self):
+        """OUR RULE (morale): once for all of them when half are down, and once for each who is nearly finished."""
+        if not self.exits:
+            return                                           # cornered, so they fight
+        if not self.nerve_tested and len(self.monsters) * 2 <= self.band:
+            self.nerve_tested = True
+            if self.nerve_breaks("Half of them are down"):
+                for piece in self.monsters:
+                    piece.fleeing = True
+        for piece in self.monsters:
+            if not piece.fleeing and not piece.tested and piece.body.hp < piece.body.max_hp * rules.MORALE_HURT_BELOW:
+                piece.tested = True
+                piece.fleeing = self.nerve_breaks(f"{piece.name[0].upper()}{piece.name[1:]} is badly hurt")
+
+    def nerve_breaks(self, why):
+        die = rules.roll(rules.MORALE_DIE)
+        runs = die <= rules.MORALE_FLEES_UP_TO
+        self.log.append(f"Nerve: rolled {die}. {'They run!' if runs else 'No running yet.'}")
+        self.news = f"{why}. Nerve: rolled {die}, " + (
+            f"{rules.MORALE_FLEES_UP_TO} or less. Time to run!" if runs else "so no running.")
+        return runs
+
+    def take_news(self):
+        news, self.news = self.news, ""
+        return news
+
+    def run_way(self, piece):
+        """The way towards a way out, as far as this one can get now. None if there is no getting through."""
+        goals = self.out if piece.side == "heroes" else self.exits
+        away = self.away_from(goals, {foe.at for foe in self.monsters + self.heroes if foe.standing and foe.side != piece.side})
+        if piece.at not in away:
+            return None
+        ways = {piece.at: [], **self.ways(piece, leaving_by=goals)}
+        return min(ways.items(), key=lambda one: (away.get(one[0], 999), len(self.risk(piece, one[1])), len(one[1])))[1]
+
+    def run_risk(self, hero, way):
+        """Everybody who would get a free swing at a hero who runs this way."""
+        foes = self.risk(hero, way)
+        end = way[-1] if way else hero.at
+        return foes | set(self.leaving(hero, end, None)) if end in self.out else foes
+
+    def run(self, piece):
+        """Run for it, and leave the fight if a way out is reached. Returns (the way, the free swings), like walk()."""
+        walked, swings = self.walk(piece, self.run_way(piece) or [])
+        if piece.side == "heroes":
+            piece.last = ("run", None)
+        if piece.standing and piece.at in (self.out if piece.side == "heroes" else self.exits):
+            for foe in self.leaving(piece, piece.at, None):
+                if piece.standing:
+                    swings.append((foe, self.free_swing(foe, piece)))
+            if piece.standing:
+                self.leave(piece)
+                return walked, swings
+        if piece.side == "heroes" or not piece.standing:
+            self.finish(piece)
+        return walked, swings
+
+    def leave(self, piece):
+        piece.gone, piece.done = True, True
+        if piece.side == "monsters":
+            self.doors_used.add(self.exits[piece.at][0])
+            self.monsters.remove(piece)
+            self.fled.append(piece)
+        piece.at = None
+        self.log.append(f"{piece.name[0].upper()}{piece.name[1:]} gets away.")
+        if not self.monsters or not any(hero.standing for hero in self.heroes):
+            blows, self.pending = self.pending, []
+            self.land(blows)                                 # nobody left to fight: this ends it
+        self.finish(piece)
 
     def finish(self, piece):
         """This one has done what they can this round."""
@@ -188,15 +318,35 @@ class Battle:
     def fallen_at(self, spot):
         return next((p for p in self.heroes if p.at == spot and not p.standing), None)
 
-    def ways(self, piece):
+    def away_from(self, spots, blocked=()):
+        """{square: how many steps it is from the nearest of these spots}, not going through blocked squares."""
+        away, edge, n = {}, set(spots) - set(blocked), 0
+        while edge:
+            away.update((spot, n) for spot in edge)
+            edge = {to for spot in edge for to in self.steps_from(spot) if to not in away and to not in blocked}
+            n += 1
+        return away
+
+    def held(self):
+        """OUR RULE (hold the line): {square: the fighter}. A monster that comes to one of these goes no further this
+        round. A fighter needs a hand weapon for it."""
+        return {spot: hero for hero in self.heroes if hero.standing and hero.body.character["class"] == "fighter"
+                and hero.weapon and not hero.shoots() and not self.falling(hero) for spot in self.steps_from(hero.at)}
+
+    def ways(self, piece, held=True, leaving_by=()):
         """Every square this one can still walk to: {spot: [the squares on the way, the spot itself last]}.
-        Friends let you through, enemies don't. The way with the fewest free swings, then the shortest."""
+        Friends let you through, enemies don't. The way with the fewest free swings, then the shortest.
+        held=False: as if no fighter held the line. leaving_by: squares where a friend doesn't matter, as whoever goes
+        there leaves the fight."""
+        stops = self.held() if held and piece.side == "monsters" and not piece.fleeing else ()
         enemies = {foe.at for foe in self.monsters + self.heroes if foe.standing and foe.side != piece.side}
         near = any(far(foe, piece.at) <= piece.steps + 1 for foe in enemies)
         best, edge = {piece.at: (0, 0, [])}, {piece.at: ([], frozenset())}
         for n in range(1, piece.steps + 1):
             further = {}
             for spot, (way, foes) in edge.items():
+                if way and spot in stops:
+                    continue
                 for to in self.steps_from(spot):
                     if to == piece.at or to in enemies:
                         continue
@@ -205,17 +355,18 @@ class Battle:
                     if to not in best or new < best[to]:
                         best[to], further[to] = new, (new[2], met)
             edge = further
-        return {spot: way for spot, (_, _, way) in best.items() if way and not self.standing_at(spot)}
+        return {spot: way for spot, (_, _, way) in best.items() if way and (spot in leaving_by or not self.standing_at(spot))}
 
-    def safe_ways(self, piece):
-        return {spot: way for spot, way in self.ways(piece).items() if not self.risk(piece, way)}
+    def safe_ways(self, piece, held=True):
+        return {spot: way for spot, way in self.ways(piece, held).items() if not self.risk(piece, way)}
 
     def leaving(self, piece, spot, to):
-        """The enemies who get a free swing when this one steps from spot to the next square."""
+        """The enemies who get a free swing when this one steps from spot to the next square (None: out of the fight)."""
         return [foe for foe in (self.monsters if piece.side == "heroes" else self.heroes)
-                if far(foe.at, spot) == 1 and foe.standing and foe.free and not foe.unaware and not foe.asleep and not self.falling(foe)
+                if foe.standing and far(foe.at, spot) == 1 and foe.free and not foe.unaware and not foe.asleep
+                and not foe.fleeing and not self.falling(foe)
                 and (foe.side == "monsters" or foe.weapon and not foe.shoots())
-                and foe.at in self.steps_from(spot) and foe.at not in self.steps_from(to)]
+                and foe.at in self.steps_from(spot) and (to is None or foe.at not in self.steps_from(to))]
 
     def risk(self, piece, way):
         """Everybody who would get a free swing along this way."""
@@ -235,7 +386,7 @@ class Battle:
         """Would a blow from this spot come from behind? Only if the target isn't free to turn round."""
         busy = self.busy(target, attacker)
         side = (spot[0] - target.at[0]) * target.facing[0] + (spot[1] - target.at[1]) * target.facing[1]
-        return side < 0 and not target.asleep and (busy or target.unaware)
+        return side < 0 and not target.asleep and (busy or target.unaware or target.fleeing)
 
     def busy(self, target, attacker):
         """Fighting somebody else who is still next to them."""
@@ -346,7 +497,7 @@ class Battle:
         self.face(piece, target.at)
         if not shot:
             piece.foe = target
-            if not self.busy(target, piece):         # free to turn and face this attacker
+            if not self.busy(target, piece) and not target.fleeing:      # free to turn and face this attacker
                 target.foe = piece
                 self.face(target, piece.at)
         piece.swings += 1
@@ -423,12 +574,12 @@ class Battle:
 
     def again(self, piece):
         """What "the same again" means now: ("attack", target, way), ("walk", None, way) closer to the nearest enemy,
-        ("end", None, []), or None if this hero hasn't done anything yet."""
+        ("run", None, []), ("end", None, []), or None if this hero hasn't done anything yet."""
         if not piece.last:
             return None
         doing, target = piece.last
-        if doing == "end":
-            return "end", None, []
+        if doing in ("end", "run"):
+            return doing, None, []
         foes = sorted((foe for foe in self.monsters if not self.falling(foe)),
                       key=lambda foe: (foe is not target, far(foe.at, piece.at)))
         for foe in foes:
@@ -440,27 +591,41 @@ class Battle:
 
     def way_closer(self, piece):
         """As near to the enemy as this one can get this round. [] if here is as good as anywhere."""
-        away, edge = {}, [foe.at for foe in (self.monsters if piece.side == "heroes" else self.heroes)
-                          if foe.standing and not self.falling(foe)]
-        n = 0
-        while edge:
-            away.update((spot, n) for spot in edge)
-            edge = {to for spot in edge for to in self.steps_from(spot) if to not in away}
-            n += 1
+        away = self.away_from([foe.at for foe in (self.monsters if piece.side == "heroes" else self.heroes)
+                               if foe.standing and not self.falling(foe)])
         ways = {piece.at: [], **self.safe_ways(piece)} if not piece.swings else {piece.at: []}
         return min(ways.values(), key=lambda way: (away.get(way[-1] if way else piece.at, 999), len(way)))
 
-    # ---------- the monsters (simple for now: straight at the nearest hero) ----------
+    # ---------- the monsters (tactics.py does the thinking) ----------
     def monster_moves(self):
-        """The next monster walks. Returns (piece, the way)."""
+        """The next monster walks. Returns (piece, the way, the free swings at it)."""
         piece = next(monster for monster in self.monsters if not monster.done)
-        return piece, self.walk(piece, self.way_closer(piece))[0]
+        piece.plan = None
+        if piece.fleeing and not self.falling(piece):
+            way = self.run_way(piece)
+            if way or way is not None and piece.at in self.exits:
+                piece.plan = "run"
+                return (piece, *self.run(piece))
+        piece.plan, way = tactics.choose(self, piece)            # this is also for those who can't get away
+        if not piece.plan:
+            self.say_who_holds(piece)
+        return (piece, *self.walk(piece, way))
+
+    def say_who_holds(self, piece):
+        """It would have got at somebody, but a fighter is in the way."""
+        target, way = tactics.choose(self, piece, held=False)
+        held = self.held()
+        fighter = next((held[spot] for spot in way if spot in held), None)
+        if target and fighter:
+            self.log.append(f"{fighter.name} holds the line.")
 
     def monster_strikes(self, piece):
-        """Returns the target and the Strike, or None if nobody is near enough."""
-        targets = self.targets(piece)
+        """Call it after monster_moves(). Returns the target and the Strike, or None if it strikes nobody."""
+        if piece.done:                                           # gone, or brought down on the way
+            return None
+        targets = self.targets(piece) if piece.plan != "run" else []
         if not targets:
             self.finish(piece)
             return None
-        target = piece.foe if piece.foe in targets else targets[int(rules.roll(f"1d{len(targets)}")) - 1]
+        target = piece.plan if piece.plan in targets else targets[int(rules.roll(f"1d{len(targets)}")) - 1]
         return target, self.attack(piece, target)

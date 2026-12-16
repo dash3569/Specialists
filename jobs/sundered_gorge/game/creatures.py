@@ -140,8 +140,8 @@ def portrait(role):
     return p
 
 
-def inhabitants(level, beaten=()):
-    """Figures for the first-person view. beaten: names of rooms where nobody is left."""
+def inhabitants(level, beaten=(), survivors=None):
+    """Figures for the first-person view. beaten: names of rooms where nobody is left. survivors: see Cave."""
     sizes = {"young": .42, "chief": .73, "rat": .31}
     pictures = {}
     figures = []
@@ -149,6 +149,8 @@ def inhabitants(level, beaten=()):
         if room in beaten:
             continue
         for i, (role, (x, y)) in enumerate(zip(POSES.get(room, ()), SPOTS.get(room, ()))):
+            if survivors and room in survivors and i not in survivors[room]:
+                continue
             if role not in pictures:
                 pictures[role] = rat() if role == "rat" else gnawer(role)
             p = pictures[role]

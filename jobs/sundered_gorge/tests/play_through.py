@@ -113,8 +113,34 @@ def play_fight(name):
         settle()
     settle(); shot(name + "_over"); return fight.battle.winner
 for hero in town.adventure.heroes: hero["hit_points_by_level"] = [60]; hero["max_hit_points"] = hero["hit_points"] = 60
+keys("space"); settle()                                             # first run away, one hero after the other
+for turns in range(100):
+    if fight.battle.turn == "over": break
+    b = fight.battle
+    if turns == 0: shot("14_ways_out")
+    if turns == 1:                                                  # an enemy next to the one who runs
+        hero, foe = b.active, b.monsters[0]
+        foe.at = next(s for s in b.steps_from(hero.at) if not b.standing_at(s)); foe.free, foe.unaware = True, False
+    keys("r")
+    if fight.sure: shot("14_run_warning"); keys("r"); shot("14_run_swing")
+    settle()
+    if turns == 1: shot("14_some_out")
+settle(); assert fight.battle.winner == "fled"; shot("14_got_away")
+keys("space"); assert w.screen is cave and cave.cave.at == (12, 16); shot("14_back_in_tunnel")
+keys("Down"); fight = w.screen; assert type(fight).__name__ == "FightScreen" and len(fight.battle.monsters) == 3
+keys("space"); settle()
+for foe in fight.battle.monsters: foe.fleeing = True                # and now they run
+while fight.battle.turn == "heroes": keys("e")
+while fight.battle.turn == "monsters" and not fight.battle.fled: root.update(); time.sleep(.005)
+shot("15_monster_runs"); settle()
+for foe in fight.battle.monsters: foe.fleeing = False
+if fight.battle.turn == "over":
+    shot("15_all_ran"); keys("space"); assert w.screen is cave; cave.cave.beaten.clear(); cave.cave.survivors.clear()
+    cave.cave.at = (12, 16); cave.cave.facing = 2; cave.stand(); keys("Down"); fight = w.screen
+for hero in town.adventure.heroes: hero["hit_points"] = 60
 assert play_fight("10_lookout") == "heroes"
 keys("space"); assert w.screen is cave and "the lookout" in cave.cave.beaten
+cave.cave.facing = 0; cave.stand(); w.redraw()                      # they came in backwards this time
 town.adventure.heroes[0]["hit_points"] = 20
 w.canvas.event_generate("<Button-1>", x=int(w.x(400)), y=int(w.y(600))); root.update(); shot("13_sheet_cave"); keys("Escape")
 assert w.screen is cave
