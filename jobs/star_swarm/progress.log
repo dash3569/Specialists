@@ -1,0 +1,30 @@
+14:12:49  New job 'star_swarm' using the tkinter_game recipe (pause: none).
+14:12:49  Planner: writing the plan
+14:13:12  Planner: writing the plan
+14:18:17  Artist: deciding how everything looks
+14:29:03    Trying the look sample (3 seconds, in the sandbox)...
+14:29:07    Artist: done. Picture of the look: /home/al/Projects/Specialists/jobs/star_swarm/look.png
+14:29:07  Builder: stage 1 of 4: Window, scaling, stars, title screen, and mouse-driven ship
+14:43:33    Builder: done
+14:43:33    Testing the program (10 seconds of simulated play, in the sandbox)...
+14:43:40    Passed: Ran 10 seconds with simulated input, no errors. It closed its own window before the test ended.
+14:43:40  Builder: stage 2 of 4: Firing, enemy formation, and basic collision
+15:02:45    Builder: I added the complete game logic for stage 2: firing, enemy formation with all five rows, formation sway, collision detection, explosions, floating points, score/lives/wave display, and sound effects.
+15:02:45    Testing the program (10 seconds of simulated play, in the sandbox)...
+15:02:56    Passed: Ran 10 seconds with simulated input, no errors.
+15:02:56  Builder: stage 3 of 4: Diving enemies, scoring rules, lives, and wave progression
+18:33:17  Builder: stage 3 of 4: Diving enemies, scoring rules, lives, and wave progression
+19:00:14    Builder: I added diving enemies with curving paths, commander dives with escorts, extra points for divers, three lives with respawn delay and invincibility flashing, bonus life every 10000 points, wave progression with scaling difficulty, and game over screen with high score persistence.
+19:00:14    Testing the program (10 seconds of simulated play, in the sandbox)...
+19:00:25    Passed: Ran 10 seconds with simulated input, no errors.
+19:00:25  Builder: stage 4 of 4: Sound and polish
+19:27:21    Builder: Added sound effects integration, sound on/off toggle, focus-loss pause, cursor management, fullscreen toggle, resize handling, and final polish to ensure all checklist items pass.
+19:27:21    Testing the program (10 seconds of simulated play, in the sandbox)...
+19:27:32    Passed: Ran 10 seconds with simulated input, no errors.
+19:27:32  Reviewer: round 1
+19:40:52    Reviewer: PASS
+19:40:52  Lesson writer: turning the problems into rules
+19:54:09  Lesson writer: turning the problems into rules
+19:55:55    Built star_swarm.py: the game with the sound kit inside, as one file.
+19:55:58  Done. Play it with: python3 /home/al/Projects/Specialists/jobs/star_swarm/star_swarm.py
+19:55:58  Summary: /home/al/Projects/Specialists/jobs/star_swarm/summary.md

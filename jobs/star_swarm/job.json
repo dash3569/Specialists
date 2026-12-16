@@ -1,0 +1,106 @@
+{
+  "recipe": "tkinter_game",
+  "pause": "none",
+  "phase": "done",
+  "stages": [
+    {
+      "title": "Window, scaling, stars, title screen, and mouse-driven ship",
+      "text": "- Open a 4:3 window scaled to fit the display; handle resize.\n- Draw black background with sparse multicoloured scrolling stars.\n- Draw the player ship (white triangle, teal panels, twin orange flames) following mouse X along the bottom, clamped to playfield.\n- Build the title screen: gold-orange slanted \"STAR SWARM\" title, enemy point-value display, Start button, Sound on/off button, Fullscreen button, Quit button, mouse instructions.\n- Implement right-click pause toggle (placeholder state).\n- Hide cursor during active play; show on menus.\n- Leave a program that runs showing the title screen and a ship that tracks the mouse."
+    },
+    {
+      "title": "Firing, enemy formation, and basic collision",
+      "text": "- Implement left-click fire with hold-to-fire at steady rate; stop on release, pause, focus loss.\n- Build the five-row enemy formation with distinct silhouettes (gold moth commanders, pink hornets, cyan dragonflies, blue-violet beetles with lime eyes) and animated wings.\n- Formation sways side to side.\n- Yellow player bullets move upward; red enemy bullets move downward.\n- Collision detection: player bullet vs enemy (kill), enemy bullet vs player (lose life).\n- Remove bullets off-screen. Draw explosions (orange pixel burst) and floating point text on kills.\n- Display SCORE and HIGH SCORE labels with six white digits; ship icons for lives; WAVE 01 label.\n- Leave a program that is playable: shoot enemies, lose lives, see score update."
+    },
+    {
+      "title": "Diving enemies, scoring rules, lives, and wave progression",
+      "text": "- Enemies peel off formation in curving dive attacks, shoot, and rejoin their slots.\n- Commander dives bring two escorts.\n- Extra points for diving enemies.\n- Three lives with respawn delay and brief invincibility (flashing).\n- Bonus life every 10 000 points.\n- Wave cleared \u2192 next wave with more enemies, faster sway, more simultaneous attacks (with fair caps).\n- Game over screen with Restart and Main Menu buttons; high score persists across restarts.\n- Leave a fully playable game loop through multiple waves."
+    },
+    {
+      "title": "Sound and polish",
+      "text": "- Retro sound effects: firing, enemy dive, explosion, bonus life, game over.\n- Gentle rhythmic background pulse (not harsh).\n- Sound on/off toggle wired to all audio.\n- Final visual polish: ensure crisp chunky pixel aesthetic, consistent colour palette, smooth animations.\n- Test and tune fire rate, dive frequency, difficulty curve, and collision fairness.\n- Verify fullscreen toggle, resize handling, focus-loss pause, and cursor management."
+    }
+  ],
+  "stage": 4,
+  "fixes": 0,
+  "fix_for": "stage",
+  "review_round": 1,
+  "step": 8,
+  "problems": [],
+  "steps": [
+    {
+      "step": 1,
+      "who": "Planner",
+      "what": "plan",
+      "seconds": 305,
+      "prompt_tokens": 832,
+      "answer_tokens": 1681,
+      "cut_off": false
+    },
+    {
+      "step": 2,
+      "who": "Artist",
+      "what": "look",
+      "seconds": 646,
+      "prompt_tokens": 3311,
+      "answer_tokens": 4753,
+      "cut_off": false
+    },
+    {
+      "step": 3,
+      "who": "Builder",
+      "what": "stage 1",
+      "seconds": 866,
+      "prompt_tokens": 8616,
+      "answer_tokens": 6065,
+      "cut_off": false
+    },
+    {
+      "step": 4,
+      "who": "Builder",
+      "what": "stage 2",
+      "seconds": 1145,
+      "prompt_tokens": 14695,
+      "answer_tokens": 8391,
+      "cut_off": false
+    },
+    {
+      "step": 5,
+      "who": "Builder",
+      "what": "stage 3",
+      "seconds": 1617,
+      "prompt_tokens": 16930,
+      "answer_tokens": 9776,
+      "cut_off": false
+    },
+    {
+      "step": 6,
+      "who": "Builder",
+      "what": "stage 4",
+      "seconds": 1617,
+      "prompt_tokens": 18269,
+      "answer_tokens": 9780,
+      "cut_off": false
+    },
+    {
+      "step": 7,
+      "who": "Reviewer",
+      "what": "review 1",
+      "seconds": 800,
+      "prompt_tokens": 20755,
+      "answer_tokens": 1207,
+      "cut_off": false
+    },
+    {
+      "step": 8,
+      "who": "Lesson writer",
+      "what": "lessons",
+      "seconds": 106,
+      "prompt_tokens": 1584,
+      "answer_tokens": 5,
+      "cut_off": false
+    }
+  ],
+  "created": "2026-12-15 14:12",
+  "runs": 4,
+  "play_file": "/home/al/Projects/Specialists/jobs/star_swarm/star_swarm.py"
+}

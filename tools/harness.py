@@ -9,9 +9,12 @@ Once a second it also prints a "HARNESS: watch" line: what is on screen (the
 text shown, how many things there are, which ones are moving and their colours).
 Together they are the play log, so the reviewer can see what actually happened.
 Some clicks are aimed at things that are moving, so a shooting game gets hits.
+A button that says START, PLAY, RESUME (or RESTART once the game is over) is clicked
+on purpose, because random clicks can miss it and then only the title screen is tested.
 """
 import os
 import random
+import re
 import runpy
 import subprocess
 import sys
@@ -181,6 +184,71 @@ def moving_now(root):
     return moving
 
 
+def canvas_words(canvas, item):
+    """The words a canvas item shows. Words drawn as a picture count when the picture is
+    tagged with them in capitals (small letters are a program's own labels, like "enemy")."""
+    kind = canvas.type(item)
+    if canvas.itemcget(item, "state") == "hidden":
+        return ""
+    if kind == "text":
+        return canvas.itemcget(item, "text")
+    if kind == "image":
+        return " ".join(t for t in canvas.gettags(item) if t == t.upper())
+    return ""
+
+
+START = re.compile(r"\W*(start|play|begin|resume|continue)\b", re.I)
+AGAIN = re.compile(r"\W*(restart|play again|new game|try again)\b", re.I)
+OVER = re.compile(r"game over|you (win|won|lose|lost|died)", re.I)
+MAX_START_CLICKS = 3           # per button: one that is always on screen must not keep restarting the game
+start_clicks = Counter()
+clicked_this_second = []
+
+
+def press_start(root):
+    """Click the start button if one is showing, then look again a little later."""
+    if finished:
+        return
+    try:
+        found = []             # (words, widget, x, y)
+        for w in all_widgets(root):
+            if not w.winfo_ismapped():
+                continue
+            if isinstance(w, tk.Canvas):
+                for item in w.find_all():
+                    words = canvas_words(w, item)
+                    box = w.bbox(item) if words else None
+                    if box:
+                        found.append((words, w, int((box[0] + box[2]) / 2 - w.canvasx(0)),
+                                      int((box[1] + box[3]) / 2 - w.canvasy(0))))
+            else:
+                try:
+                    found.append((str(w.cget("text")), w, w.winfo_width() // 2, w.winfo_height() // 2))
+                except tk.TclError:
+                    pass
+        over = any(OVER.search(f[0]) for f in found)
+        # Short texts only: a sentence that begins with "Play" is an instruction, not a button.
+        ready = [f for f in found if len(f[0]) <= 24 and start_clicks[f[0]] < MAX_START_CLICKS
+                 and ((over and AGAIN.match(f[0])) or (START.match(f[0]) and not AGAIN.match(f[0])))]
+        if ready:
+            words, w, x, y = ready[0]
+            start_clicks[words] += 1
+            clicked_this_second.append(words)
+            pointer[0] = (x, y)
+            w.event_generate("<Enter>", x=x, y=y)       # a tkinter Button only reacts when the mouse is on it
+            w.event_generate("<Motion>", x=x, y=y)
+            w.event_generate("<ButtonPress-1>", x=x, y=y)
+            w.event_generate("<ButtonRelease-1>", x=x, y=y)
+    except tk.TclError:
+        pass
+    except Exception as e:
+        print(f"HARNESS: tester problem: {e!r}", flush=True)
+    try:
+        root.after(1500, press_start, root)
+    except tk.TclError:
+        pass
+
+
 def counted(keys):
     tally = Counter(colour for kind, colour, _ in keys if kind != "text")
     top = tally.most_common(6)
@@ -208,6 +276,7 @@ def watch(root):
                              "appeared or moved in the last second: "
                              + (counted(changed) or "nothing") + f"; disappeared: {gone}")
                 texts += [k[1] for k in now if k[0] == "text"]
+                texts += [canvas_words(w, i) for i in w.find_all() if w.type(i) == "image"]
             elif w.winfo_ismapped():
                 try:
                     text = w.cget("text")
@@ -218,6 +287,9 @@ def watch(root):
         shown = " | ".join(" ".join(t.split()) for t in texts if t.strip())
         if shown:
             parts.append(f'text: "{shown[:240]}"')
+        if clicked_this_second:
+            parts.append("the tester clicked: " + ", ".join(f'"{t}"' for t in clicked_this_second))
+            clicked_this_second.clear()
         if sounds_this_second:
             parts.append("sounds: " + ", ".join(f"{n} x{c}" for n, c in sounds_this_second.most_common()))
             sounds_this_second.clear()
@@ -266,6 +338,7 @@ def mainloop(self, n=0):
         print("HARNESS: mainloop", flush=True)
         root.after(400, poke, root)
         root.after(1000, watch, root)
+        root.after(1300, press_start, root)
         root.after(int(seconds * 700), screenshot)
         root.after(int(seconds * 1000), finish, root, False)
     original_mainloop(self, n)
