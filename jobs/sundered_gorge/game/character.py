@@ -322,3 +322,10 @@ class Character:
                 item["count"] += count
                 return
         self["items"].append({"name": name, "count": count})
+
+    def take_item(self, name):
+        """One less of it. Raises StopIteration if there is none."""
+        item = next(item for item in self["items"] if item["name"] == name)
+        item["count"] -= 1
+        if not item["count"]:
+            self["items"].remove(item)

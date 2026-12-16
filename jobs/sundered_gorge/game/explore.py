@@ -5,7 +5,7 @@ from battle import Battle
 from cave_art import FLAME, Painter
 from creatures import inhabitants, residents, standing_figure
 from fight_screen import LEAVE, FightScreen
-from level import WAYS
+from level import WAY_NAMES, WAYS
 from maps import draw_big, draw_small
 from parts import VIEW, draw_cards, draw_keys, draw_story
 from sheet import Sheet
@@ -21,7 +21,7 @@ SAID = {
     "jammed": ("A jammed door", "It is swollen tight in its frame. The strongest of you could force it, with a lot of "
                                 "noise.\n\nFace it and press F to try."),
     "locked": ("A locked door", "A good lock, and well oiled. Somebody cares about what is in there.\n\n"
-                                "(Picking locks isn't built yet.)"),
+                                "Face it and press P to let a thief try."),
 }
 WON = "The fight is won."
 TAKEN = "You have taken everything here that was worth having."
@@ -98,6 +98,10 @@ class Explore:
             return                   # no walking away from them without hiding, talking or fighting
         elif name == "f":
             self.force()
+        elif name == "p":
+            self.pick_lock()
+        elif name == "s":
+            self.search()
         elif name in ("left", "right"):
             self.turn(name, 1 if name == "right" else -1)
         elif name in ("up", "down"):
@@ -256,6 +260,45 @@ class Explore:
         self.rows = None
         self.window.redraw()
 
+    def pick_lock(self):
+        if not self.cave.locked_ahead():
+            return
+        hero, rolled, chance, heard = self.adventure.pick_lock(self.cave)
+        if not hero:
+            self.window.play("locked")
+            self.tell("A locked door", "None of you knows how to pick a lock.")
+            return
+        done, name = rolled <= chance, hero["name"].split()[0]
+        self.window.play("door" if done else "locked")
+        words = f"{name} kneels down with a bent wire. Rolled {rolled}, needs {chance} or less. "
+        words += "Click! It swings open." if done else "The lock won't give."
+        self.tell("The lock opens" if done else "A locked door", words, heard, "" if done else "P to try again.")
+
+    def search(self):
+        hero, rolled, needs, found, heard = self.adventure.search(self.cave)
+        name, where = hero["name"].split()[0], "the walls all round the room" if self.cave.room() else "the rock on both sides"
+        words = f"{name} feels along {where}. Rolled {rolled}, needs {needs} or less. "
+        if found:
+            self.window.play("door")
+            which = [WAY_NAMES[self.way_to(spot)] for spot in found]
+            words += f"A stone moves! There is a secret door in the {' and the '.join(dict.fromkeys(which))} wall."
+        else:
+            self.window.play("cloth")
+            words += "Nothing. If there is a hidden door here, it hides well."
+        self.tell("A secret door!" if found else "Searching", words, heard)
+
+    def way_to(self, spot):
+        """The direction (a number in WAYS) of a door from the room or square the party is in."""
+        room = self.cave.room()
+        inside = (lambda x, y: self.cave.level.room_at(x, y) is room) if room else (lambda x, y: (x, y) == self.cave.at)
+        return next(i for i, (dx, dy) in enumerate(WAYS) if inside(spot[0] - dx, spot[1] - dy))
+
+    def tell(self, title, words, heard=False, more=""):
+        """Show what came of something the party tried in the cave."""
+        self.story = (title, "\n\n".join(line for line in (words, COMING if heard else "", more) if line))
+        self.rows = None
+        self.window.redraw()
+
     def finish_fight(self, winner, gains, where):
         """Back to the cave after a fight, or home if it was lost. gains: lines of words."""
         if winner == "monsters":
@@ -266,7 +309,7 @@ class Explore:
         if wandering.noise(self.cave):
             gains = [*gains, COMING]
         self.story = (title, "\n\n".join([words, *gains]))
-        if any("gold" in line for line in gains):
+        if any("gold" in line or "packs it" in line or "takes it" in line for line in gains):
             self.window.play("coins")
         self.refresh()
         self.window.show(self)
@@ -326,7 +369,7 @@ class Explore:
         draw_story(window, *(LEAVE if self.leaving else self.story))
         draw_cards(window, self.adventure.heroes, open_sheet=self.open_sheet)
         ends = (("M", "close the map"),) if self.big_map else (("M", "map"), ("Esc", "main menu"))
-        draw_keys(window, (("Up Down", "walk"), ("Left Right", "turn"), ("C", "character sheet"), *ends, ("F10", "sound"), ("F11", "full screen")))
+        draw_keys(window, (("Up Down", "walk"), ("Left Right", "turn"), ("S", "search"), ("C", "character sheet"), *ends, ("F10", "sound"), ("F11", "full screen")))
 
     def draw_first_person(self, window):
         window.panel(*VIEW)
@@ -335,6 +378,11 @@ class Explore:
         window.box(LEFT, TOP, LEFT + window.text_width(name, 17) + 22, TOP + 30, theme.PANEL_DARK)
         window.text(LEFT + 10, TOP + 15, name, 17, theme.GOLD, anchor="w")
         right, bottom = VIEW[2] - 6, VIEW[3] - 6
+        words = f"Gold {int(sum(hero['gold'] for hero in self.adventure.heroes)):,}"
+        if self.adventure.loot:
+            words += f"  +{self.adventure.loot:,} found"
+        window.box(right - window.text_width(words, 15) - 22, TOP, right, TOP + 30, theme.PANEL_DARK)
+        window.text(right - 10, TOP + 15, words, 15, theme.GOLD, anchor="e")
         if self.band:
             ways = [("F  Fight", "fight", True), ("H  Hide", "hide", True), ("T  Talk", "talk", self.band.wander.talks)]
             for i, (words, what, can) in enumerate(ways):
@@ -345,3 +393,5 @@ class Explore:
             window.click_area(x0, TOP, x1, bottom, lambda key=key: self.key(window, key))
         if self.cave.jammed_ahead() and not self.coming:
             window.button(LEFT + 24, bottom - 56, LEFT + 244, bottom - 18, "F  Force the door", self.force)
+        if self.cave.locked_ahead() and not self.coming:
+            window.button(LEFT + 24, bottom - 56, LEFT + 244, bottom - 18, "P  Pick the lock", self.pick_lock)

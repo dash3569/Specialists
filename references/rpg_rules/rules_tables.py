@@ -390,6 +390,17 @@ DOOR_DIE = "1d6"
 FORCE_DOOR = ((3, 1), (8, 2), (16, 3), (19, 5))      # (strength from, highest roll that does it)
 FORCE_DOOR_EXCEPTIONAL = ((51, 4), (100, 5))         # for 18/xx
 
+# OUR RULE: searching a room, or the tunnel beside the party, for secret doors. The best searcher rolls SEARCH_DIE and needs
+# this or less. Every search, and every try at a lock that fails, takes time: roll for wanderers, as for noise.
+SEARCH_DIE = "1d6"
+SEARCH_UP_TO, SEARCH_UP_TO_ELF, SEARCH_UP_TO_THIEF = 1, 2, 3
+# OUR RULE: a healing potion gives this many hit points back.
+POTION_HEALS = "1d8+1"
+
+
+def search_up_to(char_class, race):
+    return max(SEARCH_UP_TO, SEARCH_UP_TO_ELF if race == "elf" else 0, SEARCH_UP_TO_THIEF if char_class == "thief" else 0)
+
 
 def talk_chance(charisma):
     return TALK_CHANCE + REACTION.get(max(3, min(19, charisma)), 0)

@@ -54,7 +54,7 @@ class After(unittest.TestCase):
         found = self.game.loot
         self.assertTrue(3 <= found <= 18)
         self.assertEqual(self.game.pick_up(self.cave, "the lookout"), [])
-        self.assertEqual(len(self.game.pick_up(self.cave, (14, 1))), 2)
+        self.assertEqual(len(self.game.pick_up(self.cave, (14, 1))), 3)
         self.assertGreaterEqual(self.game.loot, found + 302)
 
     def test_home_shares_it_out_and_it_gives_experience(self):
@@ -122,7 +122,7 @@ class After(unittest.TestCase):
                 self.assertTrue(any(group.room == find.where and group.fights for group in WARRENS.groups), find)
             else:
                 self.assertIn(find.where, WARRENS.reach(shut=""))
-            self.assertGreater(rules.roll(find.gold), 0)
+            self.assertTrue(find.items or rules.roll(find.gold) > 0)
 
     def test_treasure_is_seen_until_it_is_taken(self):
         everything = treasures(WARRENS)

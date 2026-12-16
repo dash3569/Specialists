@@ -1,11 +1,12 @@
 """The state of one game: the party, the day, what has been heard (no tkinter). Saving will write this down."""
 import random
 
+import items
 import rules_tables as rules
 import spells
 import wandering
 from fight import Hero
-from level import DOOR, DOORS, JAMMED, ROCK, SECRET, WAYS
+from level import DOOR, DOORS, JAMMED, LOCKED, ROCK, SECRET, WAYS
 
 # What people say at the Crooked Lamp: (is it true?, the words). The player is never told which are lies.
 RUMOURS = (
@@ -97,6 +98,32 @@ class Adventure:
             cave.look()
         return hero, rolled, needs, wandering.noise(cave)
 
+    def pick_lock(self, cave):
+        """The best thief on their feet tries the locked door in front. Returns (hero or None, the d100 roll, the chance,
+        whether somebody is coming). Failing takes time, and time brings company."""
+        able = [one for one in self.heroes if Hero(one).standing and one.thief_skill("open locks")]
+        if not able:
+            return None, 0, 0, False
+        hero = max(able, key=lambda one: one.thief_skill("open locks"))
+        rolled, chance = rules.roll("1d100"), hero.thief_skill("open locks")
+        if rolled <= chance:
+            cave.opened.add(cave.ahead())
+            cave.look()
+            return hero, rolled, chance, False
+        return hero, rolled, chance, wandering.noise(cave)
+
+    def search(self, cave):
+        """Look for secret doors: all round the room, or beside the party in a tunnel. Returns (hero, the roll, the highest
+        roll that finds one, the squares found, whether somebody is coming). The roll is the same if there is nothing."""
+        def up_to(one):
+            return rules.search_up_to(one["class"], one["race"])
+        hero = max((one for one in self.heroes if Hero(one).standing), key=up_to)
+        rolled, needs = rules.roll(rules.SEARCH_DIE), up_to(hero)
+        found = cave.secrets_near() if rolled <= needs else []
+        cave.opened.update(found)
+        cave.look()
+        return hero, rolled, needs, found, wandering.noise(cave)
+
     def learn(self, worth):
         """Share experience equally between all four, the dead too. Returns it in words: some get a little on top."""
         got = [hero.gain(worth / len(self.heroes)) for hero in self.heroes]
@@ -108,9 +135,10 @@ class Adventure:
         for number, find in enumerate(cave.level.finds):
             if find.where == where and number not in cave.taken:
                 cave.taken.add(number)
-                gold = rules.roll(find.gold)
+                gold = rules.roll(find.gold) if find.gold else 0
                 self.loot += gold
-                words.append(f"{find.words}: {gold} gold.")
+                words.append(f"{find.words}: {gold} gold." if gold else f"{find.words}.")
+                words += [items.find(self.heroes, what) for what in find.items]
         return words
 
     # ---------- home ----------
@@ -196,6 +224,18 @@ class Cave:
 
     def jammed_ahead(self):
         return self.level.tile(*self.ahead()) == JAMMED and self.ahead() not in self.opened
+
+    def locked_ahead(self):
+        return self.level.tile(*self.ahead()) == LOCKED and self.ahead() not in self.opened
+
+    def secrets_near(self):
+        """Secret doors that a search from here could find, and that aren't found yet."""
+        room, here = self.room(), [self.at]
+        if room:
+            left, top, right, bottom = room.corners
+            here = [(x, y) for x in range(left, right + 1) for y in range(top, bottom + 1)]
+        near = {(x + dx, y + dy) for x, y in here for dx, dy in WAYS}
+        return sorted(spot for spot in near if self.level.tile(*spot) == SECRET and spot not in self.opened)
 
     def room(self):
         return self.level.room_at(*self.at)

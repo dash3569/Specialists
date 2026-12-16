@@ -3,6 +3,7 @@ import random
 import unittest
 from unittest.mock import patch
 
+import items
 import party
 import rules_tables as rules
 from adventure import Adventure
@@ -14,8 +15,8 @@ from test_explore import FakeWindow
 from thornwatch import Thornwatch
 from warrens import WARRENS
 
-CAVE = "up up up up up up left right down f f h t c m".split()
-FIGHT = "space space space space space space up left down right tab w b r e c 1 2 3".split()
+CAVE = "up up up up up up left right down f f h t c m s p".split()
+FIGHT = "space space space space space space up left down right tab w b d r e c 1 2 3".split()
 TOWN = "up down left right return return tab c".split()
 SHEET = "1 2 3 4 up down left right return space c escape".split()
 
@@ -27,6 +28,8 @@ def play(seed, presses, rough):
         for hero in game.heroes:
             hero["hit_points"] = hero["max_hit_points"] = 40
             hero["hit_points_by_level"] = [40]
+    for what in ("potion", "potion", "scroll", "weapon"):
+        items.find(game.heroes, what)
     town = Thornwatch(game, None)
     town.window = window
     window.show(town)

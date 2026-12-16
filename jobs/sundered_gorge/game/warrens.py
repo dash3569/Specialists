@@ -73,11 +73,12 @@ THINGS = (
 FINDS = (
     Find("the lookout", "The stakes of their game", "3d6", "coins", (13.3, 14.4)),
     Find("the big den", "A chest under the biggest bed", "10d10", "chest", (15.4, 7.5)),
-    Find("the bone hall", "A silver ring, still on its bone", "2d20+10", "ring", (21.3, 2.7)),
-    Find((14, 1), "A sack of coins and cups", "1d100+100", "hoard", (14.5, 1.5)),
+    Find("the larder", "Somebody's pack, behind the hams", None, "pack", (22.4, 7.4), ("potion",)),
+    Find("the bone hall", "A silver ring, still on its bone", "2d20+10", "ring", (21.3, 2.7), ("scroll",)),
+    Find((14, 1), "A sack of coins and cups", "1d100+100", "hoard", (14.5, 1.5), ("weapon",)),
     Find((14, 1), "A real gem, under the lady's gloves", "1d100+200"),
-    Find((20, 16), "Some real silver among the rubbish", "1d100+50", "junk", (20.5, 16.5)),
-    Find((3, 4), "A purse in the dusty pack", "1d100+50", "pack", (3.5, 4.5)),
+    Find((20, 16), "Some real silver among the rubbish", "1d100+50", "junk", (20.5, 16.5), ("potion",)),
+    Find((3, 4), "A purse in the dusty pack", "1d100+50", "pack", (3.5, 4.5), ("potion",)),
 )
 MASTER = Master("the chief's den", 2, "Their chief is beaten, and the warrens are broken.")
 

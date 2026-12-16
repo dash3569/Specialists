@@ -5,6 +5,7 @@ It is opened from the cave, the town or a fight, and goes back there. where says
 """
 import re
 
+import items
 import party
 import rules_tables as rules
 import spells
@@ -82,6 +83,12 @@ class Sheet(Menu):
             words += (" (worn)" if kind == "armour" else " (in hand)") if used else ""
             out.append(Button(f"{kind} {i}", RIGHT, y, RIGHT + WIDE, y + 28, words, lambda thing=thing: self.use(thing),
                               used, size=14))
+        party_of_four = self.adventure.heroes
+        if items.can_drink(party_of_four, hero):
+            left = items.count(party_of_four, items.POTION)
+            out.append(Button("drink", LEFT, 564, LEFT + WIDE, 592, f"Drink a healing potion ({left} left)", self.drink, size=14))
+        if items.to_copy(hero):
+            out.append(Button("copy", LEFT, 598, LEFT + WIDE, 626, f"Copy scroll: {items.to_copy(hero)}", self.copy, size=14))
         if self.where == "town":
             for i, name in enumerate(hero.castable_spells()):
                 count = hero["spells_prepared"].count(name)
@@ -127,6 +134,17 @@ class Sheet(Menu):
     def heal(self, friend):
         self.says = spells.heal_outside(self.hero, friend) or "That can't be done now."
         self.window.play("heal")
+        self.redraw()
+
+    def drink(self):
+        self.says = items.drink(self.adventure.heroes, self.hero) or "That can't be done now."
+        self.window.play("heal")
+        self.redraw()
+
+    def copy(self):
+        name = items.copy_scroll(self.hero)
+        self.says = f"{name.capitalize()} is in the spell book now, and the scroll is blank. Choose it in Thornwatch."
+        self.window.play("page")
         self.redraw()
 
     def back(self):

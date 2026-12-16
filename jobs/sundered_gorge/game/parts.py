@@ -32,6 +32,11 @@ def called(name):
     return name.replace(" (thrown)", "s")
 
 
+def full_name(weapon):
+    """With its magic: "long sword +1"."""
+    return called(weapon["name"]) + (f" +{weapon['magic']}" if weapon["magic"] > 0 else "")
+
+
 def describe(hero):
     return f"{hero['race'].capitalize()} {hero['class']} {hero['level']}"
 
@@ -62,11 +67,11 @@ def draw_cards(window, heroes, active=None, done=(), effects=None, open_sheet=No
             window.box(x + 108, y + 86, x + 108 + 150 * part, y + 94, GREEN if part > 0.7 else AMBER if part > 0.3
                        else RED)
         weapon = hero.weapon_in_hand()
-        words = called(weapon["name"]).capitalize() if weapon else "Empty hands"
+        words = full_name(weapon).capitalize() if weapon else "Empty hands"
         if hero.spell_slots()[0]:
             words += f"   Spells {len(hero['spells_prepared'])}"
         window.text_to_fit(x + 16, y + 106, words, 246, 14, theme.TEXT, theme.MONO, False)
-        others = [called(other["name"]) for other in hero["weapons"] if other is not weapon]
+        others = [full_name(other) for other in hero["weapons"] if other is not weapon]
         working = (effects or {}).get(hero["id"])
         if working:
             window.text_to_fit(x + 16, y + 122, working, 246, 12, MAGIC, theme.MONO, False)
@@ -77,20 +82,27 @@ def draw_cards(window, heroes, active=None, done=(), effects=None, open_sheet=No
 def draw_keys(window, keys):
     """The bar at the bottom: (("Arrows", "move"), ("M", "map"))"""
     window.panel(10, KEYS_TOP, 1146, KEYS_TOP + 50)
-    x = 28
+    x, right = 28, 1132
+    wide = sum(window.text_width(key, 15, theme.MONO) + window.text_width(words, 14, theme.MONO, False) + 20 for key, words in keys)
+    gap = min(22, max(4, (right - x - wide) / max(1, len(keys) - 1)))        # closer together when there are many
     for key, words in keys:
         wide = window.text_width(key, 15, theme.MONO)
         window.box(x, KEYS_TOP + 13, x + wide + 12, KEYS_TOP + 37, theme.KEY_BACK)
         window.text(x + 6, KEYS_TOP + 25, key, 15, theme.KEY_TEXT, theme.MONO, anchor="w")
         x += wide + 20
         window.text(x, KEYS_TOP + 25, words, 14, theme.TEXT, theme.MONO, False, anchor="w")
-        x += window.text_width(words, 14, theme.MONO, False) + 22
+        x += window.text_width(words, 14, theme.MONO, False) + gap
 
 
 def draw_story(window, title, words, colour=theme.TEXT):
     window.panel(*STORY)
     window.text_to_fit(STORY[0] + 20, STORY[1] + 12, title, 262, 17, theme.GOLD)
-    small(window, STORY[0] + 20, STORY[1] + 42, words, colour, 262)
+    for size in (14, 13, 12, 11, 10):                # a long story is written smaller
+        item = window.text(STORY[0] + 20, STORY[1] + 42, words, size, colour, theme.MONO, False, width=262)
+        box = window.canvas.bbox(item)
+        if not box or size == 10 or box[3] <= window.y(STORY[3] - 8):
+            break
+        window.canvas.delete(item)
 
 
 PLACES = {"Thornwatch": (43, 226), "Blackwater": (98, 190), "Weeping Wood": (170, 215), "Marsh": (50, 98),

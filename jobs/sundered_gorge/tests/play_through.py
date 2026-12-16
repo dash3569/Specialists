@@ -206,7 +206,18 @@ assert play_fight("19_wanderers") == "heroes"; keys("space"); assert w.screen is
 wandering.choices = lambda c: [WARRENS.wandering[1]]
 cave.cave.at = (12, 13); cave.cave.facing = 0; cave.cave.heard = True; cave.stand(); keys("Up"); shot("19_rats_come")
 wandering.hide = lambda: True; keys("h"); assert not cave.band; shot("19_hidden"); wandering.choices = choices
+cave.cave.at = (14, 3); cave.cave.facing = 0; cave.refresh(); w.redraw(); shot("20_hoard_seen")
 cave.cave.at = (13, 1); cave.cave.facing = 1; cave.stand(); keys("Up"); shot("17_hoard")
+cave.cave.at = (21, 12); cave.cave.facing = 2; cave.stand(); w.redraw()                # the junk store
+rules_tables.roll = lambda dice: 99 if dice == "1d100" else real(dice); keys("p"); shot("20_lock_holds")
+rules_tables.roll = lambda dice: 1; keys("p"); shot("20_lock_opens"); rules_tables.roll = real
+assert not cave.cave.locked_ahead(); cave.cave.at = (20, 14); cave.refresh(); w.redraw(); shot("20_junk")
+cave.cave.at = (5, 15); cave.cave.facing = 3; cave.cave.heard = False; cave.refresh()
+rules_tables.roll = lambda dice: 1; rules_tables.WANDER_UP_TO = 0; keys("s"); shot("20_secret_door"); rules_tables.roll = real
+assert (2, 15) in cave.cave.opened; cave.cave.heard = False
+import items
+items.find(town.adventure.heroes, "potion"); town.adventure.heroes[2]["hit_points"] = 5
+keys("c", "3"); shot("20_sheet_items"); click("drink"); shot("20_sheet_drunk"); keys("Escape")
 town.adventure.heroes[0]["gold"] = 1234.75
 keys("c"); shot("17_sheet"); keys("Escape")
 cave.cave.at = (12, 17); cave.cave.facing = 2; cave.stand(); keys("Up"); assert w.screen is town and town.adventure.news

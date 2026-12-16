@@ -8,7 +8,7 @@ from cave_art import dotted, light, stone
 from creatures import portrait
 from faces import face
 from fight import Harm
-from parts import MAGIC, MAP, STORY, VIEW, called, draw_cards, draw_keys, draw_story, small
+from parts import MAGIC, MAP, STORY, VIEW, called, draw_cards, draw_keys, draw_story, full_name, small
 from pixels import Picture, times
 from sheet import Sheet
 
@@ -195,6 +195,10 @@ class FightScreen:
             self.casting = None
             self.run(sure is battle.active)
             return
+        elif name == "d":
+            self.casting = None
+            if self.drink():
+                return
         elif name == "b":
             self.casting = None
             ally = next(iter(battle.tendable(battle.active)), None)
@@ -346,6 +350,19 @@ class FightScreen:
         self.window.play("cloth")
         self.say(hero.name, f"Ties a bandage round {ally.name}'s wounds. The bleeding stops.")
         self.carry_on()
+
+    def drink(self):
+        hero = self.battle.active
+        friend = spells.potion_for(self.battle, hero)
+        if not friend:
+            self.say("No potion now", f"{hero.name} has already attacked." if hero.swings else
+                     "There is no potion left, or nobody in reach needs one.")
+            return False
+        words = spells.drink(self.battle, hero)
+        self.window.play("heal")
+        self.say(f"{hero.name} {'drinks a potion' if friend is hero else f'gives {friend.name} a potion'}", words)
+        self.carry_on()
+        return True
 
     # ---------- spells ----------
     def open_spells(self):
@@ -526,8 +543,10 @@ class FightScreen:
         else:
             other = battle.next_weapon(battle.active) if active else None
             magic = (("C", "cast"),) if active and spells.prepared(battle.active) else ()
+            drink = (("D", "drink"),) if active and spells.potion_for(battle, battle.active) else ()
+            tend = (("B", "bandage"),) if active and any(piece.body.bleeding for piece in battle.heroes) else ()
             draw_keys(window, (("Click", "walk, attack"), ("Space", "again"), ("Tab", "next hero"),
-                               ("W", f"take {called(other['name'])}" if other else "weapon"), *magic, ("B", "bandage"),
+                               ("W", f"take {full_name(other)}" if other else "weapon"), *magic, *drink, *tend,
                                ("R", "run"), ("E", "end"), ("Esc", "menu")))
 
     def clicked(self, spot):

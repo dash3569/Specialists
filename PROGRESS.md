@@ -15,9 +15,9 @@ Stop after every step so the owner can check usage.
 ## Between milestones 2 and 3: treasure (the owner asked for these four on 2026-12-16, then to go on with milestone 3)
 The owner said no to a loot screen with drops from every monster: don't build it.
 - [x] 1. Treasure drawn in the cave (`treasure.py`); it is gone once it is taken
-- [ ] 2. The party's gold on the screen while exploring
-- [ ] 3. Real items: a healing potion, a scroll, a good weapon in the chief's hoard
-- [ ] 4. The thief picks locks, and the party searches for secret doors
+- [x] 2. The party's gold on the screen while exploring
+- [x] 3. Real items: a healing potion, a scroll, a good weapon in the chief's hoard
+- [x] 4. The thief picks locks, and the party searches for secret doors
 
 ## Milestone 2: fighting in the warrens (plan shown to the owner on 2026-12-15, no changes asked for)
 - [x] 1. Fight rules with no screen: who goes first, hitting, damage, falling and dying. Tests only. Keep them in a
@@ -122,6 +122,11 @@ Not needed for step 1. Ask before the step that needs them:
 - The sounds, except harsh or buzzy ones: the first door creak had to go. An AI can't hear, so ask.
 
 ## Log
+- 2026-12-16 (Claude): the four treasure steps are done. `items.py`: potions (shared by the party; D in a fight, a button on
+  the sheet), scrolls (read once in a fight, or copied into the spell book), the hoard's +1 weapon (kind chosen to suit the
+  party). My choices, told to the owner: a potion gives 1d8+1; S searches a whole room, or the tunnel beside the party (thief
+  3 in 6, elf 2, others 1); a failed lock (P) or any search rolls for wanderers, and both can be tried again and again.
+  The traps on the warrens map still do nothing: neither the pit nor the tripwire is built.
 - 2026-12-16 (Claude): step 7 done. 14 sounds for fights, spells, healing, doors and danger (`fighting()` in `sounds.py`).
   Nobody has listened to them yet: ask the owner. `tests/test_bot.py` plays whole trips with random keys; it found that
   ending a turn or bandaging while aiming a spell left the next hero aiming it, which could crash (fixed).

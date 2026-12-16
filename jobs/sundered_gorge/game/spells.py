@@ -3,6 +3,7 @@
 aims(battle, caster, name) gives the squares that may be chosen, touched(...) who or what a choice would reach, and
 cast(...) does it. A cast spell is gone from spells_prepared until the caster has slept in town.
 """
+import items
 import rules_tables as rules
 from battle import far
 from fight import Harm, Hero
@@ -27,8 +28,10 @@ def numbers(caster, name, what):
 
 
 def prepared(caster):
-    """{name: how many times} of the spells this one has ready."""
-    ready = caster.body.character["spells_prepared"]
+    """{name: how many times} of the spells this one has ready, the ones on scrolls too."""
+    character = caster.body.character
+    ready = character["spells_prepared"] + [name for name in items.scrolls(character)
+                                            if rules.SPELLS[name]["class"] == character["class"]]
     return {name: ready.count(name) for name in dict.fromkeys(ready) if name in CHOOSE}
 
 
@@ -98,7 +101,10 @@ def cast(battle, caster, name, spot):
     if why_not(caster) or name not in prepared(caster) or spot not in aims(battle, caster, name):
         raise ValueError("that spell can't be cast there now")
     character = caster.body.character
-    character["spells_prepared"].remove(name)
+    if name in character["spells_prepared"]:
+        character["spells_prepared"].remove(name)
+    else:
+        character.take_item(items.SCROLL + name)
     caster.swings, caster.steps = 1, 0
     if character["class"] == "cleric" and rules.percent(
             rules.CLERIC_SPELL_FAILURE.get(character["abilities"]["WIS"], 0)):
@@ -135,9 +141,34 @@ def names(people):
 
 
 def cure(battle, caster, people):
-    friend = people[0]
+    return mend(battle, people[0], rules.SPELL_NUMBERS["cure light wounds"]["heals"])
+
+
+def potion_for(battle, piece):
+    """Who a potion would go to if this hero used one now: a friend lying in reach, else the hero. None if nobody."""
+    if piece.swings or not items.count([one.body.character for one in battle.heroes], items.POTION):
+        return None
+    near = battle.steps_from(piece.at) + [piece.at]
+    down = [one for one in battle.heroes if one.body.unconscious and one.at in near]
+    hurt = piece.body.character["hit_points"] < piece.body.character["max_hit_points"]
+    return min(down, key=lambda one: one.body.character["hit_points"]) if down else piece if hurt else None
+
+
+def drink(battle, piece):
+    """Use a potion. It takes the rest of the turn. Returns what happened."""
+    friend = potion_for(battle, piece)
+    items.use_up([one.body.character for one in battle.heroes], items.POTION)
+    battle.log.append(f"{piece.name} drinks a potion." if friend is piece else f"{piece.name} gives {friend.name} a potion.")
+    words = mend(battle, friend, rules.POTION_HEALS)
+    piece.swings, piece.steps = 1, 0
+    battle.finish(piece)
+    return words
+
+
+def mend(battle, friend, dice):
+    """Hit points back in a fight. Somebody who was down gets up."""
     was_down = not friend.standing
-    back = friend.body.heal(rules.roll(rules.SPELL_NUMBERS["cure light wounds"]["heals"]))
+    back = friend.body.heal(rules.roll(dice))
     words = f"{friend.name} gets {back} hit point{'' if back == 1 else 's'} back."
     if was_down and friend.standing:
         friend.foe, friend.done = None, True

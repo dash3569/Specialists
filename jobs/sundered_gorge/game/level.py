@@ -21,8 +21,9 @@ Group = namedtuple("Group", "room kind count fights", defaults=(True,))
 # something to find. at: the square. what: its name in the code. look: what the party sees.
 Thing = namedtuple("Thing", "at what look")
 # treasure. where: a room's name (found once its fight is won) or a square (found by walking there). gold: dice.
+# It may be None. items: what else is there, see items.find().
 # look: its picture, a name in treasure.PAINT, or None. at: where it lies, as in creatures.SPOTS.
-Find = namedtuple("Find", "where words gold look at", defaults=(None, None))
+Find = namedtuple("Find", "where words gold look at items", defaults=(None, None, ()))
 # beating this room breaks the lair. level: what the reward is worth, see rules_tables.lair_reward().
 Master = namedtuple("Master", "room level words")
 # who walks about. count, gold: dice (gold may be None). home: the room they come from, or None. look: how they look if
