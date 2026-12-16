@@ -9,8 +9,17 @@ step. Leave it alone and keep it out of commits.
 **Not part of the RPG, and not cut off:** on 2026-12-15 the owner had Star Swarm (`jobs/star_swarm/`) rewritten, and
 `tools/harness.py` now clicks Start in the games it tests. Finished, tested and committed.
 `rules/tkinter_games.md` also shows as changed: lessons written by the specialists, not by the RPG work. Not committed.
-**Next step:** the owner plays again, the warrens first. Fix what they find. Milestone 4 only when they say go.
+**Next step:** milestone 4, step 2. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
+first, so ask now and then how hard it feels, and fix what they find.
 Stop after every step so the owner can check usage.
+
+## Milestone 4: stronger spells, the Tusk hall and the Coiled Dark (plan by Claude, shown to the owner on 2026-12-16)
+- [x] 1. The six second-level spells, from level 3 (`spells.py`, `tests/test_spells.py`)
+- [ ] 2. The Tusk hall: big slow brutes and the cave-boar, drawn and with numbers; the map, very high and wide
+- [ ] 3. The feud: tricking the Tusks and the Grenn into fighting each other
+- [ ] 4. The Coiled Dark: the maze, moving quietly, the blind wyrm that hunts by sound, the old adventurer's gear
+- [ ] 5. The third-level spells, from level 5
+- [ ] 6. A full check, and the owner plays it
 
 ## Making it easier (the owner chose these three on 2026-12-16; fewer monsters was offered and not chosen)
 - [x] 1. A better ready-made party: better scores, a shield for Dorra, a healing potion each
@@ -107,6 +116,9 @@ The owner said no to a loot screen with drops from every monster: don't build it
 - `sheet.py` is the character sheet, opened with C or by clicking a card: from town, the cave, or a fight (only to look).
 - `spells.py` casts the first-level spells (its top comment says how); numbers in `rules_tables.SPELL_NUMBERS`.
   `Piece.effects` holds the spells working on somebody. `Adventure.spells` is what each hero prepares every night.
+- `Piece.helpless` means asleep, held, stuck or sick (HELPLESS in `battle.py`); `at_mercy` means one blow finishes them.
+  `Battle.saves()` is a monster's saving throw. Hold person works on every kind with a `sort` in fight.MONSTERS, so a beast
+  has None; decide about the Tusks when they are built.
 - `fight_screen.py` shows a Battle and passes it keys and clicks. Things that happen after a pause go through after();
   Space skips the pause. `explore.py` starts fights (meet, start_fight).
 
@@ -136,6 +148,11 @@ Not needed for step 1. Ask before the step that needs them:
 - The sounds, except harsh or buzzy ones: the first door creak had to go. An AI can't hear, so ask.
 
 ## Log
+- 2026-12-16 (Claude): milestone 4 step 1. Chant, hold person, invisibility, web, mirror image, stinking cloud. My choices, told
+  to the owner: webs and clouds only catch enemies, and those who save aren't troubled; a web reaches one square per level; an
+  invisible thief can backstab, and nobody gets a free swing at somebody invisible. At level 3 a magic-user always learns a
+  second-level spell. Scrolls found are still first level. Tested by 216 tests, random fights and pictures; not played by hand,
+  and the balance at level 3 was not measured.
 - 2026-12-16 (Claude): "Making it easier" step 3. Easy or Normal is on the "Your party" screen (Normal unless chosen, and fixed
   for that game). My numbers, told to the owner: Easy monsters have 3/4 of their health and -2 to hit (EASY_HEALTH, EASY_TO_HIT);
   they give a point or so less experience, because that counts hit points. Automatic trips with all three steps, 200 each:

@@ -35,7 +35,8 @@ def worth(battle, piece, hero, spot):
     armour, magic = character.armour_class(from_behind=rear), battle.magic(piece, hero)
     if magic["shielded"]:
         armour = min(armour, rules.SPELL_NUMBERS["shield"]["armour_class"])
-    bonus = magic["extra"] + (rules.ATTACK_MODIFIERS["rear attack"] if rear else 0)
+    bonus = magic["extra"] + (rules.ATTACK_MODIFIERS["rear attack"] if rear else 0) \
+        + (rules.ATTACK_MODIFIERS["target invisible"] if magic["invisible"] else 0)
     needed = rules.to_hit_needed("fighter", piece.body.level, armour) - bonus
     value = min(1, max(0, (21 - needed) / 20))
     if character["hit_points"] <= NEARLY_DOWN:

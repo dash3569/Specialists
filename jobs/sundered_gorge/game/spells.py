@@ -1,11 +1,13 @@
-"""Casting first-level spells in a fight (no tkinter). The numbers are in rules.SPELL_NUMBERS.
+"""Casting spells of the first and second level in a fight (no tkinter). The numbers are in rules.SPELL_NUMBERS.
 
 aims(battle, caster, name) gives the squares that may be chosen, touched(...) who or what a choice would reach, and
 cast(...) does it. A cast spell is gone from spells_prepared until the caster has slept in town.
 """
+import random
+
 import items
 import rules_tables as rules
-from battle import far
+from battle import WHILE, far
 from fight import Harm, Hero
 
 CURE = "cure light wounds"
@@ -18,7 +20,25 @@ CHOOSE = {
     "sleep": "Click the middle of a 3 x 3 patch of enemies.",
     "shield": None,
     "burning hands": "Click a square beside you. It burns there and on both sides of it.",
+    "chant": None,
+    "hold person": "Click the middle of a 3 x 3 patch. It can hold up to three people, but no beasts.",
+    "invisibility": "Click yourself or a friend next to you.",
+    "web": "Click the left top corner of the 2 x 2 patch to fill with web.",
+    "mirror image": None,
+    "stinking cloud": "Click the middle of a 5 x 5 patch of enemies.",
 }
+# What the character sheet says about them, where the words in rules.SPELLS are too much like a rule book.
+SAYS = {
+    "chant": "Friends within 3 squares hit and hurt more, and enemies less, until the cleric is hurt or does something else.",
+    "hold person": "Up to three people can't move, unless they save. One blow finishes them. It is hardest to resist alone.",
+    "invisibility": "Nobody can shoot them, blows at them mostly miss, and a thief can backstab. It ends when they attack.",
+    "web": "Enemies in a 2 x 2 patch are stuck for the rest of the fight, unless they save, and easy to hit.",
+    "mirror image": "1 to 4 copies of the caster appear. A blow that hits may only strike a copy.",
+    "stinking cloud": "Enemies in a 5 x 5 patch are sick for 2 to 5 rounds, unless they save. They do nothing and are easy to hit.",
+}
+TOUCH = ("cure light wounds", "protection from evil", "invisibility")
+AT_ENEMIES = ("sleep", "magic missile", "burning hands", "hold person", "web", "stinking cloud")
+FIRST_CHOICE = ("cure light wounds", "hold person")     # what a cleric has ready until the player chooses
 
 
 OIL = "flask of oil"             # not a spell, but it is aimed like one
@@ -26,7 +46,26 @@ OIL = "flask of oil"             # not a spell, but it is aimed like one
 
 def ready_to_learn(hero):
     """The magic-user spells of this hero's levels that work in the game so far."""
-    return [name for name in CHOOSE if rules.SPELLS[name]["class"] == hero["class"]]
+    slots = hero.spell_slots()
+    return [name for name in CHOOSE if rules.SPELLS[name]["class"] == hero["class"] and slots[rules.SPELLS[name]["level"] - 1]]
+
+
+def new_spell(hero):
+    """What a magic-user learns with a level: something of a new spell level if nothing of it is known yet. Or None."""
+    new = [name for name in ready_to_learn(hero) if name not in hero["spells_known"]]
+    levels = {rules.SPELLS[name]["level"] for name in hero["spells_known"]}
+    first = [name for name in new if rules.SPELLS[name]["level"] not in levels]
+    return random.choice(first or new) if new else None
+
+
+def fill(hero, ready):
+    """Put something in every slot that is still empty, and return the list."""
+    for level, slots in enumerate(hero.spell_slots(), 1):
+        can = [name for name in choices(hero) if rules.SPELLS[name]["level"] == level]
+        missing = slots - sum(rules.SPELLS[name]["level"] == level for name in ready)
+        if can and missing > 0:
+            ready += [next((name for name in FIRST_CHOICE if name in can), can[0])] * missing
+    return ready
 
 
 def choices(hero):
@@ -70,7 +109,7 @@ def aims(battle, caster, name):
         return {caster.at}
     reach = numbers(caster, name, "range")
     near = {spot for spot in battle.squares if far(spot, caster.at) <= reach}
-    if name in ("cure light wounds", "protection from evil"):
+    if name in TOUCH:
         touch = set(battle.steps_from(caster.at)) | {caster.at}
         return {friend.at for friend in battle.heroes if friend.at in touch and can_help(friend, name)}
     if name == "burning hands":
@@ -96,6 +135,8 @@ def squares(battle, caster, name, spot):
         at = ring.index((dx, dy))
         front = {(caster.at[0] + x, caster.at[1] + y) for x, y in (ring[at - 1], ring[at], ring[(at + 1) % 8])}
         return front & set(battle.steps_from(caster.at))
+    if name == "web":
+        return {(spot[0] + x, spot[1] + y) for x in (0, 1) for y in (0, 1)} & battle.squares
     reach = table(name).get("reach", 0)
     return {one for one in battle.squares if far(one, spot) <= reach}
 
@@ -105,10 +146,12 @@ def touched(battle, caster, name, spot):
     covered = squares(battle, caster, name, spot)
     if name == "bless":
         return [friend for friend in battle.heroes if friend.standing and friend.at in covered
-                and not any(foe.at in battle.steps_from(friend.at) and not foe.asleep for foe in battle.monsters)]
-    if name in ("sleep", "magic missile", "burning hands", OIL):
-        return [foe for foe in battle.monsters if foe.at in covered and not battle.falling(foe)
-                and not (name == "sleep" and foe.asleep)]
+                and not any(foe.at in battle.steps_from(friend.at) and not foe.helpless for foe in battle.monsters)]
+    if name in AT_ENEMIES or name == OIL:
+        foes = [foe for foe in battle.monsters if foe.at in covered and not battle.falling(foe) and name not in foe.effects]
+        if name == "hold person":                    # no beasts, and those nearest the middle first
+            foes = sorted((foe for foe in foes if foe.body.kind.sort), key=lambda foe: far(foe.at, spot))[:table(name)["most"]]
+        return foes
     standing = [friend for friend in battle.heroes if friend.at in covered and can_help(friend, name)]
     return sorted(standing, key=lambda friend: friend.standing)[:1]          # somebody lying there comes first
 
@@ -123,6 +166,9 @@ def cast(battle, caster, name, spot):
     else:
         character.take_item(items.SCROLL + name)
     caster.swings, caster.steps = 1, 0
+    battle.stop_chanting(caster)
+    if name in AT_ENEMIES:
+        caster.effects.pop("invisibility", None)
     if character["class"] == "cleric" and rules.percent(
             rules.CLERIC_SPELL_FAILURE.get(character["abilities"]["WIS"], 0)):
         words = "The prayer isn't answered, and the spell is gone."
@@ -148,6 +194,8 @@ def throw_oil(battle, piece, spot):
     people = touched(battle, piece, OIL, spot)
     damage = rules.roll(rules.OIL["damage"])
     battle.log.append(f"{piece.name} throws burning oil.")
+    battle.stop_chanting(piece)
+    piece.effects.pop("invisibility", None)
     if piece.at != spot:
         battle.face(piece, spot)
     piece.swings, piece.steps = 1, 0
@@ -199,6 +247,7 @@ def drink(battle, piece):
     friend = potion_for(battle, piece)
     items.use_up([one.body.character for one in battle.heroes], items.POTION)
     battle.log.append(f"{piece.name} drinks a potion." if friend is piece else f"{piece.name} gives {friend.name} a potion.")
+    battle.stop_chanting(piece)
     words = mend(battle, friend, rules.POTION_HEALS)
     piece.swings, piece.steps = 1, 0
     battle.finish(piece)
@@ -273,5 +322,53 @@ def sleep(battle, caster, people):
            "One blow finishes a sleeper."
 
 
-WORK = {"cure light wounds": cure, "bless": bless, "protection from evil": protect, "magic missile": missile,
+def chant(battle, caster, people):
+    caster.effects["chant"], caster.last = WHILE, ("end", None)          # the same again: go on chanting
+    return f"{caster.name} chants. Friends within {table('chant')['reach']} squares hit and hurt more, enemies less.\n\nEnd the " \
+           "turn (Space or E) to go on chanting. It stops when the cleric is hurt or does something else."
+
+
+def stop(battle, people, name, rounds, what):
+    """Those who don't save can do nothing for some rounds. rounds() is asked for each. Returns the words."""
+    change = table(name).get("save_change", 0)
+    if isinstance(change, dict):
+        change = change.get(len(people), 0)
+    caught = [foe for foe in people if not battle.saves(foe, table(name)["save"], change)]
+    for foe in caught:
+        foe.effects[name] = rounds()
+        foe.done, foe.foe, foe.unaware = True, None, False
+    if not people:
+        return "There is nobody there it can stop."
+    saved = len(people) - len(caught)
+    words = f"{names(caught)[0].upper()}{names(caught)[1:]} {'is' if len(caught) == 1 else 'are'} {what}" if caught else ""
+    return " ".join([words] * bool(words) + [f"{saved} of {len(people)} resisted it."] * bool(saved))
+
+
+def hold(battle, caster, people):
+    return stop(battle, people, "hold person", lambda: numbers(caster, "hold person", "rounds"), "held! One blow finishes them.")
+
+
+def web(battle, caster, people):
+    return stop(battle, people, "web", lambda: numbers(caster, "web", "rounds"), "stuck fast, and easy to hit!")
+
+
+def cloud(battle, caster, people):
+    return stop(battle, people, "stinking cloud", lambda: rules.roll(table("stinking cloud")["sick_for"]),
+                "too sick to fight, and easy to hit!")
+
+
+def hide(battle, caster, people):
+    people[0].effects["invisibility"] = WHILE
+    return f"{people[0].name} can't be seen, until they attack somebody."
+
+
+def mirror(battle, caster, people):
+    last(caster, [caster], "mirror image")
+    caster.images = rules.roll(table("mirror image")["images"])
+    return f"{caster.images} cop{'y' if caster.images == 1 else 'ies'} of {caster.name} appear{'s' * (caster.images == 1)}. " \
+           "A blow that hits may only strike a copy."
+
+
+WORK = {"chant": chant, "hold person": hold, "invisibility": hide, "web": web, "mirror image": mirror, "stinking cloud": cloud,
+        "cure light wounds": cure, "bless": bless, "protection from evil": protect, "magic missile": missile,
         "sleep": sleep, "shield": shield, "burning hands": burn}

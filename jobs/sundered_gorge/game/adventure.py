@@ -225,13 +225,13 @@ class Adventure:
             hero["hit_points"] += more
             line = f"{items.first_name(hero)} is level {hero['level']} now: {more} more health"
             if hero["class"] == "magic-user":
-                new = [name for name in spells.ready_to_learn(hero) if name not in hero["spells_known"]]
+                new = spells.new_spell(hero)
                 if new:
-                    hero["spells_known"].append(random.choice(new))
-                    line += f", and a new spell, {hero['spells_known'][-1]}"
-            while hero.spell_slots()[0] > len(self.spells[hero["id"]]) and spells.choices(hero):
-                self.spells[hero["id"]].append(spells.choices(hero)[0])
-            hero["spells_prepared"] = list(self.spells[hero["id"]])
+                    hero["spells_known"].append(new)
+                    line += f", and a new spell, {new}"
+            elif hero.spell_slots()[1] and not rules.spell_slots(hero["class"], hero["level"] - 1, hero["abilities"]["WIS"])[1]:
+                line += ", and second-level spells (choose them with C)"
+            hero["spells_prepared"] = list(spells.fill(hero, self.spells[hero["id"]]))
             words.append(line + ".")
         return words
 

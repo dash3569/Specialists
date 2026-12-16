@@ -138,7 +138,8 @@ def attacks_per_round(hero, target):
 Harm = namedtuple("Harm", "target damage")
 
 
-class Strike(namedtuple("Strike", "target die needed bonus damage_roll multiplier damage_bonus")):
+# image: it only struck a mirror image.
+class Strike(namedtuple("Strike", "target die needed bonus damage_roll multiplier damage_bonus image", defaults=(False,))):
     __slots__ = ()
 
     @property
@@ -147,7 +148,7 @@ class Strike(namedtuple("Strike", "target die needed bonus damage_roll multiplie
 
     @property
     def damage(self):
-        if not self.hit:
+        if not self.hit or self.image:
             return 0
         return max(rules.LEAST_DAMAGE, self.damage_roll * self.multiplier + self.damage_bonus)
 
@@ -168,9 +169,10 @@ def with_weapon(character, weapon):
 
 
 def strike(attacker, target, *, rear=False, unaware=False, busy=False,
-           prone=False, stunned=False, invisible=False, distance_ft=0, low_roof=False, extra=0, shielded=False, shot=False):
+           prone=False, stunned=False, invisible=False, distance_ft=0, low_roof=False, extra=0, shielded=False, shot=False,
+           more_damage=0):
     """Roll without applying damage. All warrens targets are man-sized or smaller.
-    extra: to-hit bonus from spells. shielded: the target has cast shield. shot: a monster uses its bow."""
+    extra, more_damage: from spells. shielded: the target has cast shield. shot: a monster uses its bow."""
     if not attacker.standing or not target.standing:
         raise ValueError("Both sides of a strike must be standing.")
     multiplier = 1
@@ -217,7 +219,7 @@ def strike(attacker, target, *, rear=False, unaware=False, busy=False,
     needed = rules.to_hit_needed(job, level, ac)
     die = rules.roll(rules.ATTACK_DIE)
     damage_roll = rules.roll(dice) if die + bonus >= needed else 0
-    return Strike(target, die, needed, bonus, damage_roll, multiplier, damage_bonus)
+    return Strike(target, die, needed, bonus, damage_roll, multiplier, damage_bonus + more_damage)
 
 
 def apply_phase(strikes):

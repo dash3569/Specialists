@@ -244,6 +244,44 @@ keys("Up", "Up"); fight = w.screen; shot("22_hall_fight"); assert type(fight).__
 for foe in fight.battle.monsters: foe.body.hp = min(foe.body.hp, 3)
 assert play_fight("22_hall") == "heroes"; keys("space"); shot("22_hall_won")
 cave.cave.at = (14, 3); cave.cave.facing = 1; cave.refresh(); w.redraw(); shot("22_strongroom")
+# ---- second-level spells
+for hero, level in zip(town.adventure.heroes, (4, 4, 4, 4)):
+    hero["level"], hero["hit_points_by_level"] = level, [15] * level; hero["max_hit_points"] = hero["hit_points"] = 15 * level
+mage, priest = town.adventure.heroes[2], town.adventure.heroes[1]
+mage["spells_known"] = [name for name in spells.CHOOSE if rules_tables.SPELLS[name]["class"] == "magic-user"]
+for hero in (mage, priest): hero["spells_prepared"] = []; spells.fill(hero, hero["spells_prepared"])
+w.show(town); keys("c", "3"); shot("23_sheet_mage_4"); keys("2"); click("spell chant"); shot("23_sheet_cleric_4"); keys("Escape")
+town.adventure.back_to_town()
+w.show(cave); cave.cave.at = (24, 7); cave.cave.facing = 0; cave.cave.opened.add((24, 6)); cave.refresh(); keys("Up", "Up")
+fight = w.screen; assert type(fight).__name__ == "FightScreen"; keys("space"); settle(); b = fight.battle
+def magic(number, name, spot=None):
+    """Cast with this hero, whatever has happened."""
+    piece = b.heroes[number]; character = piece.body.character
+    while b.turn != "heroes" or piece.done and not b.active: keys("space"); settle()
+    character["spells_prepared"] = [name]; character["hit_points"] = character["max_hit_points"]
+    piece.done, piece.hurt, piece.swings = False, False, 0; b.active = piece; b.tied = False
+    keys("c", "1")
+    if spells.CHOOSE[name]:
+        spots = spells.aims(b, piece, name); assert spots, name
+        spot = spot or max(sorted(spots), key=lambda s: len(spells.touched(b, piece, name, s)))
+        (x, y), half = fight.corner(spot), fight.size * 1.5
+        w.canvas.event_generate("<Motion>", x=int(w.x(x + half)), y=int(w.y(y + half))); root.update(); shot("23_aim_" + name.replace(" ", "_"))
+        square(spot)
+    shot("23_" + name.replace(" ", "_"))
+saved = rules_tables.save_needed; rules_tables.save_needed = lambda *a: 99              # nobody resists
+for i, foe in enumerate(b.monsters): foe.body.hp = foe.body.max_hp = 99
+near = b.heroes[2].at
+def gather():
+    """The enemies stand together, two squares in front of the mage."""
+    free = sorted((s for s in b.squares if not b.standing_at(s) and 2 <= battle_far(s, b.heroes[2].at) <= 3 and b.in_sight(s, b.heroes[2].at)),
+                  key=lambda s: s)
+    for foe, spot in zip(b.monsters, free): foe.at = spot
+from battle import far as battle_far
+gather(); magic(2, "mirror image"); gather(); magic(2, "invisibility", b.heroes[3].at if b.heroes[3].at in b.steps_from(b.heroes[2].at) else b.heroes[2].at)
+gather(); magic(2, "web"); magic(2, "stinking cloud")
+for foe in b.monsters: foe.effects.clear()
+magic(1, "chant"); magic(1, "hold person")
+rules_tables.save_needed = saved
 w.show(town); w.screen.leaving = False
 keys("Escape", "Escape"); assert w.screen is title
 print("sounds played:", dict(heard)); w.close(); print("ALL WELL")

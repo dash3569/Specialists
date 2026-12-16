@@ -90,12 +90,15 @@ class Sheet(Menu):
         if items.to_copy(hero):
             out.append(Button("copy", LEFT, 598, LEFT + WIDE, 626, f"Copy scroll: {items.to_copy(hero)}", self.copy, size=14))
         if self.where == "town":
-            for i, name in enumerate(spells.choices(hero)):
+            able = spells.choices(hero)
+            columns = 2 if len(able) > 5 else 1
+            wide, high = (WIDE + 8) // columns - 8, 33 if len(able) < 5 or columns == 2 else 31
+            for i, name in enumerate(able):
                 count = hero["spells_prepared"].count(name)
-                y = 476 + i * 33
-                out.append(Button(f"spell {name}", MIDDLE, y, MIDDLE + WIDE, y + 28, name.capitalize()
-                                  + (f" (ready x{count})" if count > 1 else " (ready)" if count else ""),
-                                  lambda name=name: self.prepare(name), bool(count), size=14))
+                x, y = MIDDLE + i % columns * (wide + 8), 476 + i // columns * high
+                ready = (f" (ready x{count})" if count > 1 else " (ready)" if count else "") if columns == 1 else f" x{count}" * bool(count)
+                out.append(Button(f"spell {name}", x, y, x + wide, y + 28, name.capitalize() + ready,
+                                  lambda name=name: self.prepare(name), bool(count), size=14 if columns == 1 else 12))
         elif "cure light wounds" in hero["spells_prepared"] and hero["hit_points"] > 0 and hero["condition"] == "alive":
             hurt = [one for one in self.adventure.heroes if one["condition"] == "alive"
                     and one["hit_points"] < one["max_hit_points"]]
@@ -128,7 +131,7 @@ class Sheet(Menu):
     def prepare(self, name):
         self.hero.prepare(name)
         self.adventure.spells[self.hero["id"]] = list(self.hero["spells_prepared"])
-        self.says = f"{name.capitalize()}: {rules.SPELLS[name]['effect']}"
+        self.says = f"{name.capitalize()}: {spells.SAYS.get(name) or rules.SPELLS[name]['effect']}"
         self.redraw()
 
     def heal(self, friend):
@@ -231,12 +234,13 @@ class Sheet(Menu):
                 self.row(window, MIDDLE, 336 + i * 24, skill.capitalize(), f"   {hero.thief_skill(skill)}%")
 
     def draw_magic(self, window, hero):
-        slots = hero.spell_slots()[0]
-        if not slots:
+        slots = hero.spell_slots()
+        if not slots[0]:
             return
         self.heading(window, MIDDLE, 300, "Spells")
         ready = hero["spells_prepared"]
-        self.row(window, MIDDLE, 336, "Each night", f"{slots} spell{'s' * (slots > 1)}", "first level")
+        self.row(window, MIDDLE, 336, "Each night", f"{slots[0]} level 1" + "".join(
+            f", {many} level {level}" for level, many in enumerate(slots[1:], 2) if many))
         words = ", ".join(f"{name}{f' x{ready.count(name)}' if ready.count(name) > 1 else ''}" for name in dict.fromkeys(ready))
         window.text(MIDDLE, 362, f"Ready: {words or 'none left today'}", 14, INK, theme.MONO, False, width=WIDE)
         if self.where == "town":

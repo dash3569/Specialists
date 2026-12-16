@@ -606,5 +606,17 @@ SPELL_NUMBERS = {
               "how_many": (((1, 0), "4d4"), ((2, 0), "2d4"), ((3, 0), "1d4"), ((4, 0), "1d2"), ((4, 4), "1d2-1"))},
     "shield": {"rounds": (0, 5), "armour_class": 4, "against_arrows": 3},
     "burning hands": {"range": (1, 0), "damage_per_level": 1},
+    # Second level. OUR RULES: only enemies are caught in a web or a cloud, and those who save aren't troubled at all. The
+    # cloud is gone at once, only the sickness lasts. A web reaches one square per level (the book's half is too short here).
+    # Enemies who are stuck or sick are hit like stunned ones; one blow finishes somebody held, like a sleeper.
+    # Chant: "to_hit" counts for damage too, and against the enemies' own rolls and saves.
+    "chant": {"reach": 3, "to_hit": 1},
+    "hold person": {"range": (6, 0), "reach": 1, "most": 3, "rounds": (4, 1), "save": "spell", "save_change": {1: -2, 2: -1}},
+    # OUR RULE: nobody gets a free swing at somebody invisible, and an invisible thief can backstab from behind.
+    "invisibility": {"range": (1, 0)},
+    "web": {"range": (0, 1), "rounds": (0, 20), "save": "spell", "save_change": -2},
+    "mirror image": {"rounds": (0, 2), "images": "1d4"},
+    "stinking cloud": {"range": (3, 0), "reach": 2, "sick_for": "1d4+1", "save": "death"},
 }
+SAVE_DIE = "d20"
 HELPLESS_DIES_UP_TO = 4         # hit dice: one blow kills a sleeper this big or smaller

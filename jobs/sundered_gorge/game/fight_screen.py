@@ -3,7 +3,7 @@ import math
 
 import spells
 import theme
-from battle import far
+from battle import WHILE, far
 from cave_art import dotted, light, stone
 from creatures import portrait
 from faces import face
@@ -107,7 +107,7 @@ class FightScreen:
     def hear_blow(self, piece, blow, shot=False):
         if piece.side == "heroes" and piece.shoots() or shot:
             self.window.play("shot")
-        self.hear(LANDS, "miss" if not blow.hit else "hit" if piece.side == "heroes" else "wound")
+        self.hear(LANDS, "miss" if not blow.hit or blow.image else "hit" if piece.side == "heroes" else "wound")
 
     def hear_falls(self):
         """Somebody may have gone down since the last time."""
@@ -333,9 +333,9 @@ class FightScreen:
     def strike(self, piece, target):
         tied, asleep = self.battle.tied, target.asleep
         blow = self.battle.attack(piece, target)
-        if asleep and isinstance(blow, Harm):
+        if isinstance(blow, Harm):
             self.window.play("dice")
-            self.say(piece.name, f"{cap(target.name)} never wakes up.\n\n{self.battle.take_news()}".strip())
+            self.say(piece.name, f"{cap(target.name)} {'never wakes up' if asleep else 'could not move, and falls'}.\n\n{self.battle.take_news()}".strip())
         else:
             self.show_roll(piece, target, tied, blow)
         self.carry_on()
@@ -390,7 +390,7 @@ class FightScreen:
             self.cast(name, hero.at)
         elif not spells.aims(self.battle, hero, name):
             self.stop_casting()
-            self.say(cap(name), "There is nobody it would help." if name == "cure light wounds" else
+            self.say(cap(name), "There is nobody it would help." if name in spells.TOUCH else
                      "There is nobody in reach and in sight.")
         else:
             self.casting, self.pointed = name, None
@@ -558,7 +558,9 @@ class FightScreen:
             draw_story(window, *self.story)
         active = battle.active.body.character if battle.turn == "heroes" and battle.active else None
         done = [piece.body.character for piece in battle.heroes if piece.done] if battle.turn == "heroes" else []
-        notes = {piece.body.character["id"]: ", ".join(cap(f"{name} ({left})") for name, left in piece.effects.items())
+        notes = {piece.body.character["id"]: ", ".join(
+            f"{piece.images} image{'s' * (piece.images > 1)} ({left})" if name == "mirror image" else
+            cap(name if left > WHILE // 2 else f"{name} ({left})") for name, left in piece.effects.items())
                  for piece in battle.heroes if piece.standing and piece.effects}
         notes.update({piece.body.character["id"]: "Got away" for piece in battle.heroes if piece.gone})
         draw_cards(window, self.adventure.heroes, active, done, notes, self.open_sheet)
@@ -638,8 +640,9 @@ class FightScreen:
             window.polygon([(mx + dx * 10, my + dy * 10), (mx - dy * 9, my + dx * 9), (mx + dy * 9, my - dx * 9)],
                            THEIRS, "#140c0a", 1)
 
-    def frame(self, window, spot, colour, thick):
-        (x, y), wide = self.corner(spot), self.size * theme.PIXEL
+    def frame(self, window, spot, colour, thick, inside=0):
+        (x, y), wide = self.corner(spot), self.size * theme.PIXEL - 2 * inside
+        x, y = x + inside, y + inside
         for box in ((x, y, x + wide, y + thick), (x, y + wide - thick, x + wide, y + wide), (x, y, x + thick, y + wide),
                     (x + wide - thick, y, x + wide, y + wide)):
             window.box(*box, colour)
@@ -664,6 +667,21 @@ class FightScreen:
             for a, b in (((0, 0), (1, 1)), ((1, 0), (0, 1))):
                 window.line([(x + 6 + a[0] * (wide - 12), y + 6 + a[1] * (wide - 12)),
                              (x + 6 + b[0] * (wide - 12), y + 6 + b[1] * (wide - 12))], "#c03428", 2)
+            return
+        if piece.images or "invisibility" in piece.effects:
+            words = f"+{piece.images}" if piece.images else "?"
+            window.text(x + wide * .48 + 1, y + 2, words, 15, "#101828")
+            window.text(x + wide * .48, y + 1, words, 15, MAGIC)
+        if "web" in piece.effects:
+            for a, b in ((0, 0), (0, 1)):
+                window.line([(x + wide * a, y + wide * b), (x + wide * (1 - a), y + wide * (1 - b))], "#d8dce4", 2)
+        if "stinking cloud" in piece.effects:
+            for a, b in ((.15, .1), (.5, .0), (.7, .25)):
+                window.text(x + wide * a + 1, y + wide * b + 1, "~", 20, "#101828")
+                window.text(x + wide * a, y + wide * b, "~", 20, "#8ac04a")
+        if "hold person" in piece.effects:
+            self.frame(window, spot, MAGIC, 3, 5)
+        if piece.helpless and not piece.asleep:
             return
         if piece.asleep:
             for dx, dy, size in ((.62, .2, 13), (.78, .02, 17)):
@@ -712,8 +730,9 @@ class FightScreen:
             total += f" {'+' if blow.bonus > 0 else '-'} {abs(blow.bonus)} = {blow.die + blow.bonus}"
         small(window, x + 70, y + 46, f"Needs {blow.needed} or more", theme.DIM)
         small(window, x + 70, y + 66, total)
-        window.text(x + 70, y + 86, "A hit!" if blow.hit else "A miss", 14, GOOD if blow.hit else BAD, theme.MONO)
-        if blow.hit:
+        words = "Only an image!" if blow.image else "A hit!" if blow.hit else "A miss"
+        window.text(x + 70, y + 86, words, 14, GOOD if blow.hit else BAD, theme.MONO)
+        if blow.hit and not blow.image:
             draw_die(window, x + 28, y + 132, blow.damage, "#2e4284", "#4862b2", 22)
             small(window, x + 70, y + 123, f"{blow.damage} damage")
         if notes:
