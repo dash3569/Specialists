@@ -204,12 +204,17 @@ def level_for_xp(char_class, xp):
 
 def hit_points_for_new_level(char_class, con):
     """Roll one hit die plus the constitution bonus, at least 1.
-    OUR RULE: at level 1 a character gets the hit die's full value plus the bonus instead of rolling."""
+    OUR RULE: at level 1 a character gets the hit die's full value plus the bonus instead of rolling,
+    and FIRST_LEVEL_EXTRA on top."""
     return max(1, roll(f"1d{CLASSES[char_class]['hit_die']}") + constitution_bonus(con, char_class))
 
 
+# OUR RULE: everybody starts with this many hit points on top, so one unlucky blow hurts less (the owner's choice).
+FIRST_LEVEL_EXTRA = 3
+
+
 def first_level_hit_points(char_class, con):
-    return max(1, CLASSES[char_class]["hit_die"] + constitution_bonus(con, char_class))
+    return max(1, CLASSES[char_class]["hit_die"] + constitution_bonus(con, char_class)) + FIRST_LEVEL_EXTRA
 
 
 def starting_gold(char_class):

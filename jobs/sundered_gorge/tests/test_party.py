@@ -27,8 +27,8 @@ class ReadyMade(unittest.TestCase):
     def test_the_four(self):
         four = party.ready_made()
         self.assertEqual([(h["name"], h["race"], h["class"], h["hit_points"], h.armour_class()) for h in four],
-                         [("Bram Holloway", "human", "fighter", 12, 3), ("Dorra Flint", "dwarf", "cleric", 10, 4),
-                          ("Ilyen Vale", "elf", "magic-user", 5, 8), ("Pip Tansy", "halfling", "thief", 7, 5)])
+                         [("Bram Holloway", "human", "fighter", 15, 3), ("Dorra Flint", "dwarf", "cleric", 13, 4),
+                          ("Ilyen Vale", "elf", "magic-user", 8, 8), ("Pip Tansy", "halfling", "thief", 10, 5)])
         self.assertEqual(four[1]["spells_prepared"], ["cure light wounds"] * 3)
         self.assertEqual(four[2]["spells_known"], ["sleep", "magic missile"])
         for hero in four:

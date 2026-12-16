@@ -17,6 +17,7 @@ goes out again. Treasure carried home is experience (1 xp per gold piece).
   the owner found them a little too weak for the warrens (2026-12-16).
 - **A new magic-user's spells:** the player picks any two of the four first-level spells. Ready-made Ilyen
   comes with sleep and magic missile, so that party can start right away.
+- **Hit points at level 1:** the full hit die, the Constitution bonus and 3 more, so one unlucky blow hurts less.
 - **First gear:** each class starts with sensible gear, paid from its rolled starting gold; what is left is kept
   (at least 5 gold). See KITS in party.py. Fighters also carry a short bow, magic-users darts and thieves a sling;
   clerics may only use blunt hand weapons. Ammunition isn't counted for now: decide when the shops are built.

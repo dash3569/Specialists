@@ -14,7 +14,7 @@ Stop after every step so the owner can check usage.
 
 ## Making it easier (the owner chose these three on 2026-12-16; fewer monsters was offered and not chosen)
 - [x] 1. A better ready-made party: better scores, a shield for Dorra, a healing potion each
-- [ ] 2. A few more hit points at level 1, for every new character
+- [x] 2. Three more hit points at level 1, for every new character (`FIRST_LEVEL_EXTRA`)
 - [ ] 3. Easy or Normal, chosen when starting a new game (Easy makes monsters weaker, Normal stays as it is)
 
 ## Milestone 3: shops, levelling up and the Grenn caves (the owner said to go on, 2026-12-16)
@@ -136,6 +136,8 @@ Not needed for step 1. Ask before the step that needs them:
 - The sounds, except harsh or buzzy ones: the first door creak had to go. An AI can't hear, so ask.
 
 ## Log
+- 2026-12-16 (Claude): "Making it easier" step 2. The number 3 is my choice. The same automatic trips with steps 1 and 2: 95% and
+  87% won.
 - 2026-12-16 (Claude): "Making it easier" step 1. Automatic fights, 200 each, level 1 with spells: lookout, larder and big den
   in one trip went from 58% to 88% won; lookout, big den and chief in one trip from 26% to 68%. The exact scores are my choice.
 - 2026-12-16 (Claude): milestone 3, steps 3 to 6: the Grenn caves (`grenn_caves.py`; `lairs.py` lists every lair, `gate.py` asks
