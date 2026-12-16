@@ -141,8 +141,7 @@ class Battle:
         for n, piece in zip(numbers, made.monsters):
             piece.number = n
             if left is not None:                     # the party ran from these before
-                piece.body.hp, piece.body.max_hp = left[n]
-                piece.body.xp = rules.monster_xp(piece.body.kind.hd, piece.body.kind.plus, piece.body.max_hp)
+                piece.body.set_health(*left[n])
         return made
 
     def survivors(self):

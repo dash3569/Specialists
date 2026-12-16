@@ -140,9 +140,17 @@ def portrait(role):
     return p
 
 
+SIZES = {"young": .42, "chief": .73, "rat": .31}     # how tall each looks in the first-person view; the others .60
+
+
+def standing_figure(role, x, y, mirrored=False):
+    """One figure for the first-person view."""
+    rows = (rat() if role == "rat" else gnawer(role)).rows
+    return x, y, SIZES.get(role, .60), [row[::-1] for row in rows] if mirrored else rows
+
+
 def inhabitants(level, beaten=(), survivors=None):
     """Figures for the first-person view. beaten: names of rooms where nobody is left. survivors: see Cave."""
-    sizes = {"young": .42, "chief": .73, "rat": .31}
     pictures = {}
     figures = []
     for room in level.rooms:
@@ -155,5 +163,5 @@ def inhabitants(level, beaten=(), survivors=None):
                 pictures[role] = rat() if role == "rat" else gnawer(role)
             p = pictures[role]
             rows = [row[::-1] for row in p.rows] if role == "rat" and i % 2 else p.rows
-            figures.append((x, y, sizes.get(role, .60), rows))
+            figures.append((x, y, SIZES.get(role, .60), rows))
     return figures

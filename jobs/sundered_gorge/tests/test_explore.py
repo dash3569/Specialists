@@ -124,6 +124,7 @@ class Screen(unittest.TestCase):
         self.game = Adventure(party.ready_made())
         self.screen = Explore(self.game, WARRENS, self.home.append, "the title")
         self.screen.cave.beaten.update(WARRENS.rooms)          # nobody to fight: see test_battle.py for that
+        self.screen.cave.taken.update(range(len(WARRENS.finds)))
         self.window.show(self.screen)
 
     def press(self, *names):

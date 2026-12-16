@@ -62,8 +62,9 @@ class EveryLevel(unittest.TestCase):
             self.assertEqual(sorted(cave.traps), sorted(cave.squares(TRAP)))
             for trap in cave.traps.values():
                 self.assertGreater(rules.roll(trap.damage), 0)
-            for _, count in cave.wandering:
-                self.assertTrue(re.fullmatch(r"\d+d\d+([+-]\d+)?", count))
+            for wander in cave.wandering:
+                self.assertTrue(re.fullmatch(r"\d+d\d+([+-]\d+)?", wander.count))
+                self.assertTrue(wander.home in cave.rooms or wander.home is None and wander.look)
 
     def test_outside_is_rock(self):
         for cave in self.each():

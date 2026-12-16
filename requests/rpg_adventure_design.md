@@ -161,6 +161,8 @@ Every lair has wandering monsters, as well as the random encounters in the wilds
 - **Little treasure:** they carry a few coins at most, so they are a danger to avoid, not a way to farm
   experience.
 - **Not always a fight:** the party can talk, hide or run, and Charisma's reaction bonus applies.
+- **Forcing a jammed door:** the strongest hero on their feet rolls 1d6, and needs a higher Strength for better odds. They
+  may try again and again, but every try makes noise.
 
 ## What makes it feel right
 - **The clans react.** Clear one lair and the others hear about it: they post more guards,

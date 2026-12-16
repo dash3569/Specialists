@@ -28,6 +28,11 @@ class Monster:
         self.level = rules.monster_attack_level(kind.hd, kind.plus)
         self.xp = rules.monster_xp(kind.hd, kind.plus, self.max_hp)
 
+    def set_health(self, hp, max_hp):
+        """Somebody the party has met before."""
+        self.hp, self.max_hp = hp, max_hp
+        self.xp = rules.monster_xp(self.kind.hd, self.kind.plus, max_hp)
+
     @property
     def standing(self):
         return self.hp > 0

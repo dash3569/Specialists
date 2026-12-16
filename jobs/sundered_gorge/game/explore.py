@@ -1,9 +1,11 @@
 """Walking through a lair in first person."""
 import theme
+import wandering
 from battle import Battle
 from cave_art import FLAME, Painter
-from creatures import inhabitants, residents
+from creatures import inhabitants, residents, standing_figure
 from fight_screen import LEAVE, FightScreen
+from level import WAYS
 from maps import draw_big, draw_small
 from parts import VIEW, draw_cards, draw_keys, draw_story
 from sheet import Sheet
@@ -15,12 +17,14 @@ LEFT, TOP = VIEW[0] + 6, VIEW[1] + 6
 TUNNELS = ("In the tunnels", "Low, narrow and dark. The torch hisses, and small things scurry away from the light.")
 SAID = {
     "opened": ("The door", "The latch lifts, and it swings heavily open."),
-    "jammed": ("A jammed door", "It is swollen tight in its frame. Somebody strong could break it down, with a lot of "
-                                "noise.\n\n(Forcing doors isn't built yet.)"),
+    "jammed": ("A jammed door", "It is swollen tight in its frame. The strongest of you could force it, with a lot of "
+                                "noise.\n\nFace it and press F to try."),
     "locked": ("A locked door", "A good lock, and well oiled. Somebody cares about what is in there.\n\n"
                                 "(Picking locks isn't built yet.)"),
 }
 WON = "The fight is won."
+COMING = "Something heard that. It is coming this way."
+BESIDE = (-.22, .22, 0, .4)          # where the wanderers stand, left and right of the middle of the way
 RAN = "You catch your breath. They are still in there, and they know you now."
 
 
@@ -40,6 +44,8 @@ class Explore:
         self.moving = None           # the key being carried out
         self.waiting = None          # a key pressed meanwhile
         self.fight = None            # a fight about to start: (the room's name, where the party came from)
+        self.turning_up = None       # a Band about to show itself, when this step is over
+        self.band = None             # the Band in front of the party, while the player chooses what to do
         self.leaving = False
         self.big_map = False         # the whole map is open, in place of the view
         self.left_foot = False
@@ -61,6 +67,9 @@ class Explore:
             if name != self.moving or name in ("left", "right"):
                 self.waiting = name
             return
+        if self.band and not self.leaving and name in ("f", "h", "t", "return", "space"):
+            self.answer({"h": "hide", "t": "talk"}.get(name, "fight"))
+            return
         if name == "m" or name == "escape" and self.big_map:
             self.leaving = False
             self.show_map(not self.big_map)
@@ -78,6 +87,10 @@ class Explore:
             return
         if name == "c":
             self.open_sheet(0)
+        elif self.band:
+            return                   # no walking away from them without hiding, talking or fighting
+        elif name == "f":
+            self.force()
         elif name in ("left", "right"):
             self.turn(name, 1 if name == "right" else -1)
         elif name in ("up", "down"):
@@ -108,6 +121,8 @@ class Explore:
             nx, ny = self.cave.at[0] + 0.5, self.cave.at[1] + 0.5
             self.look_round(room)
             self.meet(room, came_from)
+            if not self.fight:
+                self.turning_up = wandering.step_taken(self.cave)
             self.go(name, [(x + (nx - x) * i / FRAMES, y + (ny - y) * i / FRAMES, turn, BOB[i - 1])
                            for i in range(1, FRAMES + 1)])
         elif happened == "out":
@@ -138,6 +153,8 @@ class Explore:
         if thing:
             self.story = (self.story[0], thing.look)
         found = self.adventure.pick_up(cave, cave.at)
+        if room and room.name in cave.beaten:        # everybody from here may have fallen while wandering about
+            found += self.adventure.pick_up(cave, room.name)
         if found:
             self.window.play("coins", .2)
             self.story = (self.story[0], "\n\n".join([self.story[1], *found]))
@@ -153,21 +170,99 @@ class Explore:
         battle = Battle.in_room(self.cave, room, came_from, self.adventure.heroes)
 
         def is_over(winner):
-            gains = self.adventure.after_fight(self.cave, room, battle, came_from)
-            if winner == "monsters":
-                self.adventure.back_to_town(carried=True)
-                self.go_home(True)
-                return
-            self.figures = inhabitants(self.cave.level, self.cave.beaten, self.cave.survivors)
-            title, words = ("Back in the tunnel", RAN) if winner == "fled" else (self.story[0], WON)
-            self.story = (title, "\n\n".join([words, *gains]))
-            if any("gold" in line for line in gains):
-                self.window.play("coins")
-            self.stand()
-            self.window.show(self)
+            self.finish_fight(winner, self.adventure.after_fight(self.cave, room, battle, came_from), self.story[0])
         title, words = self.story
         self.window.show(FightScreen(self.adventure, battle, (title, words + "\n\n(Space to fight)"), is_over,
                                      self.title_screen))
+
+    # ---------- wandering monsters ----------
+    def face_band(self):
+        """They are there: turn towards them, and ask what to do."""
+        self.band, self.turning_up, self.waiting = self.turning_up, None, None
+        cave, way = self.cave, [self.cave.at, *self.band.way]
+        cave.facing = WAYS.index((way[1][0] - way[0][0], way[1][1] - way[0][1]))
+        dx, dy = WAYS[cave.facing]
+        far = 2 if way[2] == (way[0][0] + 2 * dx, way[0][1] + 2 * dy) else 1
+        x, y = way[0][0] + .5 + dx * far, way[0][1] + .5 + dy * far
+        people = [standing_figure(look, x - dy * side + dx * .15 * i, y + dx * side + dy * .15 * i, i % 2 == 1)
+                  for i, ((_, look), side) in enumerate(zip(self.band.members, BESIDE))]
+        self.figures = inhabitants(cave.level, cave.beaten, cave.survivors) + people
+        self.big_map = False
+        self.window.play("room")
+        words = f"{self.band.name[0].upper()}{self.band.name[1:]} in the torchlight!"
+        chance = wandering.talk_chance(self.adventure.heroes)
+        self.story = ("Somebody is coming", f"{words}\n\nHiding works {wandering.rules.HIDE_CHANCE} times in 100. " + (
+            f"Talking: {chance}, with {wandering.speaker(self.adventure.heroes)['name'].split()[0]} doing it."
+            if self.band.wander.talks else "There is no talking to these."))
+        self.stand()
+        self.window.redraw()
+
+    def answer(self, what):
+        """fight, hide or talk."""
+        band = self.band
+        if what == "talk" and not band.wander.talks:
+            return
+        if what == "fight":
+            self.fight_band("You raise your weapons.")
+        elif what == "hide":
+            if wandering.hide():
+                self.let_go("Not a sound", "You press against the cold rock and hold your breath. They go by.")
+            else:
+                self.fight_band("They sniff the air, and look straight at you.")
+        elif wandering.talk(self.adventure.heroes):
+            self.let_go("Fair words", "They look at your weapons, and at each other. They have somewhere else to be.")
+        else:
+            self.fight_band("They listen with their heads on one side. Then they draw their knives.")
+
+    def let_go(self, title, words):
+        self.band, self.story = None, (title, words)
+        self.refresh()
+        self.window.redraw()
+
+    def refresh(self):
+        """Who can be seen, after something changed."""
+        self.figures = inhabitants(self.cave.level, self.cave.beaten, self.cave.survivors)
+        self.stand()
+
+    def fight_band(self, words):
+        band, self.band = self.band, None
+        battle = wandering.fight(self.cave, band, self.adventure.heroes)
+
+        def is_over(winner):
+            self.finish_fight(winner, self.adventure.after_wandering(self.cave, band, battle), "In the tunnels")
+        self.window.show(FightScreen(self.adventure, battle, ("Wandering monsters", words + "\n\n(Space to fight)"), is_over,
+                                     self.title_screen))
+
+    def force(self):
+        """Throw somebody at the jammed door in front."""
+        if not self.cave.jammed_ahead():
+            return
+        hero, rolled, needs, heard = self.adventure.force_door(self.cave)
+        done = rolled <= needs
+        self.window.play("stuck", 0.3)
+        if done:
+            self.window.play("door")
+        words = f"{hero['name'].split()[0]} throws a shoulder at it. Rolled {rolled}, needs {needs} or less. " + (
+            "It bursts open!" if done else "It groans, and holds.")
+        self.story = ("The door gives way" if done else "A jammed door", words + (f"\n\n{COMING}" if heard else "") + (
+            "" if done else "\n\nF to try again."))
+        self.rows = None
+        self.window.redraw()
+
+    def finish_fight(self, winner, gains, where):
+        """Back to the cave after a fight, or home if it was lost. gains: lines of words."""
+        if winner == "monsters":
+            self.adventure.back_to_town(carried=True)
+            self.go_home(True)
+            return
+        title, words = ("Back in the tunnel", RAN) if winner == "fled" else (where, WON)
+        if wandering.noise(self.cave):
+            gains = [*gains, COMING]
+        self.story = (title, "\n\n".join([words, *gains]))
+        if any("gold" in line for line in gains):
+            self.window.play("coins")
+        self.refresh()
+        self.window.show(self)
 
     def go(self, name, poses):
         self.moving, self.coming = name, poses[-1:] if self.big_map else poses
@@ -186,6 +281,9 @@ class Explore:
         window.redraw()
         if self.fight:
             self.start_fight()
+            return
+        if self.turning_up:
+            self.face_band()
             return
         name, self.waiting = self.waiting, None
         if name:
@@ -228,5 +326,13 @@ class Explore:
         window.box(LEFT, TOP, LEFT + window.text_width(name, 17) + 22, TOP + 30, theme.PANEL_DARK)
         window.text(LEFT + 10, TOP + 15, name, 17, theme.GOLD, anchor="w")
         right, bottom = VIEW[2] - 6, VIEW[3] - 6
+        if self.band:
+            ways = [("F  Fight", "fight", True), ("H  Hide", "hide", True), ("T  Talk", "talk", self.band.wander.talks)]
+            for i, (words, what, can) in enumerate(ways):
+                x = LEFT + 24 + i * 190
+                window.button(x, bottom - 56, x + 176, bottom - 18, words, lambda what=what: self.answer(what), enabled=can)
+            return
         for x0, x1, key in ((LEFT, LEFT + 200, "left"), (LEFT + 200, right - 200, "up"), (right - 200, right, "right")):
             window.click_area(x0, TOP, x1, bottom, lambda key=key: self.key(window, key))
+        if self.cave.jammed_ahead() and not self.coming:
+            window.button(LEFT + 24, bottom - 56, LEFT + 244, bottom - 18, "F  Force the door", self.force)

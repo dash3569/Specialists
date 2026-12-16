@@ -3,6 +3,8 @@ import random
 
 import rules_tables as rules
 import spells
+import wandering
+from fight import Hero
 from level import DOOR, DOORS, JAMMED, ROCK, SECRET, WAYS
 
 # What people say at the Crooked Lamp: (is it true?, the words). The player is never told which are lies.
@@ -48,6 +50,7 @@ class Adventure:
     def enter(self, level):
         """Go into a lair by its way in. What was opened and seen there before is still so."""
         cave = self.caves.setdefault(level.name, Cave(level))
+        cave.steps, cave.heard = 0, False
         cave.at, cave.facing = level.start, level.facing
         cave.look()
         return cave
@@ -56,10 +59,7 @@ class Adventure:
     def after_fight(self, cave, room, battle, came_from):
         """Write down how a fight ended. Returns what the party gets from it, in plain words."""
         cave.after_fight(room, battle, came_from)
-        worth = sum(foe.body.xp for foe in battle.beaten) + sum(foe.body.xp for foe in battle.fled) * rules.FLED_XP
-        words = []
-        if worth:
-            words.append(f"Experience: {self.learn(worth)}.")
+        words = self.learn_from(battle)
         if battle.winner == "heroes":
             words += self.pick_up(cave, room)
             master = cave.level.master
@@ -69,6 +69,33 @@ class Adventure:
                     hero["experience"] += rules.lair_reward(hero["class"], master.level)
                 words.append(f"{master.words} It has taught each of you enough for level {master.level}.")
         return words
+
+    def after_wandering(self, cave, band, battle):
+        """The same for a fight with wandering monsters. They only carry a few coins."""
+        wandering.settle(cave, band, battle)
+        words = self.learn_from(battle)
+        if battle.winner == "heroes" and band.wander.gold and battle.beaten:
+            gold = rules.roll(band.wander.gold)
+            self.loot += gold
+            words.append(f"In their pockets: {gold} gold.")
+        return words
+
+    def learn_from(self, battle):
+        """Experience for the beaten, and less for those who ran. Returns a line of words, if it was anything."""
+        worth = sum(foe.body.xp for foe in battle.beaten) + sum(foe.body.xp for foe in battle.fled) * rules.FLED_XP
+        return [f"Experience: {self.learn(worth)}."] if worth else []
+
+    def force_door(self, cave):
+        """The strongest hero on their feet throws themselves at the jammed door in front. Returns (hero, the roll, the
+        highest roll that does it, whether somebody heard it)."""
+        def chance(hero):
+            return rules.force_door_up_to(hero["abilities"]["STR"], hero["exceptional_strength"])
+        hero = max((one for one in self.heroes if Hero(one).standing), key=lambda one: (chance(one), one["abilities"]["STR"]))
+        rolled, needs = rules.roll(rules.DOOR_DIE), chance(hero)
+        if rolled <= needs:
+            cave.opened.add(cave.ahead())
+            cave.look()
+        return hero, rolled, needs, wandering.noise(cave)
 
     def learn(self, worth):
         """Share experience equally between all four, the dead too. Returns it in words: some get a little on top."""
@@ -158,7 +185,17 @@ class Cave:
         self.taken = set()           # numbers of the treasures in level.finds that were picked up
         self.survivors = {}          # rooms the party ran from: {name: who is left, see Battle.survivors()}
         self.fled = []               # the kinds of monsters that got away from a fight, for the wandering ones later
+        self.steps = 0               # squares walked on this visit
+        self.heard = False           # somebody is on their way to the party, see wandering.py
         self.look()
+
+    def ahead(self):
+        """The square in front of the party."""
+        dx, dy = WAYS[self.facing]
+        return self.at[0] + dx, self.at[1] + dy
+
+    def jammed_ahead(self):
+        return self.level.tile(*self.ahead()) == JAMMED and self.ahead() not in self.opened
 
     def room(self):
         return self.level.room_at(*self.at)

@@ -3,7 +3,7 @@
 There are three ways to the chief: through the big den (a fight), through the bone hall behind a jammed door (strong
 and noisy), and the old crawl behind the well cave (a thief's way: secret doors and a pit).
 """
-from level import Find, Group, Level, Master, Room, Thing, Trap
+from level import Find, Group, Level, Master, Room, Thing, Trap, Wander
 
 #        0         1         2
 #        0123456789012345678901234
@@ -59,7 +59,7 @@ GROUPS = (
     Group("the chief's den", "gnawer chief", 1),
     Group("the nest", "gnawer young and old", 6, False),
 )
-WANDERING = (("gnawer", "1d3+1"), ("giant rat", "1d3"))
+WANDERING = (Wander("gnawer", "1d3+1", "the big den", None, "1d4", True), Wander("giant rat", "1d3", None, "rat", None, False))
 
 THINGS = (
     Thing((3, 16), "well", "An old stone well. It is a long way down."),

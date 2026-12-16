@@ -30,6 +30,9 @@ builtins._specialists_sound_played = lambda name: heard.update([name])
 from title import TitleScreen
 from window import Window
 random.seed(5)
+import rules_tables, wandering
+from warrens import WARRENS
+rules_tables.WANDER_UP_TO = 0                                       # nobody wanders by until the script wants it
 title = TitleScreen(); w = Window(title); root = w.root
 
 def shot(name):
@@ -190,6 +193,19 @@ cave.cave.opened.add((12, 5)); cave.cave.at = (12, 5); cave.cave.facing = 0; cav
 keys("space"); settle()
 for foe in fight.battle.monsters: foe.body.hp = 1; foe.fleeing = False
 assert play_fight("17_chief") == "heroes"; keys("space"); assert w.screen is cave; shot("17_chief_beaten")
+cave.cave.at = (20, 7); cave.cave.facing = 0; cave.stand(); keys("Up"); shot("18_jammed")
+real = rules_tables.roll; rules_tables.roll = lambda dice: 6
+w.canvas.event_generate("<Button-1>", x=int(w.x(140)), y=int(w.y(485))); root.update(); shot("18_holds")
+assert cave.cave.jammed_ahead(); rules_tables.roll = lambda dice: 1; rules_tables.WANDER_UP_TO = 1; keys("f"); shot("18_forced")
+rules_tables.WANDER_UP_TO = 0; rules_tables.roll = real; assert not cave.cave.jammed_ahead()
+cave.cave.at = (10, 12); cave.cave.facing = 1; cave.cave.heard = True; cave.stand()
+choices = wandering.choices; wandering.choices = lambda c: [WARRENS.wandering[0]]
+keys("Up"); assert cave.band; shot("19_gnawers_come"); keys("f"); fight = w.screen; keys("space"); settle(); shot("19_tunnel_fight")
+for foe in fight.battle.monsters: foe.body.hp = 1
+assert play_fight("19_wanderers") == "heroes"; keys("space"); assert w.screen is cave; shot("19_won")
+wandering.choices = lambda c: [WARRENS.wandering[1]]
+cave.cave.at = (12, 13); cave.cave.facing = 0; cave.cave.heard = True; cave.stand(); keys("Up"); shot("19_rats_come")
+wandering.hide = lambda: True; keys("h"); assert not cave.band; shot("19_hidden"); wandering.choices = choices
 cave.cave.at = (13, 1); cave.cave.facing = 1; cave.stand(); keys("Up"); shot("17_hoard")
 town.adventure.heroes[0]["gold"] = 1234.75
 keys("c"); shot("17_sheet"); keys("Escape")

@@ -376,6 +376,33 @@ LOW_ROOF_TO_HIT = -1
 # is running away.
 # OUR RULE (retreat): heroes run for the way they came in. Once everybody on their feet is out the fight is over, and they
 # have dragged the fallen along.
+# ---------------------------------------------------------------- exploring a lair
+# Every third turn of exploring, 1d6: on a 1 something turns up. Noise (a fight, forcing a door) calls for an extra roll.
+STEPS_PER_TURN = 10      # OUR RULE: this many squares walked are one turn
+WANDER_EVERY_TURNS = 3
+WANDER_DIE, WANDER_UP_TO = "1d6", 1
+# OUR RULE: hiding from wanderers works this often (percent), and talking this often, changed by the speaker's Charisma.
+HIDE_CHANCE = 50
+TALK_CHANCE = 40
+REACTION = {3: -25, 4: -20, 5: -15, 6: -10, 7: -5, 13: 5, 14: 10, 15: 15, 16: 25, 17: 30, 18: 35, 19: 40}
+# OUR RULE: forcing a jammed door. The strongest hero rolls 1d6 and needs this or less. Anybody may try again and again.
+DOOR_DIE = "1d6"
+FORCE_DOOR = ((3, 1), (8, 2), (16, 3), (19, 5))      # (strength from, highest roll that does it)
+FORCE_DOOR_EXCEPTIONAL = ((51, 4), (100, 5))         # for 18/xx
+
+
+def talk_chance(charisma):
+    return TALK_CHANCE + REACTION.get(max(3, min(19, charisma)), 0)
+
+
+def force_door_up_to(strength, percentile=0):
+    """The highest roll of DOOR_DIE that forces a jammed door."""
+    best = max([most for least, most in FORCE_DOOR if strength >= least], default=1)
+    if strength == 18:
+        best = max([best] + [most for least, most in FORCE_DOOR_EXCEPTIONAL if percentile >= least])
+    return best
+
+
 SIDE_DIE = "d6"
 SURPRISED_UP_TO = 2
 ATTACK_DIE = "d20"

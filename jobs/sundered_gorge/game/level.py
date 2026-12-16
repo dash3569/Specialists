@@ -24,6 +24,9 @@ Thing = namedtuple("Thing", "at what look")
 Find = namedtuple("Find", "where words gold")
 # beating this room breaks the lair. level: what the reward is worth, see rules_tables.lair_reward().
 Master = namedtuple("Master", "room level words")
+# who walks about. count, gold: dice (gold may be None). home: the room they come from, or None. look: how they look if
+# they have no home. talks: can be talked to.
+Wander = namedtuple("Wander", "kind count home look gold talks")
 Trap = namedtuple("Trap", "at name found sprung damage")
 
 

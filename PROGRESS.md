@@ -2,14 +2,14 @@
 
 Whoever is working updates this after every step. Newest notes at the top of the log.
 
-**Now:** milestone 2, step 5 is complete: experience, treasure, resting, the chapel, and being carried home. Start the game with
+**Now:** milestone 2, step 6 is complete: wandering monsters (fight, hide or talk) and forcing jammed doors. Start the game with
 `python3 jobs/sundered_gorge/game/main.py`.
 **Half done:** nothing. `settings.txt` shows as changed in git: that is the owner's own model choice, not a cut-off
 step. Leave it alone and keep it out of commits.
 **Not part of the RPG, and not cut off:** on 2026-12-15 the owner had Star Swarm (`jobs/star_swarm/`) rewritten, and
 `tools/harness.py` now clicks Start in the games it tests. Finished, tested and committed.
 `rules/tkinter_games.md` also shows as changed: lessons written by the specialists, not by the RPG work. Not committed.
-**Next step:** when the owner says go: step 6, wandering monsters and forcing jammed doors. First ask for the door rule.
+**Next step:** when the owner says go: step 7, fight sounds and a full check; then the owner plays it.
 Stop after every step so the owner can check usage.
 
 ## Milestone 2: fighting in the warrens (plan shown to the owner on 2026-12-15, no changes asked for)
@@ -28,7 +28,7 @@ Stop after every step so the owner can check usage.
 - [x] 4. Monsters that think: pick their target, gang up, go round each other, and run when their nerve breaks. The
       fighter's "hold the line", and the party's retreat by the way it came in (R)
 - [x] 5. After a fight: experience, treasure, resting, death and what happens if all four fall
-- [ ] 6. Wandering monsters, and forcing jammed doors (noise can attract them)
+- [x] 6. Wandering monsters, and forcing jammed doors (noise can attract them)
 - [ ] 7. Fight sounds and a full check; then the owner plays it
 
 ## Milestone 1: make a party and walk the Gnawer warrens (no fighting yet)
@@ -92,6 +92,9 @@ Stop after every step so the owner can check usage.
 - Experience and treasure: `Adventure.after_fight()` (experience, the room's treasure, the master's reward), `pick_up()`,
   `loot` (this trip's gold, shared at home), `back_to_town(carried)`, `rest()`, `raise_dead()`. A lair lists its treasure in
   `finds` and its `master` (see `warrens.py`). `Cave.taken` and `Adventure.broken` must be saved later.
+- `wandering.py`: wandering monsters, see its top comment. Each lair lists them in `wandering` (see `warrens.py`); numbers are
+  in `rules_tables.py` under "exploring a lair". A fight can start on any square. Set `rules.WANDER_UP_TO = 0` in a test that
+  must not be disturbed (play_through.py does). `Cave.fled` is still not used for anything.
 - Nobody goes up a level yet: that is milestone 3. The sheet and the inn say when there is enough experience.
 
 ## Later milestones (see "Build order" in the design)
@@ -103,7 +106,7 @@ None yet.
 
 ## Questions for the owner
 Not needed for step 1. Ask before the step that needs them:
-- Before step 6: there is no rule in `rules_tables.py` for forcing a door. Suggest one (by Strength) and ask.
+- Before locks and traps are built (no step has them yet): when should they come?
 
 ## What the owner likes
 - The old-school look (said so of the title screen), and the approved mock-ups.
@@ -112,6 +115,12 @@ Not needed for step 1. Ask before the step that needs them:
 - The sounds, except harsh or buzzy ones: the first door creak had to go. An AI can't hear, so ask.
 
 ## Log
+- 2026-12-15 (Claude): step 6 done. The owner agreed to the door rule: strongest hero, a die, better odds with Strength, try
+  again, each try is noise. My choices, told to the owner: 10 squares walked are one turn, so the die for wanderers is
+  rolled every 30 squares; hiding works 50%, talking 40% changed by the best Charisma; rats can't be talked to and never run
+  out; noise brings wanderers with the next step, so the player can read first. Resting inside a lair isn't built, so
+  its extra roll isn't either. Automatic fights from full
+  health (150 each, no spells): always won, losing 4 hit points in all to Gnawers and 1 to rats. Not played by hand yet.
 - 2026-12-15 (Claude): step 5 done. The owner decided: rest as long as needed (the book's slow healing), and level 2 after
   clearing the warrens. My choices, told to the owner: the chief's reward is a whole level's experience for each class;
   the dead wake with 1 hit point; the gate stays shut while anybody is dead or unconscious; treasure is shared equally.
