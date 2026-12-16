@@ -99,7 +99,8 @@ None yet.
 
 ## Questions for the owner
 Not needed for step 1. Ask before the step that needs them:
-- Before step 5: do monsters that ran away give experience? (They are in `Battle.fled`.)
+- Before step 5: answered. Monsters that ran away (`Battle.fled`) give experience, but less. Half is Claude's suggestion,
+  told to the owner: put the number in `rules_tables.py` as OUR RULE.
 - Before step 6: there is no rule in `rules_tables.py` for forcing a door. Suggest one (by Strength) and ask.
 
 ## What the owner likes

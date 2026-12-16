@@ -48,6 +48,7 @@ goes out again. Treasure carried home is experience (1 xp per gold piece).
   level limits went. It adds to the bonus for a high main ability score.
 - **Death:** a character who dies can be brought back at Thornwatch's chapel at no cost.
 - **Experience:** shared equally by all 4, including anyone who died on the trip.
+  Monsters that ran away give some too, but less than beaten ones (half, unless the owner says otherwise).
 - **If all 4 die:** the Thornwatch guards carry them back and they are revived, but they lose half the
   treasure they found on that trip. Gold and gear they already had are safe.
 
