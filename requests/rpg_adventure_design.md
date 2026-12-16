@@ -13,7 +13,8 @@ goes out again. Treasure carried home is experience (1 xp per gold piece).
   or take a ready-made party of 4 and start right away.
 - **Rolling scores:** each score is rolled three times (3d6) and the best is kept. Re-roll as often as you like.
 - **The ready-made party:** Bram Holloway (human fighter), Dorra Flint (dwarf cleric), Ilyen Vale (elf
-  magic-user) and Pip Tansy (halfling thief).
+  magic-user) and Pip Tansy (halfling thief). They have good scores, Dorra has a shield, and each has a healing potion:
+  the owner found them a little too weak for the warrens (2026-12-16).
 - **A new magic-user's spells:** the player picks any two of the four first-level spells. Ready-made Ilyen
   comes with sleep and magic missile, so that party can start right away.
 - **First gear:** each class starts with sensible gear, paid from its rolled starting gold; what is left is kept

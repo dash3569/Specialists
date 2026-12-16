@@ -54,7 +54,7 @@ def click(name):
 
 while not title.art: root.update(); time.sleep(.005)
 wait(.3)
-keys("Return"); click("roll")
+keys("Return"); shot("0_ready_made"); click("roll")
 for job in ("fighter", "cleric", "magic-user", "thief"):
     for tries in range(200):
         w.screen.tumbling = 0; w.redraw()

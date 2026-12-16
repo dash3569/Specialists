@@ -2,15 +2,20 @@
 
 Whoever is working updates this after every step. Newest notes at the top of the log.
 
-**Now:** milestone 3 is built and checked; the owner has not played it yet. Start the game with
-`python3 jobs/sundered_gorge/game/main.py`.
-**Half done:** nothing. `settings.txt` shows as changed in git: that is the owner's own model choice, not a cut-off
+**Now:** the owner played (2026-12-16) and found the warrens' ordinary fights a little too hard for the ready-made party.
+They chose three fixes: see "Making it easier" below. Start the game with `python3 jobs/sundered_gorge/game/main.py`.
+**Half done:** the list "Making it easier". `settings.txt` shows as changed in git: that is the owner's own model choice, not a cut-off
 step. Leave it alone and keep it out of commits.
 **Not part of the RPG, and not cut off:** on 2026-12-15 the owner had Star Swarm (`jobs/star_swarm/`) rewritten, and
 `tools/harness.py` now clicks Start in the games it tests. Finished, tested and committed.
 `rules/tkinter_games.md` also shows as changed: lessons written by the specialists, not by the RPG work. Not committed.
-**Next step:** the owner plays milestone 3. Fix what they find. Milestone 4 only when they say go.
+**Next step:** finish that list, then the owner plays again. Fix what they find. Milestone 4 only when they say go.
 Stop after every step so the owner can check usage.
+
+## Making it easier (the owner chose these three on 2026-12-16; fewer monsters was offered and not chosen)
+- [x] 1. A better ready-made party: better scores, a shield for Dorra, a healing potion each
+- [ ] 2. A few more hit points at level 1, for every new character
+- [ ] 3. Easy or Normal, chosen when starting a new game (Easy makes monsters weaker, Normal stays as it is)
 
 ## Milestone 3: shops, levelling up and the Grenn caves (the owner said to go on, 2026-12-16)
 - [x] 1. Levelling up at the inn, one level a night (`Adventure.level_up()`)
@@ -131,6 +136,8 @@ Not needed for step 1. Ask before the step that needs them:
 - The sounds, except harsh or buzzy ones: the first door creak had to go. An AI can't hear, so ask.
 
 ## Log
+- 2026-12-16 (Claude): "Making it easier" step 1. Automatic fights, 200 each, level 1 with spells: lookout, larder and big den
+  in one trip went from 58% to 88% won; lookout, big den and chief in one trip from 26% to 68%. The exact scores are my choice.
 - 2026-12-16 (Claude): milestone 3, steps 3 to 6: the Grenn caves (`grenn_caves.py`; `lairs.py` lists every lair, `gate.py` asks
   which one). `Level` got roof, stone, away, parley, hello and tunnels; `Painter(roof, stone)` is made once per lair. Monsters
   can have a bow or be a runner (`fight.Kind`). My choices, told to the owner: T sends the thief to scout (move quietly

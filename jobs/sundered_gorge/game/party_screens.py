@@ -32,7 +32,8 @@ def draw_hero(window, x, hero, words):
     window.box(x + 18, 386, x + 259, 388, theme.EDGE)
     gear = [a["name"] for a in hero["armour"]] + [called(w["name"]) for w in hero["weapons"]]
     small(window, x + 18, 398, "\n".join(name.capitalize() for name in gear))
-    small(window, x + 18, 480, f"{hero['gold']:g} gold", theme.GOLD)
+    potion = " and a healing potion" if any(item["name"] == "healing potion" for item in hero["items"]) else ""
+    small(window, x + 18, 480, f"{hero['gold']:g} gold{potion}", theme.GOLD)
     if hero.castable_spells():
         ready = hero["spells_prepared"]
         lines = [f"{name.capitalize()}{' x' + str(ready.count(name)) if ready.count(name) > 1 else ''}"

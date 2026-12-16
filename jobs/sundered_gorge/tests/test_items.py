@@ -19,6 +19,8 @@ class Items(unittest.TestCase):
         random.seed(2)
         self.game = Adventure(party.ready_made())
         self.heroes = self.game.heroes
+        for hero in self.heroes:                                           # they start with a potion each
+            hero.take_item(items.POTION)
         self.bram, self.mage = self.heroes[0], next(hero for hero in self.heroes if hero["class"] == "magic-user")
 
     def battle(self):

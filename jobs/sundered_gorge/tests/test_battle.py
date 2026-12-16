@@ -88,8 +88,8 @@ class OnTheGrid(Grid):
             for piece in made.heroes:
                 foe.foe = None
                 bonus[piece.name, low] = self.hit(made, piece, foe).bonus
-        self.assertEqual([bonus[name, False] for name in ("Bram", "Dorra", "Ilyen", "Pip")], [0, 1, 0, 0])
-        self.assertEqual([bonus[name, True] for name in ("Bram", "Dorra", "Ilyen", "Pip")], [-1, 1, -1, 0])
+        self.assertEqual([bonus[name, False] for name in ("Bram", "Dorra", "Ilyen", "Pip")], [1, 1, 0, 0])
+        self.assertEqual([bonus[name, True] for name in ("Bram", "Dorra", "Ilyen", "Pip")], [0, 1, -1, 0])
         made = self.make([("giant rat", "rat", 4, 1)])
         self.put(made, Dorra=(5, 1))
         self.assertEqual(self.hit(made, piece_of(made, "Dorra"), made.monsters[0]).bonus, 0)
@@ -175,6 +175,7 @@ class OnTheGrid(Grid):
     def test_turning_away_gives_a_free_swing(self):
         made = self.make()
         pip, foe = piece_of(made, "Pip"), made.monsters[0]
+        health = pip.body.character["hit_points"]
         self.put(made, Pip=(4, 2))
         made.active = pip
         ways = made.ways(pip)
@@ -183,7 +184,7 @@ class OnTheGrid(Grid):
         self.assertNotIn((4, 3), made.safe_ways(pip))
         with patch.object(rules, "roll", side_effect=[20, 2]):
             way, swings = made.walk_to(pip, (4, 3))
-        self.assertEqual((way, pip.at, pip.body.character["hit_points"]), ([(4, 3)], (4, 3), 4))
+        self.assertEqual((way, pip.at, pip.body.character["hit_points"]), ([(4, 3)], (4, 3), health - 2))
         self.assertEqual(swings[0][1].bonus, rules.ATTACK_MODIFIERS["rear attack"])
         pip.at = (4, 2)
         self.assertFalse(made.risk(pip, [(4, 3)]))                  # only one a round

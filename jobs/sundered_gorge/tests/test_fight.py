@@ -40,8 +40,8 @@ class Combat(unittest.TestCase):
             fight.strike(self.bram, fight.Monster("giant rat"))
 
     def test_exact_hit_and_miss(self):
-        miss = self.roll_strike(self.bram, self.foe, 12)
-        hit = self.roll_strike(self.bram, self.foe, 13)
+        miss = self.roll_strike(self.bram, self.foe, 11)
+        hit = self.roll_strike(self.bram, self.foe, 12)
         self.assertEqual((miss.damage, hit.needed, hit.damage), (0, 13, 4))
         self.assertEqual(self.roll_strike(self.foe, self.bram, 16).damage, 0)
         rear = self.roll_strike(self.foe, self.bram, 14, rear=True)
@@ -57,9 +57,9 @@ class Combat(unittest.TestCase):
 
     def test_sling_uses_dex_and_race_and_range(self):
         self.pip.character.give_weapon("sling", in_hand=True)
-        near = self.roll_strike(self.pip, self.foe, 10, distance_ft=35)
-        far = self.roll_strike(self.pip, self.foe, 10, distance_ft=36)
-        self.assertEqual((near.bonus, near.damage, far.bonus, far.damage), (4, 3, 2, 0))
+        near = self.roll_strike(self.pip, self.foe, 9, distance_ft=35)
+        far = self.roll_strike(self.pip, self.foe, 9, distance_ft=36)
+        self.assertEqual((near.bonus, near.damage, far.bonus, far.damage), (5, 3, 3, 0))
 
     def test_monsters_and_extra_attacks(self):
         self.bram.character["level"] = 3

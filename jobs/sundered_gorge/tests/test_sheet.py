@@ -59,7 +59,7 @@ class TheSheet(unittest.TestCase):
         slots = self.dorra.spell_slots()[0]
         for name in ("bless", "protection from evil"):
             self.press(self.sheet(1), f"spell {name}")
-        self.assertEqual(self.dorra["spells_prepared"], ["bless", "protection from evil"][-slots:])
+        self.assertEqual(self.dorra["spells_prepared"], (["cure light wounds"] * slots + ["bless", "protection from evil"])[-slots:])
         ready = list(self.dorra["spells_prepared"])
         self.dorra["spells_prepared"] = []
         self.game.back_to_town()
