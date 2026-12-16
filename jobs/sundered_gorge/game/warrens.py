@@ -3,7 +3,7 @@
 There are three ways to the chief: through the big den (a fight), through the bone hall behind a jammed door (strong
 and noisy), and the old crawl behind the well cave (a thief's way: secret doors and a pit).
 """
-from level import Group, Level, Room, Thing, Trap
+from level import Find, Group, Level, Master, Room, Thing, Trap
 
 #        0         1         2
 #        0123456789012345678901234
@@ -69,6 +69,18 @@ THINGS = (
     Thing((22, 7), "food", "Hams, turnips and one very worried chicken."),
 )
 
+# Modest on purpose: most of the experience comes from beating the chief.
+FINDS = (
+    Find("the lookout", "The stakes of their game", "3d6"),
+    Find("the big den", "Coins sewn into the bedding", "10d10"),
+    Find("the bone hall", "A silver ring, still on its bone", "2d20+10"),
+    Find((14, 1), "A sack of coins and cups", "1d100+100"),
+    Find((14, 1), "A real gem, under the lady's gloves", "1d100+200"),
+    Find((20, 16), "Some real silver among the rubbish", "1d100+50"),
+    Find((3, 4), "A purse in the dusty pack", "1d100+50"),
+)
+MASTER = Master("the chief's den", 2, "Their chief is beaten, and the warrens are broken.")
+
 TRAPS = (
     Trap((12, 11), "a tripwire", "A thin cord is stretched across the tunnel, at ankle height.",
          "Something snaps, and stones come down from the roof!", "1d4"),
@@ -76,4 +88,5 @@ TRAPS = (
          "The floor gives way, and you drop into a pit!", "1d6"),
 )
 
-WARRENS = Level("The Gnawer Warrens", ROWS, 0, ROOMS, GROUPS, THINGS, TRAPS, WANDERING, low_roof=True)
+WARRENS = Level("The Gnawer Warrens", ROWS, 0, ROOMS, GROUPS, THINGS, TRAPS, WANDERING, low_roof=True,
+                finds=FINDS, master=MASTER)

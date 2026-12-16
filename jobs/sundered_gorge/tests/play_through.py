@@ -140,6 +140,7 @@ if fight.battle.turn == "over":
 for hero in town.adventure.heroes: hero["hit_points"] = 60
 assert play_fight("10_lookout") == "heroes"
 keys("space"); assert w.screen is cave and "the lookout" in cave.cave.beaten
+shot("16_won"); assert town.adventure.loot and town.adventure.heroes[0]["experience"]
 cave.cave.facing = 0; cave.stand(); w.redraw()                      # they came in backwards this time
 town.adventure.heroes[0]["hit_points"] = 20
 w.canvas.event_generate("<Button-1>", x=int(w.x(400)), y=int(w.y(600))); root.update(); shot("13_sheet_cave"); keys("Escape")
@@ -176,9 +177,23 @@ while b.turn != "over" and not any(p.asleep for p in b.monsters):
 fight.roll = None
 assert play_fight("11_den") == "monsters"
 keys("space"); assert w.screen is town and town.adventure.day == 2; shot("12_carried_home")
-assert all(hero["hit_points"] == 60 for hero in town.adventure.heroes)
+heroes = town.adventure.heroes
+assert all(1 <= hero["hit_points"] < 60 and hero["condition"] == "alive" for hero in heroes)
+heroes[0]["condition"], heroes[0]["hit_points"] = "dead", -10; w.redraw()
+click("gate"); assert w.screen is town and town.note; shot("16_cannot_go"); keys("Return")
+click("beds"); shot("16_rested"); click("chapel"); shot("16_raised"); click("beds")
+assert all(hero["hit_points"] == 60 for hero in heroes); day = town.adventure.day
 click("gate"); cave = w.screen; keys("Down")
-assert w.screen is town and town.adventure.day == 3 and w.sounds.music is None
+assert w.screen is town and town.adventure.day == day + 1 and w.sounds.music is None
+click("gate"); cave = w.screen; cave.cave.beaten.discard("the chief's den")          # the chief, his hoard, and home
+cave.cave.opened.add((12, 5)); cave.cave.at = (12, 5); cave.cave.facing = 0; cave.stand(); keys("Up"); fight = w.screen
+keys("space"); settle()
+for foe in fight.battle.monsters: foe.body.hp = 1; foe.fleeing = False
+assert play_fight("17_chief") == "heroes"; keys("space"); assert w.screen is cave; shot("17_chief_beaten")
+cave.cave.at = (13, 1); cave.cave.facing = 1; cave.stand(); keys("Up"); shot("17_hoard")
+town.adventure.heroes[0]["gold"] = 1234.75
+keys("c"); shot("17_sheet"); keys("Escape")
+cave.cave.at = (12, 17); cave.cave.facing = 2; cave.stand(); keys("Up"); assert w.screen is town and town.adventure.news
 shot("3_town"); keys("Escape", "Escape"); assert w.screen is title
 print("sounds played:", dict(heard)); w.close(); print("ALL WELL")
 '''

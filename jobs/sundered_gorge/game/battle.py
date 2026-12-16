@@ -124,6 +124,7 @@ class Battle:
             others = self.monsters if piece.side == "heroes" else self.heroes
             self.face(piece, min(others, key=lambda other: far(piece.at, other.at)).at)
         self.band, self.nerve_tested = len(self.monsters), False
+        self.beaten = []             # monsters who fell
         self.fled, self.doors_used = [], set()       # monsters who got away, and the cave squares they left through
         self.news = ""               # something the player should be told with the next roll: see take_news()
         self.round, self.dice, self.tied = 0, (0, 0), False
@@ -141,6 +142,7 @@ class Battle:
             piece.number = n
             if left is not None:                     # the party ran from these before
                 piece.body.hp, piece.body.max_hp = left[n]
+                piece.body.xp = rules.monster_xp(piece.body.kind.hd, piece.body.kind.plus, piece.body.max_hp)
         return made
 
     def survivors(self):
@@ -214,6 +216,7 @@ class Battle:
                     self.log.append(f"{piece.name[0].upper()}{piece.name[1:]} falls.")
                 else:
                     self.log.append(f"{piece.name} {'is dead!' if piece.body.character['condition'] == 'dead' else 'falls!'}")
+        self.beaten += [piece for piece in self.monsters if not piece.standing]
         self.monsters = [piece for piece in self.monsters if piece.standing]
         if not any(piece.body.standing for piece in self.heroes):
             self.turn, self.winner = "over", "monsters"

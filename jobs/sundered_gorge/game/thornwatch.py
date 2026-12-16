@@ -1,4 +1,5 @@
 """Thornwatch, the safe town: a menu of its places. Pictures of them come later."""
+import rules_tables as rules
 import theme
 from explore import Explore
 from menu import Button, Menu
@@ -10,19 +11,18 @@ from warrens import WARRENS
 PLACES = (
     ("gate", "The gate", "The road to the gorge starts here. The night watch shuts it at dark.", None),
     ("inn", "The Crooked Lamp", "Warm, loud and a little crooked. Somebody always knows something.", None),
-    ("chapel", "The chapel", "Healing and potions, and the dead brought back for nothing.",
-     "The priest isn't here yet. For now, a night in town heals everybody, even the dead."),
+    ("beds", "Beds at the inn", "Straw, a blanket and a bolt on the door. Rest until everybody is well.", None),
+    ("chapel", "The chapel", "Healing and potions, and the dead brought back for nothing.", None),
     ("smithy", "The smithy", "Swords, shields and armour. You hear it before you see it.",
-     "The smith is still lighting the fire. The shops come once fighting is built."),
+     "The smith is still lighting the fire. The shops come later."),
     ("store", "The general store", "Rope, torches, oil and rations, and a bell on the door.",
-     "The shelves are still empty. The shops come once fighting is built."),
+     "The shelves are still empty. The shops come later."),
 )
+ROW = 60                     # from one place to the next
 ARRIVE = ("You reach Thornwatch", "The last walled town before the wilds. Guards look you over from the wall, shrug, "
                                   "and let you in.\n\nHalf a day's march away, the gorge is waiting.")
-BACK_AGAIN = ("Back in Thornwatch", "It is dark by the time you knock at the gate. The guards count you, look surprised, and "
-                                   "let you in.\n\nA new day, and perhaps some new talk at the inn.")
-CARRIED = ("Carried home", "You wake in Thornwatch. The guards found you at the mouth of the gorge, and carried all four of "
-                           "you back.\n\nNobody says a word about it. They don't have to.")
+BACK_AGAIN = ("Back in Thornwatch", "It is dark when you knock at the gate. The guards count you, and let you in.")
+CARRIED = ("Carried home", "The guards carried all four of you back, and the priest did the rest.")
 
 
 class Thornwatch(Menu):
@@ -35,7 +35,7 @@ class Thornwatch(Menu):
         self.leaving = False         # "Main menu" was chosen once
 
     def buttons(self):
-        rows = [Button(name, 34, 92 + i * 70, 264, 134 + i * 70, sign, lambda name=name: self.visit(name))
+        rows = [Button(name, 34, 90 + i * ROW, 264, 130 + i * ROW, sign, lambda name=name: self.visit(name))
                 for i, (name, sign, _, _) in enumerate(PLACES)]
         return rows + [Button("leave", 34, 464, 264, 500, "Really leave?" if self.leaving else "Main menu", self.leave,
                               size=15)]
@@ -53,7 +53,19 @@ class Thornwatch(Menu):
             self.story = ("At the Crooked Lamp", f"Somebody leans over and says:\n\n\"{words}\"\n\nIs it true? Hard to say.")
             self.redraw()
             return
+        if name == "beds":
+            self.rest()
+            return
+        if name == "chapel":
+            self.pray()
+            return
         if name == "gate":
+            cannot = [hero["name"].split()[0] for hero in self.adventure.heroes
+                      if hero["condition"] == "dead" or hero["hit_points"] <= 0]
+            if cannot:
+                self.say("The gate", f"The guards shake their heads: {' and '.join(cannot)} can't even stand. "
+                                     "Try the chapel for the dead, and a bed for the rest.")
+                return
             self.window.play("door")
             self.window.show(Explore(self.adventure, WARRENS, self.come_home, self.title_screen))
             return
@@ -61,9 +73,43 @@ class Thornwatch(Menu):
             if one == name:
                 self.say(sign, not_yet)
 
+    def rest(self):
+        if not self.adventure.hurt():
+            self.say("Beds at the inn", "Everybody who could use a bed is well already.")
+            return
+        days = self.adventure.rest()
+        words = f"{'A day passes' if days == 1 else f'{days} days pass'}. Soup, sleep and clean bandages."
+        dead = self.adventure.dead()
+        words += f"\n\nEverybody is well, but for {' and '.join(hero['name'].split()[0] for hero in dead)}: that is work " \
+                 "for the chapel." if dead else "\n\nEverybody is well again, and every spell is ready."
+        if any(rules.level_for_xp(hero["class"], hero["experience"]) > hero["level"] for hero in self.adventure.heroes):
+            words += "\n\n(Somebody has earned a level. Levelling up isn't built yet.)"
+        self.story = ("Rested", words)
+        self.window.play("town")
+        self.redraw()
+
+    def pray(self):
+        raised = [hero["name"].split()[0] for hero in self.adventure.raise_dead()]
+        if not raised:
+            self.say("The chapel", "\"Nobody to bring back? Good. Keep it that way.\"\n\nHealing for gold and potions come "
+                                   "with the shops.")
+            return
+        self.story = ("At the chapel", f"The priest talks for a long time to somebody who isn't there.\n\n{' and '.join(raised)} "
+                                       f"{'opens their' if len(raised) == 1 else 'open their'} eyes, very weak. A few days in bed "
+                                       "would help.")
+        self.window.play("room")
+        self.redraw()
+
     def come_home(self, carried=False):
         """carried: the party lost a fight."""
-        self.story = CARRIED if carried else BACK_AGAIN
+        title, words = CARRIED if carried else BACK_AGAIN
+        dead = [hero["name"].split()[0] for hero in self.adventure.dead()]
+        lines = [words, *self.adventure.news]
+        if dead:
+            lines.append(f"{' and '.join(dead)} must go to the chapel.")
+        elif self.adventure.hurt():
+            lines.append("Some of you could use a bed.")
+        self.story = (title, "\n\n".join(lines))
         self.window.play("town")
         self.window.show(self)
 
@@ -95,7 +141,7 @@ class Thornwatch(Menu):
         window.text(820, 36, f"Day {self.adventure.day}", 17, theme.DIM, anchor="ne")
         window.box(34, 74, 814, 76, theme.EDGE)
         for i, (_, _, outside, _) in enumerate(PLACES):
-            small(window, 286, 104 + i * 70, outside, theme.TEXT if self.at == PLACES[i][0] else theme.DIM, 530, 14)
+            small(window, 286, 101 + i * ROW, outside, theme.TEXT if self.at == PLACES[i][0] else theme.DIM, 530, 14)
         small(window, 286, 474, "Your party will be lost: the game can't save yet." if self.leaving else
               "Back to the title screen.", theme.WARM if self.leaving else theme.DIM)
         draw_wilds(window, "Thornwatch")

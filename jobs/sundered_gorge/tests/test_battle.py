@@ -649,7 +649,7 @@ class OnScreen(unittest.TestCase):
         self.assertEqual(self.home, [False])
         self.assertFalse(self.game.enter(WARRENS).beaten ^ {"the lookout"})
 
-    def test_losing_means_being_carried_home_and_patched_up(self):
+    def test_losing_means_being_carried_home(self):
         for hero in self.game.heroes:
             hero["hit_points"] = 1
         with patch.dict(fight.MONSTERS, {"gnawer": fight.Kind(6, 0, -5, "1d6", 90, None, True)}):
@@ -658,7 +658,7 @@ class OnScreen(unittest.TestCase):
                 monster.body = fight.Monster("gnawer")
             self.assertEqual(self.play().battle.winner, "monsters")
         self.assertEqual((self.home, self.game.day), ([True], 2))
-        self.assertTrue(all(h["hit_points"] == h["max_hit_points"] and h["condition"] == "alive" for h in self.game.heroes))
+        self.assertTrue(all(h["hit_points"] == 2 and h["condition"] == "alive" for h in self.game.heroes))   # 1, and a night
 
     def test_running_back_into_the_tunnel_with_r(self):
         for hero in self.game.heroes:

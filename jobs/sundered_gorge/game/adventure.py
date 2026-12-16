@@ -1,6 +1,8 @@
 """The state of one game: the party, the day, what has been heard (no tkinter). Saving will write this down."""
 import random
 
+import rules_tables as rules
+import spells
 from level import DOOR, DOORS, JAMMED, ROCK, SECRET, WAYS
 
 # What people say at the Crooked Lamp: (is it true?, the words). The player is never told which are lies.
@@ -31,6 +33,9 @@ class Adventure:
         self.heard = []              # numbers of the rumours heard so far, in order
         self.heard_on = 0            # the day of the last one
         self.caves = {}              # level name -> Cave
+        self.loot = 0                # gold found on this trip. It is shared out, and gives experience, at home
+        self.news = []               # what the last trip brought home, in plain words
+        self.broken = set()          # names of lairs whose master is beaten: the reward comes only once
 
     def rumour(self):
         """One rumour a day. Asking again the same day gives the same one. New ones come first."""
@@ -47,19 +52,95 @@ class Adventure:
         cave.look()
         return cave
 
-    def back_to_town(self):
-        """Half a day's march there and half a day back, so it is the next day."""
-        self.day += 1
+    # ---------- experience and treasure ----------
+    def after_fight(self, cave, room, battle, came_from):
+        """Write down how a fight ended. Returns what the party gets from it, in plain words."""
+        cave.after_fight(room, battle, came_from)
+        worth = sum(foe.body.xp for foe in battle.beaten) + sum(foe.body.xp for foe in battle.fled) * rules.FLED_XP
+        words = []
+        if worth:
+            words.append(f"Experience: {self.learn(worth)}.")
+        if battle.winner == "heroes":
+            words += self.pick_up(cave, room)
+            master = cave.level.master
+            if master and master.room == room and cave.level.name not in self.broken:
+                self.broken.add(cave.level.name)
+                for hero in self.heroes:
+                    hero["experience"] += rules.lair_reward(hero["class"], master.level)
+                words.append(f"{master.words} It has taught each of you enough for level {master.level}.")
+        return words
+
+    def learn(self, worth):
+        """Share experience equally between all four, the dead too. Returns it in words: some get a little on top."""
+        got = [hero.gain(worth / len(self.heroes)) for hero in self.heroes]
+        return f"{got[0]} each" if min(got) == max(got) else f"{min(got)} to {max(got)} each"
+
+    def pick_up(self, cave, where):
+        """Take the treasure of a room or a square, if it is still there. Returns a line of words for each thing."""
+        words = []
+        for number, find in enumerate(cave.level.finds):
+            if find.where == where and number not in cave.taken:
+                cave.taken.add(number)
+                gold = rules.roll(find.gold)
+                self.loot += gold
+                words.append(f"{find.words}: {gold} gold.")
+        return words
+
+    # ---------- home ----------
+    def back_to_town(self, carried=False):
+        """Half a day's march there and half a day back, so it is the next day. carried: all four fell, and the guards
+        brought them home. The treasure is shared out. news tells about it."""
+        self.news, lost = [], ""
+        if carried:
+            lost = "Half the treasure is gone. " if self.loot else ""
+            self.loot = int(self.loot * rules.CARRIED_HOME_KEEPS)
+            for hero in self.heroes:
+                hero["condition"], hero["hit_points"] = "alive", max(1, hero["hit_points"])
+        if self.loot:
+            share = round(self.loot / len(self.heroes), 2)
+            for hero in self.heroes:
+                hero["gold"] = round(hero["gold"] + share, 2)
+            self.news.append(f"{lost}Treasure: {share:g} gold each. Experience: {self.learn(self.loot * rules.XP_PER_GOLD)}.")
+        self.loot = 0
         for cave in self.caves.values():
             cave.survivors.clear()   # a half-cleared room fills up again while the party is away
-        self.patch_up()
+        self.night()
 
-    def patch_up(self):
-        """FOR NOW, until resting and the chapel are built: a night in town heals everybody and wakes the dead.
-        Casters prepare the same spells again."""
+    def night(self):
+        """A night in town: one day on, a little healing, and the spells are ready again."""
+        self.day += 1
         for hero in self.heroes:
+            if hero["condition"] == "alive":
+                hero["hit_points"] = min(hero["max_hit_points"], hero["hit_points"] + rules.HEALED_PER_DAY)
             hero["spells_prepared"] = list(self.spells[hero["id"]])
-            hero["condition"], hero["hit_points"] = "alive", hero["max_hit_points"]
+
+    def hurt(self):
+        """Those whom rest would help."""
+        return [hero for hero in self.heroes if hero["condition"] == "alive" and hero["hit_points"] < hero["max_hit_points"]]
+
+    def rest(self):
+        """Stay until everybody who is alive is well. Every day the clerics pray for nothing but healing.
+        Returns how many days it took."""
+        before = self.day
+        while self.hurt():
+            for healer in self.heroes:
+                if healer["class"] == "cleric":
+                    healer["spells_prepared"] = [spells.CURE] * healer.spell_slots()[0]
+                    while self.hurt() and spells.heal_outside(healer, max(
+                            self.hurt(), key=lambda hero: hero["max_hit_points"] - hero["hit_points"])):
+                        pass
+            self.night()
+        return self.day - before
+
+    def dead(self):
+        return [hero for hero in self.heroes if hero["condition"] == "dead"]
+
+    def raise_dead(self):
+        """The chapel does it for nothing. They wake with a single hit point. Returns who they are."""
+        raised = self.dead()
+        for hero in raised:
+            hero["condition"], hero["hit_points"] = "alive", 1
+        return raised
 
 
 LIGHT = 3                        # how many squares along a tunnel the torch shows well enough to map
@@ -74,6 +155,7 @@ class Cave:
         self.visited = set()         # names of rooms the party has been in
         self.seen = set()            # squares on the map
         self.beaten = set()          # names of rooms where the party has won its fight
+        self.taken = set()           # numbers of the treasures in level.finds that were picked up
         self.survivors = {}          # rooms the party ran from: {name: who is left, see Battle.survivors()}
         self.fled = []               # the kinds of monsters that got away from a fight, for the wandering ones later
         self.look()
@@ -113,7 +195,7 @@ class Cave:
             self.survivors[room] = battle.survivors()
             self.at = came_from
             self.facing = WAYS.index((a - x, b - y)) if (a - x, b - y) in WAYS else self.facing     # their backs to it
-        else:
+        elif battle.winner == "heroes":
             self.beaten.add(room)
             self.survivors.pop(room, None)
         self.look()

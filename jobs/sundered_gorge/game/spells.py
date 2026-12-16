@@ -7,6 +7,7 @@ import rules_tables as rules
 from battle import far
 from fight import Harm, Hero
 
+CURE = "cure light wounds"
 # What the player has to choose, in plain words. None: nothing, it works on the caster.
 CHOOSE = {
     "cure light wounds": "Click yourself or a friend next to you.",
@@ -114,7 +115,7 @@ def cast(battle, caster, name, spot):
 
 def heal_outside(caster, friend):
     """Cure light wounds between fights, on characters. Returns what happened, or None if it can't be done."""
-    name = "cure light wounds"
+    name = CURE
     if name not in caster["spells_prepared"] or not Hero(caster).standing or friend["condition"] != "alive" \
             or friend["hit_points"] >= friend["max_hit_points"]:
         return None

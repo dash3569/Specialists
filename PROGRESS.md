@@ -2,14 +2,14 @@
 
 Whoever is working updates this after every step. Newest notes at the top of the log.
 
-**Now:** milestone 2, step 4 is complete: monsters that think and lose their nerve, the fighter holds the line, and the
-party can run from a fight. Start the game with
+**Now:** milestone 2, step 5 is complete: experience, treasure, resting, the chapel, and being carried home. Start the game with
 `python3 jobs/sundered_gorge/game/main.py`.
 **Half done:** nothing. `settings.txt` shows as changed in git: that is the owner's own model choice, not a cut-off
 step. Leave it alone and keep it out of commits.
 **Not part of the RPG, and not cut off:** on 2026-12-15 the owner had Star Swarm (`jobs/star_swarm/`) rewritten, and
 `tools/harness.py` now clicks Start in the games it tests. Finished, tested and committed.
-**Next step:** when the owner says go: step 5, what happens after a fight (experience, treasure, resting, death).
+`rules/tkinter_games.md` also shows as changed: lessons written by the specialists, not by the RPG work. Not committed.
+**Next step:** when the owner says go: step 6, wandering monsters and forcing jammed doors. First ask for the door rule.
 Stop after every step so the owner can check usage.
 
 ## Milestone 2: fighting in the warrens (plan shown to the owner on 2026-12-15, no changes asked for)
@@ -27,8 +27,7 @@ Stop after every step so the owner can check usage.
       cast cure light wounds outside a fight
 - [x] 4. Monsters that think: pick their target, gang up, go round each other, and run when their nerve breaks. The
       fighter's "hold the line", and the party's retreat by the way it came in (R)
-- [ ] 5. After a fight: experience, treasure, resting, death and what happens if all four fall. Replace
-      `Adventure.patch_up()`, which for now heals everybody and wakes the dead whenever the party is back in town
+- [x] 5. After a fight: experience, treasure, resting, death and what happens if all four fall
 - [ ] 6. Wandering monsters, and forcing jammed doors (noise can attract them)
 - [ ] 7. Fight sounds and a full check; then the owner plays it
 
@@ -90,6 +89,11 @@ Stop after every step so the owner can check usage.
 - `fight_screen.py` shows a Battle and passes it keys and clicks. Things that happen after a pause go through after();
   Space skips the pause. `explore.py` starts fights (meet, start_fight).
 
+- Experience and treasure: `Adventure.after_fight()` (experience, the room's treasure, the master's reward), `pick_up()`,
+  `loot` (this trip's gold, shared at home), `back_to_town(carried)`, `rest()`, `raise_dead()`. A lair lists its treasure in
+  `finds` and its `master` (see `warrens.py`). `Cave.taken` and `Adventure.broken` must be saved later.
+- Nobody goes up a level yet: that is milestone 3. The sheet and the inn say when there is enough experience.
+
 ## Later milestones (see "Build order" in the design)
 2 fighting; 3 shops, gear, character sheet, Grenn caves; 4 spells, Tusk hall, Coiled Dark;
 5 the wilds, Mire-folk, shrine, traitor, ending, saving; 6 random cave and levels past 6.
@@ -99,8 +103,6 @@ None yet.
 
 ## Questions for the owner
 Not needed for step 1. Ask before the step that needs them:
-- Before step 5: answered. Monsters that ran away (`Battle.fled`) give experience, but less. Half is Claude's suggestion,
-  told to the owner: put the number in `rules_tables.py` as OUR RULE.
 - Before step 6: there is no rule in `rules_tables.py` for forcing a door. Suggest one (by Strength) and ask.
 
 ## What the owner likes
@@ -110,6 +112,11 @@ Not needed for step 1. Ask before the step that needs them:
 - The sounds, except harsh or buzzy ones: the first door creak had to go. An AI can't hear, so ask.
 
 ## Log
+- 2026-12-15 (Claude): step 5 done. The owner decided: rest as long as needed (the book's slow healing), and level 2 after
+  clearing the warrens. My choices, told to the owner: the chief's reward is a whole level's experience for each class;
+  the dead wake with 1 hit point; the gate stays shut while anybody is dead or unconscious; treasure is shared equally.
+  The warrens hold about 500 gold (388 to 597) without the junk store and the secret stash, which can't be reached yet.
+  The ready-made four, all at 1 hit point, are well in 2 to 4 days. Played by script only, not by hand.
 - 2026-12-15 (Claude): step 4 done. The owner decided: the fallen are dragged along in a retreat, and Gnawers run on the
   ordinary 6 or less on a d20. My choices, told to the owner: each hero runs on their own with R and the fight ends when
   all who can walk are out; nobody follows the party; a monster stops when it comes next to a fighter with a hand weapon;

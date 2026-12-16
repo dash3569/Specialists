@@ -444,7 +444,7 @@ class FightScreen:
             if down:
                 words += f"\n\n{'Dragged along' if self.battle.winner == 'fled' else 'Bandaged'}, but out cold: {', '.join(down)}."
             if dead:
-                words += f"\n\nDead: {', '.join(dead)}."
+                words += f"\n\nDead: {', '.join(dead)}. The chapel in Thornwatch can bring them back."
             self.say("You got away" if self.battle.winner == "fled" else "You have won!", words + "\n\n(Space to go on)")
         else:
             self.say("Everybody is down", "The torch rolls away and goes out.\n\n(Space to go on)")

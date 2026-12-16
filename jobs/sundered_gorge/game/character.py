@@ -251,6 +251,12 @@ class Character:
             return 0
         return rules.thief_skill(skill, self["level"], min(19, self["abilities"]["DEX"]), self["race"])
 
+    def gain(self, experience):
+        """Add experience, with what this hero gets on top. Returns how much it was."""
+        got = int(experience * rules.xp_percent(self["class"], self["race"], self["abilities"]) / 100)
+        self["experience"] += got
+        return got
+
     def prepare(self, name):
         """Have a spell ready after the next night's rest. If every slot of its level is taken, the oldest choice gives
         way. Returns False if this hero can't prepare it."""

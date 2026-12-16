@@ -10,7 +10,7 @@ import random
 
 from soundkit import RATE, Sounds, write_wav
 
-NAMES = ("click", "page", "dice", "step1", "step2", "bump", "door", "stuck", "locked", "room", "town", "torch")
+NAMES = ("click", "page", "dice", "step1", "step2", "bump", "door", "stuck", "locked", "room", "town", "torch", "coins")
 
 
 def layers(*parts):
@@ -113,6 +113,9 @@ def make_all():
                                  (0.34, 0.5, tone(262, 262, 1.2, 4, (1, 0.3, 0.2), attack=0.03))), 0.19, 0.3), 0.24),
         "town": peak(echo(layers((0, 1, tone(392, 391, 1.4, 4, bell)), (0.42, 0.9, tone(330, 329, 1.6, 4, bell))), 0.23, 0.25), 0.24),
         "torch": peak(burning(), 0.10),
+        # soft clinks of a purse: rounded tones, nothing harsh
+        "coins": peak(layers(*((t, v, tone(hz, hz * 0.99, 0.16, 6, (1, 0.0, 0.3, 0.12))) for t, v, hz in (
+            (0, 0.8, 1180), (0.07, 0.6, 1420), (0.13, 1, 1060), (0.22, 0.5, 1580), (0.3, 0.7, 1240)))), 0.16),
     }
 
 

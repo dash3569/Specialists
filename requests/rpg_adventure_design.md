@@ -49,6 +49,10 @@ goes out again. Treasure carried home is experience (1 xp per gold piece).
 - **Death:** a character who dies can be brought back at Thornwatch's chapel at no cost.
 - **Experience:** shared equally by all 4, including anyone who died on the trip.
   Monsters that ran away give some too, but less than beaten ones (half, unless the owner says otherwise).
+- **Healing in town:** wounds heal slowly, 1 hit point a day, faster with the party's cleric. "Beds at the inn" rests
+  until everybody is well, and the day counter moves on. The chapel brings the dead back with 1 hit point.
+- **Beating a lair's master** gives a one-time experience reward, so the party reaches level 2 after the Gnawer
+  warrens. Treasure stays modest, so gold keeps its worth in the shops.
 - **If all 4 die:** the Thornwatch guards carry them back and they are revived, but they lose half the
   treasure they found on that trip. Gold and gear they already had are safe.
 

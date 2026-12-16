@@ -185,6 +185,8 @@ class Sheet(Menu):
         level = hero["level"]
         needs = rules.XP_FOR_LEVEL[hero["class"]]
         more = f" (next level at {needs[level]:,})" if level < len(needs) else ""
+        if level < len(needs) and hero["experience"] >= needs[level]:
+            more = f" (enough for level {level + 1})"
         window.text_to_fit(LEFT + 100, 150, f"Experience {hero['experience']:,}{more}", WIDE - 100, 12, FADED, theme.MONO,
                            False)
 
@@ -237,4 +239,5 @@ class Sheet(Menu):
         self.heading(window, RIGHT, 420, "In the pack")
         for i, item in enumerate(hero["items"][:6]):
             self.row(window, RIGHT, 456 + i * 22, item["name"].capitalize(), f"   {item['count']}" if item["count"] > 1 else "")
-        self.row(window, RIGHT, 596, "Gold", f"   {hero['gold']:g}")
+        self.row(window, RIGHT, 596, "Gold", f"   {hero['gold']:g}",
+                 f"+{self.adventure.loot} to share" if self.adventure.loot else "")

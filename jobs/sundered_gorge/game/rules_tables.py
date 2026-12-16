@@ -394,6 +394,22 @@ DEATH_AT = -10
 # into a later expansion can catch up). Levelling up is free: rest in town with enough
 # experience and the character goes up, one level per rest, and never above MAX_LEVEL in this adventure.
 TRAINING_COST_PER_LEVEL = 0
+XP_PER_GOLD = 1
+FLED_XP = 1 / 2          # OUR RULE: a monster that ran away gives this part of its experience
+CARRIED_HOME_KEEPS = 1 / 2   # OUR RULE: when the whole party falls, this part of the trip's treasure is left
+HEALED_PER_DAY = 1       # by resting; a cleric's spells come on top
+
+
+def xp_percent(char_class, race, abilities):
+    """What a character gets of every experience point: 100, or more for a high prime score and for humans."""
+    prime = CLASSES[char_class]["prime"]
+    return 100 + (10 if abilities[prime] >= 16 else 0) + RACES[race].get("xp_bonus_percent", 0)
+
+
+def lair_reward(char_class, level):
+    """OUR RULE: beating a lair's master teaches each character as much as their class needs to get from the level
+    before this one to this one. It is given once for each lair, to all four, with nothing added."""
+    return XP_FOR_LEVEL[char_class][level - 1] - XP_FOR_LEVEL[char_class][level - 2]
 
 
 # ---------------------------------------------------------------- monsters (the game makes its own)

@@ -20,7 +20,7 @@ SAID = {
     "locked": ("A locked door", "A good lock, and well oiled. Somebody cares about what is in there.\n\n"
                                 "(Picking locks isn't built yet.)"),
 }
-WON = "The fight is won.\n\n(Experience and treasure aren't built yet.)"
+WON = "The fight is won."
 RAN = "You catch your breath. They are still in there, and they know you now."
 
 
@@ -137,6 +137,10 @@ class Explore:
             self.story = TUNNELS
         if thing:
             self.story = (self.story[0], thing.look)
+        found = self.adventure.pick_up(cave, cave.at)
+        if found:
+            self.window.play("coins", .2)
+            self.story = (self.story[0], "\n\n".join([self.story[1], *found]))
 
     def meet(self, room_before, came_from):
         """Somebody who wants to fight may live here."""
@@ -149,13 +153,16 @@ class Explore:
         battle = Battle.in_room(self.cave, room, came_from, self.adventure.heroes)
 
         def is_over(winner):
+            gains = self.adventure.after_fight(self.cave, room, battle, came_from)
             if winner == "monsters":
-                self.adventure.back_to_town()
+                self.adventure.back_to_town(carried=True)
                 self.go_home(True)
                 return
-            self.cave.after_fight(room, battle, came_from)
             self.figures = inhabitants(self.cave.level, self.cave.beaten, self.cave.survivors)
-            self.story = ("Back in the tunnel", RAN) if winner == "fled" else (self.story[0], WON)
+            title, words = ("Back in the tunnel", RAN) if winner == "fled" else (self.story[0], WON)
+            self.story = (title, "\n\n".join([words, *gains]))
+            if any("gold" in line for line in gains):
+                self.window.play("coins")
             self.stand()
             self.window.show(self)
         title, words = self.story

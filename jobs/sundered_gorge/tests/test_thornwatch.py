@@ -54,9 +54,31 @@ class Town(unittest.TestCase):
                 self.assertEqual(self.town.note, (sign, not_yet))
             elif name == "gate":
                 self.assertIsInstance(self.town.window.shown, Explore)
+            elif name in ("beds", "chapel"):                        # nobody is hurt or dead
+                self.assertEqual(self.town.note[0], sign)
             else:
                 self.assertIsNone(self.town.note)
                 self.assertIn(self.town.adventure.rumour(), self.town.story[1])
+
+    def test_the_chapel_then_a_bed_then_the_gate(self):
+        heroes = self.town.adventure.heroes
+        heroes[0]["condition"], heroes[0]["hit_points"], heroes[3]["hit_points"] = "dead", -11, -2
+        self.town.visit("gate")
+        self.assertIsNone(self.town.window.shown)
+        self.assertIn("Bram and Pip can't", self.town.note[1])
+        self.town.visit("beds")
+        self.assertIn("but for Bram", self.town.story[1])
+        self.town.visit("chapel")
+        self.assertEqual((heroes[0]["condition"], heroes[0]["hit_points"]), ("alive", 1))
+        self.town.visit("beds")
+        self.assertIn("well again", self.town.story[1])
+        self.assertNotIn("level", self.town.story[1])
+        heroes[0]["experience"], heroes[0]["hit_points"] = 5000, 1
+        self.town.visit("beds")
+        self.assertIn("earned a level", self.town.story[1])
+        self.assertTrue(all(hero["hit_points"] == hero["max_hit_points"] for hero in heroes))
+        self.town.visit("gate")
+        self.assertIsInstance(self.town.window.shown, Explore)
 
     def test_leaving_needs_to_be_chosen_twice(self):
         self.town.back()
