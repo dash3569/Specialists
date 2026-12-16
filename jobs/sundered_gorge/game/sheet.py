@@ -126,7 +126,7 @@ class Sheet(Menu):
 
     def heal(self, friend):
         self.says = spells.heal_outside(self.hero, friend) or "That can't be done now."
-        self.window.play("room")
+        self.window.play("heal")
         self.redraw()
 
     def back(self):

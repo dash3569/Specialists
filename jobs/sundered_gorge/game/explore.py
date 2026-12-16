@@ -167,6 +167,7 @@ class Explore:
 
     def start_fight(self):
         (room, came_from), self.fight, self.waiting = self.fight, None, None
+        self.window.play("danger")
         battle = Battle.in_room(self.cave, room, came_from, self.adventure.heroes)
 
         def is_over(winner):
@@ -188,7 +189,7 @@ class Explore:
                   for i, ((_, look), side) in enumerate(zip(self.band.members, BESIDE))]
         self.figures = inhabitants(cave.level, cave.beaten, cave.survivors) + people
         self.big_map = False
-        self.window.play("room")
+        self.window.play("danger")
         words = f"{self.band.name[0].upper()}{self.band.name[1:]} in the torchlight!"
         chance = wandering.talk_chance(self.adventure.heroes)
         self.story = ("Somebody is coming", f"{words}\n\nHiding works {wandering.rules.HIDE_CHANCE} times in 100. " + (
@@ -239,9 +240,7 @@ class Explore:
             return
         hero, rolled, needs, heard = self.adventure.force_door(self.cave)
         done = rolled <= needs
-        self.window.play("stuck", 0.3)
-        if done:
-            self.window.play("door")
+        self.window.play("crash" if done else "stuck")
         words = f"{hero['name'].split()[0]} throws a shoulder at it. Rolled {rolled}, needs {needs} or less. " + (
             "It bursts open!" if done else "It groans, and holds.")
         self.story = ("The door gives way" if done else "A jammed door", words + (f"\n\n{COMING}" if heard else "") + (

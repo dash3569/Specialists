@@ -149,14 +149,14 @@ town.adventure.heroes[0]["hit_points"] = 20
 w.canvas.event_generate("<Button-1>", x=int(w.x(400)), y=int(w.y(600))); root.update(); shot("13_sheet_cave"); keys("Escape")
 assert w.screen is cave
 keys(*["Up"] * 3); shot("1_cave")
-keys("Up", "Up", "Up", "m"); shot("2_map"); keys("m")
+keys("Up", "m"); assert w.screen is cave and cave.big_map; shot("2_map"); keys("m")       # one more step is the big den
 for at, name in [((21, 9), "6_rats"), ((12, 4), "7_chief"), ((5, 10), "8_nest")]:
     cave.cave.at = at
     cave.cave.look()
     cave.stand()
     cave.look_round(None)
     w.redraw()
-    shot(name)
+    assert w.screen is cave; shot(name)
 cave.cave.at = (12, 11); cave.cave.facing = 0; cave.stand(); keys("Up")          # the big den, and lose
 fight = w.screen; assert type(fight).__name__ == "FightScreen"
 for hero in town.adventure.heroes: hero["hit_points"] = 3

@@ -121,6 +121,14 @@ The lairs are lower near the mouth and more dangerous further up.
    members are acolytes, their risen dead (undead, so the cleric's turning matters), and the
    Lantern-Keeper, a priest who casts hold person and keeps the traitor's letters.
 
+### The later caves must feel bigger than the warrens (the owner asked for this on 2026-12-16)
+The owner finds the warrens cramped. They are meant to be low and narrow; the caves after them are not.
+- **Higher ceilings:** each cave sets its own ceiling height in the first-person view, so the Tusk hall towers over
+  the party. Today `cave_art.py` draws every cave equally high (`TALL`), and `low_roof` only changes the fights.
+  Build this at the start of the Grenn caves (milestone 3).
+- **Wider tunnels and bigger rooms:** two or three squares across instead of one. The Coiled Dark may still twist.
+- **A look of its own for each cave**, such as its own stone colour.
+
 ### The shrine is the major dungeon: three levels deep
 Too big to clear in one trip; the party goes in, falls back to Thornwatch and returns.
 1. **The upper shrine:** the cult's halls, with acolytes on their rounds.
@@ -131,8 +139,10 @@ A shortcut, once found, lets the party skip the upper level on later trips.
 ### The random cave (only after the main quest)
 - A crack in the gorge wall that stays shut until the Lantern-Keeper is beaten and the traitor exposed.
   The ending opens it. Before that the party can see the crack but not get in.
-- It is rolled as the party explores, using the solo dungeon tables (see endless_dungeon_idea.md), and then
-  stays the same (layout, map, cleared rooms, treasure left behind) when the party goes home and returns.
+- The whole cave is rolled when the party first walks in (the owner agreed to this on 2026-12-16, instead of bit by
+  bit while exploring), using the solo dungeon tables (see endless_dungeon_idea.md). The player still only sees what
+  has been explored. It then stays the same (layout, map, cleared rooms, treasure left behind) when the party goes
+  home and returns.
 - A new cave is rolled only when this one is cleared, or when the player chooses to give up on it. The
   current cave is part of the save game.
 - The six main lairs are designed by hand, not rolled.

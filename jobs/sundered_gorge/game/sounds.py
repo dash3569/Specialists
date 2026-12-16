@@ -10,7 +10,8 @@ import random
 
 from soundkit import RATE, Sounds, write_wav
 
-NAMES = ("click", "page", "dice", "step1", "step2", "bump", "door", "stuck", "locked", "room", "town", "torch", "coins")
+NAMES = ("click", "page", "dice", "step1", "step2", "bump", "door", "stuck", "locked", "room", "town", "torch", "coins",
+         "miss", "hit", "wound", "shot", "fall", "down", "danger", "won", "lost", "magic", "heal", "flames", "cloth", "crash")
 
 
 def layers(*parts):
@@ -88,6 +89,30 @@ def burning():
     return out
 
 
+def fighting():
+    """The sounds of a fight. Soft and low on purpose: the owner dislikes harsh or buzzy ones."""
+    drum = layers((0, 1.0, tone(95, 52, 0.4, 4)), (0, 0.25, rush(0.1, 600, 200, 5)))
+    body = layers((0, 1.0, tone(105, 50, 0.22, 5)), (0.02, 0.5, rush(0.2, 700, 200, 4, 0.01, 4)))
+    def notes(*which):                                      # (start, loudness, pitch)
+        return layers(*((t, v, tone(hz, hz, 1.0, 4, (1, 0.35, 0.12), attack=0.02)) for t, v, hz in which))
+    return {
+        "miss": peak(rush(0.26, 500, 1700, 2, 0.1, 21), 0.13),
+        "hit": peak(layers((0, 1.0, tone(170, 75, 0.14, 5)), (0, 0.6, rush(0.09, 1800, 500, 5, seed=22))), 0.28),
+        "wound": peak(layers((0, 1.0, tone(120, 58, 0.22, 4)), (0, 0.4, rush(0.12, 800, 250, 5, seed=23))), 0.30),
+        "shot": peak(layers((0, 0.7, tone(240, 170, 0.12, 5, (1, 0.3))), (0.03, 0.8, rush(0.2, 1500, 900, 3, 0.04, 24))), 0.18),
+        "fall": peak(layers((0, 0.8, body), (0.16, 0.5, body)), 0.26),
+        "down": peak(echo(layers((0, 1.0, body), (0.1, 0.6, tone(196, 147, 0.7, 3, (1, 0.3), attack=0.03))), 0.2, 0.25, 2), 0.28),
+        "danger": peak(echo(layers((0, 0.8, drum), (0.24, 1.0, drum)), 0.19, 0.2, 2), 0.30),
+        "won": peak(echo(notes((0, 0.7, 196), (0.16, 0.7, 247), (0.32, 0.8, 294), (0.5, 1.0, 392)), 0.21, 0.2, 2), 0.24),
+        "lost": peak(echo(notes((0, 0.9, 196), (0.3, 0.9, 175), (0.62, 1.0, 131)), 0.23, 0.25, 2), 0.24),
+        "magic": peak(echo(notes((0, 0.6, 440), (0.07, 0.6, 554), (0.14, 0.7, 659), (0.21, 0.6, 880)), 0.15, 0.3), 0.18),
+        "heal": peak(echo(notes((0, 0.8, 330), (0.18, 0.8, 415), (0.36, 0.7, 494)), 0.2, 0.25, 2), 0.20),
+        "flames": peak(layers((0, 1.0, rush(0.9, 400, 1100, 2.5, 0.12, 25)), (0.05, 0.5, tone(80, 60, 0.6, 3, attack=0.08))), 0.24),
+        "cloth": peak(layers((0, 0.8, rush(0.16, 900, 1600, 3, 0.05, 26)), (0.2, 0.7, rush(0.14, 1500, 800, 3, 0.04, 27))), 0.13),
+        "crash": peak(echo(layers((0, 1.0, body), (0.02, 0.8, rush(0.35, 1500, 300, 4, seed=28)), (0.18, 0.6, body)), 0.15, 0.25, 2), 0.34),
+    }
+
+
 def make_all():
     """name -> samples. The last number of each is how loud it is, 0 to 1."""
     bell, box = (1.0, 0.0, 0.5, 0.0, 0.25), (1.0, 0.6, 0.3)
@@ -97,6 +122,7 @@ def make_all():
                                                r.uniform(700, 1500)) for k in range(9)])]
     thud = layers((0, 1.0, tone(120, 55, 0.2, 5)), (0, 0.5, rush(0.12, 900, 200, 5)))
     return {
+        **fighting(),
         "click": peak(layers((0, 1, tone(520, 380, 0.05, 5, box)), (0, 0.4, rush(0.02, 3000, 1200, 5))), 0.16),
         "page": peak(layers((0, 0.7, rush(0.16, 1800, 5200, 1.5, 0.06, 2)), (0.15, 1, rush(0.12, 5200, 1500, 4, 0.02, 3))), 0.16),
         "dice": peak(layers(*rattle), 0.30),

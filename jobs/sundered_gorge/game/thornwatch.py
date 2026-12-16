@@ -97,7 +97,7 @@ class Thornwatch(Menu):
         self.story = ("At the chapel", f"The priest talks for a long time to somebody who isn't there.\n\n{' and '.join(raised)} "
                                        f"{'opens their' if len(raised) == 1 else 'open their'} eyes, very weak. A few days in bed "
                                        "would help.")
-        self.window.play("room")
+        self.window.play("heal")
         self.redraw()
 
     def come_home(self, carried=False):

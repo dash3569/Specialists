@@ -14,6 +14,7 @@ from sheet import Sheet
 
 LEFT, TOP = VIEW[0] + 6, VIEW[1] + 6
 WIDE, HIGH = (VIEW[2] - VIEW[0] - 12) // theme.PIXEL, (VIEW[3] - VIEW[1] - 12) // theme.PIXEL
+LANDS, FALLS = 280, 480              # milliseconds after the dice: the blow is heard, and then the fall
 WALK, READ, GLANCE = 70, 900, 250    # milliseconds: for one square, to read a roll, when nothing much happened
 ARROWS = {"up": (0, -1), "right": (1, 0), "down": (0, 1), "left": (-1, 0)}
 OURS, THEIRS = "#6f97c8", "#a8402f"
@@ -74,6 +75,7 @@ class FightScreen:
         self.is_over, self.title_screen = is_over, title_screen
         self.window = None
         self.roll = None             # (title, Strike, notes): shown in place of the story
+        self.silent = set()          # those whose fall has been heard already
         self.next = None             # what happens by itself after a pause; nothing can be chosen meanwhile
         self.leaving = False
         self.sure = None             # the hero who was warned about running past an enemy, and may press R again
@@ -95,6 +97,24 @@ class FightScreen:
             self.faces[piece] = f"piece {piece.look}", looks[piece.look]
         FightScreen.pictures += 1
         self.name = f"floor {FightScreen.pictures}"
+
+    # ---------- sounds ----------
+    def hear(self, milliseconds, name):
+        """Play something a moment from now, unless the fight isn't on the screen any more."""
+        self.window.later(milliseconds, lambda: self.window.screen is self and self.window.play(name, .05))
+
+    def hear_blow(self, piece, blow):
+        if piece.side == "heroes" and piece.shoots():
+            self.window.play("shot")
+        self.hear(LANDS, "miss" if not blow.hit else "hit" if piece.side == "heroes" else "wound")
+
+    def hear_falls(self):
+        """Somebody may have gone down since the last time."""
+        fallen = [piece for piece in self.battle.beaten + self.battle.heroes
+                  if not piece.body.standing and piece not in self.silent]
+        self.silent = {piece for piece in self.battle.beaten + self.battle.heroes if not piece.body.standing}
+        if fallen:
+            self.hear(FALLS, "down" if any(piece.side == "heroes" for piece in fallen) else "fall")
 
     # ---------- time ----------
     def after(self, milliseconds, action):
@@ -168,6 +188,7 @@ class FightScreen:
             self.casting = None
             self.swap()
         elif name == "e":
+            self.casting = None
             self.end()
             return
         elif name == "r":
@@ -175,6 +196,7 @@ class FightScreen:
             self.run(sure is battle.active)
             return
         elif name == "b":
+            self.casting = None
             ally = next(iter(battle.tendable(battle.active)), None)
             if ally:
                 self.tend(ally)
@@ -307,6 +329,7 @@ class FightScreen:
 
     def show_roll(self, piece, target, tied, blow, doing="attacks"):
         self.window.play("dice")
+        self.hear_blow(piece, blow)
         notes = [f"{cap(target.name)} turned away: a free swing from behind."] if doing == "swings at" else []
         if blow.multiplier > 1:
             notes.append(f"From behind: the damage dice count {blow.multiplier} times!")
@@ -320,6 +343,7 @@ class FightScreen:
     def tend(self, ally):
         hero = self.battle.active
         self.battle.tend(hero, ally)
+        self.window.play("cloth")
         self.say(hero.name, f"Ties a bandage round {ally.name}'s wounds. The bleeding stops.")
         self.carry_on()
 
@@ -354,7 +378,7 @@ class FightScreen:
     def cast(self, name, spot):
         hero, tied = self.battle.active, self.battle.tied
         self.stop_casting()
-        self.window.play("room")
+        self.window.play({"cure light wounds": "heal", "burning hands": "flames"}.get(name, "magic"))
         words = spells.cast(self.battle, hero, name, spot)
         if tied and name in ("magic missile", "burning hands"):
             words += "\n\nBoth sides act at once: the damage lands when everybody has acted."
@@ -372,6 +396,8 @@ class FightScreen:
     def swap(self):
         hero = self.battle.active
         name = self.battle.swap(hero)
+        if name:
+            self.window.play("cloth")
         self.say(hero.name, f"Takes the {called(name)} in hand." if name else "Can't change weapons after attacking."
                  if hero.swings else "Has no other weapon.")
 
@@ -410,6 +436,7 @@ class FightScreen:
     # ---------- what happens by itself ----------
     def carry_on(self, pause=READ):
         """After anything that was done: show it, and let the monsters act if it is their turn."""
+        self.hear_falls()
         self.window.redraw()
         if self.battle.turn == "monsters":
             self.after(pause, self.monster)
@@ -433,6 +460,8 @@ class FightScreen:
         self.show_swings(piece, swings, was_tied, lambda: self.show_walk(piece, came_from, way, strikes))
 
     def tell_the_end(self):
+        if self.battle.winner != "fled":
+            self.window.play("won" if self.battle.winner == "heroes" else "lost")
         if self.battle.winner in ("heroes", "fled"):
             down = [piece.name for piece in self.battle.heroes if piece.body.unconscious]
             dead = [piece.name for piece in self.battle.heroes if piece.body.character["condition"] == "dead"]

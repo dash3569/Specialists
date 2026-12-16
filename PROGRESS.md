@@ -2,14 +2,14 @@
 
 Whoever is working updates this after every step. Newest notes at the top of the log.
 
-**Now:** milestone 2, step 6 is complete: wandering monsters (fight, hide or talk) and forcing jammed doors. Start the game with
+**Now:** milestone 2 is built and checked; the owner has not played it yet. Start the game with
 `python3 jobs/sundered_gorge/game/main.py`.
 **Half done:** nothing. `settings.txt` shows as changed in git: that is the owner's own model choice, not a cut-off
 step. Leave it alone and keep it out of commits.
 **Not part of the RPG, and not cut off:** on 2026-12-15 the owner had Star Swarm (`jobs/star_swarm/`) rewritten, and
 `tools/harness.py` now clicks Start in the games it tests. Finished, tested and committed.
 `rules/tkinter_games.md` also shows as changed: lessons written by the specialists, not by the RPG work. Not committed.
-**Next step:** when the owner says go: step 7, fight sounds and a full check; then the owner plays it.
+**Next step:** the owner plays milestone 2. Fix what they find. Milestone 3 only when they say go.
 Stop after every step so the owner can check usage.
 
 ## Milestone 2: fighting in the warrens (plan shown to the owner on 2026-12-15, no changes asked for)
@@ -29,7 +29,7 @@ Stop after every step so the owner can check usage.
       fighter's "hold the line", and the party's retreat by the way it came in (R)
 - [x] 5. After a fight: experience, treasure, resting, death and what happens if all four fall
 - [x] 6. Wandering monsters, and forcing jammed doors (noise can attract them)
-- [ ] 7. Fight sounds and a full check; then the owner plays it
+- [x] 7. Fight sounds and a full check (the owner still has to play it)
 
 ## Milestone 1: make a party and walk the Gnawer warrens (no fighting yet)
 - [x] 1. Game folder, main window, title screen, Credits / License screen
@@ -115,6 +115,13 @@ Not needed for step 1. Ask before the step that needs them:
 - The sounds, except harsh or buzzy ones: the first door creak had to go. An AI can't hear, so ask.
 
 ## Log
+- 2026-12-16 (Claude): step 7 done. 14 sounds for fights, spells, healing, doors and danger (`fighting()` in `sounds.py`).
+  Nobody has listened to them yet: ask the owner. `tests/test_bot.py` plays whole trips with random keys; it found that
+  ending a turn or bandaging while aiming a spell left the next hero aiming it, which could crash (fixed).
+  `play_through.py` walked into the den before its map, rats, chief and nest pictures, so those showed a fight; fixed.
+  All 169 tests, the full check and the play-through pass. Design, decided by the owner: the random cave is rolled whole
+  when the party first walks in, and the later caves get higher ceilings, wider tunnels and their own look. The wilds
+  stay in milestone 5 (the owner was asked about moving them up, and said no).
 - 2026-12-15 (Claude): step 6 done. The owner agreed to the door rule: strongest hero, a die, better odds with Strength, try
   again, each try is noise. My choices, told to the owner: 10 squares walked are one turn, so the die for wanderers is
   rolled every 30 squares; hiding works 50%, talking 40% changed by the best Charisma; rats can't be talked to and never run
