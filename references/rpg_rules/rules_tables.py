@@ -396,6 +396,20 @@ SEARCH_DIE = "1d6"
 SEARCH_UP_TO, SEARCH_UP_TO_ELF, SEARCH_UP_TO_THIEF = 1, 2, 3
 # OUR RULE: a healing potion gives this many hit points back.
 POTION_HEALS = "1d8+1"
+# ---------------------------------------------------------------- the shops of Thornwatch (OUR RULES, all of them)
+# Armour and weapons cost what their tables say. The smith buys at this part of the price, and never magic.
+SELL_PART = 1 / 2
+HEALING_COST_PER_POINT = 1       # gold, at the chapel. Bringing back the dead is free
+STORE = {"healing potion": 40, "flask of oil": 6, "torch": 0.1, "rope": 1, "rations": 0.5}
+STORE_NOTES = {
+    "healing potion": "Gives 2 to 9 hit points back. Anybody can drink it, in a fight too (D).",
+    "flask of oil": "Burns. Throw it in a fight (O): 1 to 6 damage where it lands, and 1 to enemies beside that.",
+    "torch": "Your torches don't burn down, so you won't need more for now.",
+    "rope": "It has no use in the lairs yet.",
+    "rations": "It has no use yet. The journeys through the wilds come later.",
+}
+# A burning flask always lands where it is thrown. range: fight squares.
+OIL = {"range": (4, 0), "reach": 1, "damage": "1d6", "splash": 1}
 
 
 def search_up_to(char_class, race):

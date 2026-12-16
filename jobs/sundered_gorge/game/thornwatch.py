@@ -1,10 +1,10 @@
 """Thornwatch, the safe town: a menu of its places. Pictures of them come later."""
-import rules_tables as rules
 import theme
 from explore import Explore
 from menu import Button, Menu
 from parts import VIEW, draw_cards, draw_keys, draw_story, draw_wilds, small
 from sheet import Sheet
+from shop_screen import Shop
 from warrens import WARRENS
 
 # name, what the sign says, what is seen from outside, what it is for (None: it is open)
@@ -14,9 +14,9 @@ PLACES = (
     ("beds", "Beds at the inn", "Straw, a blanket and a bolt on the door. Rest until everybody is well.", None),
     ("chapel", "The chapel", "Healing and potions, and the dead brought back for nothing.", None),
     ("smithy", "The smithy", "Swords, shields and armour. You hear it before you see it.",
-     "The smith is still lighting the fire. The shops come later."),
+     None),
     ("store", "The general store", "Rope, torches, oil and rations, and a bell on the door.",
-     "The shelves are still empty. The shops come later."),
+     None),
 )
 ROW = 60                     # from one place to the next
 ARRIVE = ("You reach Thornwatch", "The last walled town before the wilds. Guards look you over from the wall, shrug, "
@@ -56,8 +56,12 @@ class Thornwatch(Menu):
         if name == "beds":
             self.rest()
             return
-        if name == "chapel":
+        if name == "chapel" and self.adventure.dead():
             self.pray()
+            return
+        if name in ("smithy", "store", "chapel"):
+            self.window.play("door")
+            self.window.show(Shop(self.adventure, name, self))
             return
         if name == "gate":
             cannot = [hero["name"].split()[0] for hero in self.adventure.heroes
@@ -74,26 +78,28 @@ class Thornwatch(Menu):
                 self.say(sign, not_yet)
 
     def rest(self):
-        if not self.adventure.hurt():
+        if not self.adventure.hurt() and not self.adventure.ready_to_rise():
             self.say("Beds at the inn", "Everybody who could use a bed is well already.")
             return
         days = self.adventure.rest()
+        if not days:
+            self.adventure.night()
+            days = 1
+        risen = self.adventure.level_up()
         words = f"{'A day passes' if days == 1 else f'{days} days pass'}. Soup, sleep and clean bandages."
         dead = self.adventure.dead()
         words += f"\n\nEverybody is well, but for {' and '.join(hero['name'].split()[0] for hero in dead)}: that is work " \
                  "for the chapel." if dead else "\n\nEverybody is well again, and every spell is ready."
-        if any(rules.level_for_xp(hero["class"], hero["experience"]) > hero["level"] for hero in self.adventure.heroes):
-            words += "\n\n(Somebody has earned a level. Levelling up isn't built yet.)"
-        self.story = ("Rested", words)
-        self.window.play("town")
+        if risen:
+            words = words.split("\n\n")[0] + "\n\n" + "\n".join(risen)
+            if self.adventure.ready_to_rise():
+                words += "\nAnother night would teach more."
+        self.story = ("Stronger" if risen else "Rested", words)
+        self.window.play("won" if risen else "town")
         self.redraw()
 
     def pray(self):
         raised = [hero["name"].split()[0] for hero in self.adventure.raise_dead()]
-        if not raised:
-            self.say("The chapel", "\"Nobody to bring back? Good. Keep it that way.\"\n\nHealing for gold and potions come "
-                                   "with the shops.")
-            return
         self.story = ("At the chapel", f"The priest talks for a long time to somebody who isn't there.\n\n{' and '.join(raised)} "
                                        f"{'opens their' if len(raised) == 1 else 'open their'} eyes, very weak. A few days in bed "
                                        "would help.")
@@ -109,6 +115,9 @@ class Thornwatch(Menu):
             lines.append(f"{' and '.join(dead)} must go to the chapel.")
         elif self.adventure.hurt():
             lines.append("Some of you could use a bed.")
+        risen = [hero["name"].split()[0] for hero in self.adventure.ready_to_rise()]
+        if risen:
+            lines.append(f"A night at the inn, and {' and '.join(risen) if len(risen) < 4 else 'all of you'} will be a level higher.")
         self.story = (title, "\n\n".join(lines))
         self.window.play("town")
         self.window.show(self)

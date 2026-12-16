@@ -21,9 +21,26 @@ CHOOSE = {
 }
 
 
+OIL = "flask of oil"             # not a spell, but it is aimed like one
+
+
+def ready_to_learn(hero):
+    """The magic-user spells of this hero's levels that work in the game so far."""
+    return [name for name in CHOOSE if rules.SPELLS[name]["class"] == hero["class"]]
+
+
+def choices(hero):
+    """What this hero can choose to have ready: only the spells that work in the game so far."""
+    return [name for name in hero.castable_spells() if name in CHOOSE]
+
+
+def table(name):
+    return rules.OIL if name == OIL else rules.SPELL_NUMBERS[name]
+
+
 def numbers(caster, name, what):
     """A number that grows with the caster's level."""
-    base, each = rules.SPELL_NUMBERS[name][what]
+    base, each = table(name)[what]
     return base + each * caster.body.character["level"]
 
 
@@ -49,7 +66,7 @@ def why_not(caster):
 
 def aims(battle, caster, name):
     """The squares that may be clicked."""
-    if CHOOSE[name] is None:
+    if name != OIL and CHOOSE[name] is None:
         return {caster.at}
     reach = numbers(caster, name, "range")
     near = {spot for spot in battle.squares if far(spot, caster.at) <= reach}
@@ -79,7 +96,7 @@ def squares(battle, caster, name, spot):
         at = ring.index((dx, dy))
         front = {(caster.at[0] + x, caster.at[1] + y) for x, y in (ring[at - 1], ring[at], ring[(at + 1) % 8])}
         return front & set(battle.steps_from(caster.at))
-    reach = rules.SPELL_NUMBERS[name].get("reach", 0)
+    reach = table(name).get("reach", 0)
     return {one for one in battle.squares if far(one, spot) <= reach}
 
 
@@ -89,7 +106,7 @@ def touched(battle, caster, name, spot):
     if name == "bless":
         return [friend for friend in battle.heroes if friend.standing and friend.at in covered
                 and not any(foe.at in battle.steps_from(friend.at) and not foe.asleep for foe in battle.monsters)]
-    if name in ("sleep", "magic missile", "burning hands"):
+    if name in ("sleep", "magic missile", "burning hands", OIL):
         return [foe for foe in battle.monsters if foe.at in covered and not battle.falling(foe)
                 and not (name == "sleep" and foe.asleep)]
     standing = [friend for friend in battle.heroes if friend.at in covered and can_help(friend, name)]
@@ -117,6 +134,29 @@ def cast(battle, caster, name, spot):
             battle.face(caster, spot)
     battle.finish(caster)
     return words
+
+
+def oil_left(battle):
+    return items.count([one.body.character for one in battle.heroes], OIL)
+
+
+def throw_oil(battle, piece, spot):
+    """A burning flask. Anybody can throw one, instead of attacking. Returns what happened."""
+    if piece.swings or not oil_left(battle) or spot not in aims(battle, piece, OIL):
+        raise ValueError("no oil can be thrown there now")
+    items.use_up([one.body.character for one in battle.heroes], OIL)
+    people = touched(battle, piece, OIL, spot)
+    damage = rules.roll(rules.OIL["damage"])
+    battle.log.append(f"{piece.name} throws burning oil.")
+    if piece.at != spot:
+        battle.face(piece, spot)
+    piece.swings, piece.steps = 1, 0
+    battle.harm([Harm(foe.body, damage if foe.at == spot else rules.OIL["splash"]) for foe in people])
+    battle.finish(piece)
+    middle = [foe for foe in people if foe.at == spot]
+    beside = len(people) - len(middle)
+    words = f"It bursts over {middle[0].name}: {damage} damage." if middle else "It bursts on the stones."
+    return words + (f" {beside} beside it {'is' if beside == 1 else 'are'} splashed for {rules.OIL['splash']}." if beside else "")
 
 
 def heal_outside(caster, friend):

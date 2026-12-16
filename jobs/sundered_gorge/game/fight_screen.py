@@ -195,6 +195,14 @@ class FightScreen:
             self.casting = None
             self.run(sure is battle.active)
             return
+        elif name == "o":
+            self.casting = None
+            if not spells.oil_left(battle) or battle.active.swings:
+                self.say("No oil now", f"{battle.active.name} has already attacked." if battle.active.swings else
+                         "There is no flask of oil left. The store in Thornwatch sells them.")
+            else:
+                self.aim(spells.OIL)
+                return
         elif name == "d":
             self.casting = None
             if self.drink():
@@ -377,7 +385,7 @@ class FightScreen:
 
     def aim(self, name):
         hero = self.battle.active
-        if spells.CHOOSE[name] is None:
+        if name != spells.OIL and spells.CHOOSE[name] is None:
             self.cast(name, hero.at)
         elif not spells.aims(self.battle, hero, name):
             self.stop_casting()
@@ -390,7 +398,10 @@ class FightScreen:
     def cast_at(self, spot):
         """A square was chosen while the spells are open. Choosing one that can't be reached does nothing."""
         if self.casting != "choose" and spot in spells.aims(self.battle, self.battle.active, self.casting):
-            self.cast(self.casting, spot)
+            if self.casting == spells.OIL:
+                self.throw_oil(spot)
+            else:
+                self.cast(self.casting, spot)
 
     def cast(self, name, spot):
         hero, tied = self.battle.active, self.battle.tied
@@ -403,6 +414,17 @@ class FightScreen:
         if news:
             words += "\n\n" + news
         self.say(f"{hero.name} casts {name}", words)
+        self.carry_on()
+
+    def throw_oil(self, spot):
+        hero, tied = self.battle.active, self.battle.tied
+        self.stop_casting()
+        self.window.play("flames")
+        words = spells.throw_oil(self.battle, hero, spot)
+        if tied:
+            words += "\n\nBoth sides act at once: the damage lands when everybody has acted."
+        news = self.battle.take_news()
+        self.say(f"{hero.name} throws burning oil", words + (f"\n\n{news}" if news else ""))
         self.carry_on()
 
     def point(self, spot):
@@ -543,10 +565,11 @@ class FightScreen:
         else:
             other = battle.next_weapon(battle.active) if active else None
             magic = (("C", "cast"),) if active and spells.prepared(battle.active) else ()
+            oil = (("O", "oil"),) if active and not battle.active.swings and spells.oil_left(battle) else ()
             drink = (("D", "drink"),) if active and spells.potion_for(battle, battle.active) else ()
             tend = (("B", "bandage"),) if active and any(piece.body.bleeding for piece in battle.heroes) else ()
             draw_keys(window, (("Click", "walk, attack"), ("Space", "again"), ("Tab", "next hero"),
-                               ("W", f"take {full_name(other)}" if other else "weapon"), *magic, *drink, *tend,
+                               ("W", f"take {full_name(other)}" if other else "weapon"), *magic, *oil, *drink, *tend,
                                ("R", "run"), ("E", "end"), ("Esc", "menu")))
 
     def clicked(self, spot):
@@ -559,7 +582,7 @@ class FightScreen:
         """The list of spells ready to cast, or what to do with the one chosen."""
         hero = self.battle.active
         if self.casting != "choose":
-            words = spells.CHOOSE[self.casting]
+            words = "Click where it should burst." if self.casting == spells.OIL else spells.CHOOSE[self.casting]
             if self.pointed in spells.aims(self.battle, hero, self.casting):
                 people = spells.touched(self.battle, hero, self.casting, self.pointed)
                 words += f"\n\nHere it reaches {spells.names(people)}." if people else "\n\nNobody is there."

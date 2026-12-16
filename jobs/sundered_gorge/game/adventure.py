@@ -169,6 +169,35 @@ class Adventure:
                 hero["hit_points"] = min(hero["max_hit_points"], hero["hit_points"] + rules.HEALED_PER_DAY)
             hero["spells_prepared"] = list(self.spells[hero["id"]])
 
+    def ready_to_rise(self):
+        """Those who have the experience for another level."""
+        def most(hero):
+            scores = hero["abilities"]
+            return min(rules.MAX_LEVEL, rules.level_for_xp(hero["class"], hero["experience"]),
+                       rules.race_level_limit(hero["race"], hero["class"], scores["STR"], scores["INT"]))
+        return [hero for hero in self.heroes if hero["condition"] == "alive" and hero["level"] < most(hero)]
+
+    def level_up(self):
+        """After a rest in town: one level for everybody who has earned it. Returns a line of words for each."""
+        words = []
+        for hero in self.ready_to_rise():
+            more = rules.hit_points_for_new_level(hero["class"], hero["abilities"]["CON"])
+            hero["hit_points_by_level"].append(more)
+            hero["level"] += 1
+            hero["max_hit_points"] += more
+            hero["hit_points"] += more
+            line = f"{items.first_name(hero)} is level {hero['level']} now: {more} more health"
+            if hero["class"] == "magic-user":
+                new = [name for name in spells.ready_to_learn(hero) if name not in hero["spells_known"]]
+                if new:
+                    hero["spells_known"].append(random.choice(new))
+                    line += f", and a new spell, {hero['spells_known'][-1]}"
+            while hero.spell_slots()[0] > len(self.spells[hero["id"]]) and spells.choices(hero):
+                self.spells[hero["id"]].append(spells.choices(hero)[0])
+            hero["spells_prepared"] = list(self.spells[hero["id"]])
+            words.append(line + ".")
+        return words
+
     def hurt(self):
         """Those whom rest would help."""
         return [hero for hero in self.heroes if hero["condition"] == "alive" and hero["hit_points"] < hero["max_hit_points"]]

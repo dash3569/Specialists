@@ -12,6 +12,14 @@ step. Leave it alone and keep it out of commits.
 **Next step:** the treasure list below, then milestone 3. The owner has played milestone 2 and said to go on with both.
 Stop after every step so the owner can check usage.
 
+## Milestone 3: shops, levelling up and the Grenn caves (the owner said to go on, 2026-12-16)
+- [x] 1. Levelling up at the inn, one level a night (`Adventure.level_up()`)
+- [x] 2. The smithy, the store and the chapel (`shop.py` the sums, `shop_screen.py` the screen); burning oil in fights (O)
+- [ ] 3. Each cave its own ceiling height and stone colour
+- [ ] 4. The Grenn: pictures, numbers, short bows for monsters
+- [ ] 5. The Grenn caves: the map, the lookout, runners, the Grenn's pay for clearing the warrens, choosing a cave at the gate
+- [ ] 6. A full check; then the owner plays it
+
 ## Between milestones 2 and 3: treasure (the owner asked for these four on 2026-12-16, then to go on with milestone 3)
 The owner said no to a loot screen with drops from every monster: don't build it.
 - [x] 1. Treasure drawn in the cave (`treasure.py`); it is gone once it is taken
@@ -122,6 +130,10 @@ Not needed for step 1. Ask before the step that needs them:
 - The sounds, except harsh or buzzy ones: the first door creak had to go. An AI can't hear, so ask.
 
 ## Log
+- 2026-12-16 (Claude): milestone 3, steps 1 and 2. My choices, told to the owner: the party shares one purse; the smith
+  buys at half price and never magic; healing costs 1 gold a point, a potion 40, oil 6; a magic-user learns one random new
+  spell a level. Rope, torches and rations are for sale but do nothing yet, and say so. Ammunition still isn't counted.
+  Second-level spells come with milestone 4, so level 3 gives none yet (`spells.choices()` leaves them out).
 - 2026-12-16 (Claude): the four treasure steps are done. `items.py`: potions (shared by the party; D in a fight, a button on
   the sheet), scrolls (read once in a fight, or copied into the spell book), the hoard's +1 weapon (kind chosen to suit the
   party). My choices, told to the owner: a potion gives 1d8+1; S searches a whole room, or the tunnel beside the party (thief

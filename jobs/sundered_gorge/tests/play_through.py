@@ -221,7 +221,14 @@ keys("c", "3"); shot("20_sheet_items"); click("drink"); shot("20_sheet_drunk"); 
 town.adventure.heroes[0]["gold"] = 1234.75
 keys("c"); shot("17_sheet"); keys("Escape")
 cave.cave.at = (12, 17); cave.cave.facing = 2; cave.stand(); keys("Up"); assert w.screen is town and town.adventure.news
-shot("3_town"); keys("Escape", "Escape"); assert w.screen is title
+shot("3_town")
+click("beds"); shot("21_level_up"); keys("c"); shot("21_sheet_level_2"); keys("Escape")
+town.adventure.heroes[1]["hit_points"] = 3
+for hero in town.adventure.heroes: hero["gold"] = 100.0
+click("smithy"); shot("21_smithy"); click("tab weapons"); w.screen.go_to("buy two-handed sword"); shot("21_weapons")
+click("tab sell"); shot("21_sell"); keys("Escape"); assert w.screen is town
+click("store"); click("buy flask of oil"); shot("21_store"); keys("Escape"); click("chapel"); shot("21_chapel"); keys("Escape")
+keys("Escape", "Escape"); assert w.screen is title
 print("sounds played:", dict(heard)); w.close(); print("ALL WELL")
 '''
 

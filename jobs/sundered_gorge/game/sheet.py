@@ -90,7 +90,7 @@ class Sheet(Menu):
         if items.to_copy(hero):
             out.append(Button("copy", LEFT, 598, LEFT + WIDE, 626, f"Copy scroll: {items.to_copy(hero)}", self.copy, size=14))
         if self.where == "town":
-            for i, name in enumerate(hero.castable_spells()):
+            for i, name in enumerate(spells.choices(hero)):
                 count = hero["spells_prepared"].count(name)
                 y = 476 + i * 33
                 out.append(Button(f"spell {name}", MIDDLE, y, MIDDLE + WIDE, y + 28, name.capitalize()

@@ -11,13 +11,15 @@ from character import problems_with
 from explore import Explore
 from fight_screen import FightScreen
 from sheet import Sheet
+from shop_screen import Shop
 from test_explore import FakeWindow
 from thornwatch import Thornwatch
 from warrens import WARRENS
 
 CAVE = "up up up up up up left right down f f h t c m s p".split()
-FIGHT = "space space space space space space up left down right tab w b d r e c 1 2 3".split()
+FIGHT = "space space space space space space up left down right tab w b d o r e c 1 2 3".split()
 TOWN = "up down left right return return tab c".split()
+SHOP = "1 2 3 4 tab up down left right return return return c escape".split()
 SHEET = "1 2 3 4 up down left right return space c escape".split()
 
 
@@ -28,6 +30,9 @@ def play(seed, presses, rough):
         for hero in game.heroes:
             hero["hit_points"] = hero["max_hit_points"] = 40
             hero["hit_points_by_level"] = [40]
+    for hero in game.heroes:
+        hero["gold"], hero["experience"] = 200.0, seed * 900
+    game.heroes[0].give_item("flask of oil", 5)
     for what in ("potion", "potion", "scroll", "weapon"):
         items.find(game.heroes, what)
     town = Thornwatch(game, None)
@@ -38,9 +43,9 @@ def play(seed, presses, rough):
         screen = window.screen
         screen.window = window
         seen.add(type(screen).__name__)
-        keys = {Explore: CAVE, FightScreen: FIGHT, Sheet: SHEET}.get(type(screen), TOWN)
+        keys = {Explore: CAVE, FightScreen: FIGHT, Sheet: SHEET, Shop: SHOP}.get(type(screen), TOWN)
         if type(screen) is Thornwatch and not screen.note and random.random() < .5:
-            screen.visit(random.choice(("gate", "beds", "chapel", "inn")))
+            screen.visit(random.choice(("gate", "gate", "beds", "chapel", "inn", "smithy", "store")))
         else:
             screen.key(window, random.choice(keys))
         window.wait()
@@ -85,7 +90,7 @@ class Bot(unittest.TestCase):
         with patch.object(rules, "WANDER_UP_TO", 3):             # plenty of company
             for seed in range(6):
                 seen |= play(seed, 700, seed % 3 == 0)[1]
-        self.assertEqual(seen, {"Thornwatch", "Explore", "FightScreen", "Sheet"})
+        self.assertEqual(seen, {"Thornwatch", "Explore", "FightScreen", "Sheet", "Shop"})
 
 
 if __name__ == "__main__":
