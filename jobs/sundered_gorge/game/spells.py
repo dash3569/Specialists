@@ -21,7 +21,7 @@ CHOOSE = {
     "shield": None,
     "burning hands": "Click a square beside you. It burns there and on both sides of it.",
     "chant": None,
-    "hold person": "Click the middle of a 3 x 3 patch. It can hold up to three people, but no beasts.",
+    "hold person": "Click the middle of a 3 x 3 patch. It can hold up to three people, but no beasts or giants.",
     "invisibility": "Click yourself or a friend next to you.",
     "web": "Click the left top corner of the 2 x 2 patch to fill with web.",
     "mirror image": None,
@@ -30,7 +30,7 @@ CHOOSE = {
 # What the character sheet says about them, where the words in rules.SPELLS are too much like a rule book.
 SAYS = {
     "chant": "Friends within 3 squares hit and hurt more, and enemies less, until the cleric is hurt or does something else.",
-    "hold person": "Up to three people can't move, unless they save. One blow finishes them. It is hardest to resist alone.",
+    "hold person": "Up to three people (not giants) can't move, unless they save. One blow finishes them. It is hardest to resist alone.",
     "invisibility": "Nobody can shoot them, blows at them mostly miss, and a thief can backstab. It ends when they attack.",
     "web": "Enemies in a 2 x 2 patch are stuck for the rest of the fight, unless they save, and easy to hit.",
     "mirror image": "1 to 4 copies of the caster appear. A blow that hits may only strike a copy.",
@@ -150,7 +150,7 @@ def touched(battle, caster, name, spot):
     if name in AT_ENEMIES or name == OIL:
         foes = [foe for foe in battle.monsters if foe.at in covered and not battle.falling(foe) and name not in foe.effects]
         if name == "hold person":                    # no beasts, and those nearest the middle first
-            foes = sorted((foe for foe in foes if foe.body.kind.sort), key=lambda foe: far(foe.at, spot))[:table(name)["most"]]
+            foes = sorted((foe for foe in foes if foe.body.kind.sort and not foe.body.kind.large), key=lambda foe: far(foe.at, spot))[:table(name)["most"]]
         return foes
     standing = [friend for friend in battle.heroes if friend.at in covered and can_help(friend, name)]
     return sorted(standing, key=lambda friend: friend.standing)[:1]          # somebody lying there comes first

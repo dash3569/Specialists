@@ -282,6 +282,19 @@ gather(); magic(2, "web"); magic(2, "stinking cloud")
 for foe in b.monsters: foe.effects.clear()
 magic(1, "chant"); magic(1, "hold person")
 rules_tables.save_needed = saved
+# ---- the Tusk hall
+for hero in town.adventure.heroes: hero["hit_points"] = hero["max_hit_points"]
+w.show(town); click("gate"); shot("24_gate"); click("lair 2"); cave = w.screen; shot("24_way_in")
+keys("Up", "Up"); keys("Up"); shot("24_road")
+def stand(at, facing, name):
+    cave.cave.at, cave.cave.facing, cave.cave.heard = at, facing, False; cave.refresh(); cave.look_round(None); w.redraw(); shot(name)
+stand((13, 13), 0, "24_road_north")
+cave.cave.opened |= {(9, 10), (17, 12), (22, 9), (13, 6)}; cave.cave.look()
+stand((10, 10), 3, "24_feast_ahead"); stand((17, 12), 1, "24_boar_ahead"); stand((22, 8), 0, "24_pit_ahead"); stand((13, 6), 0, "24_warlord_ahead")
+keys("Up"); fight = w.screen; assert type(fight).__name__ == "FightScreen"; keys("space"); settle(); shot("24_warlord_fight")
+for foe in fight.battle.monsters: foe.body.hp = min(foe.body.hp, 3)
+assert play_fight("24_warlord") == "heroes"; keys("space"); assert w.screen is cave; shot("24_warlord_beaten")
+cave.cave.at = (17, 12); cave.cave.facing = 1; cave.stand(); keys("Up"); fight = w.screen; keys("space"); settle(); shot("24_boar_fight")
 w.show(town); w.screen.leaving = False
 keys("Escape", "Escape"); assert w.screen is title
 print("sounds played:", dict(heard)); w.close(); print("ALL WELL")

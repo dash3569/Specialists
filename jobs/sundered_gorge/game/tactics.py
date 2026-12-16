@@ -5,6 +5,7 @@ somebody nearly down, or a hero their friends are already fighting. Nobody takes
 unless their nerve has broken: then they run for a way out of the room, whatever it costs.
 """
 import rules_tables as rules
+from fight import harder_to_hit
 
 NEARLY_DOWN = 3          # hit points
 WORTH = {"nearly down": .25, "a friend beside them": .08, "the same one again": .1}
@@ -35,7 +36,7 @@ def worth(battle, piece, hero, spot):
     armour, magic = character.armour_class(from_behind=rear), battle.magic(piece, hero)
     if magic["shielded"]:
         armour = min(armour, rules.SPELL_NUMBERS["shield"]["armour_class"])
-    bonus = magic["extra"] + (rules.ATTACK_MODIFIERS["rear attack"] if rear else 0) \
+    bonus = magic["extra"] + harder_to_hit(character, piece.body.kind) + (rules.ATTACK_MODIFIERS["rear attack"] if rear else 0) \
         + (rules.ATTACK_MODIFIERS["target invisible"] if magic["invisible"] else 0)
     needed = rules.to_hit_needed("fighter", piece.body.level, armour) - bonus
     value = min(1, max(0, (21 - needed) / 20))

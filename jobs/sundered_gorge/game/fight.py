@@ -11,7 +11,8 @@ import rules_tables as rules
 # move: feet a turn, like a character's. sort: what "to_hit_bonus_vs" in rules.RACES looks at, or None.
 # evil: "protection from evil" works against it.
 # bow: (damage, how far each step of range is, in feet), or None. runner: goes for help as soon as a fight starts.
-Kind = namedtuple("Kind", "hd plus ac damage move sort evil bow runner", defaults=(None, False))
+# large: bigger than a person, so weapons do their other damage, and "hold person" doesn't work.
+Kind = namedtuple("Kind", "hd plus ac damage move sort evil bow runner large", defaults=(None, False, False))
 
 MONSTERS = {
     "giant rat": Kind(1, -4, 8, "1d3", 120, None, False),
@@ -21,6 +22,9 @@ MONSTERS = {
     "grenn raider": Kind(1, 0, 6, "1d6", 90, "grenn", True, ("1d6", 50)),
     "grenn scout": Kind(1, -1, 7, "1d4", 120, "grenn", True, None, True),
     "grenn captain": Kind(3, 0, 4, "1d8+1", 90, "grenn", True),
+    "tusk brute": Kind(3, 1, 6, "1d10", 60, "giant-kind", True, large=True),
+    "tusk warlord": Kind(5, 0, 4, "1d10+2", 60, "giant-kind", True, large=True),
+    "cave-boar": Kind(6, 0, 5, "3d4+1", 150, None, False, large=True),
 }
 
 
@@ -153,25 +157,30 @@ class Strike(namedtuple("Strike", "target die needed bonus damage_roll multiplie
         return max(rules.LEAST_DAMAGE, self.damage_roll * self.multiplier + self.damage_bonus)
 
 
-def with_weapon(character, weapon):
-    """(damage dice, to-hit bonus, damage bonus) of somebody with a weapon, before anything about the target."""
+def with_weapon(character, weapon, large=False):
+    """(damage dice, to-hit bonus, damage bonus) of somebody with a weapon. large: what the target is."""
     name = weapon["name"]
     bonus, damage_bonus = character.hit_and_damage_bonus()
     if name in rules.MISSILE_WEAPONS:
-        dice, bonus = rules.MISSILE_WEAPONS[name][0], character.dexterity()[0]
+        dice, bonus = rules.MISSILE_WEAPONS[name][1 if large else 0], character.dexterity()[0]
         if not name.endswith("(thrown)"):
             damage_bonus = 0
     else:
-        dice = rules.WEAPONS[name][0]
+        dice = rules.WEAPONS[name][1 if large else 0]
     skilled = rules.RACES[character["race"]].get("weapon_to_hit", {})
     bonus += skilled.get("bow" if name.endswith(" bow") else name, 0) + weapon["magic"]
     return dice, bonus, damage_bonus + weapon["magic"]
 
 
+def harder_to_hit(character, kind):
+    """Giants and their like find it hard to hit a dwarf."""
+    return rules.RACES[character["race"]].get("attacked_penalty_from", {}).get(kind.sort, 0)
+
+
 def strike(attacker, target, *, rear=False, unaware=False, busy=False,
            prone=False, stunned=False, invisible=False, distance_ft=0, low_roof=False, extra=0, shielded=False, shot=False,
            more_damage=0):
-    """Roll without applying damage. All warrens targets are man-sized or smaller.
+    """Roll without applying damage. 
     extra, more_damage: from spells. shielded: the target has cast shield. shot: a monster uses its bow."""
     if not attacker.standing or not target.standing:
         raise ValueError("Both sides of a strike must be standing.")
@@ -184,7 +193,7 @@ def strike(attacker, target, *, rear=False, unaware=False, busy=False,
             ac = min(ac, rules.SPELL_NUMBERS["shield"]["against_arrows" if shot else "armour_class"])
         dice = attacker.kind.bow[0] if shot else attacker.kind.damage
         bonus = max(0, (distance_ft - 1) // attacker.kind.bow[1]) * rules.RANGE_PENALTY if shot else 0
-        bonus += attacker.to_hit
+        bonus += attacker.to_hit + harder_to_hit(target.character, attacker.kind)
         damage_bonus = 0
     else:
         c = attacker.character
@@ -194,7 +203,7 @@ def strike(attacker, target, *, rear=False, unaware=False, busy=False,
         if not weapon:
             raise ValueError("Choose a weapon first.")
         name = weapon["name"]
-        dice, bonus, damage_bonus = with_weapon(c, weapon)
+        dice, bonus, damage_bonus = with_weapon(c, weapon, target.kind.large)
         if name in rules.MISSILE_WEAPONS:
             step = rules.MISSILE_WEAPONS[name][3]
             bonus += max(0, (distance_ft - 1) // step) * rules.RANGE_PENALTY

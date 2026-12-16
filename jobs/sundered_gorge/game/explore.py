@@ -282,7 +282,7 @@ class Explore:
         elif wandering.talk(self.adventure.heroes):
             self.let_go("Fair words", "They look at your weapons, and at each other. They have somewhere else to be.")
         else:
-            self.fight_band("They listen with their heads on one side. Then they draw their knives.")
+            self.fight_band("They listen with their heads on one side. Then they reach for their weapons.")
 
     def let_go(self, title, words):
         self.band, self.story = None, (title, words)

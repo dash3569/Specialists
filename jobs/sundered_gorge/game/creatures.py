@@ -141,8 +141,122 @@ def grenn(role):
     return p
 
 
+HIDE, HIDE_DARK, HIDE_LIGHT = (150, 116, 84), (104, 78, 60), (188, 152, 112)
+
+
+def tusk(role):
+    """Big, slow brutes with a lower jaw like a boar's. role: "tusk club", "tusk bone" or "tusk warlord"."""
+    p, lord = Picture(84, 84, None), role == "tusk warlord"
+    for x in (30, 54):                                       # short thick legs
+        p.rect(x - 9, 58, x + 9, 82, INK)
+        p.rect(x - 8, 58, x + 8, 79, HIDE_DARK)
+        p.rect(x - 8, 76, x + 8, 81, (70, 54, 44))
+        for toe in (-5, 0, 5):
+            p.rect(x + toe - 1, 79, x + toe + 1, 81, TOOTH)
+    if lord:                                                 # a bear's skin behind the shoulders
+        p.polygon([(10, 24), (74, 24), (80, 74), (4, 74)], INK)
+        p.polygon([(12, 26), (72, 26), (77, 72), (7, 72)], (72, 50, 40))
+    for side in (-1, 1):                                     # arms down to the knees
+        arm = [(42 + side * 24, 32), (42 + side * 33, 46), (42 + side * 32, 58)]
+        p.line(arm, INK, 14)
+        p.line(arm, HIDE, 11)
+        oval(p, *arm[2], 7, 6, INK)
+        oval(p, *arm[2], 6, 5, HIDE_LIGHT)
+    oval(p, 42, 30, 27, 13, INK)
+    oval(p, 42, 30, 25, 11, HIDE)
+    oval(p, 42, 47, 25, 20, INK)
+    oval(p, 42, 47, 23, 18, HIDE)
+    oval(p, 39, 45, 16, 13, HIDE_LIGHT)
+    p.rect(42, 50, 43, 52, HIDE_DARK)
+    p.polygon([(19, 56), (65, 56), (60, 72), (50, 67), (42, 74), (33, 67), (24, 72)], INK)
+    p.polygon([(21, 57), (63, 57), (59, 70), (50, 65), (42, 72), (33, 65), (25, 70)], (96, 72, 46))
+    p.rect(18, 55, 66, 58, (52, 38, 28))
+    p.line([(18, 28), (62, 57)], (52, 38, 28), 4)            # a strap
+    for side in (-1, 1):                                     # small round ears
+        oval(p, 42 + side * 17, 13, 4, 4, INK)
+        oval(p, 42 + side * 17, 13, 3, 3, HIDE_DARK)
+    oval(p, 42, 18, 16, 15, INK)
+    oval(p, 42, 18, 14, 13, HIDE)
+    oval(p, 38, 11, 8, 5, HIDE_LIGHT)
+    p.rect(30, 13, 54, 15, INK)                              # one heavy brow
+    for x in (35, 49):
+        p.rect(x - 2, 16, x + 2, 18, INK)
+        p.rect(x - 1, 16, x + 1, 17, (255, 176, 60))
+    oval(p, 42, 20, 5, 3, HIDE_DARK)
+    for x in (40, 44):
+        p.rect(x, 20, x, 21, INK)
+    oval(p, 42, 28, 14, 6, INK)
+    oval(p, 42, 28, 12, 5, HIDE_LIGHT)
+    p.rect(32, 25, 52, 26, INK)
+    for side in (-1, 1):                                     # the tusks
+        p.polygon([(42 + side * 7, 29), (42 + side * 12, 29), (42 + side * 15, 15), (42 + side * 11, 22)], INK)
+        p.polygon([(42 + side * 8, 28), (42 + side * 11, 28), (42 + side * 14, 17), (42 + side * 11, 22)], TOOTH)
+    if lord:                                                 # a crown of knives, and an axe
+        p.rect(28, 5, 56, 9, INK)
+        p.rect(29, 6, 55, 8, GOLD)
+        for x in (30, 36, 42, 48, 54):
+            p.polygon([(x - 2, 6), (x, 0), (x + 2, 6)], (206, 212, 222))
+        p.line([(73, 70), (76, 14)], INK, 6)
+        p.line([(73, 70), (76, 14)], (110, 76, 44), 4)
+        p.polygon([(75, 10), (62, 6), (58, 18), (62, 32), (75, 26)], INK)
+        p.polygon([(74, 12), (63, 9), (60, 18), (63, 29), (74, 24)], (170, 176, 188))
+        p.polygon([(63, 9), (60, 18), (63, 29), (62, 18)], (230, 234, 240))
+    elif role == "tusk bone":                                # somebody's very large thigh bone
+        p.line([(74, 60), (77, 20)], INK, 8)
+        p.line([(74, 60), (77, 20)], (214, 204, 176), 5)
+        for x in (74, 80):
+            oval(p, x, 16, 4, 4, INK)
+            oval(p, x, 16, 3, 3, (214, 204, 176))
+    else:                                                    # a club with nails in it
+        p.polygon([(71, 62), (77, 62), (83, 16), (76, 8), (67, 14)], INK)
+        p.polygon([(72, 60), (76, 60), (81, 17), (76, 10), (69, 15)], (110, 76, 44))
+        p.polygon([(72, 58), (74, 58), (74, 12), (70, 16)], (142, 100, 60))
+        for x, y in ((72, 18), (78, 22), (73, 30), (77, 36)):
+            p.rect(x - 1, y - 1, x + 1, y + 1, (190, 196, 206))
+    return p
+
+
+def boar():
+    """The Tusks' cave-boar, side on with its head low."""
+    p = Picture(96, 62, None)
+    dark, coat, pale = (58, 48, 50), (92, 78, 76), (126, 110, 104)
+    for x in (34, 46, 72, 84):
+        p.rect(x - 4, 42, x + 4, 60, INK)
+        p.rect(x - 3, 42, x + 3, 56, dark)
+        p.rect(x - 3, 57, x + 3, 59, (200, 190, 170))
+    p.line([(88, 26), (94, 22), (92, 16)], INK, 3)
+    oval(p, 62, 30, 30, 19, INK)
+    oval(p, 62, 30, 28, 17, coat)
+    oval(p, 66, 36, 22, 9, dark)
+    for x in range(24, 88, 4):                               # bristles along the back
+        y = 12 + abs(x - 52) // 6
+        p.polygon([(x - 3, y + 6), (x + 1, y - 7), (x + 4, y + 6)], INK)
+    oval(p, 30, 32, 19, 17, INK)
+    oval(p, 30, 32, 17, 15, coat)
+    oval(p, 28, 26, 10, 6, pale)
+    oval(p, 13, 41, 12, 9, INK)
+    oval(p, 13, 41, 10, 7, pale)
+    oval(p, 5, 41, 4, 6, INK)
+    oval(p, 5, 41, 3, 5, PINK)
+    for y in (39, 43):
+        p.rect(4, y, 5, y, INK)
+    for x in (30, 42):
+        p.polygon([(x - 5, 20), (x + 1, 6), (x + 6, 20)], INK)
+        p.polygon([(x - 3, 19), (x + 1, 9), (x + 4, 19)], PINK)
+    eye(p, 23, 29)
+    p.line([(8, 48), (24, 49)], INK, 2)
+    for a, b in (((14, 49), (10, 32)), ((23, 49), (21, 34))):
+        p.line([a, (a[0] - 5, a[1] - 7), b], INK, 5)
+        p.line([a, (a[0] - 5, a[1] - 7), b], TOOTH, 3)
+    p.line([(48, 18), (56, 30)], (160, 96, 88), 2)           # an old scar
+    return p
+
+
 def paint(role):
-    return rat() if role == "rat" else grenn(role) if role.startswith("grenn") else gnawer(role)
+    for start, painter in (("grenn", grenn), ("tusk", tusk)):
+        if role.startswith(start):
+            return painter(role)
+    return rat() if role == "rat" else boar() if role == "boar" else gnawer(role)
 
 
 def rat():
@@ -188,6 +302,10 @@ POSES = {
     "the bow-maker's cave": ("grenn bow", "grenn blade"),
     "the sleeping cave": ("grenn bow", "grenn blade", "grenn bow", "grenn blade"),
     "the captain's hall": ("grenn bow", "grenn captain", "grenn bow", "grenn blade", "grenn bow"),       # the last two: alarm
+    "the feasting hall": ("tusk club", "tusk bone", "tusk club"),
+    "the boar's pen": ("boar",),
+    "the sleeping pit": ("tusk club", "tusk bone"),
+    "the warlord's seat": ("tusk club", "tusk warlord", "tusk bone"),
 }
 SPOTS = {
     "the lookout": ((12.2, 14.8), (12.8, 14.3), (11.6, 14.4)),
@@ -200,13 +318,18 @@ SPOTS = {
     "the bow-maker's cave": ((4.4, 15.6), (6.5, 15.4)),
     "the sleeping cave": ((22.5, 2.5), (24.3, 3.3), (25.3, 2.6), (21.3, 3.4)),
     "the captain's hall": ((4.5, 1.6), (6.6, 2.4), (8.7, 1.6), (5.3, 2.8), (9.6, 2.6)),
+    "the feasting hall": ((5.4, 10.3), (3.4, 11.6), (4.4, 9.2)),
+    "the boar's pen": ((20.9, 12.6),),
+    "the sleeping pit": ((23.5, 3.6), (24.6, 5.4)),
+    "the warlord's seat": ((11.3, 2.5), (13.5, 1.8), (15.7, 2.5)),
 }
 
 
 def residents(level, room):
     """Those who fight in a room: [(kind, role, x, y)]. kind is a name in fight.MONSTERS, role is how it looks."""
     kinds = [group.kind for group in level.groups if group.room == room and group.fights]
-    named = {"chief": "gnawer chief", "rat": "giant rat", "grenn scout": "grenn scout", "grenn captain": "grenn captain"}
+    named = {"chief": "gnawer chief", "rat": "giant rat", "grenn scout": "grenn scout", "grenn captain": "grenn captain",
+             "boar": "cave-boar", "tusk warlord": "tusk warlord"}
     others = [kind for kind in kinds if kind not in named.values()]
     return [(named.get(role) or others[0], role, x, y) for role, (x, y) in zip(POSES[room], SPOTS[room])] if kinds else []
 
@@ -214,13 +337,16 @@ def residents(level, room):
 def portrait(role):
     """Just the head, for the fight grid."""
     whole = paint(role)
-    left, top, right, bottom = (0, 0, 38, 36) if role == "rat" else (7, 0, 54, 42)
+    left, top, right, bottom = (0, 0, 38, 36) if role == "rat" else (0, 4, 54, 58) if role == "boar" else \
+        (12, 0, 72, 54) if role.startswith("tusk") else (7, 0, 54, 42)
     p = Picture(right - left, bottom - top)
     p.rows = [[colour or PLATE for colour in row[left:right]] for row in whole.rows[top:bottom]]
     return p
 
 
-SIZES = {"young": .42, "chief": .73, "rat": .31, "grenn captain": .92, "grenn bow": .82, "grenn blade": .82, "grenn scout": .76}     # how tall each looks in the first-person view; the others .60
+# how tall each looks in the first-person view; the others .60
+SIZES = {"young": .42, "chief": .73, "rat": .31, "grenn captain": .92, "grenn bow": .82, "grenn blade": .82, "grenn scout": .76,
+         "boar": .72, "tusk club": 1.3, "tusk bone": 1.3, "tusk warlord": 1.5}
 
 
 def standing_figure(role, x, y, mirrored=False):
@@ -245,6 +371,6 @@ def inhabitants(level, beaten=(), survivors=None, away=()):
             if role not in pictures:
                 pictures[role] = paint(role)
             p = pictures[role]
-            rows = [row[::-1] for row in p.rows] if role == "rat" and i % 2 else p.rows
+            rows = [row[::-1] for row in p.rows] if role in ("rat", "boar") and i % 2 else p.rows
             figures.append((x, y, SIZES.get(role, .60), rows))
     return figures

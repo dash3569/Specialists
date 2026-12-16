@@ -9,13 +9,13 @@ step. Leave it alone and keep it out of commits.
 **Not part of the RPG, and not cut off:** on 2026-12-15 the owner had Star Swarm (`jobs/star_swarm/`) rewritten, and
 `tools/harness.py` now clicks Start in the games it tests. Finished, tested and committed.
 `rules/tkinter_games.md` also shows as changed: lessons written by the specialists, not by the RPG work. Not committed.
-**Next step:** milestone 4, step 2. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
+**Next step:** milestone 4, step 3. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
 first, so ask now and then how hard it feels, and fix what they find.
 Stop after every step so the owner can check usage.
 
 ## Milestone 4: stronger spells, the Tusk hall and the Coiled Dark (plan by Claude, shown to the owner on 2026-12-16)
 - [x] 1. The six second-level spells, from level 3 (`spells.py`, `tests/test_spells.py`)
-- [ ] 2. The Tusk hall: big slow brutes and the cave-boar, drawn and with numbers; the map, very high and wide
+- [x] 2. The Tusk hall: big slow brutes and the cave-boar, drawn and with numbers; the map, very high and wide (`tusk_hall.py`)
 - [ ] 3. The feud: tricking the Tusks and the Grenn into fighting each other
 - [ ] 4. The Coiled Dark: the maze, moving quietly, the blind wyrm that hunts by sound, the old adventurer's gear
 - [ ] 5. The third-level spells, from level 5
@@ -90,7 +90,7 @@ The owner said no to a loot screen with drops from every monster: don't build it
   The gate goes to the warrens. The inn already gives rumours, one a day.
 - `level.py`: `Level`, a cave drawn with letters (its top comment lists them), with rooms, groups, things and traps.
   It never changes in play: doors opened, traps found and squares seen belong in `Adventure`.
-- `warrens.py`, `grenn_caves.py`: the lairs. Add later ones to LAIRS in `lairs.py`: the gate offers them and the tests check them.
+- `warrens.py`, `grenn_caves.py`, `tusk_hall.py`: the lairs. Add later ones to LAIRS in `lairs.py`: the gate offers them and the tests check them.
 - `treasure.py` draws treasure, `items.py` has potions, scrolls and found gear, `shop.py` and `shop_screen.py` the shops.
 - `adventure.py` also has `Cave`: where the party is in a lair, doors opened, rooms visited, and the rules for a step.
 - `cave_art.py`: `Painter` paints the first-person view in about 10 ms (its top comment explains how). Shown with
@@ -118,7 +118,7 @@ The owner said no to a loot screen with drops from every monster: don't build it
   `Piece.effects` holds the spells working on somebody. `Adventure.spells` is what each hero prepares every night.
 - `Piece.helpless` means asleep, held, stuck or sick (HELPLESS in `battle.py`); `at_mercy` means one blow finishes them.
   `Battle.saves()` is a monster's saving throw. Hold person works on every kind with a `sort` in fight.MONSTERS, so a beast
-  has None; decide about the Tusks when they are built.
+  has None, but not on the `large` ones (the Tusks).
 - `fight_screen.py` shows a Battle and passes it keys and clicks. Things that happen after a pause go through after();
   Space skips the pause. `explore.py` starts fights (meet, start_fight).
 
@@ -148,6 +148,11 @@ Not needed for step 1. Ask before the step that needs them:
 - The sounds, except harsh or buzzy ones: the first door creak had to go. An AI can't hear, so ask.
 
 ## Log
+- 2026-12-16 (Claude): milestone 4 step 2, the Tusk hall: 7 brutes, a warlord and the boar, for level 3; beating it is worth level 4.
+  New for large enemies: weapons do the book's damage against larger creatures, giants get -4 to hit dwarves, and hold person
+  doesn't work. The thief's way: pick the store's lock, then a secret door to the warlord. Simple automatic fights, 150 each,
+  level 3 with spells, full health: feasting hall 99% won, pit and boar 100%, warlord 93%; hall and warlord in one go 78% (Easy
+  96%). The feud with the Grenn is not built yet. Played by script only. The owner is happy with how spells are memorized.
 - 2026-12-16 (Claude): milestone 4 step 1. Chant, hold person, invisibility, web, mirror image, stinking cloud. My choices, told
   to the owner: webs and clouds only catch enemies, and those who save aren't troubled; a web reaches one square per level; an
   invisible thief can backstab, and nobody gets a free swing at somebody invisible. At level 3 a magic-user always learns a
