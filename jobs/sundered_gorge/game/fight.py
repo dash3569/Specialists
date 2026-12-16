@@ -25,10 +25,15 @@ MONSTERS = {
 
 
 class Monster:
-    def __init__(self, name):
+    def __init__(self, name, easy=False):
+        """easy: weaker, for an Easy game."""
         self.name = name
         self.kind = kind = MONSTERS[name]
-        self.hp = self.max_hp = rules.monster_hit_points(kind.hd, kind.plus)
+        self.to_hit = rules.EASY_TO_HIT if easy else 0
+        self.hp = rules.monster_hit_points(kind.hd, kind.plus)
+        if easy:
+            self.hp = max(1, round(self.hp * rules.EASY_HEALTH))
+        self.max_hp = self.hp
         self.level = rules.monster_attack_level(kind.hd, kind.plus)
         self.xp = rules.monster_xp(kind.hd, kind.plus, self.max_hp)
 
@@ -177,6 +182,7 @@ def strike(attacker, target, *, rear=False, unaware=False, busy=False,
             ac = min(ac, rules.SPELL_NUMBERS["shield"]["against_arrows" if shot else "armour_class"])
         dice = attacker.kind.bow[0] if shot else attacker.kind.damage
         bonus = max(0, (distance_ft - 1) // attacker.kind.bow[1]) * rules.RANGE_PENALTY if shot else 0
+        bonus += attacker.to_hit
         damage_bonus = 0
     else:
         c = attacker.character

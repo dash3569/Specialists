@@ -33,8 +33,9 @@ GRENN_PAY = 100                  # gold
 
 
 class Adventure:
-    def __init__(self, heroes):
+    def __init__(self, heroes, easy=False):
         self.heroes = heroes
+        self.easy = easy             # weaker monsters; chosen when the game starts
         self.spells = {hero["id"]: list(hero["spells_prepared"]) for hero in heroes}     # what each prepares every night
         self.day = 1
         self.heard = []              # numbers of the rumours heard so far, in order
@@ -55,7 +56,7 @@ class Adventure:
 
     def enter(self, level):
         """Go into a lair by its way in. What was opened and seen there before is still so."""
-        cave = self.caves.setdefault(level.name, Cave(level))
+        cave = self.caves.setdefault(level.name, Cave(level, self.easy))
         cave.steps, cave.heard = 0, False
         cave.at, cave.facing = level.start, level.facing
         cave.look()
@@ -269,8 +270,8 @@ LIGHT = 3                        # how many squares along a tunnel the torch sho
 
 class Cave:
     """Where the party is in a lair, and what it has changed or seen there."""
-    def __init__(self, level):
-        self.level = level
+    def __init__(self, level, easy=False):
+        self.level, self.easy = level, easy
         self.away = {(room, n) for room, numbers in level.away.items() for n in numbers}    # see Level; nobody once alarmed
         self.alarm = False           # somebody got away and warned the others
         self.angry = False           # the party has fought here: no more talking
@@ -300,7 +301,7 @@ class Cave:
         for room, numbers in self.level.away.items():
             if room in self.survivors:
                 for n in numbers:
-                    one = Monster(residents(self.level, room)[n][0])
+                    one = Monster(residents(self.level, room)[n][0], self.easy)
                     self.survivors[room].setdefault(n, (one.hp, one.max_hp))
         return new
 

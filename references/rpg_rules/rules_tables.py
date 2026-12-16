@@ -497,6 +497,11 @@ def monster_hit_points(hit_dice, plus=0):
     return max(1, roll(f"{max(1, hit_dice)}d8") + plus)
 
 
+# OUR RULE: in an Easy game monsters have this part of their hit points, and this is added to their to-hit rolls.
+EASY_HEALTH = 3 / 4
+EASY_TO_HIT = -2
+
+
 # Experience for defeating a monster: base + per hit point, plus a bonus for each special ability
 # (casts spells, poison, paralysis, needs magic weapons, three or more attacks) and for each
 # exceptional ability (breath weapon, very strong spells, gaze that petrifies, very low AC).

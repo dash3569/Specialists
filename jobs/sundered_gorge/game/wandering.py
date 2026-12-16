@@ -166,7 +166,7 @@ def fight(cave, band, heroes):
     kind, (x, y) = band.wander.kind, band.way[-1]
     foes = [(kind, look, x * SPLIT + i % 2, y * SPLIT + i // 2 % 2) for i, (_, look) in enumerate(band.members)]
     made = Battle(heroes, foes, {small for spot in band.squares for small in split(spot)}, split(cave.at), cave.level.low_roof,
-                  exits, {small for spot in out for small in split(spot)})
+                  exits, {small for spot in out for small in split(spot)}, cave.easy)
     band.back = min(out, key=lambda spot: (abs(spot[0] - cave.at[0]) + abs(spot[1] - cave.at[1]), spot)) if out else cave.at
     made.stone = cave.level.stone
     left = cave.survivors.get(band.wander.home, {})
@@ -183,7 +183,7 @@ def settle(cave, band, battle):
     home = band.wander.home
     if home:
         if home not in cave.survivors:
-            everybody = {n: Monster(residents(cave.level, home)[n][0]) for n in cave.present(home)}
+            everybody = {n: Monster(residents(cave.level, home)[n][0], cave.easy) for n in cave.present(home)}
             cave.survivors[home] = {n: (one.hp, one.max_hp) for n, one in everybody.items()}
         left = cave.survivors[home]
         for piece in battle.beaten + battle.fled:

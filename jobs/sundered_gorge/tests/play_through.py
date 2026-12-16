@@ -66,7 +66,7 @@ for job in ("fighter", "cleric", "magic-user", "thief"):
     if job == "magic-user": click("spell sleep"); click("spell shield")
     if job == "magic-user": shot("0_making")
     click("next")
-shot("0_party"); keys("Return"); town = w.screen
+click("easy"); shot("0_party_easy"); click("normal"); shot("0_party"); click("go"); town = w.screen
 print("party:", [h["name"] for h in town.adventure.heroes])
 keys("c"); shot("13_sheet_fighter"); keys("2"); shot("13_sheet_cleric"); keys("4"); shot("13_sheet_thief")
 keys("3"); click("spell shield"); click("weapon 1"); shot("13_sheet_mage"); click("spell sleep"); keys("Escape")

@@ -105,9 +105,9 @@ def ways_out(cave, room, came_from):
 
 
 class Battle:
-    def __init__(self, heroes, foes, squares, start, low_roof=False, exits=None, out=()):
+    def __init__(self, heroes, foes, squares, start, low_roof=False, exits=None, out=(), easy=False):
         """heroes: characters. foes: [(kind, look, x, y)] in fight squares. start: the party's squares.
-        exits, out: see ways_out()."""
+        exits, out: see ways_out(). easy: weaker monsters."""
         self.exits, self.out = exits or {}, set(out)
         self.squares, self.low_roof = squares, low_roof
         middle = (sum(x for x, _ in squares) / len(squares), sum(y for _, y in squares) / len(squares))
@@ -119,7 +119,7 @@ class Battle:
             free = [s for s in squares if s not in taken]
             at = min(free, key=lambda s: (min(far(s, h.at) for h in self.heroes) < APART, far(s, (x, y)), s))
             taken.add(at)
-            self.monsters.append(Piece(Monster(kind), f"the {kind}", look, at, "monsters"))
+            self.monsters.append(Piece(Monster(kind, easy), f"the {kind}", look, at, "monsters"))
         for piece in self.heroes + self.monsters:
             others = self.monsters if piece.side == "heroes" else self.heroes
             self.face(piece, min(others, key=lambda other: far(piece.at, other.at)).at)
@@ -139,7 +139,8 @@ class Battle:
         squares, start = ground(cave, room, came_from)
         people, left, numbers = residents(cave.level, room), cave.survivors.get(room), cave.present(room)
         foes = [(people[n][0], people[n][1], int(people[n][2] * SPLIT), int(people[n][3] * SPLIT)) for n in numbers]
-        made = cls(heroes, foes, squares, start, cave.level.low_roof, *ways_out(cave, room, came_from))
+        made = cls(heroes, foes, squares, start, cave.level.low_roof, *ways_out(cave, room, came_from),
+                   easy=cave.easy)
         for n, piece in zip(numbers, made.monsters):
             piece.number = n
             if left and n in left:                   # the party ran from these before

@@ -89,17 +89,24 @@ class LookOver(Menu):
     def __init__(self, before, heroes, title_screen):
         super().__init__()
         self.before, self.heroes, self.title_screen = before, heroes, title_screen
+        self.easy = False
 
     def buttons(self):
         return [Button("back", 26, 696, 166, 728, "Back", self.back),
+                Button("normal", 190, 696, 310, 728, "Normal", lambda: self.choose(False), not self.easy),
+                Button("easy", 320, 696, 440, 728, "Easy", lambda: self.choose(True), self.easy),
                 Button("go", 850, 696, 1130, 728, "Go to Thornwatch", self.go)]
+
+    def choose(self, easy):
+        self.easy = easy
+        self.redraw()
 
     def back(self):
         self.window.show(self.before)
 
     def go(self):
         self.window.play("town")
-        self.window.show(Thornwatch(Adventure(self.heroes), self.title_screen))
+        self.window.show(Thornwatch(Adventure(self.heroes, self.easy), self.title_screen))
 
     def draw_page(self, window):
         window.panel(10, 10, 1146, 74)
@@ -112,6 +119,8 @@ class LookOver(Menu):
         for i, hero in enumerate(self.heroes):
             draw_hero(window, 10 + i * 286, hero, party.READY_WORDS.get(hero["name"], ""))
         window.panel(10, 684, 1146, 740)
+        small(window, 456, 694, "Monsters are weaker: less health,\nand they miss more often." if self.easy else
+              "Monsters fight at full strength.\nYou can't change this later.", theme.DIM)
 
 
 class RollUp(Menu):

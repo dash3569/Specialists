@@ -3,19 +3,19 @@
 Whoever is working updates this after every step. Newest notes at the top of the log.
 
 **Now:** the owner played (2026-12-16) and found the warrens' ordinary fights a little too hard for the ready-made party.
-They chose three fixes: see "Making it easier" below. Start the game with `python3 jobs/sundered_gorge/game/main.py`.
-**Half done:** the list "Making it easier". `settings.txt` shows as changed in git: that is the owner's own model choice, not a cut-off
+They chose three fixes, now built: see "Making it easier" below. Start the game with `python3 jobs/sundered_gorge/game/main.py`.
+**Half done:** nothing. `settings.txt` shows as changed in git: that is the owner's own model choice, not a cut-off
 step. Leave it alone and keep it out of commits.
 **Not part of the RPG, and not cut off:** on 2026-12-15 the owner had Star Swarm (`jobs/star_swarm/`) rewritten, and
 `tools/harness.py` now clicks Start in the games it tests. Finished, tested and committed.
 `rules/tkinter_games.md` also shows as changed: lessons written by the specialists, not by the RPG work. Not committed.
-**Next step:** finish that list, then the owner plays again. Fix what they find. Milestone 4 only when they say go.
+**Next step:** the owner plays again, the warrens first. Fix what they find. Milestone 4 only when they say go.
 Stop after every step so the owner can check usage.
 
 ## Making it easier (the owner chose these three on 2026-12-16; fewer monsters was offered and not chosen)
 - [x] 1. A better ready-made party: better scores, a shield for Dorra, a healing potion each
 - [x] 2. Three more hit points at level 1, for every new character (`FIRST_LEVEL_EXTRA`)
-- [ ] 3. Easy or Normal, chosen when starting a new game (Easy makes monsters weaker, Normal stays as it is)
+- [x] 3. Easy or Normal, chosen when starting a new game (Easy makes monsters weaker, Normal stays as it is)
 
 ## Milestone 3: shops, levelling up and the Grenn caves (the owner said to go on, 2026-12-16)
 - [x] 1. Levelling up at the inn, one level a night (`Adventure.level_up()`)
@@ -75,7 +75,7 @@ The owner said no to a loot screen with drops from every monster: don't build it
 - `party.py` has the rules for making a party (`Maker`), the first gear (`KITS`), names and `ready_made()`;
   `faces.py` draws portraits from a record's "look"; `party_screens.py` has the three screens.
 - `adventure.py`: `Adventure` is the state of one game (heroes, day, rumours heard). Put anything that must be
-  saved later in it. Nothing is saved yet, so a party is gone when the game closes.
+  saved later in it (`easy` too: it is passed on to Cave, Battle and Monster). Nothing is saved yet, so a party is gone when the game closes.
 - `parts.py`: the pieces of the main screen layout (party cards, key bar, story panel, map of the wilds, portraits).
 - `thornwatch.py`: the town menu. PLACES holds the texts; a place with a last text shows it as "not built yet".
   The gate goes to the warrens. The inn already gives rumours, one a day.
@@ -136,6 +136,11 @@ Not needed for step 1. Ask before the step that needs them:
 - The sounds, except harsh or buzzy ones: the first door creak had to go. An AI can't hear, so ask.
 
 ## Log
+- 2026-12-16 (Claude): "Making it easier" step 3. Easy or Normal is on the "Your party" screen (Normal unless chosen, and fixed
+  for that game). My numbers, told to the owner: Easy monsters have 3/4 of their health and -2 to hit (EASY_HEALTH, EASY_TO_HIT);
+  they give a point or so less experience, because that counts hit points. Automatic trips with all three steps, 200 each:
+  lookout, larder, big den 97% won in Normal and 100% in Easy; lookout, big den, chief 86% and 98%. The Grenn caves were
+  not measured again; they are easier too. Not played by hand yet.
 - 2026-12-16 (Claude): "Making it easier" step 2. The number 3 is my choice. The same automatic trips with steps 1 and 2: 95% and
   87% won.
 - 2026-12-16 (Claude): "Making it easier" step 1. Automatic fights, 200 each, level 1 with spells: lookout, larder and big den

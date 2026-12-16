@@ -47,6 +47,15 @@ class Combat(unittest.TestCase):
         rear = self.roll_strike(self.foe, self.bram, 14, rear=True)
         self.assertEqual((rear.needed, rear.bonus, rear.damage), (16, 2, 3))
 
+    def test_easy_monsters_are_weaker(self):
+        with patch.object(rules, "roll", return_value=8):
+            easy, usual = fight.Monster("gnawer guard", True), fight.Monster("gnawer guard")
+        self.assertEqual((easy.hp, easy.max_hp, usual.hp), (6, 6, 8))
+        with patch.object(rules, "roll", return_value=1):
+            self.assertEqual(fight.Monster("giant rat", True).hp, 1)
+        self.assertEqual(self.roll_strike(usual, self.bram, 20).bonus, 0)
+        self.assertEqual(self.roll_strike(easy, self.bram, 20).bonus, rules.EASY_TO_HIT)
+
     def test_backstab_only_from_behind_and_only_dice_multiplied(self):
         self.pip.character.give_weapon("short sword", in_hand=True, magic=1)
         for options in ({"busy": True}, {"unaware": True}):
