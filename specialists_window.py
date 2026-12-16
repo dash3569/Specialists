@@ -15,6 +15,7 @@ import subprocess
 import sys
 import time
 import tkinter as tk
+import tkinter.font as tkfont
 from pathlib import Path
 from tkinter import messagebox, ttk
 
@@ -380,7 +381,8 @@ class Window:
                     borderwidth=0)
         s.configure("Treeview.Heading", background=BG, foreground=DIM, font=BOLD)
         s.map("Treeview", background=[("selected", "#3a4150")])
-        s.configure("TButton", background="#343a46", foreground=TEXT, padding=(8, 5), borderwidth=0)
+        s.configure("TButton", background="#343a46", foreground=TEXT, padding=(8, 5), borderwidth=0,
+                    width=-4)         # as wide as its words, so the whole row of buttons fits
         s.map("TButton", background=[("active", "#434b5a"), ("disabled", "#2a2e36")],
               foreground=[("disabled", "#5c636e")])
         s.configure("Accent.TButton", background="#2f6fb3")
@@ -409,9 +411,12 @@ class Window:
         self.tree.heading("#0", text="Job")
         self.tree.heading("status", text="Status")
         self.tree.heading("time", text="AI time")
-        self.tree.column("#0", width=150)
-        self.tree.column("status", width=190)
-        self.tree.column("time", width=80, anchor="e")
+        # The time keeps its full width. When the list is narrow, the other two give way.
+        time_wide = max(tkfont.Font(root=self.root, font=f).measure(words) for f, words in (
+            (FONT, "88 h 88 min"), (BOLD, "AI time"))) + 24
+        self.tree.column("#0", width=150, minwidth=80)
+        self.tree.column("status", width=250, minwidth=80)
+        self.tree.column("time", width=time_wide, minwidth=time_wide, stretch=False, anchor="e")
         self.tree.pack(fill="both", expand=True)
         self.show_archived = tk.BooleanVar(value=False)
         tk.Checkbutton(left, text="Show archived", variable=self.show_archived, command=self.refresh_once,
@@ -420,7 +425,7 @@ class Window:
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.select())
         for colour in (ACCENT, GOOD, BAD, WARN, DIM):
             self.tree.tag_configure(colour, foreground=colour)
-        body.add(left, minsize=300, width=420)
+        body.add(left, minsize=320, width=410 + time_wide)
 
         right = tk.Frame(body, bg=BG)
         body.add(right, minsize=500)
