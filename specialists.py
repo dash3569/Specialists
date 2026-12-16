@@ -18,6 +18,7 @@ REQUEST is a text file, or the request itself in quotes.
 import argparse
 import ast
 import datetime
+import http.client
 import json
 import os
 import re
@@ -171,6 +172,54 @@ def ask(settings, spec, system, user, label):
     if prompt_tokens + spec["max_output"] > settings["context"]:
         print(f"  Warning: this request (~{prompt_tokens:,} tokens) plus the answer may not fit "
               f"in the model's {settings['context']:,}-token memory.")
+    for last_try in (False, True):
+        fresh_start(settings)
+        try:
+            return receive(settings, payload, label)
+        except LOST as e:
+            if isinstance(e, urllib.error.HTTPError) and e.code < 500:
+                raise
+            why = f"The AI stopped in the middle of its answer ({type(e).__name__}), most likely out of memory."
+            if last_try or not ollama_back(settings):
+                raise Stop(f"{why}\nThe finished steps are saved: press Continue to try this one again.")
+            print(f"\n  {why} Trying this step once more.", flush=True)
+
+
+# What a request ends with when Ollama is shut down while it works
+LOST = (ConnectionError, http.client.HTTPException, urllib.error.HTTPError, TimeoutError,
+        json.JSONDecodeError)            # the last line arrived half written
+
+
+def ollama_back(settings, seconds=120):
+    """Wait for Ollama to start again after it was shut down. True when it answers."""
+    until = time.monotonic() + seconds
+    while time.monotonic() < until:
+        time.sleep(2)
+        try:
+            urllib.request.urlopen(settings["url"] + "/api/ps", timeout=10).close()
+            return True
+        except Exception:
+            pass
+    return False
+
+
+def fresh_start(settings, seconds=60):
+    """Empty the AI's memory before a step. Ollama keeps a copy of each finished request (about 1 GB each),
+    and after a few steps they went over its memory limit, so it was shut down and the job stopped."""
+    try:
+        until = time.monotonic() + seconds
+        while time.monotonic() < until:
+            with urllib.request.urlopen(settings["url"] + "/api/ps", timeout=10) as r:
+                if not json.loads(r.read()).get("models"):
+                    return
+            unload_model(settings)
+            time.sleep(1)
+    except Exception:
+        pass                     # the request itself reports an Ollama that doesn't answer
+
+
+def receive(settings, payload, label):
+    """Send the request and collect the answer as it is written. Returns (answer, stats)."""
     started, last_shown, answer, thinking, final = time.monotonic(), 0.0, [], 0, {}
     tty = sys.stdout.isatty()
     with post(settings["url"] + "/api/chat", payload, timeout=1800) as response:
@@ -190,6 +239,8 @@ def ask(settings, spec, system, user, label):
                 note = f"{label}: {int(now - started)}s, {words:,} words written"
                 note += f", thinking ({thinking:,} tokens)" if thinking and not words else ""
                 print(("\r  " + note + "   ") if tty else ("  " + note), end="" if tty else "\n", flush=True)
+    if not final:
+        raise ConnectionError("the answer ended early")
     seconds = time.monotonic() - started
     stats = {"seconds": round(seconds), "prompt_tokens": final.get("prompt_eval_count", 0),
              "answer_tokens": final.get("eval_count", 0), "cut_off": final.get("done_reason") == "length"}
