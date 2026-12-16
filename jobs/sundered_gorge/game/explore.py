@@ -15,7 +15,6 @@ FRAMES, PAUSE = 4, 38                # pictures for one step or turn, and the mi
 BOB = (2, 3, 2, 0)                   # how far the torch drops during a step
 LEFT, TOP = VIEW[0] + 6, VIEW[1] + 6
 
-TUNNELS = ("In the tunnels", "Low, narrow and dark. The torch hisses, and small things scurry away from the light.")
 SAID = {
     "opened": ("The door", "The latch lifts, and it swings heavily open."),
     "jammed": ("A jammed door", "It is swollen tight in its frame. The strongest of you could force it, with a lot of "
@@ -32,12 +31,13 @@ RAN = "You catch your breath. They are still in there, and they know you now."
 
 class Explore:
     loop = "torch"                   # the sound that goes on all the time
-    painter = None                   # made the first time it is needed, then kept
+    painters = {}                    # level name -> Painter: made the first time it is needed, then kept
 
     def __init__(self, adventure, level, go_home, title_screen):
         """go_home(carried): called when the party walks out, or is carried out after losing a fight."""
-        if not Explore.painter:
-            Explore.painter = Painter()
+        if level.name not in Explore.painters:
+            Explore.painters[level.name] = Painter(level.roof, level.stone)
+        self.painter = Explore.painters[level.name]
         self.adventure, self.cave = adventure, adventure.enter(level)
         self.figures = self.in_sight()
         self.go_home, self.title_screen = go_home, title_screen
@@ -47,19 +47,20 @@ class Explore:
         self.waiting = None          # a key pressed meanwhile
         self.fight = None            # a fight about to start: (the room's name, where the party came from)
         self.turning_up = None       # a Band about to show itself, when this step is over
+        self.asking = None           # (room, where the party came from) while its people wait for an answer
         self.band = None             # the Band in front of the party, while the player chooses what to do
         self.leaving = False
         self.big_map = False         # the whole map is open, in place of the view
         self.left_foot = False
         self.flicker = 0
         self.rows = None
-        self.story = (level.name, "You light a torch and duck inside.")
+        self.story = (level.name, level.hello)
         self.stand()
 
     def in_sight(self):
         """Everybody at home, and the treasure nobody has taken yet."""
         cave = self.cave
-        return inhabitants(cave.level, cave.beaten, cave.survivors) + treasures(cave.level, cave.taken)
+        return inhabitants(cave.level, cave.beaten, cave.survivors, cave.away) + treasures(cave.level, cave.taken)
 
     # ---------- moving ----------
     def stand(self):
@@ -76,6 +77,9 @@ class Explore:
             return
         if self.band and not self.leaving and name in ("f", "h", "t", "return", "space"):
             self.answer({"h": "hide", "t": "talk"}.get(name, "fight"))
+            return
+        if self.asking and not self.leaving and name in ("f", "t", "return", "space"):
+            self.reply(name != "t")
             return
         if name == "m" or name == "escape" and self.big_map:
             self.leaving = False
@@ -94,10 +98,12 @@ class Explore:
             return
         if name == "c":
             self.open_sheet(0)
-        elif self.band:
+        elif self.band or self.asking:
             return                   # no walking away from them without hiding, talking or fighting
         elif name == "f":
             self.force()
+        elif name == "t":
+            self.scout()
         elif name == "p":
             self.pick_lock()
         elif name == "s":
@@ -160,7 +166,7 @@ class Explore:
                 self.window.play("room")
                 self.story = (title, room.arrive)
         elif not room:
-            self.story = TUNNELS
+            self.story = ("In the tunnels", cave.level.tunnels)
         if thing:
             here = {n for n, find in enumerate(cave.level.finds) if find.where == cave.at}
             self.story = (self.story[0], TAKEN if here and here <= cave.taken else thing.look)
@@ -177,10 +183,61 @@ class Explore:
         if room and room != room_before and room.name not in self.cave.beaten and residents(self.cave.level, room.name):
             self.fight = (room.name, came_from)
 
-    def start_fight(self):
+    def will_talk(self, room):
+        """The Grenn on the ledge talk first, as long as the party has done them no harm."""
+        cave = self.cave
+        return room == cave.level.parley and not cave.angry and room not in cave.scouted
+
+    def reply(self, fight):
+        """An answer to people who talk first: fight, or talk and go."""
+        asked, self.asking = self.asking, None
+        if fight:
+            self.fight = asked
+            self.start_fight()
+            return
+        words, gold = self.adventure.parley(self.cave)
+        self.cave.at = asked[1]
+        self.window.play("coins" if gold else "click")
+        self.stand()
+        self.tell("Talking with the Grenn", words)
+
+    def scout(self):
+        """Send the thief to look at the room ahead."""
+        hero, rolled, chance, room = self.adventure.scout(self.cave)
+        if not room:
+            self.tell("Scouting ahead", "There is nobody to spy on straight ahead, as far as you can tell.")
+            return
+        if not hero:
+            self.tell("Scouting ahead", "None of you can move quietly enough for that.")
+            return
+        name = hero["name"].split()[0]
+        words = f"{name} slips off into the dark. Rolled {rolled}, needs {chance} or less. "
+        if rolled <= chance:
+            people = [residents(self.cave.level, room)[n][0] for n in self.cave.present(room)]
+            counts = [f"{people.count(kind)} {kind}{'s' * (people.count(kind) > 1)}" for kind in dict.fromkeys(people)]
+            self.window.play("cloth")
+            self.tell("Back without a sound", f"{words}In {room}: {' and '.join(counts)}. " + (
+                "They suspect nothing: go in, and you take them by surprise." if room in self.cave.scouted else
+                "They have been warned, and they are waiting for you."))
+            return
+        way = self.cave.lived_in()[1]
+        came_from = ([self.cave.at] + way)[-2]
+        self.cave.at = way[-1]
+        self.cave.visited.add(room)
+        self.cave.look()
+        self.story = ("Heard!", f"{words}A stone rolls. They are on their feet, and {name} is alone until you catch up.")
+        self.fight = room, came_from
+        self.start_fight(hero)
+
+    def start_fight(self, alone=None):
+        """alone: the hero who was caught scouting."""
         (room, came_from), self.fight, self.waiting = self.fight, None, None
         self.window.play("danger")
         battle = Battle.in_room(self.cave, room, came_from, self.adventure.heroes)
+        self.cave.angry = True
+        battle.scouted = room in self.cave.scouted
+        self.cave.scouted.discard(room)
+        battle.alone = next((piece for piece in battle.heroes if piece.body.character is alone), None)
 
         def is_over(winner):
             self.finish_fight(winner, self.adventure.after_fight(self.cave, room, battle, came_from), self.story[0])
@@ -239,6 +296,7 @@ class Explore:
 
     def fight_band(self, words):
         band, self.band = self.band, None
+        self.cave.angry = self.cave.angry or band.wander.talks
         battle = wandering.fight(self.cave, band, self.adventure.heroes)
 
         def is_over(winner):
@@ -331,6 +389,12 @@ class Explore:
             self.figures = self.in_sight()           # something may have been picked up
         self.stand()
         window.redraw()
+        if self.fight and self.will_talk(self.fight[0]):
+            self.asking, self.fight, self.waiting = self.fight, None, None
+            self.big_map = False
+            self.story = (self.story[0], self.story[1] + "\n\nFight them, or talk?")
+            self.window.redraw()
+            return
         if self.fight:
             self.start_fight()
             return
@@ -389,9 +453,16 @@ class Explore:
                 x = LEFT + 24 + i * 190
                 window.button(x, bottom - 56, x + 176, bottom - 18, words, lambda what=what: self.answer(what), enabled=can)
             return
+        if self.asking:
+            for i, (words, fight) in enumerate((("F  Fight", True), ("T  Talk", False))):
+                x = LEFT + 24 + i * 190
+                window.button(x, bottom - 56, x + 176, bottom - 18, words, lambda fight=fight: self.reply(fight))
+            return
         for x0, x1, key in ((LEFT, LEFT + 200, "left"), (LEFT + 200, right - 200, "up"), (right - 200, right, "right")):
             window.click_area(x0, TOP, x1, bottom, lambda key=key: self.key(window, key))
         if self.cave.jammed_ahead() and not self.coming:
             window.button(LEFT + 24, bottom - 56, LEFT + 244, bottom - 18, "F  Force the door", self.force)
         if self.cave.locked_ahead() and not self.coming:
             window.button(LEFT + 24, bottom - 56, LEFT + 244, bottom - 18, "P  Pick the lock", self.pick_lock)
+        if not self.coming and self.cave.lived_in()[0] and any(hero["class"] == "thief" for hero in self.adventure.heroes):
+            window.button(LEFT + 24, bottom - 56, LEFT + 244, bottom - 18, "T  Scout ahead", self.scout)

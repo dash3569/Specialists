@@ -14,6 +14,10 @@ def choose(battle, piece, held=True):
     """(the hero to strike, the way to a square next to them), or (None, the way closer).
     held=False: as if no fighter held the line."""
     best = None
+    if piece.body.kind.bow:                      # archers stand and shoot, unless somebody is on top of them
+        seen = battle.targets(piece)
+        if seen and not any(hero.at in battle.steps_from(piece.at) for hero in seen):
+            return max(seen, key=lambda hero: (worth(battle, piece, hero, piece.at), -hero.body.character["hit_points"])), []
     for spot, way in {piece.at: [], **battle.safe_ways(piece, held)}.items():
         beside = battle.steps_from(spot)
         for hero in battle.heroes:

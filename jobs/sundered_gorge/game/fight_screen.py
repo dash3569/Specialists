@@ -24,9 +24,9 @@ LEAVE = ("Leave the game?", "Your party will be lost: the game can't save yet.\n
                             "other key to stay.")
 
 
-def floor(squares, start, size, left, top):
+def floor(squares, start, size, left, top, colour=None):
     """The cave from above, by torchlight. size: fat pixels in a square. left, top: where square 0, 0 would be."""
-    ground, rock = stone(21, (138, 120, 102)), stone(9, (42, 35, 32))
+    ground, rock = stone(21, times(colour, .95) if colour else (138, 120, 102)), stone(9, times(colour, .28) if colour else (42, 35, 32))
     x0, y0 = sum(x for x, _ in start) / len(start) + .5, sum(y for _, y in start) / len(start) + .5
     picture = Picture(WIDE, HIGH)
     for y in range(HIGH):
@@ -87,7 +87,8 @@ class FightScreen:
         self.size = min(WIDE // across, HIGH // down, 20)
         self.left = (WIDE - across * self.size) // 2 - min(xs) * self.size
         self.top = (HIGH - down * self.size) // 2 - min(ys) * self.size
-        self.floor = floor(battle.squares, [piece.at for piece in battle.heroes], self.size, self.left, self.top)
+        self.floor = floor(battle.squares, [piece.at for piece in battle.heroes], self.size, self.left, self.top,
+                           battle.stone)
         self.faces = {}              # piece -> (a name for the picture, the picture)
         for piece in battle.heroes:
             c = piece.body.character
@@ -103,8 +104,8 @@ class FightScreen:
         """Play something a moment from now, unless the fight isn't on the screen any more."""
         self.window.later(milliseconds, lambda: self.window.screen is self and self.window.play(name, .05))
 
-    def hear_blow(self, piece, blow):
-        if piece.side == "heroes" and piece.shoots():
+    def hear_blow(self, piece, blow, shot=False):
+        if piece.side == "heroes" and piece.shoots() or shot:
             self.window.play("shot")
         self.hear(LANDS, "miss" if not blow.hit else "hit" if piece.side == "heroes" else "wound")
 
@@ -341,7 +342,7 @@ class FightScreen:
 
     def show_roll(self, piece, target, tied, blow, doing="attacks"):
         self.window.play("dice")
-        self.hear_blow(piece, blow)
+        self.hear_blow(piece, blow, doing == "shoots at")
         notes = [f"{cap(target.name)} turned away: a free swing from behind."] if doing == "swings at" else []
         if blow.multiplier > 1:
             notes.append(f"From behind: the damage dice count {blow.multiplier} times!")
@@ -491,7 +492,8 @@ class FightScreen:
             tied = battle.tied
             struck = battle.monster_strikes(piece)
             if struck:
-                self.show_roll(piece, struck[0], tied, struck[1])
+                near = struck[0].at in battle.steps_from(piece.at)
+                self.show_roll(piece, struck[0], tied, struck[1], "attacks" if near else "shoots at")
             elif piece.gone:
                 self.say(cap(piece.name), "Bolts into the dark, and is gone.")
             self.carry_on(READ if struck or piece.gone else GLANCE)

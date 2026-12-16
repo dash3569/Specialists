@@ -9,6 +9,7 @@ import rules_tables as rules
 from fight import Hero
 
 POTION, SCROLL = "healing potion", "scroll of "
+GOOD_ARMOUR = (("fighter", "large shield"), ("cleric", "chain mail"), ("thief", "leather"))
 # Who gets the good weapon from a hoard: the first class the party has, and what suits it.
 GOOD_WEAPONS = (("fighter", "long sword"), ("thief", "long sword"), ("cleric", "mace"), ("magic-user", "dagger"))
 
@@ -73,7 +74,7 @@ def scroll_for(heroes):
 
 # ---------- finding something ----------
 def find(heroes, what):
-    """what: "potion", "scroll" or "weapon". Gives it to whoever suits it best, and says so."""
+    """what: "potion", "oil", "scroll", "weapon" or "armour". Gives it to whoever suits it best, and says so."""
     if what == "scroll":
         found = scroll_for(heroes)
         if found:
@@ -81,6 +82,17 @@ def find(heroes, what):
             reader.give_item(SCROLL + name)
             return f"A scroll of {name}! {first_name(reader)} takes it."
         what = "potion"                              # nobody reads magic
+    if what == "armour":
+        found = next(((hero, name) for job, name in GOOD_ARMOUR for hero in heroes if hero["class"] == job), None)
+        if found:
+            owner, name = found
+            owner.give_armour(name, magic=1)
+            return f"A {name} +1! {first_name(owner)} packs it (C to use it)."
+        what = "potion"
+    if what == "oil":
+        owner = min(heroes, key=lambda hero: count([hero], "flask of oil"))
+        owner.give_item("flask of oil")
+        return f"A flask of oil! {first_name(owner)} packs it."
     if what == "weapon":
         job, name = next((job, name) for job, name in GOOD_WEAPONS if any(hero["class"] == job for hero in heroes))
         owner = next(hero for hero in heroes if hero["class"] == job)

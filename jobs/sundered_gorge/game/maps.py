@@ -6,7 +6,6 @@ from parts import MAP, VIEW
 PAPER, RED = "#e8d6ae", "#b02c22"
 WOOD = "#8c5830"
 SMALL, SMALL_WIDE, SMALL_HIGH = 21, 13, 11       # the corner map: size of a square, and how many fit
-BIG = 26
 
 
 def draw_small(window, cave, open_big):
@@ -26,6 +25,7 @@ def draw_big(window, cave, close):
     window.panel(*VIEW, theme.PARCHMENT)
     window.text(VIEW[0] + 22, VIEW[1] + 14, cave.level.name, 22, "#50341e")
     draw_north(window, VIEW[2] - 40, VIEW[1] + 18)
+    BIG = min(26, (VIEW[2] - VIEW[0] - 40) // cave.level.width, (VIEW[3] - VIEW[1] - 22) // cave.level.height)
     left = (VIEW[0] + VIEW[2]) / 2 - cave.level.width * BIG / 2
     top = (VIEW[1] + VIEW[3]) / 2 - cave.level.height * BIG / 2 + 16
     draw_squares(window, cave, cave.seen, left, top, BIG)

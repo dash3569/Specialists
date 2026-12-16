@@ -393,6 +393,8 @@ FORCE_DOOR_EXCEPTIONAL = ((51, 4), (100, 5))         # for 18/xx
 # OUR RULE: searching a room, or the tunnel beside the party, for secret doors. The best searcher rolls SEARCH_DIE and needs
 # this or less. Every search, and every try at a lock that fails, takes time: roll for wanderers, as for noise.
 SEARCH_DIE = "1d6"
+# OUR RULE: a thief alone in the dark is quieter than one in a fight: this is added to "move quietly" for scouting ahead.
+SCOUT_BONUS = 40
 SEARCH_UP_TO, SEARCH_UP_TO_ELF, SEARCH_UP_TO_THIEF = 1, 2, 3
 # OUR RULE: a healing potion gives this many hit points back.
 POTION_HEALS = "1d8+1"
@@ -592,7 +594,7 @@ SPELL_NUMBERS = {
     "magic missile": {"range": (6, 1), "damage": "1d4+1", "missiles": {1: 1, 3: 2, 5: 3}},
     "sleep": {"range": (3, 1), "reach": 1, "rounds": (0, 5),       # how many: (up to these hit dice, plus), dice
               "how_many": (((1, 0), "4d4"), ((2, 0), "2d4"), ((3, 0), "1d4"), ((4, 0), "1d2"), ((4, 4), "1d2-1"))},
-    "shield": {"rounds": (0, 5), "armour_class": 4},               # 4 is against blows; 2 thrown, 3 arrows
+    "shield": {"rounds": (0, 5), "armour_class": 4, "against_arrows": 3},
     "burning hands": {"range": (1, 0), "damage_per_level": 1},
 }
 HELPLESS_DIES_UP_TO = 4         # hit dice: one blow kills a sleeper this big or smaller

@@ -181,10 +181,14 @@ class Glow(dict):
 
 
 class Painter:
-    def __init__(self):
-        wall = stone(1, (150, 122, 96), 2)
+    def __init__(self, roof=1.0, colour=None):
+        """roof: how high it is, 1 is a wall's own height. colour: of the stone."""
+        self.over = TALL * (roof - 0.5)                      # from the eye up to the roof, as TALL / 2 is down to the floor
+        base = colour or (150, 122, 96)
+        floor, top = (times(colour, .78), times(colour, .56)) if colour else ((112, 94, 76), (78, 68, 64))
+        wall = stone(1, base, 2)
         self.textures = {"rock": wall, "door": door(), "posts": posts(wall), "outside": outside(),
-                         "floor": stone(2, (112, 94, 76)), "roof": stone(3, (78, 68, 64))}
+                         "floor": stone(2, floor), "roof": stone(3, top)}
         self.made = {}               # (texture, light, side) -> shades
         self.grounds = {}            # (where in the square, direction) -> floor and roof, column by column
         self.torch = hand_and_torch()
@@ -217,7 +221,7 @@ class Painter:
             (ax, ay), (rx, ry), rows = ahead, right, []
             for y in range(HEIGHT):
                 from_middle = y + 0.5 - HEIGHT / 2
-                far = TALL / 2 / abs(from_middle)
+                far = (TALL / 2 if from_middle > 0 else self.over) / abs(from_middle)
                 name = "floor" if from_middle > 0 else "roof"
                 numbers, shade = self.textures[name][1], self.shades(name, level(far))[y & 3] * (WIDTH // 4)
                 u, v = eye_x % 1 + far * (ax - rx * FIELD), eye_y % 1 + far * (ay - ry * FIELD)
@@ -286,11 +290,18 @@ class Painter:
         shade = [four[i & 3] for four in self.shades(name, level(far), side)]
         strip = self.textures[name][1][along::wide]
         high = TALL / far
-        top = (HEIGHT - high) / 2
-        first, last = max(0, math.ceil(top)), min(HEIGHT, math.ceil(top + high))
+        foot = (HEIGHT + high) / 2
+        top = foot - high
+        first, last = max(0, math.ceil(HEIGHT / 2 - self.over / far)), min(HEIGHT, math.ceil(foot))
         each = N / high
         start = -top * each
-        return far, (*ground[:first], *[shade[y & 3][strip[int(start + y * each) & 63]] for y in range(first, last)],
+        if name != "rock" and first < top:                   # bare rock over a door, up to the roof
+            edge = min(last, math.ceil(top))
+            over = [four[i & 3] for four in self.shades("rock", level(far), side)]
+            rock = self.textures["rock"][1][int((eye_y + far * dy if side else eye_x + far * dx) * N) % (2 * N)::2 * N]
+            return far, (*ground[:first], *[over[y & 3][rock[int(start + y * each + 64 * N) & 63]] for y in range(first, edge)],
+                         *[shade[y & 3][strip[int(start + y * each) & 63]] for y in range(edge, last)], *ground[last:])
+        return far, (*ground[:first], *[shade[y & 3][strip[int(start + y * each + 64 * N) & 63]] for y in range(first, last)],
                 *ground[last:])
 
     def flame_on(self, rows, frame, bob=0):

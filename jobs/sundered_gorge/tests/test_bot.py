@@ -9,6 +9,7 @@ import rules_tables as rules
 from adventure import Adventure
 from character import problems_with
 from explore import Explore
+from gate import Gate
 from fight_screen import FightScreen
 from sheet import Sheet
 from shop_screen import Shop
@@ -19,6 +20,7 @@ from warrens import WARRENS
 CAVE = "up up up up up up left right down f f h t c m s p".split()
 FIGHT = "space space space space space space up left down right tab w b d o r e c 1 2 3".split()
 TOWN = "up down left right return return tab c".split()
+GATE = "up down return return c escape".split()
 SHOP = "1 2 3 4 tab up down left right return return return c escape".split()
 SHEET = "1 2 3 4 up down left right return space c escape".split()
 
@@ -43,7 +45,7 @@ def play(seed, presses, rough):
         screen = window.screen
         screen.window = window
         seen.add(type(screen).__name__)
-        keys = {Explore: CAVE, FightScreen: FIGHT, Sheet: SHEET, Shop: SHOP}.get(type(screen), TOWN)
+        keys = {Explore: CAVE, FightScreen: FIGHT, Sheet: SHEET, Shop: SHOP, Gate: GATE}.get(type(screen), TOWN)
         if type(screen) is Thornwatch and not screen.note and random.random() < .5:
             screen.visit(random.choice(("gate", "gate", "beds", "chapel", "inn", "smithy", "store")))
         else:
@@ -88,9 +90,9 @@ class Bot(unittest.TestCase):
     def test_random_trips(self):
         seen = set()
         with patch.object(rules, "WANDER_UP_TO", 3):             # plenty of company
-            for seed in range(6):
+            for seed in range(8):
                 seen |= play(seed, 700, seed % 3 == 0)[1]
-        self.assertEqual(seen, {"Thornwatch", "Explore", "FightScreen", "Sheet", "Shop"})
+        self.assertEqual(seen, {"Thornwatch", "Explore", "FightScreen", "Sheet", "Shop", "Gate"})
 
 
 if __name__ == "__main__":

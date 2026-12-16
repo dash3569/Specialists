@@ -71,7 +71,7 @@ print("party:", [h["name"] for h in town.adventure.heroes])
 keys("c"); shot("13_sheet_fighter"); keys("2"); shot("13_sheet_cleric"); keys("4"); shot("13_sheet_thief")
 keys("3"); click("spell shield"); click("weapon 1"); shot("13_sheet_mage"); click("spell sleep"); keys("Escape")
 assert w.screen is town
-click("inn"); click("gate"); cave = w.screen
+click("inn"); click("gate"); click("lair 0"); cave = w.screen
 assert w.sounds.music == "torch"
 shot("4_lookout")
 keys("Up"); shot("5_gnawers")
@@ -186,9 +186,9 @@ heroes[0]["condition"], heroes[0]["hit_points"] = "dead", -10; w.redraw()
 click("gate"); assert w.screen is town and town.note; shot("16_cannot_go"); keys("Return")
 click("beds"); shot("16_rested"); click("chapel"); shot("16_raised"); click("beds")
 assert all(hero["hit_points"] == 60 for hero in heroes); day = town.adventure.day
-click("gate"); cave = w.screen; keys("Down")
+click("gate"); click("lair 0"); cave = w.screen; keys("Down")
 assert w.screen is town and town.adventure.day == day + 1 and w.sounds.music is None
-click("gate"); cave = w.screen; cave.cave.beaten.discard("the chief's den")          # the chief, his hoard, and home
+click("gate"); click("lair 0"); cave = w.screen; cave.cave.beaten.discard("the chief's den")          # the chief, his hoard, and home
 cave.cave.opened.add((12, 5)); cave.cave.at = (12, 5); cave.cave.facing = 0; cave.stand(); keys("Up"); fight = w.screen
 keys("space"); settle()
 for foe in fight.battle.monsters: foe.body.hp = 1; foe.fleeing = False
@@ -228,6 +228,23 @@ for hero in town.adventure.heroes: hero["gold"] = 100.0
 click("smithy"); shot("21_smithy"); click("tab weapons"); w.screen.go_to("buy two-handed sword"); shot("21_weapons")
 click("tab sell"); shot("21_sell"); keys("Escape"); assert w.screen is town
 click("store"); click("buy flask of oil"); shot("21_store"); keys("Escape"); click("chapel"); shot("21_chapel"); keys("Escape")
+# ---- the Grenn caves
+for hero in town.adventure.heroes: hero["hit_points"] = hero["max_hit_points"]
+click("gate"); shot("22_gate"); click("lair 1"); cave = w.screen; shot("22_grenn_way_in")
+keys("Up"); shot("22_scout_button"); keys("Up", "Up"); assert cave.asking; shot("22_ledge_asks"); keys("t"); shot("22_ledge_pays")
+assert town.adventure.grenn_paid and not cave.asking
+keys("Up", "f"); fight = w.screen; shot("22_ledge_fight"); keys("space"); settle(); shot("22_ledge_runs")
+assert play_fight("22_ledge") == "heroes"; keys("space"); assert w.screen is cave; shot("22_ledge_won")
+for hero in town.adventure.heroes: hero["hit_points"] = hero["max_hit_points"]
+cave.cave.heard = False; cave.cave.at = (20, 9); cave.cave.facing = 3; cave.refresh(); cave.look_round(None); w.redraw(); shot("22_gallery")
+keys("m"); shot("22_map"); keys("m")
+cave.cave.opened.add((6, 6)); cave.cave.at = (6, 7); cave.cave.facing = 0; cave.refresh(); w.redraw(); shot("22_hall_ahead")
+rules_tables.roll = lambda dice: 1 if dice == "1d100" else real(dice); keys("t"); shot("22_scouted"); rules_tables.roll = real
+keys("Up", "Up"); fight = w.screen; shot("22_hall_fight"); assert type(fight).__name__ == "FightScreen"; keys("space"); settle()
+for foe in fight.battle.monsters: foe.body.hp = min(foe.body.hp, 3)
+assert play_fight("22_hall") == "heroes"; keys("space"); shot("22_hall_won")
+cave.cave.at = (14, 3); cave.cave.facing = 1; cave.refresh(); w.redraw(); shot("22_strongroom")
+w.show(town); w.screen.leaving = False
 keys("Escape", "Escape"); assert w.screen is title
 print("sounds played:", dict(heard)); w.close(); print("ALL WELL")
 '''
@@ -249,7 +266,7 @@ def main():
         time.sleep(1.5)
         started.append(subprocess.Popen(["dbus-run-session", "--", "metacity"], env=env, **quiet))
         time.sleep(2.5)
-        done = subprocess.run(["timeout", "240", sys.executable, "-c", PLAY], env=env)
+        done = subprocess.run(["timeout", "360", sys.executable, "-c", PLAY], env=env)
     finally:
         for process in reversed(started):
             process.terminate()

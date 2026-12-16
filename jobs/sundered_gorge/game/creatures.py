@@ -73,6 +73,78 @@ def gnawer(role):
     return p
 
 
+GREY, GREY_DARK, GREY_LIGHT = (134, 142, 146), (92, 98, 106), (172, 180, 182)
+
+
+def grenn(role):
+    """Lean grey raiders. role: "grenn bow", "grenn blade", "grenn scout" or "grenn captain"."""
+    p, captain, scout = Picture(60, 66, None), role == "grenn captain", role == "grenn scout"
+    cloth, trim = ((96, 36, 40), GOLD) if captain else ((70, 84, 62), (122, 104, 66)) if scout else ((74, 62, 54), (120, 98, 70))
+    if captain or scout:                                     # a cloak behind
+        p.polygon([(18, 28), (42, 28), (50, 62), (10, 62)], INK)
+        p.polygon([(19, 29), (41, 29), (48, 61), (12, 61)], tuple(c // 2 for c in cloth))
+    for x in (23, 36):                                       # legs and boots
+        p.rect(x - 4, 48, x + 4, 64, INK)
+        p.rect(x - 3, 48, x + 3, 60, GREY_DARK)
+        p.rect(x - 3, 59, x + 3, 63, (60, 44, 34))
+    p.polygon([(16, 30), (44, 30), (42, 54), (18, 54)], INK)
+    p.polygon([(18, 31), (42, 31), (40, 53), (20, 53)], cloth)
+    p.polygon([(19, 32), (29, 32), (28, 52), (21, 52)], tuple(min(255, c * 5 // 4) for c in cloth))
+    p.rect(18, 45, 42, 47, (46, 34, 28))
+    p.rect(28, 44, 32, 48, trim)
+    for arm in ([(17, 33), (9, 45)], [(43, 33), (51, 45)]):
+        p.line(arm, INK, 7)
+        p.line(arm, GREY, 5)
+        oval(p, *arm[1], 3, 3, GREY_LIGHT)
+    for side in (-1, 1):                                     # long ears
+        p.polygon([(30 + side * 10, 17), (30 + side * 23, 9), (30 + side * 11, 23)], INK)
+        p.polygon([(30 + side * 10, 18), (30 + side * 20, 11), (30 + side * 11, 22)], GREY)
+    oval(p, 30, 18, 12, 13, INK)
+    oval(p, 30, 18, 11, 12, GREY)
+    oval(p, 27, 14, 6, 5, GREY_LIGHT)
+    for x in (25, 35):
+        p.rect(x - 3, 16, x + 3, 19, INK)
+        p.rect(x - 2, 17, x + 2, 18, (250, 214, 96))
+        p.rect(x, 17, x, 18, INK)
+    p.line([(21, 13), (28, 15)], INK, 2)
+    p.line([(39, 13), (32, 15)], INK, 2)
+    p.rect(29, 19, 31, 22, GREY_DARK)
+    p.rect(25, 25, 35, 26, INK)
+    for x in (26, 34):
+        p.rect(x, 22, x, 25, TOOTH)
+    if captain:                                              # a helmet with a crest, and a long sword
+        p.polygon([(17, 13), (20, 4), (30, 1), (40, 4), (43, 13)], INK)
+        p.polygon([(19, 12), (22, 5), (30, 3), (38, 5), (41, 12)], (150, 156, 166))
+        p.rect(18, 11, 42, 12, GOLD)
+        p.polygon([(28, 4), (30, 0), (33, 0), (32, 11), (28, 11)], (178, 44, 44))
+        p.line([(52, 46), (56, 14)], INK, 5)
+        p.line([(52, 46), (56, 14)], (206, 212, 222), 3)
+        p.line([(47, 42), (57, 44)], GOLD, 3)
+    elif scout:                                              # a hood
+        p.polygon([(16, 22), (18, 6), (30, 0), (42, 6), (44, 22), (40, 12), (30, 6), (20, 12)], INK)
+        p.polygon([(18, 18), (20, 7), (30, 2), (40, 7), (42, 18), (39, 10), (30, 5), (21, 10)], cloth)
+        p.polygon([(50, 46), (53, 45), (56, 31), (53, 32)], (196, 202, 212))
+    else:
+        p.rect(19, 8, 41, 10, (120, 44, 40))                 # a headband
+        p.line([(41, 9), (48, 14)], (120, 44, 40), 2)
+        if role == "grenn bow":
+            bow = [(10, 18), (4, 28), (3, 42), (4, 54), (10, 62)]
+            p.line(bow, INK, 4)
+            p.line(bow, (150, 104, 58), 2)
+            p.line([(10, 18), (10, 62)], WHISKER)
+            p.line([(44, 24), (50, 34)], (110, 76, 44), 5)   # a quiver
+            for x in (43, 46, 49):
+                p.line([(x, 24), (x + 1, 18)], TOOTH)
+        else:
+            p.polygon([(50, 46), (54, 44), (57, 22), (52, 24)], INK)
+            p.polygon([(51, 45), (53, 44), (56, 24), (53, 26)], (196, 202, 212))
+    return p
+
+
+def paint(role):
+    return rat() if role == "rat" else grenn(role) if role.startswith("grenn") else gnawer(role)
+
+
 def rat():
     p = Picture(76, 38, None)
     tail = [(47, 24), (58, 30), (69, 28), (74, 20), (72, 14), (67, 12)]
@@ -112,6 +184,10 @@ POSES = {
     "the nest": ("young", "old") * 3,
     "the larder": ("rat", "rat", "rat"),
     "the bone hall": ("rat", "rat"),
+    "the ledge": ("grenn bow", "grenn bow", "grenn scout"),
+    "the bow-maker's cave": ("grenn bow", "grenn blade"),
+    "the sleeping cave": ("grenn bow", "grenn blade", "grenn bow", "grenn blade"),
+    "the captain's hall": ("grenn bow", "grenn captain", "grenn bow", "grenn blade", "grenn bow"),       # the last two: alarm
 }
 SPOTS = {
     "the lookout": ((12.2, 14.8), (12.8, 14.3), (11.6, 14.4)),
@@ -120,37 +196,42 @@ SPOTS = {
     "the nest": ((4, 8), (4.7, 8.3), (5, 9), (5.7, 9.3), (5.8, 8.1), (4, 10)),
     "the larder": ((21.2, 8.2), (21.9, 7.7), (20.5, 7.8)),
     "the bone hall": ((20.2, 3.3), (20.9, 2.8)),
+    "the ledge": ((13.5, 13.4), (15.1, 13.3), (14.5, 13.1)),
+    "the bow-maker's cave": ((4.4, 15.6), (6.5, 15.4)),
+    "the sleeping cave": ((22.5, 2.5), (24.3, 3.3), (25.3, 2.6), (21.3, 3.4)),
+    "the captain's hall": ((4.5, 1.6), (6.6, 2.4), (8.7, 1.6), (5.3, 2.8), (9.6, 2.6)),
 }
 
 
 def residents(level, room):
     """Those who fight in a room: [(kind, role, x, y)]. kind is a name in fight.MONSTERS, role is how it looks."""
     kinds = [group.kind for group in level.groups if group.room == room and group.fights]
-    named = {"chief": "gnawer chief", "rat": "giant rat"}
+    named = {"chief": "gnawer chief", "rat": "giant rat", "grenn scout": "grenn scout", "grenn captain": "grenn captain"}
     others = [kind for kind in kinds if kind not in named.values()]
     return [(named.get(role) or others[0], role, x, y) for role, (x, y) in zip(POSES[room], SPOTS[room])] if kinds else []
 
 
 def portrait(role):
     """Just the head, for the fight grid."""
-    whole = rat() if role == "rat" else gnawer(role)
+    whole = paint(role)
     left, top, right, bottom = (0, 0, 38, 36) if role == "rat" else (7, 0, 54, 42)
     p = Picture(right - left, bottom - top)
     p.rows = [[colour or PLATE for colour in row[left:right]] for row in whole.rows[top:bottom]]
     return p
 
 
-SIZES = {"young": .42, "chief": .73, "rat": .31}     # how tall each looks in the first-person view; the others .60
+SIZES = {"young": .42, "chief": .73, "rat": .31, "grenn captain": .92, "grenn bow": .82, "grenn blade": .82, "grenn scout": .76}     # how tall each looks in the first-person view; the others .60
 
 
 def standing_figure(role, x, y, mirrored=False):
     """One figure for the first-person view."""
-    rows = (rat() if role == "rat" else gnawer(role)).rows
+    rows = paint(role).rows
     return x, y, SIZES.get(role, .60), [row[::-1] for row in rows] if mirrored else rows
 
 
-def inhabitants(level, beaten=(), survivors=None):
-    """Figures for the first-person view. beaten: names of rooms where nobody is left. survivors: see Cave."""
+def inhabitants(level, beaten=(), survivors=None, away=()):
+    """Figures for the first-person view. beaten: names of rooms where nobody is left. survivors: see Cave. away: {(room, number)} of those who
+    aren't there yet."""
     pictures = {}
     figures = []
     for room in level.rooms:
@@ -159,8 +240,10 @@ def inhabitants(level, beaten=(), survivors=None):
         for i, (role, (x, y)) in enumerate(zip(POSES.get(room, ()), SPOTS.get(room, ()))):
             if survivors and room in survivors and i not in survivors[room]:
                 continue
+            if (room, i) in away:
+                continue
             if role not in pictures:
-                pictures[role] = rat() if role == "rat" else gnawer(role)
+                pictures[role] = paint(role)
             p = pictures[role]
             rows = [row[::-1] for row in p.rows] if role == "rat" and i % 2 else p.rows
             figures.append((x, y, SIZES.get(role, .60), rows))

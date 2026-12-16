@@ -33,8 +33,14 @@ Trap = namedtuple("Trap", "at name found sprung damage")
 
 
 class Level:
-    def __init__(self, name, rows, facing, rooms, groups=(), things=(), traps=(), wandering=(), low_roof=False, finds=(), master=None):
-        """low_roof: tall people fight badly here."""
+    def __init__(self, name, rows, facing, rooms, groups=(), things=(), traps=(), wandering=(), low_roof=False, finds=(), master=None,
+                 roof=1.0, stone=None, away=None, parley=None, hello="You light a torch and duck inside.",
+                 tunnels="Low, narrow and dark. The torch hisses, and small things scurry away from the light."):
+        """low_roof: tall people fight badly here. roof: how high it looks, 1 for the warrens. stone: the colour of the walls.
+        away: {room: the numbers of those who only come there once the alarm is raised}. parley: a room whose people talk
+        before they fight. hello, tunnels: what is said at the way in and in the tunnels."""
+        self.roof, self.stone, self.away, self.parley = roof, stone, away or {}, parley
+        self.hello, self.tunnels = hello, tunnels
         self.name, self.rows, self.facing = name, rows, facing
         self.rooms = {room.name: room for room in rooms}
         self.groups, self.things, self.wandering = groups, things, wandering

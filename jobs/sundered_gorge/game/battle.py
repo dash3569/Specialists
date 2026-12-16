@@ -123,6 +123,9 @@ class Battle:
         for piece in self.heroes + self.monsters:
             others = self.monsters if piece.side == "heroes" else self.heroes
             self.face(piece, min(others, key=lambda other: far(piece.at, other.at)).at)
+        self.scouted = False         # the thief has seen them, and they haven't seen the thief
+        self.alone = None            # the thief who was heard: nobody else can do anything in the first round
+        self.stone = None            # the colour of the cave
         self.band, self.nerve_tested = len(self.monsters), False
         self.beaten = []             # monsters who fell
         self.fled, self.doors_used = [], set()       # monsters who got away, and the cave squares they left through
@@ -134,14 +137,14 @@ class Battle:
     @classmethod
     def in_room(cls, cave, room, came_from, heroes):
         squares, start = ground(cave, room, came_from)
-        people, left = residents(cave.level, room), cave.survivors.get(room)
-        numbers = range(len(people)) if left is None else sorted(left)
+        people, left, numbers = residents(cave.level, room), cave.survivors.get(room), cave.present(room)
         foes = [(people[n][0], people[n][1], int(people[n][2] * SPLIT), int(people[n][3] * SPLIT)) for n in numbers]
         made = cls(heroes, foes, squares, start, cave.level.low_roof, *ways_out(cave, room, came_from))
         for n, piece in zip(numbers, made.monsters):
             piece.number = n
-            if left is not None:                     # the party ran from these before
+            if left and n in left:                   # the party ran from these before
                 piece.body.set_health(*left[n])
+        made.stone = cave.level.stone
         return made
 
     def survivors(self):
@@ -151,6 +154,15 @@ class Battle:
     # ---------- rounds ----------
     def begin(self):
         ours, theirs = surprise()[1], surprise()[1]
+        if self.scouted:
+            ours, theirs = False, True
+        if self.alone:
+            ours = theirs = False
+            self.log.append(f"{self.alone.name} is alone until the others catch up!")
+        for piece in self.monsters:
+            if piece.body.kind.runner and self.exits:
+                piece.fleeing = True
+                self.log.append(f"{piece.name[0].upper()}{piece.name[1:]} runs for help!")
         if theirs:
             self.log.append("You take them by surprise!" if not ours else "Both sides are startled.")
             for monster in self.monsters:
@@ -188,6 +200,8 @@ class Battle:
         while self.coming:
             self.turn = self.coming.pop(0)
             ready = [piece for piece in getattr(self, self.turn) if piece.standing and not piece.asleep]
+            if self.alone and self.round == 1 and self.turn == "heroes" and self.alone in ready:
+                ready = [self.alone]
             for piece in ready:
                 feet = piece.body.character.move() if self.turn == "heroes" else piece.body.kind.move
                 piece.steps, piece.swings, piece.done = feet // rules.MOVE_FT_PER_SQUARE, 0, False
@@ -416,7 +430,12 @@ class Battle:
                 if any(foe.at in self.steps_from(spot) and not foe.asleep for foe in self.monsters):
                     return f"An enemy is too close for {piece.name} to shoot."
                 return None if self.in_sight(spot, target.at) else f"{piece.name} can't see that one from here."
-        return None if target.at in self.steps_from(spot) else "Too far away."
+        if target.at in self.steps_from(spot):
+            return None
+        if piece.side == "monsters" and piece.body.kind.bow and not any(
+                hero.standing and hero.at in self.steps_from(spot) for hero in self.heroes) and self.in_sight(spot, target.at):
+            return None
+        return "Too far away."
 
     def targets(self, piece, weapon=None):
         return [foe for foe in (self.monsters if piece.side == "heroes" else self.heroes)
@@ -490,11 +509,12 @@ class Battle:
             raise ValueError(reason)
         if target.asleep and target.body.kind.hd <= rules.HELPLESS_DIES_UP_TO:
             return self.finish_off(piece, target)
-        shot = piece.shoots()
+        shot = piece.shoots() if piece.side == "heroes" else target.at not in self.steps_from(piece.at)
         behind = self.behind(target, piece.at, piece) and not shot
         options = {"rear": behind, "unaware": target.unaware, "busy": self.busy(target, piece)}
-        if piece.side == "heroes":
-            options.update(distance_ft=far(piece.at, target.at) * rules.SQUARE_FT, low_roof=self.low_roof)
+        if piece.side == "heroes" or shot:
+            options["distance_ft"] = far(piece.at, target.at) * rules.SQUARE_FT
+        options.update({"low_roof": self.low_roof} if piece.side == "heroes" else {"shot": shot})
         blow = strike(piece.body, target.body, **options, **self.magic(piece, target))
         self.face(piece, target.at)
         if not shot:

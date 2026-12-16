@@ -10,13 +10,17 @@ import rules_tables as rules
 
 # move: feet a turn, like a character's. sort: what "to_hit_bonus_vs" in rules.RACES looks at, or None.
 # evil: "protection from evil" works against it.
-Kind = namedtuple("Kind", "hd plus ac damage move sort evil")
+# bow: (damage, how far each step of range is, in feet), or None. runner: goes for help as soon as a fight starts.
+Kind = namedtuple("Kind", "hd plus ac damage move sort evil bow runner", defaults=(None, False))
 
 MONSTERS = {
     "giant rat": Kind(1, -4, 8, "1d3", 120, None, False),
     "gnawer": Kind(1, -2, 7, "1d4", 90, "goblin-kind", True),
     "gnawer guard": Kind(1, 0, 6, "1d6", 90, "goblin-kind", True),
     "gnawer chief": Kind(2, 0, 5, "1d6+1", 90, "goblin-kind", True),
+    "grenn raider": Kind(1, 0, 6, "1d6", 90, "grenn", True, ("1d6", 50)),
+    "grenn scout": Kind(1, -1, 7, "1d4", 120, "grenn", True, None, True),
+    "grenn captain": Kind(3, 0, 4, "1d8+1", 90, "grenn", True),
 }
 
 
@@ -159,9 +163,9 @@ def with_weapon(character, weapon):
 
 
 def strike(attacker, target, *, rear=False, unaware=False, busy=False,
-           prone=False, stunned=False, invisible=False, distance_ft=0, low_roof=False, extra=0, shielded=False):
+           prone=False, stunned=False, invisible=False, distance_ft=0, low_roof=False, extra=0, shielded=False, shot=False):
     """Roll without applying damage. All warrens targets are man-sized or smaller.
-    extra: to-hit bonus from spells. shielded: the target has cast shield."""
+    extra: to-hit bonus from spells. shielded: the target has cast shield. shot: a monster uses its bow."""
     if not attacker.standing or not target.standing:
         raise ValueError("Both sides of a strike must be standing.")
     multiplier = 1
@@ -170,9 +174,10 @@ def strike(attacker, target, *, rear=False, unaware=False, busy=False,
         job, level = "fighter", attacker.level
         ac = target.character.armour_class(from_behind=rear or prone or stunned)
         if shielded:
-            ac = min(ac, rules.SPELL_NUMBERS["shield"]["armour_class"])
-        dice = attacker.kind.damage
-        bonus = damage_bonus = 0
+            ac = min(ac, rules.SPELL_NUMBERS["shield"]["against_arrows" if shot else "armour_class"])
+        dice = attacker.kind.bow[0] if shot else attacker.kind.damage
+        bonus = max(0, (distance_ft - 1) // attacker.kind.bow[1]) * rules.RANGE_PENALTY if shot else 0
+        damage_bonus = 0
     else:
         c = attacker.character
         job, level = c["class"], c["level"]

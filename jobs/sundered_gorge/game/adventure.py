@@ -5,7 +5,8 @@ import items
 import rules_tables as rules
 import spells
 import wandering
-from fight import Hero
+from creatures import residents
+from fight import Hero, Monster
 from level import DOOR, DOORS, JAMMED, LOCKED, ROCK, SECRET, WAYS
 
 # What people say at the Crooked Lamp: (is it true?, the words). The player is never told which are lies.
@@ -28,6 +29,9 @@ RUMOURS = (
 )
 
 
+GRENN_PAY = 100                  # gold
+
+
 class Adventure:
     def __init__(self, heroes):
         self.heroes = heroes
@@ -38,6 +42,7 @@ class Adventure:
         self.caves = {}              # level name -> Cave
         self.loot = 0                # gold found on this trip. It is shared out, and gives experience, at home
         self.news = []               # what the last trip brought home, in plain words
+        self.grenn_paid = False      # the Grenn have paid for the Gnawers
         self.broken = set()          # names of lairs whose master is beaten: the reward comes only once
 
     def rumour(self):
@@ -60,7 +65,7 @@ class Adventure:
     def after_fight(self, cave, room, battle, came_from):
         """Write down how a fight ended. Returns what the party gets from it, in plain words."""
         cave.after_fight(room, battle, came_from)
-        words = self.learn_from(battle)
+        words = self.learn_from(battle) + self.warned(cave, battle)
         if battle.winner == "heroes":
             words += self.pick_up(cave, room)
             master = cave.level.master
@@ -74,12 +79,42 @@ class Adventure:
     def after_wandering(self, cave, band, battle):
         """The same for a fight with wandering monsters. They only carry a few coins."""
         wandering.settle(cave, band, battle)
-        words = self.learn_from(battle)
+        words = self.learn_from(battle) + self.warned(cave, battle)
         if battle.winner == "heroes" and band.wander.gold and battle.beaten:
             gold = rules.roll(band.wander.gold)
             self.loot += gold
             words.append(f"In their pockets: {gold} gold.")
         return words
+
+    def warned(self, cave, battle):
+        """A runner who got away brings help to the lair's master."""
+        if any(piece.body.kind.runner for piece in battle.fled) and cave.raise_alarm():
+            return ["The scout got away. Their captain will be ready for you, and not alone."]
+        return []
+
+    def scout(self, cave):
+        """The best thief on their feet looks at the room ahead. Returns (hero or None, the d100 roll, the chance, the room)."""
+        able = [one for one in self.heroes if Hero(one).standing and one.thief_skill("move quietly")]
+        room, _ = cave.lived_in()
+        if not able or not room:
+            return None, 0, 0, room
+        hero = max(able, key=lambda one: one.thief_skill("move quietly"))
+        rolled, chance = rules.roll("1d100"), min(95, hero.thief_skill("move quietly") + rules.SCOUT_BONUS)
+        if rolled <= chance and not (cave.alarm and room == cave.level.master.room):     # they are waiting for the party
+            cave.scouted.add(room)
+        return hero, rolled, chance, room
+
+    def parley(self, cave):
+        """Talking with the Grenn on the ledge. They pay, once, to be rid of the Gnawers. Returns (words, gold)."""
+        if "The Gnawer Warrens" not in self.broken:
+            return f"\"You want to be useful? There are rats at the bottom of our gorge. Break them, and there's {GRENN_PAY} gold " \
+                   "in it. Now get off our ledge.\"", 0
+        if self.grenn_paid:
+            return "\"You've had your gold. Next time we shoot first.\"", 0
+        self.grenn_paid = True
+        self.loot += GRENN_PAY
+        return f"\"So it was you who broke the rats? Ha!\" A purse lands at your feet: {GRENN_PAY} gold. \"Don't think it makes us " \
+               "friends.\"", GRENN_PAY
 
     def learn_from(self, battle):
         """Experience for the beaten, and less for those who ran. Returns a line of words, if it was anything."""
@@ -158,6 +193,7 @@ class Adventure:
             self.news.append(f"{lost}Treasure: {share:g} gold each. Experience: {self.learn(self.loot * rules.XP_PER_GOLD)}.")
         self.loot = 0
         for cave in self.caves.values():
+            cave.scouted.clear()
             cave.survivors.clear()   # a half-cleared room fills up again while the party is away
         self.night()
 
@@ -227,6 +263,7 @@ class Adventure:
         return raised
 
 
+SCOUTS = 5                       # how many squares ahead a thief can scout
 LIGHT = 3                        # how many squares along a tunnel the torch shows well enough to map
 
 
@@ -234,6 +271,10 @@ class Cave:
     """Where the party is in a lair, and what it has changed or seen there."""
     def __init__(self, level):
         self.level = level
+        self.away = {(room, n) for room, numbers in level.away.items() for n in numbers}    # see Level; nobody once alarmed
+        self.alarm = False           # somebody got away and warned the others
+        self.angry = False           # the party has fought here: no more talking
+        self.scouted = set()         # rooms the thief has looked into, unseen
         self.at, self.facing = level.start, level.facing
         self.opened = set()          # squares of doors that stand open
         self.visited = set()         # names of rooms the party has been in
@@ -245,6 +286,36 @@ class Cave:
         self.steps = 0               # squares walked on this visit
         self.heard = False           # somebody is on their way to the party, see wandering.py
         self.look()
+
+    def present(self, room):
+        """The numbers (see creatures.residents) of those who are in a room now."""
+        if room in self.survivors:
+            return sorted(self.survivors[room])
+        return [n for n in range(len(residents(self.level, room))) if (room, n) not in self.away]
+
+    def raise_alarm(self):
+        """Somebody ran for help and made it. True if that changes anything."""
+        new, self.alarm = not self.alarm and self.level.master.room not in self.beaten, True
+        self.away.clear()
+        for room, numbers in self.level.away.items():
+            if room in self.survivors:
+                for n in numbers:
+                    one = Monster(residents(self.level, room)[n][0])
+                    self.survivors[room].setdefault(n, (one.hp, one.max_hp))
+        return new
+
+    def lived_in(self):
+        """The room with people in it that lies straight ahead, and the squares up to it: (name, way). Or (None, [])."""
+        (x, y), (dx, dy), way = self.at, WAYS[self.facing], []
+        for _ in range(SCOUTS):
+            x, y = x + dx, y + dy
+            if self.looks_like(x, y) not in ("open", "doorway"):
+                break
+            way.append((x, y))
+            room = self.level.room_at(x, y)
+            if room and room is not self.room() and room.name not in self.beaten and residents(self.level, room.name):
+                return room.name, way
+        return None, []
 
     def ahead(self):
         """The square in front of the party."""

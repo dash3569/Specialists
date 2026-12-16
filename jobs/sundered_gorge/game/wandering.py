@@ -63,13 +63,14 @@ def at_home(cave, wander):
         return None
     if wander.home in cave.beaten:
         return []
-    left = cave.survivors.get(wander.home)
-    return sorted(left) if left is not None else list(range(len(residents(cave.level, wander.home))))
+    return cave.present(wander.home)
 
 
 def choices(cave):
     """The kinds that could still turn up."""
-    return [one for one in cave.level.wandering if at_home(cave, one) != []]
+    master = cave.level.master
+    over = master and master.room in cave.beaten         # then nobody who can be talked to is left to send
+    return [one for one in cave.level.wandering if at_home(cave, one) != [] and not (over and one.talks and not one.home)]
 
 
 def turn_up(cave):
@@ -167,6 +168,7 @@ def fight(cave, band, heroes):
     made = Battle(heroes, foes, {small for spot in band.squares for small in split(spot)}, split(cave.at), cave.level.low_roof,
                   exits, {small for spot in out for small in split(spot)})
     band.back = min(out, key=lambda spot: (abs(spot[0] - cave.at[0]) + abs(spot[1] - cave.at[1]), spot)) if out else cave.at
+    made.stone = cave.level.stone
     left = cave.survivors.get(band.wander.home, {})
     for (number, _), piece in zip(band.members, made.monsters):
         piece.number = number
@@ -181,8 +183,8 @@ def settle(cave, band, battle):
     home = band.wander.home
     if home:
         if home not in cave.survivors:
-            everybody = [Monster(kind) for kind, _, _, _ in residents(cave.level, home)]
-            cave.survivors[home] = {n: (one.hp, one.max_hp) for n, one in enumerate(everybody)}
+            everybody = {n: Monster(residents(cave.level, home)[n][0]) for n in cave.present(home)}
+            cave.survivors[home] = {n: (one.hp, one.max_hp) for n, one in everybody.items()}
         left = cave.survivors[home]
         for piece in battle.beaten + battle.fled:
             left.pop(piece.number, None)

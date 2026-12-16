@@ -2,23 +2,23 @@
 
 Whoever is working updates this after every step. Newest notes at the top of the log.
 
-**Now:** milestone 2 is done and played. Start the game with
+**Now:** milestone 3 is built and checked; the owner has not played it yet. Start the game with
 `python3 jobs/sundered_gorge/game/main.py`.
 **Half done:** nothing. `settings.txt` shows as changed in git: that is the owner's own model choice, not a cut-off
 step. Leave it alone and keep it out of commits.
 **Not part of the RPG, and not cut off:** on 2026-12-15 the owner had Star Swarm (`jobs/star_swarm/`) rewritten, and
 `tools/harness.py` now clicks Start in the games it tests. Finished, tested and committed.
 `rules/tkinter_games.md` also shows as changed: lessons written by the specialists, not by the RPG work. Not committed.
-**Next step:** the treasure list below, then milestone 3. The owner has played milestone 2 and said to go on with both.
+**Next step:** the owner plays milestone 3. Fix what they find. Milestone 4 only when they say go.
 Stop after every step so the owner can check usage.
 
 ## Milestone 3: shops, levelling up and the Grenn caves (the owner said to go on, 2026-12-16)
 - [x] 1. Levelling up at the inn, one level a night (`Adventure.level_up()`)
 - [x] 2. The smithy, the store and the chapel (`shop.py` the sums, `shop_screen.py` the screen); burning oil in fights (O)
-- [ ] 3. Each cave its own ceiling height and stone colour
-- [ ] 4. The Grenn: pictures, numbers, short bows for monsters
-- [ ] 5. The Grenn caves: the map, the lookout, runners, the Grenn's pay for clearing the warrens, choosing a cave at the gate
-- [ ] 6. A full check; then the owner plays it
+- [x] 3. Each cave its own ceiling height and stone colour
+- [x] 4. The Grenn: pictures, numbers, short bows for monsters
+- [x] 5. The Grenn caves: the map, the lookout, runners, the Grenn's pay for clearing the warrens, choosing a cave at the gate
+- [x] 6. A full check (the owner still has to play it)
 
 ## Between milestones 2 and 3: treasure (the owner asked for these four on 2026-12-16, then to go on with milestone 3)
 The owner said no to a loot screen with drops from every monster: don't build it.
@@ -76,7 +76,8 @@ The owner said no to a loot screen with drops from every monster: don't build it
   The gate goes to the warrens. The inn already gives rumours, one a day.
 - `level.py`: `Level`, a cave drawn with letters (its top comment lists them), with rooms, groups, things and traps.
   It never changes in play: doors opened, traps found and squares seen belong in `Adventure`.
-- `warrens.py`: the Gnawer warrens. Add later lairs to LEVELS in `tests/test_levels.py` to get the same checks.
+- `warrens.py`, `grenn_caves.py`: the lairs. Add later ones to LAIRS in `lairs.py`: the gate offers them and the tests check them.
+- `treasure.py` draws treasure, `items.py` has potions, scrolls and found gear, `shop.py` and `shop_screen.py` the shops.
 - `adventure.py` also has `Cave`: where the party is in a lair, doors opened, rooms visited, and the rules for a step.
 - `cave_art.py`: `Painter` paints the first-person view in about 10 ms (its top comment explains how). Shown with
   `window.dots()`, which swaps a picture in place. `explore.py` is the screen: keys, smooth steps, what is said.
@@ -130,6 +131,13 @@ Not needed for step 1. Ask before the step that needs them:
 - The sounds, except harsh or buzzy ones: the first door creak had to go. An AI can't hear, so ask.
 
 ## Log
+- 2026-12-16 (Claude): milestone 3, steps 3 to 6: the Grenn caves (`grenn_caves.py`; `lairs.py` lists every lair, `gate.py` asks
+  which one). `Level` got roof, stone, away, parley, hello and tunnels; `Painter(roof, stone)` is made once per lair. Monsters
+  can have a bow or be a runner (`fight.Kind`). My choices, told to the owner: T sends the thief to scout (move quietly
+  +40%; success means surprise, failure means the thief is alone for a round); the Grenn pay 100 gold once for the Gnawers;
+  a scout who escapes adds two raiders to the captain's hall. Simple automatic fights, 150 each, level 2 with spells, full
+  health, starting gear: ledge 100% won, bow-maker 100%, sleeping cave 97%, captain 92%, captain after the alarm 53%.
+  Wandering Grenn scouts can raise the alarm too. Not played by hand yet. The warrens' traps are still not built.
 - 2026-12-16 (Claude): milestone 3, steps 1 and 2. My choices, told to the owner: the party shares one purse; the smith
   buys at half price and never magic; healing costs 1 gold a point, a potion 40, oil 6; a magic-user learns one random new
   spell a level. Rope, torches and rations are for sale but do nothing yet, and say so. Ammunition still isn't counted.

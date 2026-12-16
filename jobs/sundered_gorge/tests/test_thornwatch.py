@@ -4,7 +4,7 @@ import unittest
 import adventure
 import party
 from adventure import RUMOURS, Adventure
-from explore import Explore
+from gate import Gate
 from shop_screen import Shop
 from thornwatch import PLACES, Thornwatch
 
@@ -54,7 +54,7 @@ class Town(unittest.TestCase):
             if not_yet:
                 self.assertEqual(self.town.note, (sign, not_yet))
             elif name == "gate":
-                self.assertIsInstance(self.town.window.shown, Explore)
+                self.assertIsInstance(self.town.window.shown, Gate)
             elif name in ("smithy", "store", "chapel"):              # nobody is dead
                 self.assertIsInstance(self.town.window.shown, Shop)
             elif name == "beds":                                    # nobody is hurt
@@ -81,7 +81,7 @@ class Town(unittest.TestCase):
         self.assertIn("level 2 now", self.town.story[1])
         self.assertTrue(all(hero["hit_points"] == hero["max_hit_points"] for hero in heroes))
         self.town.visit("gate")
-        self.assertIsInstance(self.town.window.shown, Explore)
+        self.assertIsInstance(self.town.window.shown, Gate)
 
     def test_leaving_needs_to_be_chosen_twice(self):
         self.town.back()
