@@ -9,6 +9,7 @@ from level import WAYS
 from maps import draw_big, draw_small
 from parts import VIEW, draw_cards, draw_keys, draw_story
 from sheet import Sheet
+from treasure import treasures
 
 FRAMES, PAUSE = 4, 38                # pictures for one step or turn, and the milliseconds between them
 BOB = (2, 3, 2, 0)                   # how far the torch drops during a step
@@ -23,6 +24,7 @@ SAID = {
                                 "(Picking locks isn't built yet.)"),
 }
 WON = "The fight is won."
+TAKEN = "You have taken everything here that was worth having."
 COMING = "Something heard that. It is coming this way."
 BESIDE = (-.22, .22, 0, .4)          # where the wanderers stand, left and right of the middle of the way
 RAN = "You catch your breath. They are still in there, and they know you now."
@@ -37,7 +39,7 @@ class Explore:
         if not Explore.painter:
             Explore.painter = Painter()
         self.adventure, self.cave = adventure, adventure.enter(level)
-        self.figures = inhabitants(level, self.cave.beaten, self.cave.survivors)
+        self.figures = self.in_sight()
         self.go_home, self.title_screen = go_home, title_screen
         self.window = None
         self.coming = []             # the pictures still to show: (x, y, turn, bob)
@@ -53,6 +55,11 @@ class Explore:
         self.rows = None
         self.story = (level.name, "You light a torch and duck inside.")
         self.stand()
+
+    def in_sight(self):
+        """Everybody at home, and the treasure nobody has taken yet."""
+        cave = self.cave
+        return inhabitants(cave.level, cave.beaten, cave.survivors) + treasures(cave.level, cave.taken)
 
     # ---------- moving ----------
     def stand(self):
@@ -151,7 +158,8 @@ class Explore:
         elif not room:
             self.story = TUNNELS
         if thing:
-            self.story = (self.story[0], thing.look)
+            here = {n for n, find in enumerate(cave.level.finds) if find.where == cave.at}
+            self.story = (self.story[0], TAKEN if here and here <= cave.taken else thing.look)
         found = self.adventure.pick_up(cave, cave.at)
         if room and room.name in cave.beaten:        # everybody from here may have fallen while wandering about
             found += self.adventure.pick_up(cave, room.name)
@@ -187,7 +195,7 @@ class Explore:
         x, y = way[0][0] + .5 + dx * far, way[0][1] + .5 + dy * far
         people = [standing_figure(look, x - dy * side + dx * .15 * i, y + dx * side + dy * .15 * i, i % 2 == 1)
                   for i, ((_, look), side) in enumerate(zip(self.band.members, BESIDE))]
-        self.figures = inhabitants(cave.level, cave.beaten, cave.survivors) + people
+        self.figures = self.in_sight() + people
         self.big_map = False
         self.window.play("danger")
         words = f"{self.band.name[0].upper()}{self.band.name[1:]} in the torchlight!"
@@ -222,7 +230,7 @@ class Explore:
 
     def refresh(self):
         """Who can be seen, after something changed."""
-        self.figures = inhabitants(self.cave.level, self.cave.beaten, self.cave.survivors)
+        self.figures = self.in_sight()
         self.stand()
 
     def fight_band(self, words):
@@ -276,6 +284,8 @@ class Explore:
             self.draw_view(window)
             window.later(PAUSE, self.next_picture)
             return
+        if not self.band:
+            self.figures = self.in_sight()           # something may have been picked up
         self.stand()
         window.redraw()
         if self.fight:

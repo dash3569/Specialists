@@ -2,15 +2,22 @@
 
 Whoever is working updates this after every step. Newest notes at the top of the log.
 
-**Now:** milestone 2 is built and checked; the owner has not played it yet. Start the game with
+**Now:** milestone 2 is done and played. Start the game with
 `python3 jobs/sundered_gorge/game/main.py`.
 **Half done:** nothing. `settings.txt` shows as changed in git: that is the owner's own model choice, not a cut-off
 step. Leave it alone and keep it out of commits.
 **Not part of the RPG, and not cut off:** on 2026-12-15 the owner had Star Swarm (`jobs/star_swarm/`) rewritten, and
 `tools/harness.py` now clicks Start in the games it tests. Finished, tested and committed.
 `rules/tkinter_games.md` also shows as changed: lessons written by the specialists, not by the RPG work. Not committed.
-**Next step:** the owner plays milestone 2. Fix what they find. Milestone 3 only when they say go.
+**Next step:** the treasure list below, then milestone 3. The owner has played milestone 2 and said to go on with both.
 Stop after every step so the owner can check usage.
+
+## Between milestones 2 and 3: treasure (the owner asked for these four on 2026-12-16, then to go on with milestone 3)
+The owner said no to a loot screen with drops from every monster: don't build it.
+- [x] 1. Treasure drawn in the cave (`treasure.py`); it is gone once it is taken
+- [ ] 2. The party's gold on the screen while exploring
+- [ ] 3. Real items: a healing potion, a scroll, a good weapon in the chief's hoard
+- [ ] 4. The thief picks locks, and the party searches for secret doors
 
 ## Milestone 2: fighting in the warrens (plan shown to the owner on 2026-12-15, no changes asked for)
 - [x] 1. Fight rules with no screen: who goes first, hitting, damage, falling and dying. Tests only. Keep them in a

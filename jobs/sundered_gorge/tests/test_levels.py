@@ -4,6 +4,7 @@ import unittest
 
 import level
 import rules_tables as rules
+import treasure
 from level import DOORS, JAMMED, LOCKED, ROCK, SECRET, TRAP, WAY_IN, WAYS
 from warrens import WARRENS
 
@@ -62,6 +63,12 @@ class EveryLevel(unittest.TestCase):
             self.assertEqual(sorted(cave.traps), sorted(cave.squares(TRAP)))
             for trap in cave.traps.values():
                 self.assertGreater(rules.roll(trap.damage), 0)
+            for find in cave.finds:
+                self.assertTrue(find.where in cave.rooms or cave.tile(*find.where) == ".", find)
+                if find.look:                                # it lies where it is found
+                    self.assertIn(find.look, treasure.PAINT)
+                    spot = tuple(int(n) for n in find.at)
+                    self.assertTrue(spot == find.where or cave.room_at(*spot).name == find.where, find)
             for wander in cave.wandering:
                 self.assertTrue(re.fullmatch(r"\d+d\d+([+-]\d+)?", wander.count))
                 self.assertTrue(wander.home in cave.rooms or wander.home is None and wander.look)

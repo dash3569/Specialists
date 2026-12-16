@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 import party
 import rules_tables as rules
+from treasure import treasures
 from adventure import Adventure
 from battle import Battle
 from warrens import WARRENS
@@ -122,6 +123,13 @@ class After(unittest.TestCase):
             else:
                 self.assertIn(find.where, WARRENS.reach(shut=""))
             self.assertGreater(rules.roll(find.gold), 0)
+
+    def test_treasure_is_seen_until_it_is_taken(self):
+        everything = treasures(WARRENS)
+        self.assertEqual(len(everything), len([find for find in WARRENS.finds if find.look]))
+        hoard = {n for n, find in enumerate(WARRENS.finds) if find.where == (14, 1)}
+        self.cave.taken |= hoard
+        self.assertEqual(len(treasures(WARRENS, self.cave.taken)), len(everything) - 1)
 
     def test_a_whole_warrens_is_one_level_not_two(self):
         """Everything that can be reached today, at its highest."""
