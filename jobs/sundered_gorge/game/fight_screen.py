@@ -20,7 +20,7 @@ ARROWS = {"up": (0, -1), "right": (1, 0), "down": (0, 1), "left": (-1, 0)}
 OURS, THEIRS = "#6f97c8", "#a8402f"
 WAY_OUT = "#7fb069"
 GOOD, BAD = "#82d26e", "#e0705c"
-LEAVE = ("Leave the game?", "Your party will be lost: the game can't save yet.\n\nPress Esc again to leave, or any "
+LEAVE = ("Leave the game?", "This trip will be forgotten: the game was saved when you left Thornwatch.\n\nPress Esc again to leave, or any "
                             "other key to stay.")
 
 

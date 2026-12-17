@@ -76,7 +76,8 @@ def draw_cards(window, heroes, active=None, done=(), effects=None, open_sheet=No
         if working:
             window.text_to_fit(x + 16, y + 122, working, 246, 12, MAGIC, theme.MONO, False)
         elif others:
-            window.text_to_fit(x + 16, y + 122, f"Also: {', '.join(others)}", 246, 12, theme.DIM, theme.MONO, False)
+            more = f", {len(others) - 2} more" if len(others) > 2 else ""
+            window.text_to_fit(x + 16, y + 122, f"Also: {', '.join(others[:2])}{more}", 246, 12, theme.DIM, theme.MONO, False)
 
 
 def draw_keys(window, keys):

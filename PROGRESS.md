@@ -9,7 +9,7 @@ step. Leave it alone and keep it out of commits.
 **Not part of the RPG, and not cut off:** on 2026-12-15 the owner had Star Swarm (`jobs/star_swarm/`) rewritten, and
 `tools/harness.py` now clicks Start in the games it tests. Finished, tested and committed.
 `rules/tkinter_games.md` also shows as changed: lessons written by the specialists, not by the RPG work. Not committed.
-**Next step:** milestone 5, step 1. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
+**Next step:** milestone 5, step 2. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
 first, so ask now and then how hard it feels, and fix what they find.
 On 2026-12-17 the owner went to bed and asked Claude to complete the whole RPG without stopping between steps or milestones.
 Still test, log, commit and push after every step, and list every choice made for the owner to check.
@@ -24,7 +24,7 @@ Still test, log, commit and push after every step, and list every choice made fo
 
 ## Milestone 5: the wilds, the Mire-folk, the shrine, the traitor, the ending, saving (plan by Claude, 2026-12-17)
 Saving comes first, so that nothing the owner plays is lost any more.
-- [ ] 1. Saving: several slots, from the town menu and by itself on coming home; loading from the title; export and import
+- [x] 1. Saving: several slots, from the town menu and by itself on coming home; loading from the title; export and import
 - [ ] 2. The wilds: travelling with outdoor pictures, the ford, the Weeping Wood, encounters on the way
 - [ ] 3. The Mire-folk mound
 - [ ] 4. The upper shrine: acolytes, risen dead and turning them, traps
@@ -142,6 +142,10 @@ The owner said no to a loot screen with drops from every monster: don't build it
 - `wandering.py`: wandering monsters, see its top comment. Each lair lists them in `wandering` (see `warrens.py`); numbers are
   in `rules_tables.py` under "exploring a lair". A fight can start on any square. Set `rules.WANDER_UP_TO = 0` in a test that
   must not be disturbed (play_through.py does). `Cave.fled` is still not used for anything.
+- `saving.py` writes the whole `Adventure` and every `Cave` by itself: a new field there is saved without doing anything, as long as
+  it is made of numbers, words, lists, sets, tuples and dictionaries. Nothing is written until `saving.use(folder)` was called:
+  `main.py` does that, tests use a temporary folder. `lairs.level_called()` must know every level. `saves_screen.py` shows the slots.
+- `Adventure.guests`: imported heroes. Use `learners()` wherever somebody gains experience, gold or things.
 - The Coiled Dark (`coiled_dark.py`): `Level.hunter` is somebody who hunts by sound. `wandering.listen()` and `how_near()` keep
   count in `Cave.noise`; numbers are the WYRM_ ones in rules_tables. Q creeps, N throws a noise (costs a spell).
 - `tests/balance.py [LEVEL] [TIMES] [easy]` lets a pretend party fight every room and prints how often it wins. Run it for
@@ -166,6 +170,12 @@ Not needed for step 1. Ask before the step that needs them:
 - The sounds, except harsh or buzzy ones: the first door creak had to go. An AI can't hear, so ask.
 
 ## Log
+- 2026-12-17 (Claude, overnight): milestone 5 step 1, saving. My choices: five slots; a new game takes the first empty one and
+  saves itself there on coming home, after a night or the chapel, on setting out, and on leaving for the main menu. If all five
+  are full it says "Not saved!" until a slot is chosen, and replacing somebody else's game asks twice. Leaving in the middle of a
+  trip goes back to when the party set out. "For later adventures" in town writes the party to the export folder; "Bring old
+  friends" (shown once somebody was exported) takes them along as guests, who gain nothing. Unit tests, full check and
+  play-through passed (all in temporary folders; the owner's folder was not touched).
 - 2026-12-17 (Claude, overnight): milestone 4 step 5, the third-level spells (from level 5): prayer, dispel magic, fireball,
   lightning bolt, haste. A fireball and a bolt hurt friends too, as in the rules table, and the game warns before the click. My
   choices: a bolt starts beside the caster; haste reaches every friend near; a prayer and a chant don't add up; a hero who is

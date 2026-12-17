@@ -10,3 +10,8 @@ LAIRS = (
     (TUSK_HALL, "A hall as high as a church. Big, slow brutes and their boar. For a party of the third level."),
     (COILED_DARK, "A winding tunnel where something blind is listening. Tread softly. For a party of the fourth level."),
 )
+
+
+def level_called(name, game=None):
+    """A level by its name, or None. For saved games."""
+    return next((level for level, _ in LAIRS if level.name == name), None)

@@ -1,8 +1,10 @@
 """Thornwatch, the safe town: a menu of its places. Pictures of them come later."""
+import saving
 import theme
 from gate import Gate
 from menu import Button, Menu
 from parts import VIEW, draw_cards, draw_keys, draw_story, draw_wilds, small
+from saves_screen import Saves
 from sheet import Sheet
 from shop_screen import Shop
 
@@ -32,12 +34,28 @@ class Thornwatch(Menu):
         self.adventure, self.title_screen = adventure, title_screen
         self.story = ARRIVE
         self.leaving = False         # "Main menu" was chosen once
+        self.kept = True             # the last time it saved itself, that worked
 
     def buttons(self):
         rows = [Button(name, 34, 90 + i * ROW, 264, 130 + i * ROW, sign, lambda name=name: self.visit(name))
                 for i, (name, sign, _, _) in enumerate(PLACES)]
-        return rows + [Button("leave", 34, 464, 264, 500, "Really leave?" if self.leaving else "Main menu", self.leave,
-                              size=15)]
+        return rows + [Button("leave", 34, 464, 264, 500, "Really leave?" if self.leaving else "Main menu", self.leave, size=15),
+                       Button("save", 286, 464, 516, 500, "Save the game", self.save, size=15),
+                       Button("export", 538, 464, 814, 500, "For later adventures", self.export, size=15)]
+
+    def keep(self):
+        """Save by itself. A game without a slot finds an empty one."""
+        self.kept = saving.save(self.adventure)
+
+    def save(self):
+        self.leaving = False
+        self.window.show(Saves(self, self.title_screen, self.adventure))
+
+    def export(self):
+        self.leaving = False
+        folder = saving.export(self.adventure)
+        self.say("For later adventures", f"The party as it is now is written down for other adventures, in {folder}." if folder else
+                 "It couldn't be written. Is the disk full?")
 
     def go_to(self, name):
         if name != self.at:
@@ -69,6 +87,7 @@ class Thornwatch(Menu):
                 self.say("The gate", f"The guards shake their heads: {' and '.join(cannot)} can't even stand. "
                                      "Try the chapel for the dead, and a bed for the rest.")
                 return
+            self.keep()
             self.window.play("door")
             self.window.show(Gate(self.adventure, self, self.title_screen))
             return
@@ -94,6 +113,7 @@ class Thornwatch(Menu):
             if self.adventure.ready_to_rise():
                 words += "\nAnother night would teach more."
         self.story = ("Stronger" if risen else "Rested", words)
+        self.keep()
         self.window.play("won" if risen else "town")
         self.redraw()
 
@@ -102,6 +122,7 @@ class Thornwatch(Menu):
         self.story = ("At the chapel", f"The priest talks for a long time to somebody who isn't there.\n\n{' and '.join(raised)} "
                                        f"{'opens their' if len(raised) == 1 else 'open their'} eyes, very weak. A few days in bed "
                                        "would help.")
+        self.keep()
         self.window.play("heal")
         self.redraw()
 
@@ -117,6 +138,7 @@ class Thornwatch(Menu):
         risen = [hero["name"].split()[0] for hero in self.adventure.ready_to_rise()]
         if risen:
             lines.append(f"A night at the inn, and {' and '.join(risen) if len(risen) < 4 else 'all of you'} will be a level higher.")
+        self.keep()
         self.story = (title, "\n\n".join(lines))
         self.window.play("town")
         self.window.show(self)
@@ -137,7 +159,9 @@ class Thornwatch(Menu):
         self.leave()
 
     def leave(self):
-        if self.leaving:
+        self.keep()
+        if self.leaving or self.kept:
+            self.leaving = False
             self.window.show(self.title_screen)
         else:
             self.leaving = True
@@ -150,8 +174,10 @@ class Thornwatch(Menu):
         window.box(34, 74, 814, 76, theme.EDGE)
         for i, (_, _, outside, _) in enumerate(PLACES):
             small(window, 286, 101 + i * ROW, outside, theme.TEXT if self.at == PLACES[i][0] else theme.DIM, 530, 14)
-        small(window, 286, 474, "Your party will be lost: the game can't save yet." if self.leaving else
-              "Back to the title screen.", theme.WARM if self.leaving else theme.DIM)
+        if not self.kept:
+            small(window, 300, 46, "Not saved! Choose \"Save the game\".", theme.WARM)
+        elif self.adventure.slot:
+            small(window, 300, 46, f"Saved as game {self.adventure.slot}", theme.DIM)
         draw_wilds(window, "Thornwatch")
         draw_story(window, *self.story)
         draw_cards(window, self.adventure.heroes, open_sheet=self.open_sheet)

@@ -92,7 +92,7 @@ class Bot(unittest.TestCase):
         with patch.object(rules, "WANDER_UP_TO", 3):             # plenty of company
             for seed in range(8):
                 seen |= play(seed, 700, seed % 3 == 0)[1]
-        self.assertEqual(seen, {"Thornwatch", "Explore", "FightScreen", "Sheet", "Shop", "Gate"})
+        self.assertEqual(seen, {"Thornwatch", "Explore", "FightScreen", "Sheet", "Shop", "Gate", "Saves"})
 
 
 if __name__ == "__main__":

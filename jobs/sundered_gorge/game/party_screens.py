@@ -1,9 +1,11 @@
 """The screens for making a party: choose how, roll up each character, then look the four over."""
+import copy
 import random
 
 import party
 import rules_tables as rules
 import theme
+import saving
 from adventure import Adventure
 from menu import Button, Menu
 from parts import called, describe, draw_face, small
@@ -31,6 +33,8 @@ def draw_hero(window, x, hero, words):
         window.text(x + 140, y, score, 15, family=theme.MONO)
     window.box(x + 18, 386, x + 259, 388, theme.EDGE)
     gear = [a["name"] for a in hero["armour"]] + [called(w["name"]) for w in hero["weapons"]]
+    if len(gear) > 4:
+        gear = gear[:3] + [f"and {len(gear) - 3} more things"]
     small(window, x + 18, 398, "\n".join(name.capitalize() for name in gear))
     potion = " and a healing potion" if any(item["name"] == "healing potion" for item in hero["items"]) else ""
     small(window, x + 18, 480, f"{hero['gold']:g} gold{potion}", theme.GOLD)
@@ -60,7 +64,8 @@ class ChooseParty(Menu):
         self.heroes = party.ready_made()
 
     def buttons(self):
-        return [Button("back", 26, 696, 166, 728, "Back", self.back),
+        friends = [Button("friends", 270, 696, 550, 728, "Bring old friends", self.friends)] if saving.exported() else []
+        return [Button("back", 26, 696, 166, 728, "Back", self.back), *friends,
                 Button("roll", 560, 696, 840, 728, "Roll up your own", self.roll),
                 Button("ready", 850, 696, 1130, 728, "Take these four", self.take)]
 
@@ -69,6 +74,9 @@ class ChooseParty(Menu):
 
     def roll(self):
         self.window.show(RollUp(self))
+
+    def friends(self):
+        self.window.show(OldFriends(self))
 
     def take(self):
         self.window.show(LookOver(self, self.heroes, self.title_screen))
@@ -82,12 +90,62 @@ class ChooseParty(Menu):
         window.panel(10, 684, 1146, 740)
 
 
+class OldFriends(Menu):
+    """Heroes written down for later adventures, by this game or another. They are guests here."""
+    MOST = 10
+
+    def __init__(self, before):
+        super().__init__()
+        self.before, self.all, self.chosen = before, saving.exported()[:self.MOST], []
+
+    def buttons(self):
+        rows = [Button(hero["id"], 34 + i % 2 * 550, 130 + i // 2 * 90, 264 + i % 2 * 550, 170 + i // 2 * 90, hero["name"],
+                       lambda hero=hero: self.pick(hero), hero in self.chosen, size=14) for i, hero in enumerate(self.all)]
+        return rows + [Button("back", 26, 696, 166, 728, "Back", self.back),
+                       Button("go", 850, 696, 1130, 728, "Take them", self.go, False, bool(self.chosen))]
+
+    def pick(self, hero):
+        self.at = hero["id"]
+        if hero in self.chosen:
+            self.chosen.remove(hero)
+        elif len(self.chosen) < 4:
+            self.chosen.append(hero)
+        self.redraw()
+
+    def back(self):
+        self.window.show(self.before)
+
+    def go(self):
+        """Places left over go to the ready-made ones, first those of a class that is missing."""
+        guests = {hero["id"]: copy.deepcopy(hero.record) for hero in self.chosen}
+        have = {hero["class"] for hero in self.chosen}
+        names = {hero["name"] for hero in self.chosen}
+        others = sorted((hero for hero in self.before.heroes if hero["name"] not in names), key=lambda hero: hero["class"] in have)
+        order = list(rules.CLASSES)
+        heroes = sorted(self.chosen + others[:4 - len(self.chosen)], key=lambda hero: order.index(hero["class"]))
+        for hero in heroes:
+            if hero["id"] in guests:
+                hero["condition"], hero["hit_points"] = "alive", hero["max_hit_points"]
+        self.window.show(LookOver(self, heroes, self.before.title_screen, guests))
+
+    def draw_page(self, window):
+        window.panel(10, 10, 1146, 676)
+        window.text(34, 26, "Old friends", 28, theme.GOLD)
+        small(window, 34, 78, "Choose up to four. They are guests in this adventure: they gain no experience and no treasure, and go home "
+                              "as they came.", theme.DIM, 1080)
+        for i, hero in enumerate(self.all):
+            small(window, 280 + i % 2 * 550, 134 + i // 2 * 90, f"{describe(hero)}\n{hero['max_hit_points']} health", theme.TEXT)
+        window.panel(10, 684, 1146, 740)
+        small(window, 190, 703, f"{len(self.chosen)} chosen. Places left over go to the ready-made heroes.", theme.DIM)
+
+
 class LookOver(Menu):
     """The finished party, before setting out."""
     first_button = "go"
 
-    def __init__(self, before, heroes, title_screen):
+    def __init__(self, before, heroes, title_screen, guests=None):
         super().__init__()
+        self.guests = guests or {}
         self.before, self.heroes, self.title_screen = before, heroes, title_screen
         self.easy = False
 
@@ -106,7 +164,11 @@ class LookOver(Menu):
 
     def go(self):
         self.window.play("town")
-        self.window.show(Thornwatch(Adventure(self.heroes, self.easy), self.title_screen))
+        game = Adventure(self.heroes, self.easy)
+        game.guests = self.guests
+        town = Thornwatch(game, self.title_screen)
+        town.keep()
+        self.window.show(town)
 
     def draw_page(self, window):
         window.panel(10, 10, 1146, 74)

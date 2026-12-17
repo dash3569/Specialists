@@ -30,7 +30,8 @@ builtins._specialists_sound_played = lambda name: heard.update([name])
 from title import TitleScreen
 from window import Window
 random.seed(5)
-import rules_tables, wandering
+import rules_tables, saving, wandering
+saving.use(os.path.join(os.environ["HOME"], "games"))                 # HOME is a temporary folder here
 from warrens import WARRENS
 rules_tables.WANDER_UP_TO = 0                                       # nobody wanders by until the script wants it
 title = TitleScreen(); w = Window(title); root = w.root
@@ -326,7 +327,14 @@ stand((17, 11), 0, "26_coils_ahead"); keys("Up"); fight = w.screen; assert type(
 for foe in fight.battle.monsters: foe.body.hp = 1
 assert play_fight("26_wyrm") == "heroes"; keys("space"); assert w.screen is cave; shot("26_wyrm_beaten")
 w.show(town); w.screen.leaving = False
-keys("Escape", "Escape"); assert w.screen is title
+w.redraw(); shot("27_town"); click("export"); shot("27_export"); keys("Return")
+click("save"); shot("27_save"); click("3"); keys("Return"); shot("27_saved"); click("1"); assert w.screen.sure == 1; shot("27_replace"); click("back")
+keys("Escape"); assert w.screen is title; shot("27_title"); click_title = title.load(); shot("27_load"); click("3")
+assert type(w.screen).__name__ == "Thornwatch" and w.screen.adventure is not game and w.screen.adventure.broken == game.broken; shot("27_loaded")
+keys("Escape"); assert w.screen is title; title.new_game(); click("friends"); friends = w.screen
+for hero in friends.all[:2]: click(hero["id"])
+shot("27_friends"); click("go"); shot("27_friends_party"); w.show(title)
+assert w.screen is title
 print("sounds played:", dict(heard)); w.close(); print("ALL WELL")
 '''
 

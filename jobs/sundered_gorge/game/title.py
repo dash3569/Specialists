@@ -5,6 +5,7 @@ import theme
 import title_art
 from license_text import credit_lines
 from party_screens import ChooseParty
+from saves_screen import Saves
 
 
 class TitleScreen:
@@ -17,12 +18,15 @@ class TitleScreen:
         self.window = None
 
     def choices(self):
-        return (("New game", self.new_game), ("Credits and license", self.credits),
+        return (("New game", self.new_game), ("Load a game", self.load), ("Credits and license", self.credits),
                 ("Really quit?" if self.sure else "Quit", self.quit))
 
     # ---------- choosing ----------
     def new_game(self):
         self.window.show(ChooseParty(self))
+
+    def load(self):
+        self.window.show(Saves(self, self))
 
     def credits(self):
         self.window.show(CreditsScreen(self))
@@ -45,7 +49,7 @@ class TitleScreen:
 
     def key(self, window, name):
         if name in ("left", "up", "right", "down"):
-            self.choose((self.chosen + (1 if name in ("right", "down") else -1)) % 3)
+            self.choose((self.chosen + (1 if name in ("right", "down") else -1)) % len(self.choices()))
         elif name in ("return", "space"):
             self.press(self.chosen)
         elif name == "escape" and self.sure:
@@ -69,9 +73,9 @@ class TitleScreen:
         window.text(theme.WIDTH / 2, 46, theme.TITLE, 56, "#f0c870", anchor="center")
         window.panel(198, 672, 958, 736)
         for i, (words, _) in enumerate(self.choices()):
-            x = 214 + i * 246
-            window.button(x, 686, x + 236, 722, words, lambda i=i: self.press(i), i == self.chosen,
-                          lambda i=i: self.choose(i))
+            x = 214 + i * 183
+            window.button(x, 686, x + 179, 722, words, lambda i=i: self.press(i), i == self.chosen,
+                          lambda i=i: self.choose(i), 15)
 
     def draw_progress(self, window):
         window.canvas.delete("progress")

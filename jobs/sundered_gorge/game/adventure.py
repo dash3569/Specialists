@@ -1,4 +1,5 @@
-"""The state of one game: the party, the day, what has been heard (no tkinter). Saving will write this down."""
+"""The state of one game: the party, the day, what has been heard (no tkinter). saving.py writes all of it down, so a new field
+must be a number, words, or a list, set, tuple or dictionary of those."""
 import random
 
 import feud
@@ -38,6 +39,8 @@ class Adventure:
         self.heroes = heroes
         self.easy = easy             # weaker monsters; chosen when the game starts
         self.spells = {hero["id"]: list(hero["spells_prepared"]) for hero in heroes}     # what each prepares every night
+        self.slot = None             # where it is saved
+        self.guests = {}             # {id: the record they came with} of heroes from another game: they gain nothing here
         self.day = 1
         self.heard = []              # numbers of the rumours heard so far, in order
         self.heard_on = 0            # the day of the last one
@@ -86,7 +89,7 @@ class Adventure:
         if not master or master.room not in cave.beaten or cave.level.name in self.broken:
             return []
         self.broken.add(cave.level.name)
-        for hero in self.heroes:
+        for hero in self.learners():
             hero["experience"] += rules.lair_reward(hero["class"], master.level)
         return [f"{master.words} It has taught each of you enough for level {master.level}."]
 
@@ -184,9 +187,13 @@ class Adventure:
         cave.look()
         return hero, rolled, needs, found, wandering.noise(cave)
 
+    def learners(self):
+        """Those who can gain something: not the guests, who have done this before."""
+        return [hero for hero in self.heroes if hero["id"] not in self.guests]
+
     def learn(self, worth):
         """Share experience equally between all four, the dead too. Returns it in words: some get a little on top."""
-        got = [hero.gain(worth / len(self.heroes)) for hero in self.heroes]
+        got = [hero.gain(worth / len(self.heroes)) for hero in self.learners()] or [0]
         return f"{got[0]} each" if min(got) == max(got) else f"{min(got)} to {max(got)} each"
 
     def pick_up(self, cave, where):
@@ -203,7 +210,7 @@ class Adventure:
                         self.arrows = True
                         words.append(feud.FOUND)
                     else:
-                        words.append(items.find(self.heroes, what))
+                        words.append(items.find(self.learners(), what) if self.learners() else "You leave what you don't need.")
         return words
 
     # ---------- home ----------
@@ -218,7 +225,7 @@ class Adventure:
                 hero["condition"], hero["hit_points"] = "alive", max(1, hero["hit_points"])
         if self.loot:
             share = round(self.loot / len(self.heroes), 2)
-            for hero in self.heroes:
+            for hero in self.learners():
                 hero["gold"] = round(hero["gold"] + share, 2)
             self.news.append(f"{lost}Treasure: {share:g} gold each. Experience: {self.learn(self.loot * rules.XP_PER_GOLD)}.")
         self.loot = 0
