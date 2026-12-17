@@ -1,0 +1,11 @@
+# The AI that writes the Blender scripts (you can also pick one in the window)
+model: gemma4:12b
+ollama_url: http://127.0.0.1:11434
+# How much the AI can hold at once, in tokens
+context_size: 24576
+# How often it may repair a script that Blender refused
+max_repairs: 3
+# How often it looks at its own picture and improves it (0 = never)
+looks: 1
+# Let it think before it answers: yes is slower
+think: no
