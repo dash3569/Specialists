@@ -137,8 +137,30 @@ def trap():
     return p
 
 
+def stairs(way):
+    """Broad steps: "down" into a black hole in the floor, or "up" to some green light."""
+    if way == "down":
+        p = Picture(76, 30, None)
+        p.polygon([(10, 0), (66, 0), (75, 29), (0, 29)], INK)
+        for i in range(5):
+            y, inset = 27 - i * 5, 3 + i * 5
+            shade = 150 - i * 30
+            p.rect(inset, y - 3, 75 - inset, y, (shade, shade * 15 // 16, shade * 7 // 8))
+            p.rect(inset, y, 75 - inset, y, INK)
+        return p
+    p = Picture(70, 84, None)
+    p.rect(4, 0, 65, 83, INK)
+    for i in range(11):
+        y, inset = 82 - i * 6, 6 + i * 2
+        shade = 148 - i * 6
+        p.rect(inset, y - 5, 69 - inset, y - 4, (shade + 24, shade + 30, shade + 20))
+        p.rect(inset, y - 3, 69 - inset, y, (shade * 2 // 3, shade * 3 // 4, shade * 2 // 3))
+    p.rect(28, 4, 41, 15, (96, 190, 150))
+    return p
+
+
 PAINT = {"trap": trap, "coins": coins, "chest": chest, "hoard": hoard, "junk": junk, "pack": pack, "ring": ring}
-SIZES = {"trap": .24, "coins": .12, "chest": .27, "hoard": .40, "junk": .62, "pack": .24, "ring": .13}    # height, like creatures.SIZES
+SIZES = {"trap": .24, "down": .3, "up": 1.0, "coins": .12, "chest": .27, "hoard": .40, "junk": .62, "pack": .24, "ring": .13}    # height, like creatures.SIZES
 made = {}                        # name -> rows
 
 
@@ -154,7 +176,10 @@ def treasures(level, taken=()):
 
 
 def warnings(cave):
-    """Figures for the traps that were found and are still armed."""
+    """Figures for stairs, and for the traps that were found and are still armed."""
     if "trap" not in made:
         made["trap"] = trap().rows
-    return [(x + .5, y + .5, SIZES["trap"], made["trap"]) for x, y in cave.traps_known - cave.traps_gone]
+    for way in {one[3] for one in cave.level.stairs.values()} - made.keys():
+        made[way] = stairs(way).rows
+    return [(x + .5, y + .5, SIZES[way], made[way]) for (x, y), (_, _, _, way) in cave.level.stairs.items()] + \
+        [(x + .5, y + .5, SIZES["trap"], made["trap"]) for x, y in cave.traps_known - cave.traps_gone]

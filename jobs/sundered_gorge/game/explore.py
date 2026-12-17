@@ -39,14 +39,14 @@ class Explore:
     loop = "torch"                   # the sound that goes on all the time
     painters = {}                    # level name -> Painter: made the first time it is needed, then kept
 
-    def __init__(self, adventure, level, go_home, title_screen, outside=None):
+    def __init__(self, adventure, level, go_home, title_screen, outside=None, stairs=None):
         """go_home(carried): called when the party is carried home after losing a fight. outside(cave): when it walks out; without it,
-        it goes home then too."""
+        it goes home then too. stairs: (square, direction, steps so far) when it comes from another level."""
         self.outside = outside
         if level.name not in Explore.painters:
             Explore.painters[level.name] = Painter(level.roof, level.stone)
         self.painter = Explore.painters[level.name]
-        self.adventure, self.cave = adventure, adventure.enter(level)
+        self.adventure, self.cave = adventure, adventure.enter(level, *(stairs or ()))
         self.figures = self.in_sight()
         self.go_home, self.title_screen = go_home, title_screen
         self.window = None
@@ -63,6 +63,9 @@ class Explore:
         self.flicker = 0
         self.rows = None
         self.story = (level.name, level.hello)
+        if stairs:
+            self.cave.visited.add(self.cave.room().name)
+            self.story = (level.name, self.cave.room().arrive)
         self.stand()
 
     def in_sight(self):
@@ -116,6 +119,8 @@ class Explore:
             return                   # no walking away from them without hiding, talking or fighting
         elif name == "f":
             self.force()
+        elif name == "g" and self.cave.at in self.cave.level.stairs:
+            self.climb()
         elif name == "t" and self.can_trade():
             self.trade()
         elif name == "t":
@@ -195,6 +200,15 @@ class Explore:
             self.story = SAID[happened]
             self.rows = None
             self.window.redraw()
+
+    def climb(self):
+        """Take the stairs the party stands on."""
+        from lairs import level_called
+        name, spot, facing, way = self.cave.level.stairs[self.cave.at]
+        self.window.play("step1")
+        self.window.later(180, lambda: self.window.play("step2"))
+        self.window.show(Explore(self.adventure, level_called(name), self.go_home, self.title_screen, self.outside,
+                                 (spot, facing, self.cave.steps)))
 
     # ---------- traps ----------
     def stopped_by_trap(self, spot, name):
@@ -682,6 +696,9 @@ class Explore:
             window.click_area(x0, TOP, x1, bottom, lambda key=key: self.key(window, key))
         if feud.can_plant(self.adventure, self.cave) and not self.coming:
             window.button(LEFT + 24, bottom - 56, LEFT + 324, bottom - 18, "L  Leave the Grenn's arrows", self.plant)
+            return
+        if self.cave.at in self.cave.level.stairs and not self.coming:
+            window.button(LEFT + 24, bottom - 56, LEFT + 244, bottom - 18, f"G  Go {self.cave.level.stairs[self.cave.at][3]}", self.climb)
             return
         if traps.ahead(self.cave) and not self.coming:
             able = traps.thief(self.adventure.heroes) is not None

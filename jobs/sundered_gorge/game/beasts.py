@@ -147,6 +147,55 @@ def cultist(role):
     return person((74, 104, 92), (150, 200, 170), hood=(52, 76, 70), beard=False, robe=True, weapon="mace" if role == "acolyte" else "sword")
 
 
+def barrow(role):
+    """The old dead of the crypts, in mail and shrouds. The prior is wet, and swollen, and has a drowned lantern."""
+    if role == "drowned prior":
+        p = person((52, 78, 86), (96, 220, 190), hood=(38, 56, 64), skin=(146, 170, 160), beard=False, robe=True, weapon="staff")
+        for x, y in ((18, 50), (27, 60), (38, 56), (41, 40), (22, 38)):              # weed
+            p.line([(x, y), (x + 1, y + 7)], (70, 120, 70), 2)
+    elif role == "barrow knight":
+        p = person((70, 72, 84), (170, 140, 70), helmet=True, skin=(176, 168, 144), hair=(150, 146, 138))
+    else:
+        p = person((122, 116, 100), (88, 80, 70), hood=(142, 136, 118), skin=(150, 148, 122), beard=False, robe=True, weapon=None)
+        for y in (38, 46, 54):
+            p.line([(17, y + 3), (43, y)], (92, 86, 74), 2)
+    for x in (26, 34):                                                           # no whites: only a cold light
+        p.rect(x - 2, 17, x + 2, 20, INK)
+        p.rect(x - 1, 18, x, 19, (110, 240, 216))
+    return p
+
+
+def eater():
+    """A grave-eater: thin, bent, long in the arm and the nail."""
+    p = Picture(62, 60, None)
+    skin, dark = (138, 132, 110), (98, 92, 80)
+    for a, b, c in (((24, 40), (14, 48), (18, 58)), ((36, 40), (46, 48), (42, 58))):
+        for wide, colour in ((8, INK), (5, dark)):
+            p.line([a, b], colour, wide)
+            p.line([b, c], colour, wide)
+    oval(p, 30, 33, 14, 12, INK)
+    oval(p, 30, 33, 12, 10, skin)
+    for y in (29, 33, 37):
+        p.line([(23, y), (37, y)], dark)
+    for side in (-1, 1):
+        a, b, c = (30 + side * 11, 28), (30 + side * 24, 38), (30 + side * 20, 52)
+        for wide, colour in ((7, INK), (4, skin)):
+            p.line([a, b], colour, wide)
+            p.line([b, c], colour, wide)
+        for n in (-3, 0, 3):
+            p.line([c, (c[0] + n, 59)], (222, 216, 190), 1)
+    oval(p, 30, 15, 12, 13, INK)
+    oval(p, 30, 15, 10, 11, skin)
+    for x in (25, 35):
+        oval(p, x, 12, 4, 4, INK)
+        p.rect(x - 1, 11, x + 1, 13, (230, 214, 90))
+    p.rect(23, 20, 37, 25, INK)
+    for x in range(24, 37, 3):
+        p.rect(x, 20, x + 1, 22, (232, 226, 200))
+        p.rect(x, 24, x + 1, 25, (232, 226, 200))
+    return p
+
+
 def risen(role="risen"):
     """Bones in rags, with a cold light in the eyes. role: "risen", or "risen guard" with a helmet and a sword."""
     guard = role == "risen guard"
@@ -241,14 +290,15 @@ def frog(role):
 
 
 # looks that always belong to one kind of monster, see creatures.residents()
-KINDS = {"risen": "risen", "risen guard": "risen guard", "acolyte": "acolyte", "acolyte hook": "acolyte", "lantern guard": "lantern guard",
+KINDS = {**{one: one for one in ("barrow dead", "barrow knight", "drowned prior", "grave-eater")}, "risen": "risen", "risen guard": "risen guard", "acolyte": "acolyte", "acolyte hook": "acolyte", "lantern guard": "lantern guard",
          "shrine warden": "shrine warden", "mire elder": "mire-folk elder"}
 PAINT = {"mire spear": lambda: frog("mire spear"), "mire elder": lambda: frog("mire elder"), "risen": risen, "risen guard": lambda: risen("risen guard"),"wolf": lambda: hound("wolf"), "dog": lambda: hound("dog"), "spider": spider,
+         "grave-eater": eater, **{role: (lambda role=role: barrow(role)) for role in ("barrow dead", "barrow knight", "drowned prior")},
          **{role: (lambda role=role: cultist(role)) for role in ("acolyte", "acolyte hook", "lantern guard", "shrine warden")},
          **{role: (lambda role=role: deserter(role)) for role in ("deserter sword", "deserter bow", "sergeant")}}
 # the part of the picture that is the head, for the fight grid
-HEAD = {"mire spear": (4, 0, 60, 48), "mire elder": (4, 0, 60, 48), "wolf": (0, 0, 44, 40), "dog": (0, 0, 44, 40), "spider": (8, 8, 60, 56)}
+HEAD = {"grave-eater": (8, 0, 54, 36), "mire spear": (4, 0, 60, 48), "mire elder": (4, 0, 60, 48), "wolf": (0, 0, 44, 40), "dog": (0, 0, 44, 40), "spider": (8, 8, 60, 56)}
 SIZES = {"mire spear": .74, "mire elder": .82, "risen": .95, "risen guard": 1.0, "wolf": .72, "dog": .58, "spider": .62, "deserter sword": .98, "deserter bow": .98, "sergeant": 1.04,
-         "acolyte": .96, "acolyte hook": .96, "lantern guard": 1.02, "shrine warden": 1.15}
+         "grave-eater": .8, "barrow dead": .98, "barrow knight": 1.12, "drowned prior": 1.2, "acolyte": .96, "acolyte hook": .96, "lantern guard": 1.02, "shrine warden": 1.15}
 PERSON = (6, 0, 54, 42)
 BEASTS = ("wolf", "dog", "spider")

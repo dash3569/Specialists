@@ -2,7 +2,7 @@
 from coiled_dark import COILED_DARK
 from grenn_caves import GRENN_CAVES
 from mire_mound import MIRE_MOUND
-from shrine import UPPER_SHRINE
+from shrine import CRYPTS, UPPER_SHRINE
 from tusk_hall import TUSK_HALL
 from warrens import WARRENS
 
@@ -14,8 +14,8 @@ LAIRS = (
     (UPPER_SHRINE, "The cult's own halls, at the very top, and what lies under them. Go in and out; nobody does it in one day. For the fifth level."),
 )
 
-# not in the gorge, and nobody has to be beaten there
-OTHERS = (MIRE_MOUND,)
+# not offered in the gorge from the start: the mound is in the marsh, the rest is under the shrine
+OTHERS = (MIRE_MOUND, CRYPTS)
 
 
 def level_called(name, game=None):

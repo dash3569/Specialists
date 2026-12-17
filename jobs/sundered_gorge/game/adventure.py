@@ -69,13 +69,13 @@ class Adventure:
         """What is known of a lair, whether the party has been there or not."""
         return self.caves.setdefault(level.name, Cave(level, self.easy))
 
-    def enter(self, level):
-        """Go into a lair by its way in. What was opened and seen there before is still so."""
+    def enter(self, level, at=None, facing=None, steps=0):
+        """Go into a lair by its way in, or by stairs (at), after so many steps on the level before. What was opened and seen there before is still so."""
         cave = self.cave_of(level)
-        cave.steps, cave.heard = 0, False
+        cave.steps, cave.heard = steps, False
         cave.noise = cave.quiet = cave.fooled = 0
         cave.warning = False
-        cave.at, cave.facing = level.start, level.facing
+        cave.at, cave.facing = at or level.start, level.facing if facing is None else facing
         cave.look()
         return cave
 

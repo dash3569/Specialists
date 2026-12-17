@@ -10,6 +10,7 @@ import wilds
 from explore import Explore
 from fight_screen import LEAVE, FightScreen
 from lairs import LAIRS
+from shrine import CRYPTS
 from menu import Button, Menu
 from mire_mound import MIRE_MOUND
 from parts import VIEW, draw_cards, draw_keys, draw_story, draw_wilds
@@ -17,6 +18,7 @@ from pixels import Picture
 from sheet import Sheet
 
 MOUTHS = ((76, 101), (46, 72), (32, 122), (198, 92), (214, 35))     # where the caves of LAIRS are in the picture of the gorge
+BACK_GATE = (560, 176)              # the crypts' own way out, once it is found
 LOW, HIGH = 480, 430                                     # the two rows of buttons
 GATE_SHUT = "The gate is shut. A lantern swings over the wall. \"Come back when it's light!\" calls a guard, and then, more " \
             "quietly: \"Or is somebody dropping {bribe} gold?\""
@@ -66,6 +68,9 @@ class Wilds(Menu):
                 x0 = min(654, max(26, 18 + x * theme.PIXEL - 85))
                 rows.append(Button(f"lair {i}", x0, 20 + y * theme.PIXEL, x0 + 170, 48 + y * theme.PIXEL, level.name,
                                    lambda level=level: self.enter(level), size=13))
+            if "back gate" in game.done:
+                x, y = BACK_GATE
+                rows.append(Button("back gate", x, y, x + 170, y + 28, "The old gate", lambda: self.enter(CRYPTS), size=13))
         return rows
 
     @staticmethod
@@ -130,6 +135,12 @@ class Wilds(Menu):
         self.window.show(Explore(self.adventure, level, self.town.come_home, self.title_screen, outside=self.come_out))
 
     def come_out(self, cave):
+        new = cave.level is CRYPTS and "back gate" not in self.adventure.done
+        if new:
+            self.adventure.done.add("back gate")
+        self.come_outside(cave, new)
+
+    def come_outside(self, cave, new_gate):
         """Out of a lair again, some hours later."""
         hours = wilds.visit_hours(cave.steps)
         wilds.pass_time(self.adventure, hours)
@@ -137,6 +148,8 @@ class Wilds(Menu):
         self.window.play("room")
         self.window.show(self)
         lines = [f"You blink in the {'starlight' if wilds.dark(self.adventure) else 'daylight'}. It is {wilds.clock(self.adventure.hour)}."]
+        if new_gate:
+            lines.append("An old gate, behind ivy, below the shrine. From now on you can go straight into the crypts.")
         if self.adventure.loot:
             lines.append(f"You carry {self.adventure.loot} gold worth of treasure. It counts once it is home.")
         if any(hero["condition"] == "dead" or hero["hit_points"] <= 0 for hero in self.adventure.heroes):

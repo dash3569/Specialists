@@ -93,3 +93,87 @@ UPPER_SHRINE = Level(
     master=Master(HALL, 5, "The warden is beaten, and the halls of the cult are quiet."), roof=1.6, stone=(104, 132, 126), people=PEOPLE,
     hello="The doors stand open. Water runs down the steps, out of a shrine on top of a mountain. Mind your feet: these people set traps.",
     tunnels="Dressed stone, slick with water. Green light moves on the roof, as if you walked under a river.")
+
+# ---------------------------------------------------------------- the crypts
+#          0         1         2
+#          012345678901234567890123456
+LOWER = ("###########################",     # 0
+         "#.....#####.....####......#",     # 1   the abbot's tomb, the foot of the stairs, the knight's tomb
+         "#.....#####.....####......#",     # 2
+         "#.....#####.....####......#",     # 3
+         "#####T#######D#######D#####",     # 4
+         "#####D#######.#######.#####",     # 5
+         "####...................####",     # 6   the hall of niches
+         "####...................####",     # 7
+         "####...................####",     # 8
+         "####D########D########D####",     # 9
+         "####T########T########.####",     # 10
+         "#.....#######.######......#",     # 11  the merchant's tomb, the candle chapel
+         "#.....###.........##......#",     # 12  the well
+         "#.....###.........D.......#",     # 13
+         "#########.........##......#",     # 14
+         "#########.........#########",     # 15
+         "###.....S.........#########",     # 16
+         "###E#######################",     # 17  the old gate
+         "###########################")     # 18
+
+FOOT, NICHES, ABBOT, KNIGHT, MERCHANT, CANDLES, WELL = (
+    "the foot of the stairs", "the hall of niches", "the abbot's tomb", "the knight's tomb", "the merchant's tomb", "the candle chapel",
+    "the well")
+UPPER_STAIRS, FOOT_STAIRS = (1, 3), (13, 1)
+CRYPTS = Level(
+    "The Crypts", LOWER, 0,
+    (
+        Room(FOOT, (11, 1, 15, 3), "The stairs end in dust. Names are cut into every stone here, and most of them are scratched out."),
+        Room(NICHES, (4, 6, 22, 8),
+             "A long hall of shelves, and a sleeper on every shelf. The torch crackles. All along the wall, heads turn."),
+        Room(ABBOT, (1, 1, 5, 3),
+             "A stone abbot lies on a stone bed, smiling. Those who stand round it are not smiling. They have waited a long time."),
+        Room(KNIGHT, (20, 1, 25, 3),
+             "Banners hang in cobweb. The lid of the tomb lies on the floor in two pieces, and its owner sits on the edge and looks at you."),
+        Room(MERCHANT, (1, 11, 5, 13),
+             "A rich man's tomb, with scales carved over the door. Thin things with long nails look up from what they were eating."),
+        Room(CANDLES, (20, 11, 25, 14),
+             "A hundred candles. Acolytes with spades, and an open grave. \"We only wake them,\" says one. \"He does the rest.\""),
+        Room(WELL, (9, 12, 17, 16),
+             "A round black well, with steps going down inside it. Beside it stands a prior, dripping. He drowned long ago, and "
+             "it has not stopped him."),
+    ),
+    (Group(NICHES, "risen", 8), Group(NICHES, "risen guard", 3), Group(ABBOT, "barrow dead", 3), Group(KNIGHT, "barrow knight", 1),
+     Group(KNIGHT, "risen guard", 2), Group(MERCHANT, "grave-eater", 5), Group(CANDLES, "acolyte", 4), Group(CANDLES, "lantern guard", 2),
+     Group(WELL, "drowned prior", 1), Group(WELL, "barrow dead", 2), Group(WELL, "grave-eater", 2)),
+    (Thing((5, 16), "draught", "Fresh air! Grass roots hang from the roof. Somebody carried stones out this way once, and bodies in."),),
+    (
+        Trap((5, 4), "a blade in the door frame", "A thin slot runs down the door frame, and there is oil in it.",
+             "A long blade swings out of the door frame!", "3d6"),
+        Trap((4, 10), "a false floor", "The merchant kept his scales to the end: this slab tips.",
+             "The floor tips like a pair of scales, and drops you on old spikes!", "2d8"),
+        Trap((13, 10), "a breath of the dead", "Little clay mouths in the wall, stopped with wax. The wax is cracked.",
+             "The clay mouths open, and grey dust blows over everybody!", "2d6", True),
+    ),
+    (Wander("risen", "1d6", NICHES, None, None, False), Wander("grave-eater", "1d2", None, "grave-eater", None, False),
+     Wander("acolyte", "1d3", CANDLES, None, "2d6", True)),
+    finds=(
+        Find(ABBOT, "The abbot's silver, under the stone bed", "3d100+200", "chest", (1.6, 1.6), ("scroll 3",)),
+        Find(KNIGHT, "The knight's grave goods", "2d100+150", "hoard", (25.4, 1.6), ("blade", "armour")),
+        Find(MERCHANT, "The merchant's last bargain", "4d100+300", "chest", (1.6, 12.6), ("potion",)),
+        Find(CANDLES, "What the spades have turned up", "2d100+100", "coins", (25.4, 11.6), ("potion", "oil")),
+        Find(WELL, "Offerings round the well", "3d100+200", "coins", (9.6, 12.6), ("scroll 3", "potion", "potion")),
+    ),
+    master=Master(WELL, 6, "The prior lies still at last, and so does everybody he woke."), roof=1.25, stone=(128, 120, 112),
+    people={
+        NICHES: tuple(("risen", 5.5 + 2.2 * n, 6.4 if n % 2 else 8.5) for n in range(8)) + (
+            ("risen guard", 7, 7.4), ("risen guard", 13.5, 7.3), ("risen guard", 19, 7.5)),
+        ABBOT: (("barrow dead", 2.4, 1.6), ("barrow dead", 3.5, 1.7), ("barrow dead", 2.4, 2.8)),
+        KNIGHT: (("barrow knight", 22.5, 1.7), ("risen guard", 21.2, 1.9), ("risen guard", 23.8, 1.9)),
+        MERCHANT: (("grave-eater", 1.7, 12.5), ("grave-eater", 2.7, 13.2), ("grave-eater", 3.7, 12.5), ("grave-eater", 4.6, 13.3),
+                   ("grave-eater", 3.2, 13.6)),
+        CANDLES: (("acolyte", 21.5, 11.6), ("acolyte hook", 23.5, 11.6), ("acolyte", 24.7, 12.7), ("acolyte hook", 23.4, 13.5),
+                  ("lantern guard", 22.4, 12.6), ("lantern guard", 24.5, 13.6)),
+        WELL: (("drowned prior", 13.5, 14.6), ("barrow dead", 12, 14.2), ("barrow dead", 15, 14.2), ("grave-eater", 10.7, 13.8),
+               ("grave-eater", 16.4, 13.8)),
+    },
+    hello="You pull the ivy aside, and slip in by the old gate.",
+    tunnels="Dry, narrow and very old. Your footsteps sound as if somebody else were making them.")
+UPPER_SHRINE.stairs[UPPER_STAIRS] = (CRYPTS.name, FOOT_STAIRS, 2, "down")
+CRYPTS.stairs[FOOT_STAIRS] = (UPPER_SHRINE.name, UPPER_STAIRS, 1, "up")

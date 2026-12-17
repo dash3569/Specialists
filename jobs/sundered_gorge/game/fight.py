@@ -13,7 +13,7 @@ import rules_tables as rules
 # bow: (damage, how far each step of range is, in feet), or None. runner: goes for help as soon as a fight starts.
 # attacks: blows a round. blind: magic that fools the eye does nothing.
 # venom: whoever is bitten must save, or can do nothing for a while.
-# undead: 0, or how hard they are for a cleric to turn, 1 to 6 (rules.TURN_UNDEAD).
+# undead: 0, or how hard they are for a cleric to turn, 1 to 6 (rules.TURN_UNDEAD). 7: nobody turns these.
 # large: bigger than a person, so weapons do their other damage, and "hold person" doesn't work.
 Kind = namedtuple("Kind", "hd plus ac damage move sort evil bow runner large attacks blind venom undead", defaults=(None, False, False, 1, False, False, 0))
 
@@ -37,6 +37,10 @@ MONSTERS = {
     "risen pilgrim": Kind(4, 0, 6, "1d8", 60, "undead", True, undead=3),
     "risen": Kind(1, 1, 7, "1d6", 90, "undead", True, undead=1),
     "risen guard": Kind(3, 0, 5, "1d8", 60, "undead", True, undead=2),
+    "grave-eater": Kind(2, 0, 6, "1d6", 90, "undead", True, attacks=2, venom=True, undead=3),
+    "barrow dead": Kind(4, 0, 5, "1d8", 60, "undead", True, undead=4),
+    "barrow knight": Kind(7, 0, 2, "1d10+2", 60, "undead", True, attacks=2, undead=5),
+    "drowned prior": Kind(9, 0, 2, "1d10+3", 60, "undead", True, attacks=2, undead=7),
     "acolyte": Kind(2, 0, 6, "1d6+1", 90, "human", True),
     "lantern guard": Kind(3, 0, 4, "1d8+1", 90, "human", True),
     "shrine warden": Kind(8, 0, 2, "1d10+3", 90, "human", True, attacks=2),

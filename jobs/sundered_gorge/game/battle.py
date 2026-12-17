@@ -19,7 +19,8 @@ SPLIT = 2
 ROUND_ABOUT = [(x, y) for y in (-1, 0, 1) for x in (-1, 0, 1) if x or y]
 DEAD_END = 4                 # a tunnel with fewer cave squares than this is no way to escape
 HELPLESS = {"sleep": "wakes up!", "hold person": "can move again!", "web": "tears loose from the web!",
-            "stinking cloud": "can breathe again.", "venom": "shakes off the venom."}              # spells that stop somebody, and what is said when they end
+            "stinking cloud": "can breathe again.", "venom": "shakes off the venom.",
+            "grave cold": "feels warm again."}              # spells that stop somebody, and what is said when they end
 AT_MERCY = {"sleep", "hold person"}      # one blow is enough
 WHILE = 99                   # rounds, for spells that last until something ends them
 APART = 3                    # nobody starts closer to the party than this
@@ -570,10 +571,10 @@ class Battle:
             words = "backstabs" if blow.hit else "fails to backstab"
         self.tell(piece, words, target, blow)
         if piece.side == "monsters" and piece.body.kind.venom and blow.hit and not blow.image and not shot and target.standing \
-                and "venom" not in target.effects and not self.saves(target, "death"):
-            target.effects["venom"], target.done = rules.roll(rules.VENOM_FOR) + 1, True
-            self.log.append(f"Venom! {target.name} can't move.")
-            self.news = f"{self.news} {target.name} is numb with venom, and can do nothing for a while.".strip()
+                and not target.effects.keys() & {"venom", "grave cold"} and not self.saves(target, "death"):
+            target.effects["grave cold" if piece.body.kind.undead else "venom"], target.done = rules.roll(rules.VENOM_FOR) + 1, True
+            self.log.append(f"{'Grave cold' if piece.body.kind.undead else 'Venom'}! {target.name} can't move.")
+            self.news = f"{self.news} {target.name} is numb with {'cold' if piece.body.kind.undead else 'venom'}, and can do nothing for a while.".strip()
         if piece.side == "monsters" and piece.swings >= piece.body.kind.attacks * self.hurry(piece) or not self.targets(piece):
             self.finish(piece)
         return blow
@@ -714,7 +715,10 @@ class Battle:
                 return (piece, *self.run(piece))
         if "turned" in piece.effects:
             piece.plan = "run"                                   # no way out: as far from the holy sign as it can get
-            return (piece, *self.walk(piece, tactics.shrink(self, piece)))
+            happened = self.walk(piece, tactics.shrink(self, piece))
+            if not piece.standing:                               # cut down from behind on the way
+                self.finish(piece)
+            return (piece, *happened)
         piece.plan, way = tactics.choose(self, piece)            # this is also for those who can't get away
         if not piece.plan:
             self.say_who_holds(piece)

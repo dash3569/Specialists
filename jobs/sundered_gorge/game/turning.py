@@ -25,7 +25,7 @@ def turn(battle, piece):
     die, many = rules.roll("1d20"), {"turned": rules.roll("2d6"), "gone": rules.roll("1d6+6")}
     gone, turned, rolled = [], [], False
     for foe in foes:
-        needs = numbers[foe.body.kind.undead - 1]
+        needs = numbers[foe.body.kind.undead - 1] if foe.body.kind.undead <= len(numbers) else None
         if needs == "D" and len(gone) < many["gone"]:
             gone.append(foe)
         elif needs is not None and needs != "D" and len(turned) < many["turned"]:

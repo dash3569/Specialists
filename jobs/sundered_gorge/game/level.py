@@ -49,6 +49,7 @@ class Level:
         self.rooms = {room.name: room for room in rooms}
         self.groups, self.things, self.wandering = groups, things, wandering
         self.low_roof = low_roof
+        self.stairs = {}             # {square: (the name of another level, the square there, the direction to look, "up" or "down")}
         self.finds, self.master = finds, master
         self.traps = {trap.at: trap for trap in traps}
         self.width, self.height = len(rows[0]), len(rows)

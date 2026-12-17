@@ -352,10 +352,20 @@ for _ in range(40):
     keys("e") if fight.battle.turn == "heroes" else None; settle()
 shot("30_can_turn"); keys("t"); shot("30_turned"); settle(); shot("30_they_run"); w.show(cave)
 stand((13, 6), 0, "30_hall"); cave.cave.at, cave.cave.facing = (13, 6), 0; cave.stand(); keys("Up"); shot("30_hall_fight"); w.show(town); w.screen.leaving = False
+# ---- the crypts
+from shrine import CRYPTS, FOOT_STAIRS, UPPER_STAIRS
+well(); click("gate"); lair(4); cave = w.screen; cave.cave.beaten.update(cave.cave.level.rooms); stand((3, 3), 3, "31_stairs_down")
+cave.cave.at = UPPER_STAIRS; cave.refresh(); w.redraw(); shot("31_on_the_stairs"); keys("g"); cave = w.screen; assert cave.cave.level is CRYPTS; shot("31_crypts")
+stand((13, 3), 0, "31_stairs_up"); cave.cave.opened.update(CRYPTS.squares("D")); cave.refresh()
+stand((13, 5), 2, "31_niches"); stand((5, 5), 0, "31_abbot"); stand((21, 4), 0, "31_knight"); stand((4, 9), 2, "31_merchant"); stand((19, 13), 3, "31_well"); stand((19, 13), 1, "31_candles")
+keys("m"); shot("31_map"); keys("m"); cave.cave.at, cave.cave.facing = (19, 13), 3; cave.stand(); keys("Up"); keys("Up"); fight = w.screen; assert type(fight).__name__ == "FightScreen"; keys("space"); settle(); shot("31_prior_fight")
+w.show(cave); cave.cave.beaten.update(CRYPTS.rooms); cave.cave.opened.add((8, 16)); cave.refresh(); stand((4, 16), 3, "31_gate_near"); keys("Up", "Left"); shot("31_daylight")
+w.show(town); w.screen.leaving = False
 # ---- the wilds
+game.place = "Thornwatch"
 for hero in game.heroes: hero["hit_points"], hero["spells_prepared"], hero["gold"] = hero["max_hit_points"], list(game.spells[hero["id"]]), 50.0
 w.show(town); click("gate"); wild = w.screen; painted(); shot("28_gate"); keys("Return"); painted(); shot("28_toll"); keys("p"); shot("28_paid")
-keys("Return"); painted(); shot("28_gorge"); keys("Up"); shot("28_gorge_choice")
+keys("Return"); painted(); shot("28_gorge"); keys("Up"); shot("28_gorge_choice"); game.place = "The Gorge"; wild.come_out(game.enter(CRYPTS)); painted(); shot("28_old_gate")
 game.place = "Weeping Wood"; game.hour = 15; wild.arrive(); painted(); shot("28_wood"); click("search"); fight = w.screen; shot("28_spiders"); keys("space"); settle(); shot("28_spiders_fight")
 for foe in fight.battle.monsters: foe.body.hp = 1
 assert play_fight("28_spiders") == "heroes"; keys("space"); assert w.screen is wild; painted(); shot("28_grave"); click("pray"); shot("28_prayed")

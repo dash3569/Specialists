@@ -8,14 +8,17 @@ import rules_tables as rules
 import saving
 import traps
 import turning
+import wilds
 from adventure import Adventure
 from battle import Battle
 from explore import Explore
-from fight import Hero, Monster
+from fight import Hero, Monster, Strike
 from fight_screen import FightScreen
 from level import JAMMED, LOCKED, SECRET
-from shrine import HALL, READING, STAIRS, UPPER_SHRINE as LAIR, WAX
+from lairs import level_called
+from shrine import CANDLES, CRYPTS, FOOT_STAIRS, HALL, UPPER_STAIRS, WELL, READING, STAIRS, UPPER_SHRINE as LAIR, WAX
 from test_explore import FakeWindow
+from wilds_screen import Wilds
 
 TRIP, STONE, SPEAR = (6, 15), (7, 3), (20, 3)
 
@@ -39,6 +42,48 @@ class Map(unittest.TestCase):
 
     def test_the_reading_room_has_a_way_without_a_trap(self):
         self.assertIn(READING, self.rooms(without={SPEAR}))
+
+
+class Crypts(unittest.TestCase):
+    def test_the_map(self):
+        self.assertIs(level_called(CRYPTS.name), CRYPTS)
+        for a, b in ((LAIR, CRYPTS), (CRYPTS, LAIR)):
+            for spot, (name, there, _, _) in a.stairs.items():
+                self.assertEqual((a.tile(*spot), name in (b.name, "The Drowned Level")), (".", True))
+        inside = {room.name for spot in CRYPTS.reach(FOOT_STAIRS, shut=SECRET + LOCKED) if (room := CRYPTS.room_at(*spot))}
+        self.assertEqual(inside, set(CRYPTS.rooms))
+        self.assertNotIn(CRYPTS.start, CRYPTS.reach(FOOT_STAIRS))          # the old gate has to be found
+        beside = {spot for spot in CRYPTS.reach(FOOT_STAIRS) if spot not in ((13, 10),)}
+        self.assertIn(WELL, {room.name for spot in CRYPTS.reach(FOOT_STAIRS, without={(13, 10)}) if (room := CRYPTS.room_at(*spot))})
+        self.assertTrue(beside and CANDLES in inside)
+
+    def test_the_stairs_and_the_way_home(self):
+        window, game, out = FakeWindow(), Adventure(party.ready_made()), []
+        screen = Explore(game, LAIR, None, None, outside=out.append)
+        window.show(screen)
+        screen.window = window
+        screen.cave.at, screen.cave.steps = UPPER_STAIRS, 70
+        screen.key(window, "g")
+        window.wait()
+        below = window.screen
+        self.assertEqual((below.cave.level, below.cave.at, below.cave.steps), (CRYPTS, FOOT_STAIRS, 70))
+        below.key(window, "g")
+        window.wait()
+        self.assertEqual((window.screen.cave.level, window.screen.cave.at), (LAIR, UPPER_STAIRS))
+        below.cave.at, below.cave.facing = CRYPTS.start, 2
+        below.walk("up")
+        self.assertEqual(out, [below.cave])
+
+    def test_the_old_gate_is_kept(self):
+        game = Adventure(party.ready_made())
+        game.place, game.done = wilds.GORGE, {"back gate"}
+        screen = Wilds(game, None, None)
+        self.assertIn("back gate", [button.name for button in screen.buttons()])
+        game.done.clear()
+        self.assertNotIn("back gate", [button.name for button in screen.buttons()])
+        screen.window = FakeWindow()
+        screen.come_out(game.enter(CRYPTS))
+        self.assertIn("back gate", game.done)
 
 
 class Traps(unittest.TestCase):
@@ -186,6 +231,24 @@ class Turning(unittest.TestCase):
                 piece = battle.monster_moves()[0]
                 self.assertIsNone(battle.monster_strikes(piece))
             self.assertEqual([hero.body.character["hit_points"] for hero in battle.heroes], before)
+
+    def test_one_cut_down_while_backing_away_does_not_stop_the_fight(self):
+        battle, cleric = self.battle("risen", "risen", exits=False)
+        turning.turn(battle, cleric)
+        first = battle.monsters[0]
+        for piece in battle.heroes:
+            piece.done = True
+        first.at = (5, 5)
+        first.body.hp = 1
+        for piece in battle.heroes:
+            for weapon in piece.body.character["weapons"]:
+                weapon["in_hand"] = weapon["name"] not in rules.MISSILE_WEAPONS and not any(
+                    one["in_hand"] for one in piece.body.character["weapons"] if one is not weapon)
+        battle.next_side()
+        with patch("battle.strike", lambda *a, **how: Strike(first.body, 20, 1, 0, 9, 1, 0)):
+            while battle.turn == "monsters":
+                battle.monster_strikes(battle.monster_moves()[0])
+        self.assertNotIn(first, battle.monsters)
 
     def test_they_come_back(self):
         battle, cleric = self.battle("risen", exits=False)
