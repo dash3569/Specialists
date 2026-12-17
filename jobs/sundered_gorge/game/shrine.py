@@ -3,7 +3,7 @@
 The upper shrine: the cult's halls. Here are the first traps of the adventure. From the porch, the straight way goes through the
 nave; a side passage (with a trap) reaches the bone chapel, where a secret door comes out beside the stairs.
 """
-from adventure import LETTERS
+from adventure import CAGES, LETTERS
 from level import Find, Group, Level, Master, Room, Thing, Trap, Wander
 
 #        0         1         2
@@ -201,8 +201,8 @@ DROWNED = ("###########################",     # 0
            "##.....##.........##......#",     # 16
            "#########.........#########",     # 17
            "###########################")     # 18
-LAST_STAIR, SLUICE, CAGES, LAKE, SUNKEN, LANTERN, STUDY = (
-    "the last stair", "the sluice", "the cages", "the black lake", "the sunken store", "the last lantern", "the Keeper's study")
+LAST_STAIR, SLUICE, LAKE, SUNKEN, LANTERN, STUDY = (
+    "the last stair", "the sluice", "the black lake", "the sunken store", "the last lantern", "the Keeper's study")
 WELL_STAIRS, LAST_STAIRS = (13, 16), (12, 1)
 DROWNED_LEVEL = Level(
     "The Drowned Level", DROWNED, 2,

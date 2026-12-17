@@ -5,6 +5,7 @@ import adventure
 import party
 from adventure import RUMOURS, Adventure
 from shop_screen import Shop
+from people_screen import People
 from thornwatch import PLACES, Thornwatch
 from wilds_screen import Wilds
 
@@ -57,6 +58,8 @@ class Town(unittest.TestCase):
                 self.assertIsInstance(self.town.window.shown, Wilds)
             elif name in ("smithy", "store", "chapel"):              # nobody is dead
                 self.assertIsInstance(self.town.window.shown, Shop)
+            elif name == "people":
+                self.assertIsInstance(self.town.window.shown, People)
             elif name == "beds":                                    # nobody is hurt
                 self.assertEqual(self.town.note[0], sign)
             else:

@@ -433,6 +433,10 @@ TOLL, SNEAK_BONUS = 8, 25        # the gang at the ford: gold for a day, and wha
 GUIDE_PRICE, MIRE_POTION, MIRE_SCROLL = 40, 28, 220      # what the elder of the Mire-folk asks, in gold
 VENOM_FOR = "1d4"                # rounds that a spider's bite stops somebody who doesn't save (kind "death")
 
+# ---------------------------------------------------------------- the traitor and the ending (OUR RULES)
+CAUGHT_FINE, WRONG_FINE = 25, 100        # gold: for a thief caught in somebody's room, and for accusing the wrong one
+TRAITOR_REWARD, HERO_REWARD = 150, 1000  # gold for each hero: for exposing the traitor, and at the very end
+
 # ---------------------------------------------------------------- traps (OUR RULES; the thief's skill is from the book)
 TRAP_BONUS = 25                  # added to "find traps" for noticing one, and for disarming it: they are old and wet
 TRAP_SLIP = 40                   # who misses the disarming roll by more than this sets it off

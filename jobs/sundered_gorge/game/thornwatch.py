@@ -1,7 +1,9 @@
 """Thornwatch, the safe town: a menu of its places. Pictures of them come later."""
 import saving
 import theme
+import traitor
 from menu import Button, Menu
+from people_screen import Ending, People
 from parts import VIEW, draw_cards, draw_keys, draw_story, draw_wilds, small
 from saves_screen import Saves
 from sheet import Sheet
@@ -18,8 +20,9 @@ PLACES = (
      None),
     ("store", "The general store", "Rope, torches, oil and rations, and a bell on the door.",
      None),
+    ("people", "The townsfolk", "Who lives here, and who could be trusted. The captain listens, too.", None),
 )
-ROW = 60                     # from one place to the next
+ROW = 52                     # from one place to the next
 ARRIVE = ("You reach Thornwatch", "The last walled town before the wilds. Guards look you over from the wall, shrug, "
                                   "and let you in.\n\nHalf a day's march away, the gorge is waiting.")
 BACK_AGAIN = ("Back in Thornwatch", "It is dark when you knock at the gate. The guards count you, and let you in.")
@@ -75,6 +78,10 @@ class Thornwatch(Menu):
             return
         if name == "chapel" and self.adventure.dead():
             self.pray()
+            return
+        if name == "people":
+            self.window.play("door")
+            self.window.show(People(self.adventure, self))
             return
         if name in ("smithy", "store", "chapel"):
             self.window.play("door")
@@ -138,10 +145,13 @@ class Thornwatch(Menu):
         risen = [hero["name"].split()[0] for hero in self.adventure.ready_to_rise()]
         if risen:
             lines.append(f"A night at the inn, and {' and '.join(risen) if len(risen) < 4 else 'all of you'} will be a level higher.")
+        if traitor.suspicious(self.adventure) and not self.adventure.done & {"exposed", "told of traitor"}:
+            self.adventure.done.add("told of traitor")
+            lines.append("Somebody in this town is a traitor. Look at the townsfolk with new eyes.")
         self.keep()
         self.story = (title, "\n\n".join(lines))
         self.window.play("town")
-        self.window.show(self)
+        self.window.show(Ending(self.adventure, self) if traitor.finished(self.adventure) else self)
 
     def open_sheet(self, number):
         self.leaving = False

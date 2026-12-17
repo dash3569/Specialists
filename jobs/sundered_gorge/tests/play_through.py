@@ -392,7 +392,11 @@ cave.cave.at, cave.cave.facing = (10, 4), 0; cave.stand(); keys("Up"); shot("29_
 cave.cave.at, cave.cave.facing = (17, 9), 1; cave.stand(); keys("Up"); shot("29_store"); keys("p"); shot("29_thieves"); w.show(wild)
 wild.band = Wander("wolf", "1", None, "wolf", None, False), 4; wild.face_band(); shot("28_wolves"); wild.band = Wander("deserter", "1", None, "deserter sword", "1", True), 3; wild.face_band(); shot("28_deserters"); keys("f"); keys("space"); settle(); shot("28_night_fight"); w.show(wild); wild.band = None
 game.place, game.hour = "Thornwatch", 21; wild.arrive(); painted(); shot("28_gate_shut"); click("bribe"); assert w.screen is town
-w.redraw(); shot("27_town"); click("export"); shot("27_export"); keys("Return")
+w.redraw(); shot("27_town"); click("people"); shot("33_people"); keys("Escape"); game.done.update(("clue ink", "letters", "clue hand")); click("people"); shot("33_priest")
+import traitor
+game.day += 1; click(game.traitor); shot("33_suspect"); rolls = rules_tables.roll; rules_tables.roll = lambda dice: 1 if dice == "1d100" else rolls(dice); click("search"); shot("33_found"); rules_tables.roll = rolls
+click("accuse"); shot("33_exposed"); game.broken.add("The Drowned Level"); click("back"); assert type(w.screen).__name__ == "Ending"; painted(); shot("33_ending"); keys("Return"); assert w.screen is town; shot("33_after")
+click("export"); shot("27_export"); keys("Return")
 click("save"); shot("27_save"); click("3"); keys("Return"); shot("27_saved"); click("1"); assert w.screen.sure == 1; shot("27_replace"); click("back")
 keys("Escape"); assert w.screen is title; shot("27_title"); click_title = title.load(); shot("27_load"); click("3")
 assert type(w.screen).__name__ == "Thornwatch" and w.screen.adventure is not game and w.screen.adventure.broken == game.broken; shot("27_loaded")

@@ -37,17 +37,20 @@ def play(seed, presses, rough):
     game.heroes[0].give_item("flask of oil", 5)
     for what in ("potion", "potion", "scroll", "weapon"):
         items.find(game.heroes, what)
+    game.done.update(("letters", "clue ink") if seed % 2 else ())
     town = Thornwatch(game, None)
     town.window = window
     window.show(town)
     seen = set()
     for _ in range(presses):
+        if window.screen is None:                # "Main menu": there is no title screen here
+            window.show(town)
         screen = window.screen
         screen.window = window
         seen.add(type(screen).__name__)
         keys = {Explore: CAVE, FightScreen: FIGHT, Sheet: SHEET, Shop: SHOP, Wilds: WILDS}.get(type(screen), TOWN)
         if type(screen) is Thornwatch and not screen.note and random.random() < .5:
-            screen.visit(random.choice(("gate", "gate", "beds", "chapel", "inn", "smithy", "store")))
+            screen.visit(random.choice(("gate", "gate", "beds", "chapel", "inn", "smithy", "store", "people")))
         else:
             screen.key(window, random.choice(keys))
         window.wait()
@@ -92,7 +95,7 @@ class Bot(unittest.TestCase):
         with patch.object(rules, "WANDER_UP_TO", 3):             # plenty of company
             for seed in range(8):
                 seen |= play(seed, 700, seed % 3 == 0)[1]
-        self.assertEqual(seen, {"Thornwatch", "Explore", "FightScreen", "Sheet", "Shop", "Wilds", "Saves"})
+        self.assertEqual(seen - {"MireTrade", "Ending"}, {"Thornwatch", "Explore", "FightScreen", "Sheet", "Shop", "Wilds", "Saves", "People"})
 
 
 if __name__ == "__main__":

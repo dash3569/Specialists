@@ -3,6 +3,7 @@ import feud
 import mire_mound
 import rules_tables as rules
 import theme
+import traitor
 import traps
 import wandering
 from battle import Battle
@@ -326,6 +327,10 @@ class Explore:
         if thing:
             here = {n for n, find in enumerate(cave.level.finds) if find.where == cave.at}
             self.story = (self.story[0], TAKEN if here and here <= cave.taken else thing.look)
+            told = traitor.look_at(self.adventure, thing.what)
+            if told:
+                self.story = ("A clue", told)
+                self.window.play("page")
         found = self.adventure.pick_up(cave, cave.at)
         if room and room.name in cave.beaten:        # everybody from here may have fallen while wandering about
             found += self.adventure.pick_up(cave, room.name) if not cave.friends else []      # a guest has to mean it: steal()

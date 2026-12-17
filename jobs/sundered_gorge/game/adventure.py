@@ -6,6 +6,7 @@ import feud
 import items
 import rules_tables as rules
 import spells
+import traitor
 import wandering
 from creatures import residents
 from fight import Hero, Monster
@@ -32,6 +33,7 @@ RUMOURS = (
 )
 
 
+CAGES = "the cages"              # a room in the drowned level, with a prisoner
 LETTERS = "letters"              # the Keeper's, from the traitor
 GRENN_PAY = 100                  # gold
 
@@ -48,6 +50,8 @@ class Adventure:
         self.place = "Thornwatch"    # where the party is, see wilds.py
         self.toll_day = 0            # the day for which the toll at the ford is paid
         self.done = set()            # what has happened in the story, in short words: see wilds.py
+        self.traitor = traitor.pick()    # who it is in this game
+        self.searched_on = self.accused_on = 0   # the last days of a search of a room, and of a wrong accusation
         self.heard = []              # numbers of the rumours heard so far, in order
         self.heard_on = 0            # the day of the last one
         self.caves = {}              # level name -> Cave
@@ -90,7 +94,11 @@ class Adventure:
         return words + self.master_beaten(cave)
 
     def master_beaten(self, cave):
-        """The one-time reward for breaking a lair, however its master fell."""
+        """The one-time reward for breaking a lair, however its master fell, and what a freed prisoner has to say."""
+        freed = traitor.freed(self) if CAGES in cave.beaten else None
+        return self.broken_now(cave) + [freed] * bool(freed)
+
+    def broken_now(self, cave):
         master = cave.level.master
         if not master or master.room not in cave.beaten or cave.level.name in self.broken:
             return []
@@ -216,8 +224,7 @@ class Adventure:
                 words.append(f"{find.words}: {gold} gold." if gold else f"{find.words}.")
                 for what in find.items:
                     if what == LETTERS:
-                        self.done.add(LETTERS)
-                        words.append("The letters are from somebody inside the walls of Thornwatch.")
+                        words.append(traitor.letters(self))
                     elif what == feud.ARROWS:
                         self.arrows = True
                         words.append(feud.FOUND)
