@@ -94,11 +94,12 @@ def draw_keys(window, keys):
         x += window.text_width(words, 14, theme.MONO, False) + gap
 
 
-def draw_story(window, title, words, colour=theme.TEXT):
-    window.panel(*STORY)
-    window.text_to_fit(STORY[0] + 20, STORY[1] + 12, title, 262, 17, theme.GOLD)
+def draw_story(window, title, words, top=STORY[1], colour=theme.TEXT):
+    """The box with words. top: where it starts, for somebody who needs a taller one."""
+    window.panel(STORY[0], top, *STORY[2:])
+    window.text_to_fit(STORY[0] + 20, top + 12, title, 262, 17, theme.GOLD)
     for size in (14, 13, 12, 11, 10):                # a long story is written smaller
-        item = window.text(STORY[0] + 20, STORY[1] + 42, words, size, colour, theme.MONO, False, width=262)
+        item = window.text(STORY[0] + 20, top + 42, words, size, colour, theme.MONO, False, width=262)
         box = window.canvas.bbox(item)
         if not box or size == 10 or box[3] <= window.y(STORY[3] - 8):
             break

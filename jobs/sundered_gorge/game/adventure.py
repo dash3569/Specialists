@@ -261,8 +261,11 @@ class Adventure:
                 if new:
                     hero["spells_known"].append(new)
                     line += f", and a new spell, {new}"
-            elif hero.spell_slots()[1] and not rules.spell_slots(hero["class"], hero["level"] - 1, hero["abilities"]["WIS"])[1]:
-                line += ", and second-level spells (choose them with C)"
+            else:
+                before = rules.spell_slots(hero["class"], hero["level"] - 1, hero["abilities"]["WIS"])
+                for which, now, then in zip(("first", "second", "third"), hero.spell_slots(), before):
+                    if now and not then:
+                        line += f", and {which}-level spells (choose them with C)"
             hero["spells_prepared"] = list(spells.fill(hero, self.spells[hero["id"]]))
             words.append(line + ".")
         return words

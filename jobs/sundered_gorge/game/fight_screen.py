@@ -149,7 +149,7 @@ class FightScreen:
         self.window = window
         battle = self.battle
         sure, self.sure = self.sure, None
-        if self.casting and not self.next and battle.turn == "heroes" and name in "escape c 1 2 3 4 5 6 7".split():
+        if self.casting and not self.next and battle.turn == "heroes" and name in "escape c 1 2 3 4 5 6 7 8 9".split():
             ready = list(spells.prepared(battle.active))
             if name.isdigit():
                 if self.casting == "choose" and int(name) <= len(ready):
@@ -390,7 +390,7 @@ class FightScreen:
             self.cast(name, hero.at)
         elif not spells.aims(self.battle, hero, name):
             self.stop_casting()
-            self.say(cap(name), "There is nobody it would help." if name in spells.TOUCH else
+            self.say(cap(name), "There is nobody it would help." if name in (*spells.TOUCH, "dispel magic") else
                      "There is nobody in reach and in sight.")
         else:
             self.casting, self.pointed = name, None
@@ -407,9 +407,9 @@ class FightScreen:
     def cast(self, name, spot):
         hero, tied = self.battle.active, self.battle.tied
         self.stop_casting()
-        self.window.play({"cure light wounds": "heal", "burning hands": "flames"}.get(name, "magic"))
+        self.window.play({"cure light wounds": "heal", "burning hands": "flames", "fireball": "flames", "lightning bolt": "crash"}.get(name, "magic"))
         words = spells.cast(self.battle, hero, name, spot)
-        if tied and name in ("magic missile", "burning hands"):
+        if tied and name in ("magic missile", "burning hands", "fireball", "lightning bolt"):
             words += "\n\nBoth sides act at once: the damage lands when everybody has acted."
         news = self.battle.take_news()
         if news:
@@ -590,13 +590,18 @@ class FightScreen:
             if self.pointed in spells.aims(self.battle, hero, self.casting):
                 people = spells.touched(self.battle, hero, self.casting, self.pointed)
                 words += f"\n\nHere it reaches {spells.names(people)}." if people else "\n\nNobody is there."
+                friends = [one for one in people if one.side == "heroes"] if self.casting in spells.AT_EVERYBODY else ()
+                if friends:
+                    words += f"\n\nCAREFUL: it would hurt {' and '.join(one.name for one in friends)}!"
             draw_story(window, cap(self.casting), words + "\n\n(Esc to choose something else)")
             return
-        draw_story(window, f"{hero.name}'s spells", "")
-        x, y = STORY[0] + 20, STORY[1] + 44
-        for i, (name, count) in enumerate(spells.prepared(hero).items()):
+        ready = spells.prepared(hero)
+        top = min(STORY[1], STORY[3] - 84 - 34 * len(ready))              # a long list covers the panel above it too
+        draw_story(window, f"{hero.name}'s spells", "", top)
+        x, y, step = STORY[0] + 20, top + 44, 34
+        for i, (name, count) in enumerate(ready.items()):
             words = f"{i + 1}  {cap(name)}" + (f" x{count}" if count > 1 else "")
-            window.button(x, y + i * 34, x + 258, y + i * 34 + 28, words, lambda name=name: self.aim(name), size=14)
+            window.button(x, y + i * step, x + 258, y + i * step + step - 6, words, lambda name=name: self.aim(name), size=14)
         small(window, x, STORY[3] - 34, "(Esc to do something else)", theme.DIM, size=12)
 
     def draw_aim(self, window):

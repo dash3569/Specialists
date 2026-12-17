@@ -281,6 +281,14 @@ gather(); magic(2, "mirror image"); gather(); magic(2, "invisibility", b.heroes[
 gather(); magic(2, "web"); magic(2, "stinking cloud")
 for foe in b.monsters: foe.effects.clear()
 magic(1, "chant"); magic(1, "hold person")
+for foe in b.monsters: foe.effects.clear()
+for hero in b.heroes: hero.body.character["hit_points"] = 60
+gather(); magic(2, "haste"); gather(); magic(1, "prayer"); b.heroes[0].effects["hold person"] = 5; magic(1, "dispel magic")
+b.heroes[0].effects.pop("hold person", None); gather(); magic(2, "fireball"); gather(); magic(2, "lightning bolt")
+b.active, b.active.done, b.active.swings, b.active.hurt = b.heroes[2], False, 0, False
+b.heroes[2].body.character["spells_prepared"] = [one for one in spells.CHOOSE if spells.rules.SPELLS[one]["class"] == "magic-user"][:9]
+b.heroes[2].done, b.heroes[2].swings, b.heroes[2].hurt = False, 0, False
+keys("c"); shot("23_long_list"); keys("Escape")
 rules_tables.save_needed = saved
 # ---- the Tusk hall
 for hero in town.adventure.heroes: hero["hit_points"] = hero["max_hit_points"]

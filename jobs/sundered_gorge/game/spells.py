@@ -1,4 +1,4 @@
-"""Casting spells of the first and second level in a fight (no tkinter). The numbers are in rules.SPELL_NUMBERS.
+"""Casting spells of the first three levels in a fight (no tkinter). The numbers are in rules.SPELL_NUMBERS.
 
 aims(battle, caster, name) gives the squares that may be chosen, touched(...) who or what a choice would reach, and
 cast(...) does it. A cast spell is gone from spells_prepared until the caster has slept in town.
@@ -7,7 +7,7 @@ import random
 
 import items
 import rules_tables as rules
-from battle import WHILE, far
+from battle import HELPLESS, WHILE, far
 from fight import Harm, Hero
 
 CURE = "cure light wounds"
@@ -26,6 +26,11 @@ CHOOSE = {
     "web": "Click the left top corner of the 2 x 2 patch to fill with web.",
     "mirror image": None,
     "stinking cloud": "Click the middle of a 5 x 5 patch of enemies.",
+    "prayer": None,
+    "dispel magic": "Click the middle of a 7 x 7 patch. It frees friends from magic, and takes it from enemies.",
+    "fireball": "Click the middle of a 5 x 5 patch. It burns EVERYBODY there, friends too!",
+    "lightning bolt": "Click a square: the bolt flies 8 squares that way, through EVERYBODY, friends too!",
+    "haste": None,
 }
 # What the character sheet says about them, where the words in rules.SPELLS are too much like a rule book.
 SAYS = {
@@ -34,10 +39,17 @@ SAYS = {
     "invisibility": "Nobody can shoot them, blows at them mostly miss, and a thief can backstab. It ends when they attack.",
     "web": "Enemies in a 2 x 2 patch are stuck for the rest of the fight, unless they save, and easy to hit.",
     "mirror image": "1 to 4 copies of the caster appear. A blow that hits may only strike a copy.",
+    "prayer": "Friends within 6 squares hit and hurt more, and enemies less. Unlike a chant, the cleric can go on fighting.",
+    "dispel magic": "May end enemy magic on friends (being held, for one), and magic that helps enemies, in a 7 x 7 patch.",
+    "fireball": "1d6 damage for each level to everybody in a 5 x 5 patch, friends too. Those who save take half.",
+    "lightning bolt": "1d6 damage for each level to everybody on a line of 8 squares, friends too. Those who save take half.",
+    "haste": "From the next round on, friends within 6 squares walk twice as far and strike twice as often.",
     "stinking cloud": "Enemies in a 5 x 5 patch are sick for 2 to 5 rounds, unless they save. They do nothing and are easy to hit.",
 }
 TOUCH = ("cure light wounds", "protection from evil", "invisibility")
 AT_ENEMIES = ("sleep", "magic missile", "burning hands", "hold person", "web", "stinking cloud")
+AT_EVERYBODY = ("fireball", "lightning bolt")
+HARMFUL = tuple(HELPLESS)         # what dispel magic ends on a friend; anything else it ends on an enemy
 FIRST_CHOICE = ("cure light wounds", "hold person")     # what a cleric has ready until the player chooses
 
 
@@ -115,6 +127,10 @@ def aims(battle, caster, name):
     if name == "burning hands":
         return set(battle.steps_from(caster.at))
     near = {spot for spot in near if spot == caster.at or battle.in_sight(caster.at, spot)}
+    if name == "dispel magic":
+        return {spot for spot in near if touched(battle, caster, name, spot)}
+    if name == "lightning bolt":
+        return near - {caster.at}
     if name == "magic missile":
         return {foe.at for foe in battle.monsters if foe.at in near and not battle.falling(foe)}
     return near
@@ -137,13 +153,39 @@ def squares(battle, caster, name, spot):
         return front & set(battle.steps_from(caster.at))
     if name == "web":
         return {(spot[0] + x, spot[1] + y) for x in (0, 1) for y in (0, 1)} & battle.squares
+    if name == "lightning bolt":
+        return bolt(battle, caster.at, spot)
     reach = table(name).get("reach", 0)
     return {one for one in battle.squares if far(one, spot) <= reach}
+
+
+def bolt(battle, start, towards):
+    """The straight line of squares from beside the start, through a square, until it meets the rock."""
+    dx, dy = towards[0] - start[0], towards[1] - start[1]
+    n, line = max(abs(dx), abs(dy)), []
+    for i in range(1, table("lightning bolt")["long"] + 1):
+        one = (int(start[0] + dx * i / n + .5), int(start[1] + dy * i / n + .5))
+        if one not in battle.squares:
+            break
+        line.append(one)
+    return set(line)
+
+
+def spoiled(one):
+    """The spells that dispel magic could end on somebody."""
+    return [name for name in one.effects if (name in HARMFUL) == (one.side == "heroes")]
 
 
 def touched(battle, caster, name, spot):
     """Everybody the spell would reach, before any dice."""
     covered = squares(battle, caster, name, spot)
+    if name in AT_EVERYBODY:
+        return [one for one in battle.heroes + battle.monsters if one.at in covered and not battle.falling(one)
+                and (one.side == "monsters" or one.body.character["condition"] == "alive")]
+    if name == "dispel magic":
+        return [one for one in battle.heroes + battle.monsters if one.at in covered and spoiled(one)]
+    if name == "haste":
+        return [friend for friend in battle.heroes if friend.at in covered and friend.standing][:caster.body.character["level"]]
     if name == "bless":
         return [friend for friend in battle.heroes if friend.standing and friend.at in covered
                 and not any(foe.at in battle.steps_from(friend.at) and not foe.helpless for foe in battle.monsters)]
@@ -167,7 +209,7 @@ def cast(battle, caster, name, spot):
         character.take_item(items.SCROLL + name)
     caster.swings, caster.steps = 1, 0
     battle.stop_chanting(caster)
-    if name in AT_ENEMIES:
+    if name in AT_ENEMIES + AT_EVERYBODY:
         caster.effects.pop("invisibility", None)
     if character["class"] == "cleric" and rules.percent(
             rules.CLERIC_SPELL_FAILURE.get(character["abilities"]["WIS"], 0)):
@@ -369,6 +411,45 @@ def mirror(battle, caster, people):
            "A blow that hits may only strike a copy."
 
 
-WORK = {"chant": chant, "hold person": hold, "invisibility": hide, "web": web, "mirror image": mirror, "stinking cloud": cloud,
+def pray(battle, caster, people):
+    last(caster, [caster], "prayer")
+    return f"{caster.name} prays aloud. For {numbers(caster, 'prayer', 'rounds')} rounds, friends within " \
+           f"{table('prayer')['reach']} squares hit and hurt more, and enemies less."
+
+
+def dispel(battle, caster, people):
+    numbers, ended = table("dispel magic"), []
+    for one in people:
+        for name in spoiled(one):
+            above = caster.body.character["level"] - one.caught_by.get(name, caster.body.character["level"])
+            if rules.percent(numbers["chance"] + above * numbers["above" if above > 0 else "below"]):
+                del one.effects[name]
+                if name == "mirror image":
+                    one.images = 0
+                ended.append(f"{one.name}: the {name} is gone.")
+    return "\n".join(ended) or "The magic there is too strong."
+
+
+def blast(name, what):
+    """Damage for everybody there, half for those who save."""
+    def work(battle, caster, people):
+        damage = rules.roll(f"{caster.body.character['level']}{table(name)['damage']}")
+        blows = [Harm(one.body, damage // 2 if battle.saves(one, table(name)["save"]) else damage) for one in people]
+        battle.harm(blows)
+        if not people:
+            return f"{what} But nobody is there."
+        hurt = ", ".join(f"{one.name} {blow.damage}" for one, blow in zip(people, blows))
+        return f"{what} {damage} damage, half for those who save.\n\n{hurt[0].upper()}{hurt[1:]}."
+    return work
+
+
+def haste(battle, caster, people):
+    last(caster, people, "haste")
+    return f"{names(people)[0].upper()}{names(people)[1:]}: the world slows down around them. From the next round on they walk twice as " \
+           f"far and strike twice as often, for {numbers(caster, 'haste', 'rounds') - 1} rounds."
+
+
+WORK = {"prayer": pray, "dispel magic": dispel, "fireball": blast("fireball", "The air itself burns!"), "haste": haste,
+        "lightning bolt": blast("lightning bolt", "A white crack of thunder!"), "chant": chant, "hold person": hold, "invisibility": hide, "web": web, "mirror image": mirror, "stinking cloud": cloud,
         "cure light wounds": cure, "bless": bless, "protection from evil": protect, "magic missile": missile,
         "sleep": sleep, "shield": shield, "burning hands": burn}

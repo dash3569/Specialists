@@ -534,7 +534,7 @@ class Magic(Grid):
         self.assertEqual([hero["spells_prepared"] for hero in heroes], before)
 
     def test_every_spell_has_everything(self):
-        first = {name for name, spell in rules.SPELLS.items() if spell["level"] <= 2}
+        first = set(rules.SPELLS)
         self.assertEqual(first, set(spells.WORK))
         self.assertEqual(first, set(spells.CHOOSE))
         self.assertEqual(first, set(rules.SPELL_NUMBERS))

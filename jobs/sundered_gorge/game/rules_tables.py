@@ -626,6 +626,15 @@ SPELL_NUMBERS = {
     "web": {"range": (0, 1), "rounds": (0, 20), "save": "spell", "save_change": -2},
     "mirror image": {"rounds": (0, 2), "images": "1d4"},
     "stinking cloud": {"range": (3, 0), "reach": 2, "sick_for": "1d4+1", "save": "death"},
+    # Third level. A fireball and a lightning bolt burn friends too; a save halves the damage (kind "spell"). OUR RULES: a bolt
+    # starts beside the caster and stops at the rock; haste needs no choosing, it reaches every friend near the caster, and works
+    # from the next round on; dispel magic only frees friends and only takes away what helps the enemies; a prayer and a chant
+    # don't add up.
+    "prayer": {"reach": 6, "to_hit": 1, "rounds": (0, 1)},
+    "dispel magic": {"range": (6, 0), "reach": 3, "chance": 50, "above": 5, "below": 2},
+    "fireball": {"range": (10, 1), "reach": 2, "damage": "d6", "save": "spell"},
+    "lightning bolt": {"range": (8, 0), "long": 8, "damage": "d6", "save": "spell"},
+    "haste": {"reach": 6, "rounds": (3, 1), "times": 2},
 }
 SAVE_DIE = "d20"
 HELPLESS_DIES_UP_TO = 4         # hit dice: one blow kills a sleeper this big or smaller

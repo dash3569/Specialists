@@ -35,6 +35,7 @@ class Piece:
         self.steps, self.swings, self.done = 0, 0, True
         self.free = True             # can still take a free swing at somebody who turns away, this round
         self.effects = {}            # spells working on them: {name: rounds left}
+        self.caught_by = {}          # {spell: the level of whoever cast it on them}, for dispel magic
         self.images = 0              # copies made by "mirror image"
         self.hurt = False            # wounded this round, so no casting
         self.last = None             # what repeat() does: ("attack", piece), ("run", None) or ("end", None)
@@ -220,7 +221,7 @@ class Battle:
                 ready = [self.alone]
             for piece in ready:
                 feet = piece.body.character.move() if self.turn == "heroes" else piece.body.kind.move
-                piece.steps, piece.swings, piece.done = feet // rules.MOVE_FT_PER_SQUARE, 0, False
+                piece.steps, piece.swings, piece.done = feet // rules.MOVE_FT_PER_SQUARE * self.hurry(piece), 0, False
             if ready:
                 self.active = ready[0] if self.turn == "heroes" else None
                 return
@@ -449,7 +450,7 @@ class Battle:
             weapon = weapon or piece.weapon
             if not weapon:
                 return f"{piece.name} has no weapon in hand."
-            if piece.swings and piece.swings >= attacks_per_round(piece.body, target.body):
+            if piece.swings and piece.swings >= attacks_per_round(piece.body, target.body) * self.hurry(piece):
                 return f"{piece.name} has already attacked."
             if piece.shoots(weapon):
                 if any(foe.at in self.steps_from(spot) and not foe.helpless for foe in self.monsters):
@@ -537,7 +538,7 @@ class Battle:
         if reason:
             raise ValueError(reason)
         self.stop_chanting(piece)
-        if target.at_mercy and target.body.kind.hd <= rules.HELPLESS_DIES_UP_TO:
+        if target.at_mercy and target.side == "monsters" and target.body.kind.hd <= rules.HELPLESS_DIES_UP_TO:
             return self.finish_off(piece, target)
         shot = piece.shoots() if piece.side == "heroes" else target.at not in self.steps_from(piece.at)
         behind = self.behind(target, piece.at, piece) and not shot
@@ -563,7 +564,7 @@ class Battle:
         if blow.multiplier > 1:
             words = "backstabs" if blow.hit else "fails to backstab"
         self.tell(piece, words, target, blow)
-        if piece.side == "monsters" and piece.swings >= piece.body.kind.attacks or not self.targets(piece):
+        if piece.side == "monsters" and piece.swings >= piece.body.kind.attacks * self.hurry(piece) or not self.targets(piece):
             self.finish(piece)
         return blow
 
@@ -580,10 +581,15 @@ class Battle:
         """It hears its prey, so tricks for the eye are wasted on it."""
         return piece.side == "monsters" and piece.body.kind.blind
 
+    def hurry(self, piece):
+        """How many times as fast this one is."""
+        return rules.SPELL_NUMBERS["haste"]["times"] if "haste" in piece.effects else 1
+
     def chant_for(self, piece):
-        """What a chanting friend or enemy near this one does to its rolls."""
+        """What a chanting or praying cleric near this one does to its rolls."""
         numbers = rules.SPELL_NUMBERS["chant"]
-        heard = any(hero.standing and "chant" in hero.effects and far(hero.at, piece.at) <= numbers["reach"] for hero in self.heroes)
+        heard = any(hero.standing and spell in hero.effects and far(hero.at, piece.at) <= rules.SPELL_NUMBERS[spell]["reach"]
+                    for hero in self.heroes if hero.at for spell in ("chant", "prayer"))
         return heard * (numbers["to_hit"] if piece.side == "heroes" else -numbers["to_hit"])
 
     def or_an_image(self, target, blow):
@@ -596,8 +602,13 @@ class Battle:
         return blow
 
     def saves(self, piece, kind, change=0):
-        """A monster's saving throw against a spell."""
-        needs = rules.save_needed("fighter", piece.body.level, kind)
+        """A saving throw against a spell."""
+        if piece.side == "heroes":
+            hero = piece.body.character
+            needs = rules.save_needed(hero["class"], hero["level"], kind)
+            change += rules.magic_save_bonus(hero["race"], hero["abilities"]["CON"]) + ("shield" in piece.effects)
+        else:
+            needs = rules.save_needed("fighter", piece.body.level, kind)
         return rules.roll(rules.SAVE_DIE) + change + self.chant_for(piece) >= needs
 
     def finish_off(self, piece, target):

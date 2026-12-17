@@ -20,8 +20,8 @@ from battle import Battle, far, ground, split, ways_out  # noqa: E402
 from creatures import residents  # noqa: E402
 from lairs import LAIRS  # noqa: E402
 
-READY = {"cleric": ["cure light wounds", "cure light wounds", "cure light wounds", "hold person", "hold person"],
-         "magic-user": ["sleep", "magic missile", "stinking cloud", "web"]}
+READY = {"cleric": ["cure light wounds", "cure light wounds", "cure light wounds", "hold person", "hold person", "prayer"],
+         "magic-user": ["sleep", "magic missile", "stinking cloud", "web", "fireball"]}
 
 
 def grown(level):
@@ -63,12 +63,15 @@ def act(battle):
         spells.drink(battle, piece)
         return
     if not spells.why_not(piece):
-        for name in ("cure light wounds", "stinking cloud", "web", "hold person", "sleep", "magic missile"):
+        for name in ("cure light wounds", "fireball", "prayer", "stinking cloud", "web", "hold person", "sleep", "magic missile"):
             if name not in spells.prepared(piece) or name == "cure light wounds" and not down and piece.body.character["hit_points"] > 6:
                 continue
             spots = sorted(spells.aims(battle, piece, name))
             best = max(spots, key=lambda spot: len(spells.touched(battle, piece, name, spot)), default=None)
-            if best is None or not spells.touched(battle, piece, name, best):
+            if name == "fireball":                   # only where no friend stands
+                spots = [spot for spot in spots if all(one.side == "monsters" for one in spells.touched(battle, piece, name, spot))]
+                best = max(spots, key=lambda spot: len(spells.touched(battle, piece, name, spot)), default=None)
+            if name != "prayer" and (best is None or not spells.touched(battle, piece, name, best)):
                 continue
             if name in ("stinking cloud", "web", "hold person", "sleep"):
                 foes = [foe for foe in spells.touched(battle, piece, name, best) if not foe.helpless]

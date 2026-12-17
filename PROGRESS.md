@@ -9,7 +9,7 @@ step. Leave it alone and keep it out of commits.
 **Not part of the RPG, and not cut off:** on 2026-12-15 the owner had Star Swarm (`jobs/star_swarm/`) rewritten, and
 `tools/harness.py` now clicks Start in the games it tests. Finished, tested and committed.
 `rules/tkinter_games.md` also shows as changed: lessons written by the specialists, not by the RPG work. Not committed.
-**Next step:** milestone 4, step 5. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
+**Next step:** milestone 5, step 1. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
 first, so ask now and then how hard it feels, and fix what they find.
 On 2026-12-17 the owner went to bed and asked Claude to complete the whole RPG without stopping between steps or milestones.
 Still test, log, commit and push after every step, and list every choice made for the owner to check.
@@ -19,8 +19,20 @@ Still test, log, commit and push after every step, and list every choice made fo
 - [x] 2. The Tusk hall: big slow brutes and the cave-boar, drawn and with numbers; the map, very high and wide (`tusk_hall.py`)
 - [x] 3. The feud: tricking the Tusks and the Grenn into fighting each other (`feud.py`)
 - [x] 4. The Coiled Dark: the maze, moving quietly, the blind wyrm that hunts by sound, the old adventurer's gear
-- [ ] 5. The third-level spells, from level 5
-- [ ] 6. A full check, and the owner plays it
+- [x] 5. The third-level spells, from level 5
+- [x] 6. A full check. The owner hasn't played it yet (told Claude to go on overnight)
+
+## Milestone 5: the wilds, the Mire-folk, the shrine, the traitor, the ending, saving (plan by Claude, 2026-12-17)
+Saving comes first, so that nothing the owner plays is lost any more.
+- [ ] 1. Saving: several slots, from the town menu and by itself on coming home; loading from the title; export and import
+- [ ] 2. The wilds: travelling with outdoor pictures, the ford, the Weeping Wood, encounters on the way
+- [ ] 3. The Mire-folk mound
+- [ ] 4. The upper shrine: acolytes, risen dead and turning them, traps
+- [ ] 5. The crypts
+- [ ] 6. The drowned level and the Lantern-Keeper
+- [ ] 7. The traitor (different every game), the clues and the ending
+- [ ] 8. What is left of the design: clans that react, pick pockets, sense evil, reading strange writing
+- [ ] 9. A full check, and the owner plays it
 
 ## Making it easier (the owner chose these three on 2026-12-16; fewer monsters was offered and not chosen)
 - [x] 1. A better ready-made party: better scores, a shield for Dorra, a healing potion each
@@ -154,6 +166,11 @@ Not needed for step 1. Ask before the step that needs them:
 - The sounds, except harsh or buzzy ones: the first door creak had to go. An AI can't hear, so ask.
 
 ## Log
+- 2026-12-17 (Claude, overnight): milestone 4 step 5, the third-level spells (from level 5): prayer, dispel magic, fireball,
+  lightning bolt, haste. A fireball and a bolt hurt friends too, as in the rules table, and the game warns before the click. My
+  choices: a bolt starts beside the caster; haste reaches every friend near; a prayer and a chant don't add up; a hero who is
+  held is easy to hit, but isn't killed by one blow as monsters are. Dispel magic has nothing to do before the shrine.
+  Long spell lists get a taller box. Unit tests, full check and play-through passed. Not played by hand.
 - 2026-12-17 (Claude, overnight): milestone 4 step 4, the Coiled Dark. My choices, for the owner to check: the screen says how
   awake the wyrm is; walking wakes it, creeping (Q) mostly doesn't and is best behind a thief, but takes twice as long; a
   magic-user gives up the least spell that is ready to throw a noise (N), and the wyrm hears nothing for 25 steps; a sleeping wyrm
