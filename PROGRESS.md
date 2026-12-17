@@ -197,6 +197,9 @@ Not needed for step 1. Ask before the step that needs them:
 - [x] 5. A full check (the owner still has to play it)
 
 ## Log
+- 2026-12-17 (Claude): the owner asked for a desktop launcher: `~/Desktop/The Sundered Gorge.desktop`, icon `sundered_gorge_icon.png` (the
+  torch from the mock-up). It names the game folder's full path, so change it if the project moves. Started from its own settings on an
+  invisible screen: the title came up. Also removed a stray old copy of `parts.py` with a garbled name, left by a typo of mine.
 - 2026-12-17 (Claude, overnight): milestone 6 steps 2 to 5, so everything in the design is built. Eleven bigger monsters of our own (ember
   hounds, glass spiders, stone-backs, ash-wraiths, horned brutes and their lord, the deep folk and their warlocks, the hollow king, and the
   cinder-wyrm, which breathes fire three times in a fight). Choices: a cave has one to three floors and one of four kinds of inhabitants;
