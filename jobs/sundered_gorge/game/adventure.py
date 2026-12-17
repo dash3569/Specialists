@@ -9,6 +9,7 @@ import spells
 import wandering
 from creatures import residents
 from fight import Hero, Monster
+from mire_mound import THEFT
 from level import DOOR, DOORS, JAMMED, LOCKED, ROCK, SECRET, WAYS
 
 # What people say at the Crooked Lamp: (is it true?, the words). The player is never told which are lies.
@@ -207,6 +208,9 @@ class Adventure:
             if find.where == where and number not in cave.taken:
                 cave.taken.add(number)
                 gold = rules.roll(find.gold) if find.gold else 0
+                if cave.friends and where in cave.level.stores:
+                    cave.friends, cave.angry = False, True
+                    words.append(THEFT)
                 self.loot += gold
                 words.append(f"{find.words}: {gold} gold." if gold else f"{find.words}.")
                 for what in find.items:
@@ -327,6 +331,7 @@ class Cave:
         self.away = {(room, n) for room, numbers in level.away.items() for n in numbers}    # see Level; nobody once alarmed
         self.lost = set()            # {(room, n)}: those who died in the war of the clans, see feud.py
         self.alarm = False           # somebody got away and warned the others
+        self.friends = False         # the party is a guest here: nobody fights
         self.angry = False           # the party has fought here: no more talking
         self.scouted = set()         # rooms the thief has looked into, unseen
         self.at, self.facing = level.start, level.facing

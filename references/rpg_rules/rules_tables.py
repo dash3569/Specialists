@@ -430,6 +430,7 @@ STEPS_PER_HOUR = 60              # in a lair: one square a minute
 # Each leg of a journey rolls ROAD_DIE: up to this, somebody turns up. So does a night outside.
 ROAD_DIE, ROAD_UP_TO, ROAD_UP_TO_DARK, CAMP_UP_TO = "1d6", 1, 2, 2
 TOLL, SNEAK_BONUS = 8, 25        # the gang at the ford: gold for a day, and what is added to "move quietly" (twice in the dark)
+GUIDE_PRICE, MIRE_POTION, MIRE_SCROLL = 40, 28, 220      # what the elder of the Mire-folk asks, in gold
 VENOM_FOR = "1d4"                # rounds that a spider's bite stops somebody who doesn't save (kind "death")
 
 # A burning flask always lands where it is thrown. range: fight squares.

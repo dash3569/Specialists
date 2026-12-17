@@ -343,6 +343,9 @@ for foe in fight.battle.monsters: foe.body.hp = 1
 assert play_fight("28_spiders") == "heroes"; keys("space"); assert w.screen is wild; painted(); shot("28_grave"); click("pray"); shot("28_prayed")
 game.place, game.hour = "Marsh", 19; wild.arrive(); painted(); shot("28_marsh")
 from level import Wander
+click("mound"); cave = w.screen; shot("29_way_in"); keys("Up"); shot("29_sentries"); keys("t"); shot("29_guests")
+cave.cave.at, cave.cave.facing = (10, 4), 0; cave.stand(); keys("Up"); shot("29_elder"); keys("t"); shot("29_trade"); click("guide"); shot("29_guide"); keys("Escape"); assert w.screen is cave
+cave.cave.at, cave.cave.facing = (17, 9), 1; cave.stand(); keys("Up"); shot("29_store"); keys("p"); shot("29_thieves"); w.show(wild)
 wild.band = Wander("wolf", "1", None, "wolf", None, False), 4; wild.face_band(); shot("28_wolves"); wild.band = Wander("deserter", "1", None, "deserter sword", "1", True), 3; wild.face_band(); shot("28_deserters"); keys("f"); keys("space"); settle(); shot("28_night_fight"); w.show(wild); wild.band = None
 game.place, game.hour = "Thornwatch", 21; wild.arrive(); painted(); shot("28_gate_shut"); click("bribe"); assert w.screen is town
 w.redraw(); shot("27_town"); click("export"); shot("27_export"); keys("Return")

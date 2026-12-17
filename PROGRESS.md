@@ -9,7 +9,7 @@ step. Leave it alone and keep it out of commits.
 **Not part of the RPG, and not cut off:** on 2026-12-15 the owner had Star Swarm (`jobs/star_swarm/`) rewritten, and
 `tools/harness.py` now clicks Start in the games it tests. Finished, tested and committed.
 `rules/tkinter_games.md` also shows as changed: lessons written by the specialists, not by the RPG work. Not committed.
-**Next step:** milestone 5, step 3. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
+**Next step:** milestone 5, step 4. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
 first, so ask now and then how hard it feels, and fix what they find.
 On 2026-12-17 the owner went to bed and asked Claude to complete the whole RPG without stopping between steps or milestones.
 Still test, log, commit and push after every step, and list every choice made for the owner to check.
@@ -26,7 +26,7 @@ Still test, log, commit and push after every step, and list every choice made fo
 Saving comes first, so that nothing the owner plays is lost any more.
 - [x] 1. Saving: several slots, from the town menu and by itself on coming home; loading from the title; export and import
 - [x] 2. The wilds: travelling with outdoor pictures, the ford, the Weeping Wood, encounters on the way
-- [ ] 3. The Mire-folk mound
+- [x] 3. The Mire-folk mound
 - [ ] 4. The upper shrine: acolytes, risen dead and turning them, traps
 - [ ] 5. The crypts
 - [ ] 6. The drowned level and the Lantern-Keeper
@@ -149,6 +149,8 @@ The owner said no to a loot screen with drops from every monster: don't build it
   paints the places once and puts the sky of each hour behind them. `Adventure.place`, `hour` and `done` (short words for what has
   happened in the story) are saved. `gate.py` is gone: the town gate opens the wilds. New figures go into `beasts.py`.
   `Explore(outside=...)` is told when the party walks out of a lair. `Battle.outdoors` makes a fight on grass.
+- The mound: `mire_mound.py` (the lair, what is traded) and `mire_trade.py` (the screen). `Level.friendly` and `stores`, `Cave.friends`:
+  who talks is a guest until something is taken from a storeroom. New lairs say who stands where in `Level.people`.
 - `Adventure.guests`: imported heroes. Use `learners()` wherever somebody gains experience, gold or things.
 - The Coiled Dark (`coiled_dark.py`): `Level.hunter` is somebody who hunts by sound. `wandering.listen()` and `how_near()` keep
   count in `Cave.noise`; numbers are the WYRM_ ones in rules_tables. Q creeps, N throws a noise (costs a spell).
@@ -174,6 +176,10 @@ Not needed for step 1. Ask before the step that needs them:
 - The sounds, except harsh or buzzy ones: the first door creak had to go. An AI can't hear, so ask.
 
 ## Log
+- 2026-12-17 (Claude, overnight): milestone 5 step 3, the Mire-folk mound in the marsh. My choices: talking to the sentries always
+  works, and makes the party guests; the elder trades a guide (40 gold: a dry way from the marsh to the gorge, past the ford),
+  potions (28) and one third-level scroll (220), and warns about the shrine. A thief can rob their store; then the whole mound
+  fights. Fighting them gives no reward for a beaten lair. Unit tests, full check and play-through passed. Not played by hand.
 - 2026-12-17 (Claude, overnight): milestone 5 step 2, the wilds. My choices: the party leaves at 7 in the morning; ford and gorge
   are two hours each; a lair takes a minute a square; the gate shuts at 20:00 (then 10 gold for the guards, or sleep outside).
   A night outside eats one ration each and brings the spells back; without rations it doesn't. The gang at the ford (a sergeant and

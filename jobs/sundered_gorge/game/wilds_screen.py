@@ -11,6 +11,7 @@ from explore import Explore
 from fight_screen import LEAVE, FightScreen
 from lairs import LAIRS
 from menu import Button, Menu
+from mire_mound import MIRE_MOUND
 from parts import VIEW, draw_cards, draw_keys, draw_story, draw_wilds
 from pixels import Picture
 from sheet import Sheet
@@ -58,6 +59,8 @@ class Wilds(Menu):
         if game.place == wilds.WOOD and "grave" not in game.done:
             rows += self.row(HIGH, [("search", "Look for the pilgrim", self.search, True)] if "spiders" not in game.done else [
                 ("pray", "Say a prayer", self.pray, True), ("dig", "Open the grave", self.dig, True)])
+        if game.place == wilds.MARSH:
+            rows += self.row(HIGH, [("mound", "Into the mound", lambda: self.enter(MIRE_MOUND), True)])
         if game.place == wilds.GORGE:
             for i, ((level, _), (x, y)) in enumerate(zip(LAIRS, MOUTHS)):
                 x0 = max(26, 18 + x * theme.PIXEL - 85)
@@ -111,6 +114,8 @@ class Wilds(Menu):
             f"go {wilds.TOWN if self.came_from != wilds.TOWN else wilds.GORGE}"
         if place == wilds.GORGE and self.came_from != wilds.GORGE:
             self.at = next((f"lair {i}" for i, (level, _) in enumerate(LAIRS) if level.name not in game.broken), "lair 0")
+        if place == wilds.MARSH:
+            self.at = "mound"
         if place == wilds.WOOD and "grave" not in game.done:
             self.at = "search" if "spiders" not in game.done else "pray"
         title = wilds.NAMES[place]
@@ -128,7 +133,7 @@ class Wilds(Menu):
         """Out of a lair again, some hours later."""
         hours = wilds.visit_hours(cave.steps)
         wilds.pass_time(self.adventure, hours)
-        self.came_from = wilds.GORGE
+        self.came_from = self.adventure.place
         self.window.play("room")
         self.window.show(self)
         lines = [f"You blink in the {'starlight' if wilds.dark(self.adventure) else 'daylight'}. It is {wilds.clock(self.adventure.hour)}."]
@@ -136,7 +141,7 @@ class Wilds(Menu):
             lines.append(f"You carry {self.adventure.loot} gold worth of treasure. It counts once it is home.")
         if any(hero["condition"] == "dead" or hero["hit_points"] <= 0 for hero in self.adventure.heroes):
             lines.append("The others carry those who can't walk.")
-        self.at = f"go {wilds.FORD}"
+        self.at = f"go {wilds.GORGE if self.adventure.place == wilds.MARSH and 'guide' in self.adventure.done else wilds.FORD}"
         self.tell("Outside", *lines)
 
     def go_in(self):

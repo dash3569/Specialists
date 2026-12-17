@@ -181,10 +181,62 @@ def risen(role="risen"):
     return p
 
 
-PAINT = {"risen": risen, "risen guard": lambda: risen("risen guard"),"wolf": lambda: hound("wolf"), "dog": lambda: hound("dog"), "spider": spider,
+def frog(role):
+    """The Mire-folk: wide mouths, round eyes, and a spear; the elder has a cloak of feathers and a staff."""
+    elder = role == "mire elder"
+    p = Picture(64, 62, None)
+    skin, dark, pale = ((122, 140, 96), (84, 100, 70), (176, 184, 136)) if elder else ((96, 146, 78), (62, 102, 58), (190, 204, 130))
+    if elder:
+        p.polygon([(14, 28), (46, 28), (54, 58), (6, 58)], INK)
+        p.polygon([(16, 29), (44, 29), (52, 57), (8, 57)], (96, 74, 92))
+        for i in range(5):
+            for j in range(3):
+                x, y = 12 + i * 9 - j % 2 * 4, 36 + j * 8
+                p.polygon([(x, y), (x + 6, y), (x + 3, y + 8)], ((176, 156, 120), (128, 92, 84), (206, 196, 170))[(i + j) % 3])
+    for side in (-1, 1):                                                         # folded legs and long feet
+        x = 30 + side * 14
+        oval(p, x, 48, 8, 9, INK)
+        oval(p, x, 48, 6, 7, dark)
+        p.polygon([(x - side * 4, 55), (x + side * 10, 60), (x - side * 6, 60)], INK)
+        p.polygon([(x - side * 3, 56), (x + side * 7, 59), (x - side * 5, 59)], skin)
+    if not elder:
+        oval(p, 30, 42, 14, 14, INK)
+        oval(p, 30, 42, 12, 12, skin)
+        oval(p, 30, 45, 8, 9, pale)
+        p.polygon([(20, 49), (40, 49), (37, 58), (23, 58)], (122, 98, 60))
+    oval(p, 30, 22, 20, 12, INK)                                                 # the head
+    oval(p, 30, 22, 18, 10, skin)
+    oval(p, 30, 27, 14, 5, pale)
+    p.line([(13, 25), (20, 29), (40, 29), (47, 25)], INK, 2)
+    for x in (18, 42):
+        oval(p, x, 11, 7, 7, INK)
+        oval(p, x, 11, 5, 5, (232, 206, 96))
+        p.rect(x - 3, 10, x + 3, 12, INK)
+        if elder:
+            p.rect(x - 5, 6, x + 5, 8, dark)
+    for x in (27, 33):
+        p.put(x, 20, INK)
+    for x, y in ((14, 20), (24, 14), (38, 16), (46, 21)):
+        p.rect(x, y, x + 1, y + 1, dark)
+    p.line([(44, 38), (53, 40)], INK, 6)
+    p.line([(44, 38), (53, 40)], skin, 4)
+    p.line([(54, 60), (54, 6)], INK, 5)
+    p.line([(54, 59), (54, 7)], (138, 102, 60), 3)
+    if elder:
+        oval(p, 54, 6, 6, 6, INK)
+        oval(p, 54, 6, 4, 4, (150, 240, 170))
+    else:
+        p.polygon([(50, 9), (54, 0), (58, 9)], INK)
+        p.polygon([(52, 8), (54, 2), (56, 8)], (222, 214, 190))
+    return p
+
+
+# looks that always belong to one kind of monster, see creatures.residents()
+KINDS = {"mire elder": "mire-folk elder"}
+PAINT = {"mire spear": lambda: frog("mire spear"), "mire elder": lambda: frog("mire elder"), "risen": risen, "risen guard": lambda: risen("risen guard"),"wolf": lambda: hound("wolf"), "dog": lambda: hound("dog"), "spider": spider,
          **{role: (lambda role=role: deserter(role)) for role in ("deserter sword", "deserter bow", "sergeant")}}
 # the part of the picture that is the head, for the fight grid
-HEAD = {"wolf": (0, 0, 44, 40), "dog": (0, 0, 44, 40), "spider": (8, 8, 60, 56)}
-SIZES = {"risen": .95, "risen guard": 1.0, "wolf": .72, "dog": .58, "spider": .62, "deserter sword": .98, "deserter bow": .98, "sergeant": 1.04}
+HEAD = {"mire spear": (4, 0, 60, 48), "mire elder": (4, 0, 60, 48), "wolf": (0, 0, 44, 40), "dog": (0, 0, 44, 40), "spider": (8, 8, 60, 56)}
+SIZES = {"mire spear": .74, "mire elder": .82, "risen": .95, "risen guard": 1.0, "wolf": .72, "dog": .58, "spider": .62, "deserter sword": .98, "deserter bow": .98, "sergeant": 1.04}
 PERSON = (6, 0, 54, 42)
 BEASTS = ("wolf", "dog", "spider")

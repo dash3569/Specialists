@@ -114,7 +114,7 @@ def choices(cave):
     """The kinds that could still turn up."""
     master = cave.level.master
     over = master and master.room in cave.beaten         # then nobody who can be talked to is left to send
-    return [one for one in cave.level.wandering if at_home(cave, one) != [] and not (over and one.talks and not one.home)]
+    return [one for one in cave.level.wandering if at_home(cave, one) != [] and not (cave.friends and one.talks) and not (over and one.talks and not one.home)]
 
 
 def turn_up(cave, who=None):

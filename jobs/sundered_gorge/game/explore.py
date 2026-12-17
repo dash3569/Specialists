@@ -1,5 +1,6 @@
 """Walking through a lair in first person."""
 import feud
+import mire_mound
 import rules_tables as rules
 import theme
 import wandering
@@ -9,6 +10,7 @@ from creatures import inhabitants, residents, standing_figure
 from fight_screen import LEAVE, FightScreen
 from level import WAY_NAMES, WAYS
 from maps import draw_big, draw_small
+from mire_trade import MireTrade
 from parts import VIEW, draw_cards, draw_keys, draw_story
 from sheet import Sheet
 from treasure import treasures
@@ -109,8 +111,12 @@ class Explore:
             return                   # no walking away from them without hiding, talking or fighting
         elif name == "f":
             self.force()
+        elif name == "t" and self.can_trade():
+            self.trade()
         elif name == "t":
             self.scout()
+        elif name == "p" and self.can_steal():
+            self.steal()
         elif name == "p":
             self.pick_lock()
         elif name == "s":
@@ -192,7 +198,7 @@ class Explore:
             self.story = (self.story[0], TAKEN if here and here <= cave.taken else thing.look)
         found = self.adventure.pick_up(cave, cave.at)
         if room and room.name in cave.beaten:        # everybody from here may have fallen while wandering about
-            found += self.adventure.pick_up(cave, room.name)
+            found += self.adventure.pick_up(cave, room.name) if not cave.friends else []      # a guest has to mean it: steal()
         if found:
             self.window.play("coins", .2)
             self.story = (self.story[0], "\n\n".join([self.story[1], *found]))
@@ -200,7 +206,7 @@ class Explore:
     def meet(self, room_before, came_from):
         """Somebody who wants to fight may live here."""
         room = self.cave.room()
-        if room and room != room_before and room.name not in self.cave.beaten and residents(self.cave.level, room.name):
+        if room and room != room_before and not self.cave.friends and room.name not in self.cave.beaten and residents(self.cave.level, room.name):
             self.fight = (room.name, came_from)
 
     def will_talk(self, room):
@@ -215,11 +221,35 @@ class Explore:
             self.fight = asked
             self.start_fight()
             return
+        if self.cave.level.friendly:
+            self.cave.friends = True
+            self.window.play("town")
+            self.tell("Guests", mire_mound.WELCOME.format(name=wandering.speaker(self.adventure.heroes)["name"].split()[0]))
+            return
         words, gold = self.adventure.parley(self.cave)
         self.cave.at = asked[1]
         self.window.play("coins" if gold else "click")
         self.stand()
         self.tell("Talking with the Grenn", words)
+
+    def can_steal(self):
+        """There is something to take in a storeroom of the people whose guest the party is."""
+        cave, room = self.cave, self.cave.room()
+        return cave.friends and bool(room) and room.name in cave.level.stores and any(
+            find.where == room.name and n not in cave.taken for n, find in enumerate(cave.level.finds))
+
+    def steal(self):
+        self.window.play("coins")
+        self.tell("Thieves", "\n\n".join(self.adventure.pick_up(self.cave, self.cave.room().name)))
+        self.refresh()
+
+    def can_trade(self):
+        room = self.cave.room()
+        return self.cave.friends and bool(room) and room.name == mire_mound.HALL
+
+    def trade(self):
+        self.window.play("page")
+        self.window.show(MireTrade(self.adventure, self))
 
     def lie(self):
         """Tell the Grenn that the Tusks are coming for them."""
@@ -551,5 +581,9 @@ class Explore:
             window.button(LEFT + 24, bottom - 56, LEFT + 244, bottom - 18, "F  Force the door", self.force)
         if self.cave.locked_ahead() and not self.coming:
             window.button(LEFT + 24, bottom - 56, LEFT + 244, bottom - 18, "P  Pick the lock", self.pick_lock)
-        if not self.coming and self.cave.lived_in()[0] and any(hero["class"] == "thief" for hero in self.adventure.heroes):
+        if self.can_steal() and not self.coming:
+            window.button(LEFT + 24, bottom - 56, LEFT + 244, bottom - 18, "P  Pocket it", self.steal)
+        if self.can_trade() and not self.coming:
+            window.button(LEFT + 24, bottom - 56, LEFT + 264, bottom - 18, "T  Sit with the elder", self.trade)
+        elif not self.coming and not self.cave.friends and self.cave.lived_in()[0] and any(hero["class"] == "thief" for hero in self.adventure.heroes):
             window.button(LEFT + 24, bottom - 56, LEFT + 244, bottom - 18, "T  Scout ahead", self.scout)

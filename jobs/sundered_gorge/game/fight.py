@@ -34,6 +34,8 @@ MONSTERS = {
     "deserter sergeant": Kind(3, 0, 4, "1d8+1", 90, "human", False),
     "giant spider": Kind(2, 2, 6, "1d6", 120, None, False, venom=True),
     "risen pilgrim": Kind(4, 0, 6, "1d8", 60, "undead", True),
+    "mire-folk": Kind(1, 1, 6, "1d6", 90, "mire", False),
+    "mire-folk elder": Kind(4, 0, 5, "1d8", 60, "mire", False),
     "cave-boar": Kind(6, 0, 5, "3d4+1", 150, None, False, large=True),
 }
 

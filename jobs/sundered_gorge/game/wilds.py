@@ -23,7 +23,7 @@ ARRIVE = {
     FORD: "The road goes down to the Blackwater, and stepping stones lead across.",
     GORGE: "The hills split open ahead. Smoke drifts from the caves, and a cold green light burns high up on the right.",
     WOOD: "Moss hangs from the trees like wet hair. Nothing sings here.",
-    MARSH: "Reeds, higher than a man. The path bends, and bends again, and ends in black water.",
+    MARSH: "Reeds, higher than a man. The path bends, and bends again, and ends at a low mound with two green lamps.",
 }
 GANG_TEXT = "A pole lies across the road. Men in old army coats get up from a fire. \"Toll,\" says the one with the helmet. \"{toll} " \
             "gold, and you may cross till dark. Or swim.\""

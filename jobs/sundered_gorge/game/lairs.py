@@ -1,6 +1,7 @@
 """Every lair that is built, in the order they are offered at the gate: (the level, what is said about it)."""
 from coiled_dark import COILED_DARK
 from grenn_caves import GRENN_CAVES
+from mire_mound import MIRE_MOUND
 from tusk_hall import TUSK_HALL
 from warrens import WARRENS
 
@@ -11,7 +12,10 @@ LAIRS = (
     (COILED_DARK, "A winding tunnel where something blind is listening. Tread softly. For a party of the fourth level."),
 )
 
+# not in the gorge, and nobody has to be beaten there
+OTHERS = (MIRE_MOUND,)
+
 
 def level_called(name, game=None):
     """A level by its name, or None. For saved games."""
-    return next((level for level, _ in LAIRS if level.name == name), None)
+    return next((level for level in (*(level for level, _ in LAIRS), *OTHERS) if level.name == name), None)

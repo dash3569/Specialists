@@ -392,13 +392,20 @@ SPOTS = {
 }
 
 
+def people(level, room):
+    """[(look, x, y)] of everybody who lives in a room."""
+    return level.people.get(room) or [(role, x, y) for role, (x, y) in zip(POSES.get(room, ()), SPOTS.get(room, ()))]
+
+
 def residents(level, room):
     """Those who fight in a room: [(kind, role, x, y)]. kind is a name in fight.MONSTERS, role is how it looks."""
     kinds = [group.kind for group in level.groups if group.room == room and group.fights]
     named = {"chief": "gnawer chief", "rat": "giant rat", "grenn scout": "grenn scout", "grenn captain": "grenn captain",
              "boar": "cave-boar", "wyrm": "cave-wyrm", "cricket": "cave cricket", "tusk warlord": "tusk warlord"}
+    import beasts
+    named.update(beasts.KINDS)
     others = [kind for kind in kinds if kind not in named.values()]
-    return [(named.get(role) or others[0], role, x, y) for role, (x, y) in zip(POSES[room], SPOTS[room])] if kinds else []
+    return [(named.get(role) or others[0], role, x, y) for role, x, y in people(level, room)] if kinds else []
 
 
 def portrait(role):
@@ -437,7 +444,7 @@ def inhabitants(level, beaten=(), survivors=None, away=()):
     for room in level.rooms:
         if room in beaten:
             continue
-        for i, (role, (x, y)) in enumerate(zip(POSES.get(room, ()), SPOTS.get(room, ()))):
+        for i, (role, x, y) in enumerate(people(level, room)):
             if survivors and room in survivors and i not in survivors[room]:
                 continue
             if (room, i) in away:

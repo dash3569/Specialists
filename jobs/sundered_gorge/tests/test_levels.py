@@ -6,10 +6,10 @@ import level
 import rules_tables as rules
 import treasure
 from level import DOORS, JAMMED, LOCKED, ROCK, SECRET, TRAP, WAY_IN, WAYS
-from lairs import LAIRS
+from lairs import LAIRS, OTHERS
 from warrens import WARRENS
 
-LEVELS = tuple(level for level, _ in LAIRS)
+LEVELS = (*(level for level, _ in LAIRS), *OTHERS)
 
 
 class EveryLevel(unittest.TestCase):
