@@ -23,7 +23,7 @@ class Files(unittest.TestCase):
         self.assertEqual((GAME / "soundkit.py").read_bytes(), (GAME.parents[2] / "tools" / "soundkit.py").read_bytes())
 
     def test_only_drawing_files_use_tkinter_and_nothing_needs_installing(self):
-        allowed = {"array", "base64", "collections", "copy", "json", "pathlib", "math", "os", "random", "re", "sys", "textwrap", "time", "soundkit"}
+        allowed = {"array", "base64", "collections", "copy", "json", "functools", "heapq", "pathlib", "math", "os", "random", "re", "sys", "textwrap", "time", "soundkit"}
         own = {p.stem for p in GAME.glob("*.py")}
         for path in set(GAME.glob("*.py")) - {GAME / "soundkit.py"}:         # the kit has its own rules
             for node in ast.walk(ast.parse(path.read_text())):

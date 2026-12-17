@@ -15,8 +15,10 @@ import rules_tables as rules
 # venom: whoever is bitten must save, or can do nothing for a while.
 # undead: 0, or how hard they are for a cleric to turn, 1 to 8 (rules.TURN_UNDEAD). 99: nobody turns these.
 # casts: how often it can cast "hold person" in a fight.
+# breath: (dice, how many times in a fight): fire over everybody in front of it, half for those who save.
 # large: bigger than a person, so weapons do their other damage, and "hold person" doesn't work.
-Kind = namedtuple("Kind", "hd plus ac damage move sort evil bow runner large attacks blind venom undead casts", defaults=(None, False, False, 1, False, False, 0, 0))
+Kind = namedtuple("Kind", "hd plus ac damage move sort evil bow runner large attacks blind venom undead casts breath",
+                  defaults=(None, False, False, 1, False, False, 0, 0, None))
 
 MONSTERS = {
     "giant rat": Kind(1, -4, 8, "1d3", 120, None, False),
@@ -50,6 +52,18 @@ MONSTERS = {
     "shrine warden": Kind(8, 0, 2, "1d10+3", 90, "human", True, attacks=2),
     "mire-folk": Kind(1, 1, 6, "1d6", 90, "mire", False),
     "mire-folk elder": Kind(4, 0, 5, "1d8", 60, "mire", False),
+    # behind the crack in the gorge, for heroes of the sixth level and more
+    "ember hound": Kind(5, 0, 5, "1d10", 150, None, True),
+    "glass spider": Kind(5, 3, 4, "1d8", 120, None, False, venom=True),
+    "stone-back": Kind(8, 0, 2, "2d8", 60, None, False, large=True),
+    "ash-wraith": Kind(6, 0, 4, "1d8", 120, "undead", True, venom=True, undead=7),
+    "horned brute": Kind(7, 0, 4, "2d6+1", 90, "giant-kind", True, large=True),
+    "horned lord": Kind(11, 0, 2, "2d6+4", 90, "giant-kind", True, large=True, attacks=2),
+    "deep marauder": Kind(4, 1, 3, "1d10+1", 90, "human", True),
+    "deep archer": Kind(3, 1, 5, "1d6+1", 90, "human", True, ("1d8", 60)),
+    "deep warlock": Kind(8, 0, 3, "1d8+1", 90, "human", True, casts=3),
+    "hollow king": Kind(11, 0, 0, "1d10+4", 90, "undead", True, attacks=2, undead=8, casts=2),
+    "cinder-wyrm": Kind(12, 0, 1, "2d8+2", 90, None, True, large=True, attacks=2, breath=("6d6", 3)),
     "cave-boar": Kind(6, 0, 5, "3d4+1", 150, None, False, large=True),
 }
 

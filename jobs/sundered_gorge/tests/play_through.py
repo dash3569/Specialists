@@ -385,7 +385,7 @@ w.show(town); w.screen.leaving = False
 game.place = "Thornwatch"
 for hero in game.heroes: hero["hit_points"], hero["spells_prepared"], hero["gold"] = hero["max_hit_points"], list(game.spells[hero["id"]]), 50.0
 w.show(town); click("gate"); wild = w.screen; painted(); shot("28_gate"); keys("Return"); painted(); shot("28_toll"); keys("p"); shot("28_paid")
-keys("Return"); painted(); shot("28_gorge"); keys("Up"); shot("28_gorge_choice"); game.place = "The Gorge"; wild.come_out(game.enter(CRYPTS)); painted(); shot("28_old_gate")
+keys("Return"); painted(); shot("28_gorge"); keys("Up"); shot("28_gorge_choice"); click("crack"); shot("36_crack_shut"); game.place = "The Gorge"; wild.come_out(game.enter(CRYPTS)); painted(); shot("28_old_gate")
 game.place = "Weeping Wood"; game.hour = 15; wild.arrive(); painted(); shot("28_wood"); click("search"); fight = w.screen; shot("28_spiders"); keys("space"); settle(); shot("28_spiders_fight")
 for foe in fight.battle.monsters: foe.body.hp = 1
 assert play_fight("28_spiders") == "heroes"; keys("space"); assert w.screen is wild; painted(); shot("28_grave"); click("pray"); shot("28_prayed")
@@ -415,6 +415,36 @@ keys("c"); sheet = w.screen
 for n, hero in enumerate(high.heroes, 1):
     keys(str(n)); shot(f"35_sheet_{hero['class']}")
 keys("Escape"); assert w.screen is town
+# ---- the rolled cave: one with a wyrm at its end, three floors down
+import rolled_cave, wilds, random as dice
+from wilds_screen import Wilds
+seed = next(n for n in range(5000) if len(plan := rolled_cave.roll(7, n)) == 3 and "cinder-wyrm" in str(plan[-1]))
+high.done.add("heroes"); high.rolled = None; high.place, high.hour = wilds.GORGE, 9; out = Wilds(high, town, title); out.came_from = wilds.FORD; w.show(out); out.arrive(); painted()
+shot("36_gorge"); first = rolled_cave.roll(7, seed); real_roll = rolled_cave.roll; rolled_cave.roll = lambda *a, **b: first
+click("crack"); rolled_cave.roll = real_roll; hole = w.screen; assert hole.cave.level.name == dict(first[0])["name"]; shot("36_way_in")
+for n, floor in enumerate(rolled_cave.levels(first), 1):
+    hole = w.screen; assert hole.cave.level is floor
+    hole.cave.seen.update(floor.squares("ED.TJLS")); hole.cave.visited.update(floor.rooms); hole.cave.opened.update(floor.squares("DJ"))
+    for room in list(floor.rooms.values())[1:4]:
+        x0, y0, x1, y1 = room.corners; hole.cave.at = (x0 + x1) // 2, y1; hole.cave.facing = 0; hole.refresh(); hole.story = (room.name, room.arrive); w.redraw(); settle(); shot(f"36_floor{n}_{room.name.replace(' ', '_')}")
+    keys("m"); settle(); shot(f"36_floor{n}_map"); keys("m")
+    if floor.master: break
+    down = next(at for at, to in floor.stairs.items() if to[3] == "down"); hole.cave.beaten.update(floor.rooms); hole.cave.at = down; hole.stand(); shot(f"36_floor{n}_stairs"); keys("g"); settle(); assert w.screen is not hole; shot(f"36_floor{n + 1}_arrive")
+from battle import ways_out
+from fight_screen import FightScreen
+room = floor.rooms[floor.master.room]; x0, y0, x1, y1 = room.corners
+door = next((x, y) for x in range(x0 - 1, x1 + 2) for y in range(y0 - 1, y1 + 2) if not (x0 <= x <= x1 and y0 <= y <= y1) and (x in range(x0, x1 + 1) or y in range(y0, y1 + 1)) and floor.tile(x, y) != "#")
+inner = min(((x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)), key=lambda one: abs(one[0] - door[0]) + abs(one[1] - door[1]))
+hole.cave.at = door; hole.cave.facing = [(0, -1), (1, 0), (0, 1), (-1, 0)].index((inner[0] - door[0], inner[1] - door[1])); hole.refresh(); hole.stand(); w.redraw(); root.update(); shot("36_lair"); keys("Up"); settle(); shot("36_master")
+assert type(w.screen).__name__ == "FightScreen", type(w.screen); fight = w.screen; keys("space"); settle(); shot("36_fight")
+wyrm = next(one for one in fight.battle.monsters if one.body.kind.breath)
+for _ in range(60):
+    if wyrm.spells_left < 3 or fight.battle.turn == "over": break
+    if fight.battle.turn == "heroes" and not fight.next: fight.battle.end(fight.battle.active); fight.carry_on()
+    elif fight.next: keys("space")
+    settle()
+assert wyrm.spells_left < 3; shot("36_breath")
+w.show(out); high.broken.discard(floor.name); out.at_crack = False; click("crack"); shot("36_crack_again"); click("other way"); shot("36_give_up"); keys("Escape"); w.show(town); high.place = wilds.TOWN
 keys("Escape"); assert w.screen is title; title.new_game(); click("friends"); friends = w.screen
 for hero in friends.all[:2]: click(hero["id"])
 shot("27_friends"); click("go"); shot("27_friends_party"); w.show(title)

@@ -229,7 +229,7 @@ class Explore:
         name, spot, facing, way = self.cave.level.stairs[self.cave.at]
         self.window.play("step1")
         self.window.later(180, lambda: self.window.play("step2"))
-        self.window.show(Explore(self.adventure, level_called(name), self.go_home, self.title_screen, self.outside,
+        self.window.show(Explore(self.adventure, level_called(name, self.adventure), self.go_home, self.title_screen, self.outside,
                                  (spot, facing, self.cave.steps)))
 
     # ---------- traps ----------

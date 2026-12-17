@@ -10,6 +10,7 @@ import sys
 
 import balance
 import party
+import rolled_cave
 import rules_tables as rules
 from adventure import Adventure
 from lairs import LAIRS
@@ -65,6 +66,30 @@ def play(easy):
             if find.where not in level.rooms:
                 game.pick_up(cave, find.where)
         out.append((level.name, begins, lost))
+    rest(game)
+    game.done.add("heroes")                                  # and then the caves behind the crack
+    for number in range(1, 7):
+        rest(game)
+        begins, lost = "/".join(str(hero["level"]) for hero in game.heroes), 0
+        rolled_cave.find(game, random.random())
+        for level in rolled_cave.levels(game.rolled):
+            cave = game.cave_of(level)
+            for room in sorted({group.room for group in level.groups}, key=lambda room: bool(level.master) and room == level.master.room):
+                for _ in range(12):
+                    battle = balance.fight(level, room, game.heroes, easy=easy)
+                    words = game.after_fight(cave, room, battle, cave.at) if battle.winner == "heroes" else game.learn_from(battle)
+                    if words is not None and battle.winner == "heroes":
+                        break
+                    lost += 1
+                    game.back_to_town(carried=True)
+                    rest(game)
+                rest(game)
+            for find in level.finds:
+                if find.where not in level.rooms:
+                    game.pick_up(cave, find.where)
+        out.append((f"rolled cave {number}", begins, lost))
+        if rolled_cave.cleared(game):
+            rolled_cave.leave_for_good(game)
     rest(game)
     out.append(("the end", "/".join(str(hero["level"]) for hero in game.heroes), game.day))
     return out

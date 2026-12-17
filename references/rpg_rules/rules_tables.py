@@ -458,6 +458,12 @@ LISTEN_BONUS, LISTEN_STEPS = 45, 10      # added to "hear noise" at a door, when
 POCKET_BONUS, POCKET_GOLD = 20, "3d10"   # added to "pick pockets" of people who suspect nothing
 TRUCE_PAY, MILLER_PAYS = 200, 150        # gold: from the Grenn for peace, and from the Tusks' hostage
 
+# ---------------------------------------------------------------- the rolled cave (OUR RULES; rolled_cave.py has the tables)
+# How much trouble lives in one room of a cave for a party of this level, in points of rolled_cave.COST. Measured with tests/cave_balance.py.
+CAVE_POINTS = {6: 36, 7: 52, 8: 84, 9: 120, 10: 160}
+CAVE_DEEPER = .1                 # more for each floor further down
+CAVE_MASTER = 2.1                # the master's room, next to the others
+
 # ---------------------------------------------------------------- traps (OUR RULES; the thief's skill is from the book)
 TRAP_BONUS = 25                  # added to "find traps" for noticing one, and for disarming it: they are old and wet
 TRAP_SLIP = 40                   # who misses the disarming roll by more than this sets it off
@@ -466,6 +472,7 @@ TRAP_ON_MONSTERS = 2             # they don't see it coming: the damage counts s
 # The Lantern-Keeper casts "hold person" as a cleric does (the same saves), but for fewer rounds than the book, and only so often.
 # Wounding the Keeper first stops it for that round, as with any caster.
 KEEPER_SPELLS, KEEPER_HOLDS = 3, "1d3+1"
+BREATH_LONG = 5                  # fight squares: how far a wyrm's fire goes. Kind "breath" saves for half
 ROPE_BONUS = 4                   # on the d20 for edging past, which needs the clumsiest hero's Dexterity or less
 
 # A burning flask always lands where it is thrown. range: fight squares.

@@ -29,6 +29,8 @@ def grown(level):
     """The ready-made party at a level, with the gear it would have by then."""
     heroes = party.ready_made()
     game = Adventure(heroes)
+    if level > rules.MAX_LEVEL:
+        game.done.add("heroes")
     for hero in heroes:
         hero["experience"] = max(hero["experience"], rules.XP_FOR_LEVEL[hero["class"]][level - 1])
     while game.ready_to_rise():
@@ -64,12 +66,12 @@ def act(battle):
         spells.drink(battle, piece)
         return
     if not spells.why_not(piece):
-        for name in ("cure light wounds", "fireball", "prayer", "stinking cloud", "web", "hold person", "sleep", "magic missile"):
-            if name not in spells.prepared(piece) or name == "cure light wounds" and not down and piece.body.character["hit_points"] > 6:
+        for name in ("cure critical wounds", "cure serious wounds", "cure light wounds", "ice storm", "fireball", "flame strike", "hold monster", "cone of cold", "prayer", "stinking cloud", "web", "hold person", "sleep", "magic missile"):
+            if name not in spells.prepared(piece) or name in spells.CURES and not down and piece.body.character["hit_points"] > 6:
                 continue
             spots = sorted(spells.aims(battle, piece, name))
             best = max(spots, key=lambda spot: len(spells.touched(battle, piece, name, spot)), default=None)
-            if name == "fireball":                   # only where no friend stands
+            if name in spells.AT_EVERYBODY:                   # only where no friend stands
                 spots = [spot for spot in spots if all(one.side == "monsters" for one in spells.touched(battle, piece, name, spot))]
                 best = max(spots, key=lambda spot: len(spells.touched(battle, piece, name, spot)), default=None)
             if name != "prayer" and (best is None or not spells.touched(battle, piece, name, best)):

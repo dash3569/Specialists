@@ -70,6 +70,7 @@ class Adventure:
         self.grenn_paid = False      # the Grenn have paid for the Gnawers
         self.arrows = False          # the party carries the Grenn's arrows, see feud.py
         self.feud = None             # "coming" when the two clans have been tricked, "over" after their war
+        self.rolled = None           # the plan of the cave behind the crack, once somebody has been in, see rolled_cave.py
         self.broken = set()          # names of lairs whose master is beaten: the reward comes only once
 
     def rumour(self):

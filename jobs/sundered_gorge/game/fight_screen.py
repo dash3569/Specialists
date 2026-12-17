@@ -533,7 +533,7 @@ class FightScreen:
             tied = battle.tied
             struck = battle.monster_strikes(piece)
             if battle.spoken:
-                self.window.play("magic")
+                self.window.play("flames" if piece.body.kind.breath else "magic")
                 words, battle.spoken = battle.spoken, ""
                 self.say(cap(piece.name), words)
                 self.carry_on(2 * READ)

@@ -73,8 +73,30 @@ def scroll_for(heroes, level=1):
 
 
 # ---------- finding something ----------
+BEST_ARMOUR = {"fighter": ("plate mail", "large shield"), "cleric": ("plate mail",), "thief": ("studded leather",)}
+BEST_WEAPON = {"fighter": ("long sword", "long bow"), "cleric": ("mace",), "thief": ("long sword", "sling"), "magic-user": ("dagger", "staff")}
+
+
+def find_better(heroes, magic):
+    """Something for a hero who has nothing as good of its kind. Gold's worth in potions if they all have."""
+    wanted = []
+    for hero in heroes:
+        for field, best in (("armour", BEST_ARMOUR), ("weapons", BEST_WEAPON)):
+            for name in best.get(hero["class"], ()):
+                has = max((thing["magic"] for thing in hero[field] if thing["name"] == name), default=0)
+                if has < magic:
+                    wanted.append((has, random.random(), hero, field, name))
+    if not wanted:
+        owner = min(heroes, key=lambda hero: count([hero], POTION))
+        owner.give_item(POTION, 3)
+        return f"Three healing potions! {first_name(owner)} packs them."
+    _, _, owner, field, name = min(wanted, key=lambda one: one[:2])
+    (owner.give_armour if field == "armour" else owner.give_weapon)(name, magic=magic)
+    return f"A {name} +{magic}! {first_name(owner)} packs it (C to use it)."
+
+
 def find(heroes, what):
-    """what: "potion", "oil", "scroll" (or "scroll 2": of the second level), "weapon" (+1), "blade" (+2), "relic" or "armour". Gives it to whoever suits it best, and says so."""
+    """what: "potion", "oil", "scroll" (or "scroll 2": of the second level), "weapon" (+1), "blade" (+2), "relic", "armour", or "good 3": a weapon or armour +3 that is better than what somebody has. Gives it to whoever suits it best, and says so."""
     if what.startswith("scroll"):
         found = scroll_for(heroes, int(what[7:] or 1))
         if found:
@@ -82,6 +104,8 @@ def find(heroes, what):
             reader.give_item(SCROLL + name)
             return f"A scroll of {name}! {first_name(reader)} takes it."
         what = "potion"                              # nobody reads magic
+    if what.startswith("good"):
+        return find_better(heroes, int(what[5:]))
     if what == "armour":
         found = next(((hero, name) for job, name in GOOD_ARMOUR for hero in heroes if hero["class"] == job), None)
         if found:

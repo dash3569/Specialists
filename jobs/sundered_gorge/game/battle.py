@@ -45,7 +45,7 @@ class Piece:
         self.tested = False          # a monster that has already checked its own nerve
         self.plan = None             # what a monster is about to do: the hero it goes for, or "run"
         self.gone = False            # out of the fight on their own feet; at is None then
-        self.spells_left = body.kind.casts if side == "monsters" else 0
+        self.spells_left = (body.kind.breath[1] if body.kind.breath else body.kind.casts) if side == "monsters" else 0
         self.prayed = False          # a cleric who has tried to turn the dead, see turning.py
         self.number = None           # a monster's place in creatures.residents()
 
@@ -745,10 +745,32 @@ class Battle:
         """Where this one would cast "hold person": the square that reaches the most heroes who can still move. Or None."""
         if not piece.spells_left or piece.hurt or piece.swings:
             return None
+        if piece.body.kind.breath:
+            near = [hero for hero in self.heroes if hero.standing and far(hero.at, piece.at) <= rules.BREATH_LONG and self.in_sight(piece.at, hero.at)]
+            return max((hero.at for hero in near), key=lambda spot: (len(self.in_breath(piece, spot)), -far(spot, piece.at)), default=None)
         numbers, free = rules.SPELL_NUMBERS["hold person"], [hero for hero in self.heroes if hero.standing and not hero.helpless]
         spots = {hero.at: sum(far(other.at, hero.at) <= numbers["reach"] for other in free) for hero in free
                  if far(hero.at, piece.at) <= numbers["range"][0] and self.in_sight(piece.at, hero.at)}
         return max(spots, key=lambda spot: (spots[spot], -far(spot, piece.at)), default=None)
+
+    def in_breath(self, piece, spot):
+        """The heroes a breath of fire towards a square would reach, those who lie there not counted."""
+        import spells
+        covered = spells.cone(self, piece.at, spot, rules.BREATH_LONG)
+        return [hero for hero in self.heroes if hero.standing and hero.at in covered]
+
+    def breathe(self, piece):
+        """Fire. Half for those who save. The result goes to spoken."""
+        spot = self.spell_spot(piece)
+        people, damage = self.in_breath(piece, spot), rules.roll(piece.body.kind.breath[0])
+        blows = [Harm(hero.body, damage // 2 if self.saves(hero, "breath") else damage) for hero in people]
+        self.face(piece, spot)
+        piece.spells_left -= 1
+        self.spoken = f"It breathes fire! {damage} damage, half for those who save.\n\n" + ", ".join(
+            f"{hero.name} {blow.damage}" for hero, blow in zip(people, blows)) + "."
+        self.log.append(f"{piece.name} breathes fire!")
+        self.harm(blows)
+        self.finish(piece)
 
     def cast_hold(self, piece):
         """The Lantern-Keeper's word. Those who save shake it off. The result goes to spoken."""
@@ -781,7 +803,7 @@ class Battle:
         if piece.done:                                           # gone, or brought down on the way
             return None
         if piece.plan == "cast":
-            self.cast_hold(piece)
+            (self.breathe if piece.body.kind.breath else self.cast_hold)(piece)
             return None
         targets = self.targets(piece) if piece.plan != "run" else []
         if not targets:

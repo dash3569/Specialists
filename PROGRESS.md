@@ -9,7 +9,7 @@ step. Leave it alone and keep it out of commits.
 **Not part of the RPG, and not cut off:** on 2026-12-15 the owner had Star Swarm (`jobs/star_swarm/`) rewritten, and
 `tools/harness.py` now clicks Start in the games it tests. Finished, tested and committed.
 `rules/tkinter_games.md` also shows as changed: lessons written by the specialists, not by the RPG work. Not committed.
-**Next step:** milestone 6, step 2 (the steps are above the log). The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
+**Next step:** nothing is left to build: every milestone is done. The owner plays it, and we fix what they find. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
 first, so ask now and then how hard it feels, and fix what they find.
 On 2026-12-17 the owner went to bed and asked Claude to complete the whole RPG without stopping between steps or milestones.
 Still test, log, commit and push after every step, and list every choice made for the owner to check.
@@ -163,6 +163,8 @@ The owner said no to a loot screen with drops from every monster: don't build it
   ending). `Adventure.traitor` is picked with dice of its own when a game starts.
 - `clans.py`: how the clans react when a lair falls. `talents.py`: listening, picking pockets, sensing evil, old writing.
   `tests/campaign.py` plays the whole adventure with the pretend party and shows the level each lair is reached at.
+- `rolled_cave.py`: the cave behind the crack. `roll()` makes a plan of plain values (saved as `Adventure.rolled`), `levels()` makes Levels
+  of it. `tests/cave_balance.py` measures how hard the caves are; `tests/test_rolled.py` runs the checks for hand-drawn maps on 40 of them.
 - `Adventure.guests`: imported heroes. Use `learners()` wherever somebody gains experience, gold or things.
 - The Coiled Dark (`coiled_dark.py`): `Level.hunter` is somebody who hunts by sound. `wandering.listen()` and `how_near()` keep
   count in `Cave.noise`; numbers are the WYRM_ ones in rules_tables. Q creeps, N throws a noise (costs a spell).
@@ -189,12 +191,23 @@ Not needed for step 1. Ask before the step that needs them:
 
 ## Milestone 6 steps
 - [x] 1. Levels 7 to 10 and their spells
-- [ ] 2. Bigger monsters
-- [ ] 3. The rolled cave
-- [ ] 4. The crack in the gorge: going in, giving up, a new cave
-- [ ] 5. A full check, and the owner plays it
+- [x] 2. Bigger monsters (`deep_folk.py` the pictures, `fight.py` the numbers)
+- [x] 3. The rolled cave (`rolled_cave.py`)
+- [x] 4. The crack in the gorge: going in, giving up, a new cave
+- [x] 5. A full check (the owner still has to play it)
 
 ## Log
+- 2026-12-17 (Claude, overnight): milestone 6 steps 2 to 5, so everything in the design is built. Eleven bigger monsters of our own (ember
+  hounds, glass spiders, stone-backs, ash-wraiths, horned brutes and their lord, the deep folk and their warlocks, the hollow king, and the
+  cinder-wyrm, which breathes fire three times in a fight). Choices: a cave has one to three floors and one of four kinds of inhabitants;
+  it is rolled for the party's middle level, 6 to 10; beating its master teaches as much as a lair does, so a cave is worth about a level;
+  treasure grows with the level but magic is limited (+2, and +3 from level 9), and goes to whoever has nothing as good; locked and
+  secret doors never stand in the way of the end; before the ending the crack is choked with stone; giving a cave up asks twice.
+  Found on the way: nobody was listed to be met on the road above level 9, which would have stopped the game (fixed, with a test).
+  Measured (pretend party, good gear): rested it wins 99 to 100 in 100 ordinary rooms, 96 to 100 masters, and gets through a whole floor
+  in one go 48 to 90 times in 100 (easier from level 8 on, because of the big spells). Perhaps too easy at level 10: ask the owner. Five whole games went from level 1 to 10 in 139 to 190 days. 1000 caves were rolled without a
+  failure, and 80 long random-key runs behind the crack didn't crash. 416 unit tests, full check and play-through passed, pictures
+  looked at. Nobody has played it by hand.
 - 2026-12-17 (Claude, overnight): milestone 6 step 1. Once the main quest is done heroes can rise to level 10; the tables stop there
   (our choice: the book goes on, but this covers the cave). All numbers come from the book; the 840 to-hit numbers for levels 1 to 10 were
   compared with its tables and match. Eight new spells: cure serious wounds, protective circle, cure critical wounds and flame strike for

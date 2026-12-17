@@ -40,6 +40,7 @@ other. You can't see each other's conversations, so everything that matters must
 - The character record has `"format": 1`. Never rename or remove a field; later games read it.
 - `OGL.txt` ships with the game, and a Credits / License screen shows it. Don't use the rulebook's
   name, D&D names or trademarks in the game. Monsters have our own names and looks.
+- The cave after the ending is rolled by `rolled_cave.py`. Its plan is in the saved game, so never change what the plan's fields mean.
 - Saves go in `~/.local/share/specialists-games/sundered_gorge/`. Tests must never touch the owner's
   real saves: use a temporary folder.
 

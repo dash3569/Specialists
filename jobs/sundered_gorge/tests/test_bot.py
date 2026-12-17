@@ -1,4 +1,5 @@
 """A player who presses anything: whole trips with random keys, to find what breaks. No real window is needed."""
+import json
 import random
 import unittest
 from unittest.mock import patch
@@ -6,6 +7,7 @@ from unittest.mock import patch
 import items
 import party
 import rules_tables as rules
+import saving
 from adventure import Adventure
 from character import problems_with
 from explore import Explore
@@ -25,7 +27,8 @@ SHOP = "1 2 3 4 tab up down left right return return return c escape".split()
 SHEET = "1 2 3 4 up down left right return space c escape".split()
 
 
-def play(seed, presses, rough):
+def play(seed, presses, rough, deep=False):
+    """deep: after the ending, with strong heroes, beside the crack in the gorge."""
     random.seed(seed)
     game, window = Adventure(party.ready_made()), FakeWindow()
     if not rough:
@@ -35,6 +38,14 @@ def play(seed, presses, rough):
     for hero in game.heroes:
         hero["gold"], hero["experience"] = 200.0, seed * 900
     game.heroes[0].give_item("flask of oil", 5)
+    if deep:
+        game.done.add("heroes")
+        for hero in game.heroes:
+            hero["experience"] = 600000
+        for _ in range(5 + seed % 5):
+            game.level_up()
+        for hero in game.heroes:
+            hero["hit_points"] = hero["max_hit_points"]
     for what in ("potion", "potion", "scroll", "weapon"):
         items.find(game.heroes, what)
     game.done.update(("letters", "clue ink") if seed % 2 else ())
@@ -42,6 +53,12 @@ def play(seed, presses, rough):
     town.window = window
     window.show(town)
     seen = set()
+    if deep:
+        game.place = "The Gorge"
+        wild = Wilds(game, town, None)
+        wild.window = window
+        window.show(wild)
+        wild.look_at_crack()
     for _ in range(presses):
         if window.screen is None:                # "Main menu": there is no title screen here
             window.show(town)
@@ -89,6 +106,17 @@ class Bot(unittest.TestCase):
             hurt.at = next(spot for spot in battle.steps_from(mage.at))
             screen.key(window, key)
             self.assertIsNone(screen.casting, key)
+
+    def test_random_trips_behind_the_crack(self):
+        floors = set()
+        with patch.object(rules, "WANDER_UP_TO", 2):
+            for seed in range(8):
+                game, seen = play(seed, 900, False, deep=True)
+                self.assertIn("FightScreen", seen)
+                floors |= {name for name in game.caves}
+                again = saving.from_record(json.loads(json.dumps(saving.to_record(game))))
+                self.assertEqual(set(again.caves), set(game.caves))
+        self.assertGreaterEqual(len(floors), 8)
 
     def test_random_trips(self):
         seen = set()

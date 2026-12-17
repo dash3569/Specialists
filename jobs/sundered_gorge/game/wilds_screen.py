@@ -4,6 +4,7 @@ import time
 import clans
 import creatures
 import outdoors
+import rolled_cave
 import rules_tables as rules
 import theme
 import wandering
@@ -20,6 +21,7 @@ from pixels import Picture
 from sheet import Sheet
 
 MOUTHS = ((76, 101), (46, 72), (32, 122), (198, 92), (214, 35))     # where the caves of LAIRS are in the picture of the gorge
+CRACK = (236, 190)                  # the way into the rolled cave
 BACK_GATE = (560, 176)              # the crypts' own way out, once it is found
 LOW, HIGH = 480, 430                                     # the two rows of buttons
 GATE_SHUT = "The gate is shut. A lantern swings over the wall. \"Come back when it's light!\" calls a guard, and then, more " \
@@ -37,6 +39,7 @@ class Wilds(Menu):
         self.came_from = wilds.TOWN
         self.work = None             # (look, the generator) while a picture is being painted
         self.leaving = False
+        self.at_crack = False        # choosing what to do at the crack: True, or "sure" when asked about giving a cave up
         self.morning = []            # words about the night, when it didn't end in peace
         self.at = "go " + (wilds.FORD if adventure.place == wilds.TOWN else wilds.GORGE)
 
@@ -56,6 +59,9 @@ class Wilds(Menu):
                 ("bribe", f"Pay {rules.GATE_BRIBE} gold", self.bribe, True)]
         else:
             first = []
+        if self.at_crack and game.rolled:
+            return self.row(HIGH, [("into crack", "Go in", self.into_crack, True), ("other way", "Look for another way in", self.other_way, True),
+                                   ("leave crack", "Step back", self.step_back, True)])
         walks = [(f"go {place}", f"To {wilds.NAMES[place]} ({hours} h)", lambda place=place: self.go(place), True)
                  for place, hours in wilds.ways(game).items()]
         camp = [("camp", "Sleep here", self.camp, True)] if game.place != wilds.TOWN or wilds.dark(game) else []
@@ -70,6 +76,8 @@ class Wilds(Menu):
                 x0 = min(654, max(26, 18 + x * theme.PIXEL - 85))
                 rows.append(Button(f"lair {i}", x0, 20 + y * theme.PIXEL, x0 + 170, 48 + y * theme.PIXEL, level.name,
                                    lambda level=level: self.enter(level), size=13))
+            x, y = CRACK
+            rows.append(Button("crack", x, y, x + 170, y + 28, "The crack", self.look_at_crack, size=13))
             if "back gate" in game.done:
                 x, y = BACK_GATE
                 rows.append(Button("back gate", x, y, x + 170, y + 28, "The old gate", lambda: self.enter(CRYPTS), size=13))
@@ -96,6 +104,7 @@ class Wilds(Menu):
     # ---------- walking ----------
     def go(self, there):
         self.came_from = self.adventure.place
+        self.at_crack = False
         road, self.band = wilds.journey(self.adventure, there)
         self.window.play("step1")
         self.window.later(250, lambda: self.window.play("step2"))
@@ -136,6 +145,44 @@ class Wilds(Menu):
     def enter(self, level):
         self.window.play("door")
         self.window.show(Explore(self.adventure, level, self.town.come_home, self.title_screen, outside=self.come_out))
+
+    # ---------- the crack in the wall ----------
+    def look_at_crack(self):
+        """Shut until the ending. After that: straight in the first time, later there is something to choose."""
+        game = self.adventure
+        if "heroes" not in game.done:
+            self.window.play("bump", .5)
+            self.tell("The crack", "A crack runs down the wall of the gorge, as high as a church, and choked with fallen stone. Not even a "
+                                   "thief could get in. Cold air comes out between the stones, in and out, like breath.")
+            return
+        if not game.rolled:
+            self.into_crack()
+            return
+        cave, self.at_crack = rolled_cave.levels(game.rolled)[0], True
+        done = rolled_cave.cleared(game)
+        self.at = "other way" if done else "into crack"
+        self.tell("The crack", f"Behind it lies {cave.name}. " + ("Its master is beaten. What you left there is still there." if done else
+                                                                  "You aren't done with it yet."),
+                  "Behind the first stones the way forks. Take another turn, and you come to another cave.")
+
+    def into_crack(self):
+        self.at_crack = False
+        self.enter(rolled_cave.find(self.adventure))
+
+    def other_way(self):
+        """A new cave. If the old one isn't cleared the player is asked again."""
+        if not rolled_cave.cleared(self.adventure) and self.at_crack != "sure":
+            self.at_crack = "sure"
+            name = rolled_cave.levels(self.adventure.rolled)[0].name
+            self.tell("Give up?", f"Stones are loose here. If you go another way, you won't find {name} again, nor anything you left in it.",
+                      "Choose it once more if you are sure.")
+            return
+        rolled_cave.leave_for_good(self.adventure)
+        self.into_crack()
+
+    def step_back(self):
+        self.at_crack, self.at = False, "crack"
+        self.tell("The gorge", "You step back into the open.")
 
     def come_out(self, cave):
         new = cave.level is CRYPTS and "back gate" not in self.adventure.done
@@ -320,6 +367,9 @@ class Wilds(Menu):
     def key(self, window, name):
         if name != "escape":
             self.leaving = False
+        elif self.at_crack and not self.note:
+            self.step_back()
+            return
         letters = {button.words[0].lower(): button for button in self.buttons() if button.enabled and button.words[1:3] == "  "}
         if not self.note and name in letters:
             self.press(letters[name])

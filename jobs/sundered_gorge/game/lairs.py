@@ -1,4 +1,5 @@
 """Every lair that is built, in the order they are offered at the gate: (the level, what is said about it)."""
+import rolled_cave
 from coiled_dark import COILED_DARK
 from grenn_caves import GRENN_CAVES
 from mire_mound import MIRE_MOUND
@@ -19,5 +20,6 @@ OTHERS = (MIRE_MOUND, CRYPTS, DROWNED_LEVEL)
 
 
 def level_called(name, game=None):
-    """A level by its name, or None. For saved games."""
-    return next((level for level in (*(level for level, _ in LAIRS), *OTHERS) if level.name == name), None)
+    """A level by its name, or None. For saved games and for stairs. game: its rolled cave counts too."""
+    rolled = rolled_cave.levels(game.rolled) if game and game.rolled else ()
+    return next((level for level in (*(level for level, _ in LAIRS), *OTHERS, *rolled) if level.name == name), None)

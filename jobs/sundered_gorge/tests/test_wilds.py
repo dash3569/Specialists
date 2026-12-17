@@ -60,7 +60,7 @@ class Roads(Quiet):
         self.assertEqual((self.game.day, self.game.hour), (2, 1))
 
     def test_who_turns_up_suits_the_party(self):
-        for level in range(1, 10):
+        for level in range(1, 13):
             for hero in self.game.heroes:
                 hero["level"] = level
             for near in ((TOWN, FORD), (FORD, GORGE), (FORD, WOOD)):

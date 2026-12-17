@@ -351,3 +351,10 @@ SIZES = {"mire spear": .74, "mire elder": .82, "risen": .95, "risen guard": 1.0,
          "pale swimmer": .98, "lake-worm": 1.35, "lantern keeper": 1.15, "grave-eater": .8, "barrow dead": .98, "barrow knight": 1.12, "drowned prior": 1.2, "acolyte": .96, "acolyte hook": .96, "lantern guard": 1.02, "shrine warden": 1.15}
 PERSON = (6, 0, 54, 42)
 BEASTS = ("wolf", "dog", "spider")
+
+import deep_folk  # noqa: E402  (it needs the painters above)
+
+KINDS.update({name: name for name in deep_folk.NAMES})
+PAINT.update(deep_folk.PAINT)
+HEAD.update(deep_folk.HEAD)
+SIZES.update(deep_folk.SIZES)

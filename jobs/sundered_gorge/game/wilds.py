@@ -32,10 +32,12 @@ GANG_TEXT = "A pole lies across the road. Men in old army coats get up from a fi
 ANY = (
     (1, 2, None, Wander("wild dog", "1d4+1", None, "dog", None, False)),
     (1, 3, None, Wander("deserter", "1d3", None, "deserter sword", "3d6", True)),
-    (3, 9, None, Wander("wolf", "1d4+2", None, "wolf", None, False)),
-    (2, 9, GORGE, Wander("grenn raider", "1d4+1", None, "grenn blade", "2d6", True)),
-    (3, 9, GORGE, Wander("tusk brute", "1d3", None, "tusk club", "3d6", True)),
-    (3, 9, WOOD, Wander("giant spider", "1d3", None, "spider", None, False)),
+    (3, 99, None, Wander("wolf", "1d4+2", None, "wolf", None, False)),
+    (2, 99, GORGE, Wander("grenn raider", "1d4+1", None, "grenn blade", "2d6", True)),
+    (3, 99, GORGE, Wander("tusk brute", "1d3", None, "tusk club", "3d6", True)),
+    (3, 99, WOOD, Wander("giant spider", "1d3", None, "spider", None, False)),
+    (7, 99, None, Wander("ember hound", "1d3+1", None, "ember hound", None, False)),             # they came out of the crack
+    (7, 99, GORGE, Wander("deep marauder", "1d4+1", None, "deep marauder", "4d10", True)),
 )
 CLAN = {"grenn raider": "The Grenn Caves", "tusk brute": "The Tusk Hall"}      # none are left once that lair is beaten
 QUIET = (
