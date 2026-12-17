@@ -404,6 +404,17 @@ click("export"); shot("27_export"); keys("Return")
 click("save"); shot("27_save"); click("3"); keys("Return"); shot("27_saved"); click("1"); assert w.screen.sure == 1; shot("27_replace"); click("back")
 keys("Escape"); assert w.screen is title; shot("27_title"); click_title = title.load(); shot("27_load"); click("3")
 assert type(w.screen).__name__ == "Thornwatch" and w.screen.adventure is not game and w.screen.adventure.broken == game.broken; shot("27_loaded")
+# ---- levels past six
+town = w.screen; high = town.adventure
+for hero in high.heroes: hero["experience"] = max(hero["experience"], 600000)
+while high.ready_to_rise(): high.level_up()
+for hero in high.heroes:
+    hero["hit_points"] = hero["max_hit_points"]
+    if hero["class"] == "magic-user": hero["spells_known"] = [name for name, one in rules_tables.SPELLS.items() if one["class"] == "magic-user"]
+keys("c"); sheet = w.screen
+for n, hero in enumerate(high.heroes, 1):
+    keys(str(n)); shot(f"35_sheet_{hero['class']}")
+keys("Escape"); assert w.screen is town
 keys("Escape"); assert w.screen is title; title.new_game(); click("friends"); friends = w.screen
 for hero in friends.all[:2]: click(hero["id"])
 shot("27_friends"); click("go"); shot("27_friends_party"); w.show(title)

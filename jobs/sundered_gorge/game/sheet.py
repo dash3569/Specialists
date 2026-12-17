@@ -77,12 +77,15 @@ class Sheet(Menu):
         out.append(Button("back", 932, 24, 1132, 54, "Back", self.back, size=15))
         if self.where == "fight":
             return out
-        for y, (kind, i, thing) in zip(range(112, 400, 34), self.gear()):
+        gear = self.gear()
+        pitch = 34 if len(gear) < 10 else max(15, 300 // len(gear))
+        for n, (kind, i, thing) in enumerate(gear[:20]):
+            y = 112 + n * pitch
             used = thing["worn"] if kind == "armour" else thing["in_hand"]
             words = called(thing["name"]).capitalize() + (f" {signed(thing['magic'])}" if thing["magic"] else "")
             words += (" (worn)" if kind == "armour" else " (in hand)") if used else ""
-            out.append(Button(f"{kind} {i}", RIGHT, y, RIGHT + WIDE, y + 28, words, lambda thing=thing: self.use(thing),
-                              used, size=14))
+            out.append(Button(f"{kind} {i}", RIGHT, y, RIGHT + WIDE, y + min(28, pitch - 3), words, lambda thing=thing: self.use(thing),
+                              used, size=14 if pitch > 28 else 12 if pitch > 20 else 9))
         party_of_four = self.adventure.heroes
         if items.can_drink(party_of_four, hero):
             left = items.count(party_of_four, items.POTION)
@@ -92,14 +95,15 @@ class Sheet(Menu):
         if self.where == "town":
             able = spells.choices(hero)
             columns = 2 if len(able) > 5 else 1
-            wide, high = (WIDE + 8) // columns - 8, 33 if len(able) < 5 or columns == 2 else 31
+            many = len(able) > 8                                        # then there is only room for small ones
+            wide, high = (WIDE + 8) // columns - 8, 22 if many else 33 if len(able) < 5 or columns == 2 else 31
             for i, name in enumerate(able):
                 count = hero["spells_prepared"].count(name)
-                x, y = MIDDLE + i % columns * (wide + 8), 476 + i // columns * high
+                x, y = MIDDLE + i % columns * (wide + 8), (456 if many else 476) + i // columns * high
                 ready = (f" (ready x{count})" if count > 1 else " (ready)" if count else "") if columns == 1 else f" x{count}" * bool(count)
-                out.append(Button(f"spell {name}", x, y, x + wide, y + 28, name.capitalize() + ready,
-                                  lambda name=name: self.prepare(name), bool(count), size=14 if columns == 1 else 12))
-        elif "cure light wounds" in hero["spells_prepared"] and hero["hit_points"] > 0 and hero["condition"] == "alive":
+                out.append(Button(f"spell {name}", x, y, x + wide, y + (20 if many else 28), name.capitalize() + ready,
+                                  lambda name=name: self.prepare(name), bool(count), size=14 if columns == 1 else 11 if many else 12))
+        elif any(name in hero["spells_prepared"] for name in spells.CURES) and hero["hit_points"] > 0 and hero["condition"] == "alive":
             hurt = [one for one in self.adventure.heroes if one["condition"] == "alive"
                     and one["hit_points"] < one["max_hit_points"]]
             for i, one in enumerate(hurt):
@@ -205,8 +209,9 @@ class Sheet(Menu):
         window.text(LEFT + 100, 128, words, 15, RED if down or hero["condition"] == "dead" else INK, theme.MONO)
         level = hero["level"]
         needs = rules.XP_FOR_LEVEL[hero["class"]]
-        more = f" (next level at {needs[level]:,})" if level < len(needs) else ""
-        if level < len(needs) and hero["experience"] >= needs[level]:
+        most = self.adventure.most_levels()
+        more = f" (next level at {needs[level]:,})" if level < most else ""
+        if level < most and hero["experience"] >= needs[level]:
             more = f" (enough for level {level + 1})"
         window.text_to_fit(LEFT + 100, 150, f"Experience {hero['experience']:,}{more}", WIDE - 100, 12, FADED, theme.MONO,
                            False)
@@ -240,14 +245,15 @@ class Sheet(Menu):
         self.heading(window, MIDDLE, 300, "Spells")
         ready = hero["spells_prepared"]
         self.row(window, MIDDLE, 336, "Each night", f"{slots[0]} level 1" + "".join(
-            f", {many} level {level}" for level, many in enumerate(slots[1:], 2) if many))
+            f", {many} level {level}" for level, many in enumerate(slots[1:], 2) if many) if not slots[3] else
+                 " + ".join(str(many) for many in slots if many))
         words = ", ".join(f"{name}{f' x{ready.count(name)}' if ready.count(name) > 1 else ''}" for name in dict.fromkeys(ready))
-        window.text(MIDDLE, 362, f"Ready: {words or 'none left today'}", 14, INK, theme.MONO, False, width=WIDE)
+        window.text(MIDDLE, 362, f"Ready: {words or 'none left today'}", 14 if len(words) < 120 else 11, INK, theme.MONO, False, width=WIDE)
         if self.where == "town":
             window.text(MIDDLE, 416, "Choose what to have ready. If every\nplace is taken, the oldest gives way.", 13, FADED,
                         theme.MONO, False)
         elif hero["spells_known"]:
-            window.text(MIDDLE, 416, f"Spell book: {', '.join(hero['spells_known'])}", 13, FADED, theme.MONO, False,
+            window.text(MIDDLE, 416, f"Spell book: {', '.join(hero['spells_known'])}", 13 if len(hero['spells_known']) < 9 else 11, FADED, theme.MONO, False,
                         width=WIDE)
 
     def draw_gear(self, window, hero):

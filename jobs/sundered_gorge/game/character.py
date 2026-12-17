@@ -235,7 +235,7 @@ class Character:
         return real and (allowed == "any" or plain in allowed)
 
     def spell_slots(self):
-        """How many spells of level 1, 2 and 3 can be prepared."""
+        """How many spells of level 1, 2, 3, 4 and 5 can be prepared."""
         return rules.spell_slots(self["class"], self["level"], self["abilities"]["WIS"])
 
     def castable_spells(self):

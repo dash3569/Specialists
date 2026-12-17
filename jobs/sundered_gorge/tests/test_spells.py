@@ -134,7 +134,7 @@ class Learning(unittest.TestCase):
         self.assertEqual([rules.SPELLS[name]["level"] for name in self.ilyen["spells_known"]], [1, 1, 1, 2])
         for hero in (self.dorra, self.ilyen):
             levels = [rules.SPELLS[name]["level"] for name in hero["spells_prepared"]]
-            self.assertEqual([levels.count(1), levels.count(2), levels.count(3)], hero.spell_slots())
+            self.assertEqual([levels.count(n) for n in range(1, 6)], hero.spell_slots())
         self.assertIn("hold person", self.dorra["spells_prepared"])
         self.game.rest()
         self.game.back_to_town()

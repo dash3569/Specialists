@@ -1,4 +1,4 @@
-"""Casting spells of the first three levels in a fight (no tkinter). The numbers are in rules.SPELL_NUMBERS.
+"""Casting spells in a fight (no tkinter). The numbers are in rules.SPELL_NUMBERS.
 
 aims(battle, caster, name) gives the squares that may be chosen, touched(...) who or what a choice would reach, and
 cast(...) does it. A cast spell is gone from spells_prepared until the caster has slept in town.
@@ -11,6 +11,7 @@ from battle import HELPLESS, WHILE, far
 from fight import Harm, Hero
 
 CURE = "cure light wounds"
+CURES = (CURE, "cure serious wounds", "cure critical wounds")
 # What the player has to choose, in plain words. None: nothing, it works on the caster.
 CHOOSE = {
     "cure light wounds": "Click yourself or a friend next to you.",
@@ -31,9 +32,23 @@ CHOOSE = {
     "fireball": "Click the middle of a 5 x 5 patch. It burns EVERYBODY there, friends too!",
     "lightning bolt": "Click a square: the bolt flies 8 squares that way, through EVERYBODY, friends too!",
     "haste": None,
+    "cure serious wounds": "Click yourself or a friend next to you.",
+    "protective circle": None,
+    "cure critical wounds": "Click yourself or a friend next to you.",
+    "flame strike": "Click the middle of a 3 x 3 patch. It burns EVERYBODY there, friends too!",
+    "ice storm": "Click the middle of a 5 x 5 patch. It strikes EVERYBODY there, friends too!",
+    "fear": "Click a square: the fear goes that way, 6 squares far and wider and wider. Enemies run from it.",
+    "hold monster": "Click the middle of a 3 x 3 patch. It can hold up to four living enemies of any kind.",
+    "cone of cold": "Click a square: the cold goes that way, 5 squares far and wider and wider, through friends too!",
 }
 # What the character sheet says about them, where the words in rules.SPELLS are too much like a rule book.
 SAYS = {
+    "protective circle": "Friends next to the cleric are protected from evil: evil creatures find it harder to hit them.",
+    "flame strike": "A column of fire: 6d8 damage to everybody in a 3 x 3 patch, friends too. Those who save take half.",
+    "ice storm": "Hailstones: 3d10 damage to everybody in a 5 x 5 patch, friends too. There is no saving from it.",
+    "fear": "Enemies in front of the caster run for their lives, unless they save. It does nothing to the dead.",
+    "hold monster": "Up to four living enemies of any kind can't move, unless they save. They are easy to hit.",
+    "cone of cold": "1d4+1 damage for each level to everybody in a cone 5 squares long, friends too. Those who save take half.",
     "chant": "Friends within 3 squares hit and hurt more, and enemies less, until the cleric is hurt or does something else.",
     "hold person": "Up to three people (not giants) can't move, unless they save. One blow finishes them. It is hardest to resist alone.",
     "invisibility": "Nobody can shoot them, blows at them mostly miss, and a thief can backstab. It ends when they attack.",
@@ -46,14 +61,16 @@ SAYS = {
     "haste": "From the next round on, friends within 6 squares walk twice as far and strike twice as often.",
     "stinking cloud": "Enemies in a 5 x 5 patch are sick for 2 to 5 rounds, unless they save. They do nothing and are easy to hit.",
 }
-TOUCH = ("cure light wounds", "protection from evil", "invisibility")
-AT_ENEMIES = ("sleep", "magic missile", "burning hands", "hold person", "web", "stinking cloud")
-NOT_UNDEAD = ("sleep", "hold person", "stinking cloud")      # the dead don't sleep, breathe or listen
-AT_EVERYBODY = ("fireball", "lightning bolt")
+TOUCH = (*CURES, "protection from evil", "invisibility")
+AT_ENEMIES = ("sleep", "magic missile", "burning hands", "hold person", "web", "stinking cloud", "fear", "hold monster")
+NOT_UNDEAD = ("sleep", "hold person", "stinking cloud", "fear", "hold monster")      # the dead don't sleep, breathe or listen
+AT_EVERYBODY = ("fireball", "lightning bolt", "flame strike", "ice storm", "cone of cold")
+FROM_HERE = ("lightning bolt", "fear", "cone of cold")     # they start at the caster and go towards a square
 HARMFUL = tuple(name for name in HELPLESS if name in rules.SPELLS)         # what dispel magic ends on a friend; anything else it ends on an enemy
 FIRST_CHOICE = ("cure light wounds", "hold person")     # what a cleric has ready until the player chooses
 
 
+CONE_WIDE = .5                   # how far to the side a cone reaches, for each square ahead
 OIL = "flask of oil"             # not a spell, but it is aimed like one
 
 
@@ -130,7 +147,7 @@ def aims(battle, caster, name):
     near = {spot for spot in near if spot == caster.at or battle.in_sight(caster.at, spot)}
     if name == "dispel magic":
         return {spot for spot in near if touched(battle, caster, name, spot)}
-    if name == "lightning bolt":
+    if name in FROM_HERE:
         return near - {caster.at}
     if name == "magic missile":
         return {foe.at for foe in battle.monsters if foe.at in near and not battle.falling(foe)}
@@ -141,7 +158,7 @@ def can_help(friend, name):
     character = friend.body.character
     if character["condition"] != "alive":
         return False
-    return character["hit_points"] < character["max_hit_points"] if name == "cure light wounds" else friend.standing
+    return character["hit_points"] < character["max_hit_points"] if name in CURES else friend.standing
 
 
 def squares(battle, caster, name, spot):
@@ -156,6 +173,8 @@ def squares(battle, caster, name, spot):
         return {(spot[0] + x, spot[1] + y) for x in (0, 1) for y in (0, 1)} & battle.squares
     if name == "lightning bolt":
         return bolt(battle, caster.at, spot)
+    if "cone" in table(name):
+        return cone(battle, caster.at, spot, table(name)["cone"])
     reach = table(name).get("reach", 0)
     return {one for one in battle.squares if far(one, spot) <= reach}
 
@@ -172,9 +191,21 @@ def bolt(battle, start, towards):
     return set(line)
 
 
+def cone(battle, start, towards, long):
+    """The squares in sight that lie roughly that way: about as wide at the end as it is long."""
+    dx, dy = towards[0] - start[0], towards[1] - start[1]
+    found = set()
+    for spot in battle.squares:
+        x, y = spot[0] - start[0], spot[1] - start[1]
+        ahead, aside = x * dx + y * dy, abs(x * dy - y * dx)
+        if ahead > 0 and far(spot, start) <= long and aside <= ahead * CONE_WIDE and battle.in_sight(start, spot):
+            found.add(spot)
+    return found
+
+
 def spoiled(one):
     """The spells that dispel magic could end on somebody."""
-    return [name for name in one.effects if (name in HARMFUL) == (one.side == "heroes")]
+    return [name for name in one.effects if (name in HARMFUL) == (one.side == "heroes") and name != "turned"]
 
 
 def touched(battle, caster, name, spot):
@@ -185,6 +216,8 @@ def touched(battle, caster, name, spot):
                 and (one.side == "monsters" or one.body.character["condition"] == "alive")]
     if name == "dispel magic":
         return [one for one in battle.heroes + battle.monsters if one.at in covered and spoiled(one)]
+    if name == "protective circle":
+        return [friend for friend in battle.heroes if friend.at in covered and friend.standing]
     if name == "haste":
         return [friend for friend in battle.heroes if friend.at in covered and friend.standing][:caster.body.character["level"]]
     if name == "bless":
@@ -194,7 +227,8 @@ def touched(battle, caster, name, spot):
         foes = [foe for foe in battle.monsters if foe.at in covered and not battle.falling(foe) and name not in foe.effects]
         if name == "hold person":                    # no beasts, and those nearest the middle first
             foes = sorted((foe for foe in foes if foe.body.kind.sort and not foe.body.kind.large), key=lambda foe: far(foe.at, spot))[:table(name)["most"]]
-        return [foe for foe in foes if not (foe.body.kind.sort == "undead" and name in NOT_UNDEAD)]
+        foes = [foe for foe in foes if not (foe.body.kind.sort == "undead" and name in NOT_UNDEAD)]
+        return sorted(foes, key=lambda foe: far(foe.at, spot))[:table(name)["most"]] if name == "hold monster" else foes
     standing = [friend for friend in battle.heroes if friend.at in covered and can_help(friend, name)]
     return sorted(standing, key=lambda friend: friend.standing)[:1]          # somebody lying there comes first
 
@@ -251,9 +285,9 @@ def throw_oil(battle, piece, spot):
 
 
 def heal_outside(caster, friend):
-    """Cure light wounds between fights, on characters. Returns what happened, or None if it can't be done."""
-    name = CURE
-    if name not in caster["spells_prepared"] or not Hero(caster).standing or friend["condition"] != "alive" \
+    """The least healing spell that is ready, between fights, on characters. Returns what happened, or None if it can't be done."""
+    name = next((one for one in CURES if one in caster["spells_prepared"]), None)
+    if not name or not Hero(caster).standing or friend["condition"] != "alive" \
             or friend["hit_points"] >= friend["max_hit_points"]:
         return None
     caster["spells_prepared"].remove(name)
@@ -271,8 +305,8 @@ def names(people):
     return " and ".join(one.name for one in people)
 
 
-def cure(battle, caster, people):
-    return mend(battle, people[0], rules.SPELL_NUMBERS["cure light wounds"]["heals"])
+def cure(name):
+    return lambda battle, caster, people: mend(battle, people[0], table(name)["heals"])
 
 
 def potion_for(battle, piece):
@@ -326,6 +360,12 @@ def protect(battle, caster, people):
     last(caster, people, "protection from evil")
     return f"Evil creatures find it harder to hit {people[0].name}, for " \
            f"{numbers(caster, 'protection from evil', 'rounds')} rounds."
+
+
+def circle(battle, caster, people):
+    for one in people:
+        one.effects["protection from evil"] = numbers(caster, "protective circle", "rounds")
+    return f"A quiet light. Evil creatures find it harder to hit {names(people)}, for the rest of the fight."
 
 
 def shield(battle, caster, people):
@@ -391,6 +431,21 @@ def hold(battle, caster, people):
     return stop(battle, people, "hold person", lambda: numbers(caster, "hold person", "rounds"), "held! One blow finishes them.")
 
 
+def hold_any(battle, caster, people):
+    return stop(battle, people, "hold monster", lambda: numbers(caster, "hold monster", "rounds"), "held, and easy to hit!")
+
+
+def frighten(battle, caster, people):
+    """It works like the cleric's turning of the dead."""
+    if not people:
+        return "There is nobody there it can frighten."
+    caught = [foe for foe in people if not battle.saves(foe, table("fear")["save"])]
+    for foe in caught:
+        foe.effects["turned"], foe.fleeing = numbers(caster, "fear", "rounds") + 1, True
+    return f"{names(caught)[0].upper()}{names(caught)[1:]} run{'s' * (len(caught) == 1)} for {'its life' if len(caught) == 1 else 'their lives'}!" \
+        if caught else "They shiver, and come on."
+
+
 def web(battle, caster, people):
     return stop(battle, people, "web", lambda: numbers(caster, "web", "rounds"), "stuck fast, and easy to hit!")
 
@@ -434,13 +489,18 @@ def dispel(battle, caster, people):
 def blast(name, what):
     """Damage for everybody there, half for those who save."""
     def work(battle, caster, people):
-        damage = rules.roll(f"{caster.body.character['level']}{table(name)['damage']}")
-        blows = [Harm(one.body, damage // 2 if battle.saves(one, table(name)["save"]) else damage) for one in people]
+        level, save = caster.body.character["level"], table(name)["save"]
+        if "each_level" in table(name):
+            dice, more = table(name)["each_level"]
+            damage = sum(rules.roll(dice) + more for _ in range(level))
+        else:
+            damage = rules.roll(table(name).get("dice") or f"{level}{table(name)['damage']}")
+        blows = [Harm(one.body, damage // 2 if save and battle.saves(one, save) else damage) for one in people]
         battle.harm(blows)
         if not people:
             return f"{what} But nobody is there."
         hurt = ", ".join(f"{one.name} {blow.damage}" for one, blow in zip(people, blows))
-        return f"{what} {damage} damage, half for those who save.\n\n{hurt[0].upper()}{hurt[1:]}."
+        return f"{what} {damage} damage{', half for those who save' if save else ''}.\n\n{hurt[0].upper()}{hurt[1:]}."
     return work
 
 
@@ -452,5 +512,7 @@ def haste(battle, caster, people):
 
 WORK = {"prayer": pray, "dispel magic": dispel, "fireball": blast("fireball", "The air itself burns!"), "haste": haste,
         "lightning bolt": blast("lightning bolt", "A white crack of thunder!"), "chant": chant, "hold person": hold, "invisibility": hide, "web": web, "mirror image": mirror, "stinking cloud": cloud,
-        "cure light wounds": cure, "bless": bless, "protection from evil": protect, "magic missile": missile,
+        **{name: cure(name) for name in CURES}, "protective circle": circle, "hold monster": hold_any, "fear": frighten,
+        "flame strike": blast("flame strike", "A column of fire comes down!"), "ice storm": blast("ice storm", "Hailstones as big as fists!"),
+        "cone of cold": blast("cone of cold", "A white, biting wind!"), "bless": bless, "protection from evil": protect, "magic missile": missile,
         "sleep": sleep, "shield": shield, "burning hands": burn}

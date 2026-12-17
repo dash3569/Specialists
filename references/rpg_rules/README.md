@@ -1,9 +1,9 @@
 # Rules for the party role-playing game
 
-- `rules_tables.py`: every number the game's rules need, for levels 1 to 6 (abilities, races,
+- `rules_tables.py`: every number the game's rules need, for levels 1 to 10 (abilities, races,
   classes, experience, hit points, spell slots, armour and weapons, to-hit, saving throws,
-  thief skills, turning undead, monster levels and experience, 17 spells). Checked against the
-  rulebook: all 651 to-hit numbers match.
+  thief skills, turning undead, monster levels and experience, 26 spells). Checked against the
+  rulebook: all to-hit numbers match.
 - `OGL.txt`: the Open Game License. **It must be shipped with the game**, next to rules_tables.py.
 
 How the RPG request should use them (for the planner and builder):

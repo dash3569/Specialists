@@ -9,7 +9,7 @@ step. Leave it alone and keep it out of commits.
 **Not part of the RPG, and not cut off:** on 2026-12-15 the owner had Star Swarm (`jobs/star_swarm/`) rewritten, and
 `tools/harness.py` now clicks Start in the games it tests. Finished, tested and committed.
 `rules/tkinter_games.md` also shows as changed: lessons written by the specialists, not by the RPG work. Not committed.
-**Next step:** milestone 6, the random cave behind the crack. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
+**Next step:** milestone 6, step 2 (the steps are above the log). The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
 first, so ask now and then how hard it feels, and fix what they find.
 On 2026-12-17 the owner went to bed and asked Claude to complete the whole RPG without stopping between steps or milestones.
 Still test, log, commit and push after every step, and list every choice made for the owner to check.
@@ -187,7 +187,19 @@ Not needed for step 1. Ask before the step that needs them:
   "show me" (start it in the background). Their own party is lost if you close the game, so never close it for them.
 - The sounds, except harsh or buzzy ones: the first door creak had to go. An AI can't hear, so ask.
 
+## Milestone 6 steps
+- [x] 1. Levels 7 to 10 and their spells
+- [ ] 2. Bigger monsters
+- [ ] 3. The rolled cave
+- [ ] 4. The crack in the gorge: going in, giving up, a new cave
+- [ ] 5. A full check, and the owner plays it
+
 ## Log
+- 2026-12-17 (Claude, overnight): milestone 6 step 1. Once the main quest is done heroes can rise to level 10; the tables stop there
+  (our choice: the book goes on, but this covers the cave). All numbers come from the book; the 840 to-hit numbers for levels 1 to 10 were
+  compared with its tables and match. Eight new spells: cure serious wounds, protective circle, cure critical wounds and flame strike for
+  clerics; ice storm, fear, hold monster and cone of cold for magic-users. Fighters from level 7 strike three times in two rounds.
+  The character sheet now shows more than nine pieces of gear. Unit tests and play-through passed, pictures looked at.
 - 2026-12-17 (Claude, overnight): milestone 5 steps 8 and 9. The clans: when the first of the three falls, the others post more guards and
   the Grenn move their treasure to the captain's hall; when two have fallen, the Tusks hold the miller (150 gold for freeing him), or the
   Grenn offer peace at the ledge (200 gold, the same experience as beating them, and they are friends from then on). The thief listens at

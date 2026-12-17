@@ -146,7 +146,7 @@ class WorkedOut(unittest.TestCase):
 
     def test_spells(self):
         cleric = create("C", "human", "cleric", {**AVERAGE, "WIS": 14})
-        self.assertEqual(cleric.spell_slots(), [3, 0, 0])
+        self.assertEqual(cleric.spell_slots(), [3, 0, 0, 0, 0])
         self.assertEqual(cleric.castable_spells(), ["cure light wounds", "bless", "protection from evil"])
         mage = create("M", "human", "magic-user", AVERAGE)
         self.assertEqual(mage.castable_spells(), [])

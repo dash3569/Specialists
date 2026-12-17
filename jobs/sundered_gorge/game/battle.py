@@ -18,10 +18,10 @@ from fight import Harm, Hero, Monster, apply_phase, attacks_per_round, initiativ
 SPLIT = 2
 ROUND_ABOUT = [(x, y) for y in (-1, 0, 1) for x in (-1, 0, 1) if x or y]
 DEAD_END = 4                 # a tunnel with fewer cave squares than this is no way to escape
-HELPLESS = {"sleep": "wakes up!", "hold person": "can move again!", "web": "tears loose from the web!",
+HELPLESS = {"sleep": "wakes up!", "hold person": "can move again!", "hold monster": "can move again!", "web": "tears loose from the web!",
             "stinking cloud": "can breathe again.", "venom": "shakes off the venom.",
             "grave cold": "feels warm again."}              # spells that stop somebody, and what is said when they end
-AT_MERCY = {"sleep", "hold person"}      # one blow is enough
+AT_MERCY = {"sleep", "hold person", "hold monster"}      # one blow is enough
 WHILE = 99                   # rounds, for spells that last until something ends them
 WIDEST = 13                  # cave squares of a room that a fight uses, from left to right
 APART = 3                    # nobody starts closer to the party than this
@@ -470,7 +470,7 @@ class Battle:
             weapon = weapon or piece.weapon
             if not weapon:
                 return f"{piece.name} has no weapon in hand."
-            if piece.swings and piece.swings >= attacks_per_round(piece.body, target.body) * self.hurry(piece):
+            if piece.swings and piece.swings >= attacks_per_round(piece.body, target.body, self.round % 2 == 1) * self.hurry(piece):
                 return f"{piece.name} has already attacked."
             if piece.shoots(weapon):
                 if any(foe.at in self.steps_from(spot) and not foe.helpless for foe in self.monsters):

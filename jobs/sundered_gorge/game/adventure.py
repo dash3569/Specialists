@@ -298,11 +298,15 @@ class Adventure:
                 hero["hit_points"] = min(hero["max_hit_points"], hero["hit_points"] + rules.HEALED_PER_DAY)
             hero["spells_prepared"] = list(self.spells[hero["id"]])
 
+    def most_levels(self):
+        """How high a hero can rise: further once the main quest is done."""
+        return rules.TOP_LEVEL if "heroes" in self.done else rules.MAX_LEVEL
+
     def ready_to_rise(self):
         """Those who have the experience for another level."""
         def most(hero):
             scores = hero["abilities"]
-            return min(rules.MAX_LEVEL, rules.level_for_xp(hero["class"], hero["experience"]),
+            return min(self.most_levels(), rules.level_for_xp(hero["class"], hero["experience"]),
                        rules.race_level_limit(hero["race"], hero["class"], scores["STR"], scores["INT"]))
         return [hero for hero in self.heroes if hero["condition"] == "alive" and hero["level"] < most(hero)]
 
@@ -310,7 +314,7 @@ class Adventure:
         """After a rest in town: one level for everybody who has earned it. Returns a line of words for each."""
         words = []
         for hero in self.ready_to_rise():
-            more = rules.hit_points_for_new_level(hero["class"], hero["abilities"]["CON"])
+            more = rules.hit_points_for_new_level(hero["class"], hero["abilities"]["CON"], hero["level"] + 1)
             hero["hit_points_by_level"].append(more)
             hero["level"] += 1
             hero["max_hit_points"] += more
@@ -323,7 +327,7 @@ class Adventure:
                     line += f", and a new spell, {new}"
             else:
                 before = rules.spell_slots(hero["class"], hero["level"] - 1, hero["abilities"]["WIS"])
-                for which, now, then in zip(("first", "second", "third"), hero.spell_slots(), before):
+                for which, now, then in zip(("first", "second", "third", "fourth", "fifth"), hero.spell_slots(), before):
                     if now and not then:
                         line += f", and {which}-level spells (choose them with C)"
             hero["spells_prepared"] = list(spells.fill(hero, self.spells[hero["id"]]))

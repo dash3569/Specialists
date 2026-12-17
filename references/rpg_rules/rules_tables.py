@@ -1,6 +1,6 @@
 """Rules tables for the party role-playing game: characters, combat, spells, experience.
 
-Levels 1 to 6 only. Pure data plus a few small helper functions; this file imports
+Levels 1 to 10: up to 6 during the main quest, the rest for the cave after it. Pure data plus a few small helper functions; this file imports
 nothing from the game and draws nothing, so any file of the game can import it.
 
 Where the numbers come from: the open game rules (Open Game Content) of the free
@@ -92,10 +92,10 @@ def constitution_bonus(con, char_class):
 WISDOM_SAVE = {3: -3, 4: -2, 5: -1, 6: -1, 7: -1, 8: 0, 9: 0, 10: 0, 11: 0, 12: 0, 13: 0, 14: 0,
                15: 1, 16: 2, 17: 3, 18: 4, 19: 5}
 
-# Clerics with high wisdom get extra spells: wisdom -> extra spells of spell level 1, 2, 3.
+# Clerics with high wisdom get extra spells: wisdom -> extra spells of spell level 1, 2, 3, 4, 5.
 # OUR RULE (usual reading): extra spells of a spell level only count once the cleric can cast that level.
-CLERIC_BONUS_SPELLS = {13: [1, 0, 0], 14: [2, 0, 0], 15: [2, 1, 0], 16: [2, 2, 0], 17: [2, 2, 1],
-                       18: [2, 2, 1], 19: [3, 2, 1]}
+CLERIC_BONUS_SPELLS = {13: [1, 0, 0, 0, 0], 14: [2, 0, 0, 0, 0], 15: [2, 1, 0, 0, 0], 16: [2, 2, 0, 0, 0],
+                       17: [2, 2, 1, 0, 0], 18: [2, 2, 1, 1, 0], 19: [3, 2, 1, 1, 0]}
 # Clerics with low wisdom sometimes fail to cast: chance in percent that a spell fizzles (and is used up).
 CLERIC_SPELL_FAILURE = {9: 15, 10: 10, 11: 5, 12: 1}
 
@@ -187,14 +187,15 @@ CLASSES = {
 # OUR RULE: a prime score (STR for fighters, WIS clerics, INT magic-users, DEX thieves) of 16 or more
 #           gives +10% experience points. A human's own 10% (see RACES) is added to it: 20% in all.
 
-MAX_LEVEL = 6
+MAX_LEVEL = 6            # during the main quest
+TOP_LEVEL = 10           # after it. OUR RULE: the tables stop here, and so do the levels
 
 # Experience points needed to BE each level (index 0 = level 1).
 XP_FOR_LEVEL = {
-    "fighter":    [0, 1900, 4250, 7750, 16000, 35000],
-    "cleric":     [0, 1550, 2900, 6000, 13250, 27000],
-    "magic-user": [0, 2400, 4800, 10250, 22000, 40000],
-    "thief":      [0, 1250, 2500, 5000, 10000, 20000],
+    "fighter":    [0, 1900, 4250, 7750, 16000, 35000, 75000, 125000, 250000, 500000],
+    "cleric":     [0, 1550, 2900, 6000, 13250, 27000, 55000, 110000, 220000, 450000],
+    "magic-user": [0, 2400, 4800, 10250, 22000, 40000, 60000, 80000, 140000, 250000],
+    "thief":      [0, 1250, 2500, 5000, 10000, 20000, 40000, 70000, 110000, 160000],
 }
 
 
@@ -202,10 +203,17 @@ def level_for_xp(char_class, xp):
     return max(i + 1 for i, need in enumerate(XP_FOR_LEVEL[char_class]) if xp >= need)
 
 
-def hit_points_for_new_level(char_class, con):
-    """Roll one hit die plus the constitution bonus, at least 1.
+# From the level after this one on, a class gets no more hit dice, only this many hit points a level.
+LAST_HIT_DIE = {"fighter": (9, 3), "cleric": (9, 2)}
+
+
+def hit_points_for_new_level(char_class, con, level=2):
+    """Roll one hit die plus the constitution bonus, at least 1. level: the new one.
     OUR RULE: at level 1 a character gets the hit die's full value plus the bonus instead of rolling,
     and FIRST_LEVEL_EXTRA on top."""
+    last, flat = LAST_HIT_DIE.get(char_class, (TOP_LEVEL, 0))
+    if level > last:
+        return flat
     return max(1, roll(f"1d{CLASSES[char_class]['hit_die']}") + constitution_bonus(con, char_class))
 
 
@@ -222,19 +230,21 @@ def starting_gold(char_class):
     return roll(c["start_gold"]) * c["start_gold_times"]
 
 
-# Spells a caster can prepare per day: SPELL_SLOTS[class][level - 1] = [spell level 1, 2, 3]
+# Spells a caster can prepare per day: SPELL_SLOTS[class][level - 1] = [spell level 1, 2, 3, 4, 5]
 SPELL_SLOTS = {
-    "cleric":     [[1, 0, 0], [2, 0, 0], [2, 1, 0], [3, 2, 0], [3, 3, 1], [3, 3, 2]],
-    "magic-user": [[1, 0, 0], [2, 0, 0], [2, 1, 0], [3, 2, 0], [4, 2, 1], [4, 3, 2]],
+    "cleric":     [[1, 0, 0, 0, 0], [2, 0, 0, 0, 0], [2, 1, 0, 0, 0], [3, 2, 0, 0, 0], [3, 3, 1, 0, 0], [3, 3, 2, 0, 0],
+                   [3, 3, 2, 1, 0], [3, 3, 3, 2, 0], [4, 4, 3, 2, 1], [4, 4, 3, 3, 2]],
+    "magic-user": [[1, 0, 0, 0, 0], [2, 0, 0, 0, 0], [2, 1, 0, 0, 0], [3, 2, 0, 0, 0], [4, 2, 1, 0, 0], [4, 3, 2, 0, 0],
+                   [4, 3, 2, 1, 0], [4, 3, 3, 2, 0], [4, 4, 3, 2, 1], [4, 4, 3, 2, 2]],
 }
 
 
 def spell_slots(char_class, level, wisdom=0):
     if char_class not in SPELL_SLOTS:
-        return [0, 0, 0]
-    slots = list(SPELL_SLOTS[char_class][min(level, MAX_LEVEL) - 1])
+        return [0] * 5
+    slots = list(SPELL_SLOTS[char_class][min(level, TOP_LEVEL) - 1])
     if char_class == "cleric":
-        extra = CLERIC_BONUS_SPELLS.get(min(wisdom, 19), [0, 0, 0])
+        extra = CLERIC_BONUS_SPELLS.get(min(wisdom, 19), [0] * 5)
         slots = [s + (e if s > 0 else 0) for s, e in zip(slots, extra)]
     return slots
 
@@ -275,9 +285,9 @@ MISSILE_WEAPONS = {  # name: (damage small/medium, damage large, shots per round
 
 TO_HIT_T = {
     "fighter":    {0: 21, 1: 20, 2: 19, 3: 18, 4: 17, 5: 16, 6: 15, 7: 14, 8: 13, 9: 12, 10: 11, 11: 10, 12: 9},
-    "cleric":     {1: 20, 2: 20, 3: 20, 4: 18, 5: 18, 6: 18},
-    "magic-user": {1: 21, 2: 21, 3: 21, 4: 21, 5: 21, 6: 19},
-    "thief":      {1: 21, 2: 21, 3: 21, 4: 21, 5: 19, 6: 19},
+    "cleric":     {1: 20, 2: 20, 3: 20, 4: 18, 5: 18, 6: 18, 7: 16, 8: 16, 9: 16, 10: 14},
+    "magic-user": {1: 21, 2: 21, 3: 21, 4: 21, 5: 21, 6: 19, 7: 19, 8: 19, 9: 19, 10: 19},
+    "thief":      {1: 21, 2: 21, 3: 21, 4: 21, 5: 19, 6: 19, 7: 19, 8: 19, 9: 16, 10: 16},
 }
 
 
@@ -300,7 +310,7 @@ ATTACK_MODIFIERS = {
 }
 # A sleeping (magic sleep) or held target is hit automatically and takes full damage
 # (OUR RULE: in this game one such blow kills it outright if it has 4 hit dice or less).
-BACKSTAB_DAMAGE_TIMES = {1: 2, 2: 2, 3: 2, 4: 2, 5: 3, 6: 3}   # weapon dice only, not bonuses
+BACKSTAB_DAMAGE_TIMES = {1: 2, 2: 2, 3: 2, 4: 2, 5: 3, 6: 3, 7: 3, 8: 3, 9: 4, 10: 4}   # weapon dice only, not bonuses
 
 
 # ---------------------------------------------------------------- saving throws
@@ -311,9 +321,10 @@ SAVE_KINDS = ["wand", "breath", "death", "petrify", "spell"]
 SAVES = {  # class: list of (highest level of the band, [wand, breath, death, petrify, spell])
     "fighter":    [(0, [18, 20, 16, 17, 19]), (2, [16, 17, 14, 15, 17]), (4, [15, 16, 13, 14, 16]),
                    (6, [13, 13, 11, 12, 14]), (8, [12, 12, 10, 11, 13]), (10, [10, 9, 8, 9, 11]), (12, [9, 8, 7, 8, 10])],
-    "cleric":     [(3, [14, 16, 10, 13, 15]), (6, [13, 15, 9, 12, 14])],
+    "cleric":     [(3, [14, 16, 10, 13, 15]), (6, [13, 15, 9, 12, 14]), (9, [11, 13, 7, 10, 12]),
+                   (12, [10, 12, 6, 9, 11])],
     "magic-user": [(5, [11, 15, 14, 13, 12]), (10, [9, 13, 13, 11, 10])],
-    "thief":      [(4, [14, 16, 13, 12, 15]), (8, [12, 15, 12, 11, 13])],
+    "thief":      [(4, [14, 16, 13, 12, 15]), (8, [12, 15, 12, 11, 13]), (12, [10, 14, 11, 10, 11])],
 }
 
 
@@ -329,7 +340,9 @@ THIEF_SKILLS = ["climb walls", "find traps", "hear noise", "hide in shadows", "m
                 "open locks", "pick pockets"]
 THIEF_SKILL_BY_LEVEL = {  # percent
     1: [80, 25, 10, 20, 20, 30, 35], 2: [82, 29, 13, 25, 25, 34, 39], 3: [84, 33, 16, 30, 30, 38, 43],
-    4: [86, 37, 19, 35, 35, 42, 47], 5: [88, 41, 22, 40, 40, 46, 51], 6: [90, 45, 25, 45, 45, 50, 55]}
+    4: [86, 37, 19, 35, 35, 42, 47], 5: [88, 41, 22, 40, 40, 46, 51], 6: [90, 45, 25, 45, 45, 50, 55],
+    7: [91, 49, 28, 50, 50, 54, 59], 8: [92, 53, 31, 55, 55, 58, 63], 9: [93, 57, 34, 60, 60, 62, 67],
+    10: [94, 61, 37, 65, 65, 66, 71]}
 THIEF_DEX_ADJUST = {  # DEX: changes in the same order (climb, traps, hear, hide, quiet, locks, pockets)
     9: [0, -15, 0, -10, -20, -10, -15], 10: [0, -10, 0, -5, -15, -5, -10], 11: [0, -5, 0, 0, -10, 0, -5],
     12: [0, 0, 0, 0, -5, 0, 0], 16: [0, 0, 0, 0, 0, 5, 0], 17: [0, 5, 0, 5, 5, 10, 0],
@@ -341,18 +354,19 @@ THIEF_RACE_ADJUST = {
 
 def thief_skill(skill, level, dex, race):
     i = THIEF_SKILLS.index(skill)
-    value = (THIEF_SKILL_BY_LEVEL[min(level, MAX_LEVEL)][i] + THIEF_DEX_ADJUST.get(dex, [0] * 7)[i]
+    value = (THIEF_SKILL_BY_LEVEL[min(level, TOP_LEVEL)][i] + THIEF_DEX_ADJUST.get(dex, [0] * 7)[i]
              + THIEF_RACE_ADJUST[race][i])
     return max(1, min(99, value))
 
 
 # ---------------------------------------------------------------- turning undead (clerics)
-# Undead come in types 1 (weakest) to 6. Roll d20 against the number: success sends 2d6 of
+# Undead come in types 1 (weakest) to 8. Roll d20 against the number: success sends 2d6 of
 # them fleeing for 3d4 rounds. "T" = turned with no roll. "D" = destroyed with no roll (1d6+6 of
 # them). None = cannot be turned at this level. A failed attempt can't be repeated this battle.
-TURN_UNDEAD = {  # cleric level: [type 1, 2, 3, 4, 5, 6]
-    1: [10, 13, 16, 19, 20, None], 2: [7, 10, 13, 16, 19, 20], 3: [4, 7, 10, 13, 16, 19],
-    4: ["T", "T", 4, 7, 10, 13], 5: ["T", "T", "T", 4, 7, 10], 6: ["D", "D", "T", "T", 4, 7]}
+TURN_UNDEAD = {  # cleric level: [type 1, 2, 3, 4, 5, 6, 7, 8]
+    1: [10, 13, 16, 19, 20, None, None, None], 2: [7, 10, 13, 16, 19, 20, None, None], 3: [4, 7, 10, 13, 16, 19, 20, None],
+    4: ["T", "T", 4, 7, 10, 13, 16, 19], 5: ["T", "T", "T", 4, 7, 10, 13, 16], 6: ["D", "D", "T", "T", 4, 7, 10, 13],
+    7: ["D", "D", "D", "T", "T", 4, 7, 10], 8: ["D", "D", "D", "D", "T", "T", 4, 7], 9: ["D"] * 6 + ["T", 4]}
 
 
 # ---------------------------------------------------------------- the battle round
@@ -363,13 +377,15 @@ TURN_UNDEAD = {  # cleric level: [type 1, 2, 3, 4, 5, 6]
 #    (damage still happens even if the attacker dies in the same moment).
 # 4. A caster who takes damage before the spell goes off loses the spell (it is used up).
 # 5. Fighters attack once a round at levels 1-6, but against creatures of less than 1 full hit die
-#    they get one attack per level each round.
+#    they get one attack per level each round. From FIGHTER_EXTRA_FROM on they strike three times in two rounds with a hand
+#    weapon. OUR RULE: that is twice in the first round, the third and so on.
 # Hit points: at 0 a character falls unconscious and loses 1 hit point a round (bleeding) until
 # someone tends them (OUR RULE: an ally spends their action next to them) or they reach -10 and die.
 # Any new wound while unconscious kills. Resting heals 1 hit point a day; four weeks of rest heals fully.
 # OUR RULE: grid combat uses 10 ft squares; a character moves (move rate / 30) squares a round
 # (120 -> 4 squares, 90 -> 3, 60 -> 2) and may move and then attack an enemy next to them.
 SQUARE_FT = 10
+FIGHTER_EXTRA_FROM = 7
 MOVE_FT_PER_SQUARE = 30
 # OUR RULE: where the roof is low (the Gnawer warrens), tall people fight badly: this is added to their to-hit rolls.
 TALL_RACES = ("human", "elf")
@@ -488,7 +504,7 @@ DEATH_AT = -10
 # party, including characters who died on the trip.
 # OUR RULE: experience always keeps counting (nothing is lost, even past level 6, so characters carried
 # into a later expansion can catch up). Levelling up is free: rest in town with enough
-# experience and the character goes up, one level per rest, and never above MAX_LEVEL in this adventure.
+# experience and the character goes up, one level per rest, and never above MAX_LEVEL until the main quest is done.
 TRAINING_COST_PER_LEVEL = 0
 XP_PER_GOLD = 1
 FLED_XP = 1 / 2          # OUR RULE: a monster that ran away gives this part of its experience
@@ -563,7 +579,7 @@ MORALE_FLEES_UP_TO = 6
 MORALE_HURT_BELOW = 1 / 4
 
 
-# ---------------------------------------------------------------- spells (levels 1-3 only)
+# ---------------------------------------------------------------- spells
 # Written in our own words, for a game on 10 ft squares. "rounds" are battle rounds.
 # range and area are in squares. save: None, "negates" (save and nothing happens),
 # "half" (save for half damage). Save kind is "spell" unless the spell says otherwise.
@@ -628,6 +644,24 @@ SPELLS = {
     "haste": {"class": "magic-user", "level": 3, "range": 6, "target": "1 willing creature per caster level",
         "duration": "3 + 1 per caster level", "save": None,
         "effect": "Targets move twice as far and attack twice as often (not cast spells faster)."},
+    # ---- cleric, levels 4 and 5
+    "cure serious wounds": {"class": "cleric", "level": 4, "range": 1, "target": "one ally (touch)",
+        "save": None, "effect": "Heals 2d8+1 hit points (never above the maximum)."},
+    "protective circle": {"class": "cleric", "level": 4, "range": 0, "area": "every friend within 1 square", "duration": "10 per caster level",
+        "save": None, "effect": "Protection from evil for all of them: evil creatures get -2 to hit."},
+    "cure critical wounds": {"class": "cleric", "level": 5, "range": 1, "target": "one ally (touch)",
+        "save": None, "effect": "Heals 3d8+3 hit points (never above the maximum)."},
+    "flame strike": {"class": "cleric", "level": 5, "range": 6, "area": "a column of fire",
+        "save": "half", "effect": "6d8 damage to every creature in it."},
+    # ---- magic-user, levels 4 and 5
+    "ice storm": {"class": "magic-user", "level": 4, "range": "1 per caster level", "area": "40 x 40 ft",
+        "save": None, "effect": "Hailstones: 3d10 damage to every creature there, and no saving throw."},
+    "fear": {"class": "magic-user", "level": 4, "range": 0, "area": "a cone 6 squares long", "duration": "1 per caster level",
+        "save": "negates", "effect": "Creatures run from the caster as fast as they can."},
+    "hold monster": {"class": "magic-user", "level": 5, "range": "half a square per caster level", "target": "1 to 4 living creatures",
+        "duration": "1 per caster level", "save": "negates", "effect": "Targets of any kind cannot move or act."},
+    "cone of cold": {"class": "magic-user", "level": 5, "range": 0, "area": "a cone half a square long per caster level",
+        "save": "half", "effect": "1d4+1 damage per caster level to every creature in the cone."},
 }
 
 # The numbers of the spells that work in fights so far, for the code (SPELLS above says the same in words).
@@ -664,6 +698,17 @@ SPELL_NUMBERS = {
     "fireball": {"range": (10, 1), "reach": 2, "damage": "d6", "save": "spell"},
     "lightning bolt": {"range": (8, 0), "long": 8, "damage": "d6", "save": "spell"},
     "haste": {"reach": 6, "rounds": (3, 1), "times": 2},
+    # Fourth and fifth level. OUR RULES: the flame strike is 3 squares wide and the ice storm 5, like a fireball; hold monster reaches
+    # one square per level and only takes enemies; a cone is as wide as it is long, and always 5 squares long for the cold one;
+    # fear only works on enemies, and not on the dead.
+    "cure serious wounds": {"range": (1, 0), "heals": "2d8+1"},
+    "cure critical wounds": {"range": (1, 0), "heals": "3d8+3"},
+    "protective circle": {"reach": 1, "rounds": (0, 10)},
+    "flame strike": {"range": (6, 0), "reach": 1, "dice": "6d8", "save": "spell"},
+    "ice storm": {"range": (0, 1), "reach": 2, "dice": "3d10", "save": None},
+    "fear": {"range": (6, 0), "cone": 6, "rounds": (0, 1), "save": "spell"},
+    "hold monster": {"range": (0, 1), "reach": 1, "most": 4, "rounds": (0, 1), "save": "spell"},
+    "cone of cold": {"range": (5, 0), "cone": 5, "each_level": ("1d4", 1), "save": "spell"},
 }
 SAVE_DIE = "d20"
 HELPLESS_DIES_UP_TO = 4         # hit dice: one blow kills a sleeper this big or smaller

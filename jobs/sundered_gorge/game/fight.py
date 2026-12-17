@@ -13,7 +13,7 @@ import rules_tables as rules
 # bow: (damage, how far each step of range is, in feet), or None. runner: goes for help as soon as a fight starts.
 # attacks: blows a round. blind: magic that fools the eye does nothing.
 # venom: whoever is bitten must save, or can do nothing for a while.
-# undead: 0, or how hard they are for a cleric to turn, 1 to 6 (rules.TURN_UNDEAD). 7: nobody turns these.
+# undead: 0, or how hard they are for a cleric to turn, 1 to 8 (rules.TURN_UNDEAD). 99: nobody turns these.
 # casts: how often it can cast "hold person" in a fight.
 # large: bigger than a person, so weapons do their other damage, and "hold person" doesn't work.
 Kind = namedtuple("Kind", "hd plus ac damage move sort evil bow runner large attacks blind venom undead casts", defaults=(None, False, False, 1, False, False, 0, 0))
@@ -41,7 +41,7 @@ MONSTERS = {
     "grave-eater": Kind(2, 0, 6, "1d6", 90, "undead", True, attacks=2, venom=True, undead=3),
     "barrow dead": Kind(4, 0, 5, "1d8", 60, "undead", True, undead=4),
     "barrow knight": Kind(7, 0, 2, "1d10+2", 60, "undead", True, attacks=2, undead=5),
-    "drowned prior": Kind(9, 0, 2, "1d10+3", 60, "undead", True, attacks=2, undead=7),
+    "drowned prior": Kind(9, 0, 2, "1d10+3", 60, "undead", True, attacks=2, undead=99),
     "pale swimmer": Kind(5, 0, 5, "1d10", 90, "undead", True, undead=5),
     "lake-worm": Kind(9, 0, 4, "2d8", 90, None, False, large=True, attacks=2),
     "Lantern-Keeper": Kind(10, 0, 1, "1d8+3", 90, "human", True, attacks=2, casts=rules.KEEPER_SPELLS),
@@ -154,8 +154,8 @@ def initiative(heroes_surprised=False, monsters_surprised=False):
     return heroes, monsters, phases
 
 
-def attacks_per_round(hero, target):
-    """Check the target again before each extra swing."""
+def attacks_per_round(hero, target, odd=False):
+    """Check the target again before each extra swing. odd: this is the first round, the third and so on."""
     if not hero.standing:
         return 0
     c = hero.character
@@ -166,6 +166,8 @@ def attacks_per_round(hero, target):
         return rules.MISSILE_WEAPONS[weapon["name"]][2]
     if c["class"] == "fighter" and (target.kind.hd, target.kind.plus) < rules.FULL_HIT_DIE:
         return c["level"]
+    if c["class"] == "fighter" and c["level"] >= rules.FIGHTER_EXTRA_FROM and odd:
+        return 2
     return 1
 
 
@@ -241,7 +243,7 @@ def strike(attacker, target, *, rear=False, unaware=False, busy=False,
         else:
             backstab = job == "thief" and rear and (unaware or busy)
             if backstab:
-                multiplier = rules.BACKSTAB_DAMAGE_TIMES[level]
+                multiplier = rules.BACKSTAB_DAMAGE_TIMES[min(level, rules.TOP_LEVEL)]
         bonus += rules.RACES[c["race"]].get("to_hit_bonus_vs", {}).get(target.kind.sort, 0)
         if low_roof and c["race"] in rules.TALL_RACES:
             bonus += rules.LOW_ROOF_TO_HIT

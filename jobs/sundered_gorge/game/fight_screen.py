@@ -448,9 +448,9 @@ class FightScreen:
     def cast(self, name, spot):
         hero, tied = self.battle.active, self.battle.tied
         self.stop_casting()
-        self.window.play({"cure light wounds": "heal", "burning hands": "flames", "fireball": "flames", "lightning bolt": "crash"}.get(name, "magic"))
+        self.window.play({**dict.fromkeys(spells.CURES, "heal"), "flame strike": "flames", "ice storm": "crash", "cone of cold": "crash", "burning hands": "flames", "fireball": "flames", "lightning bolt": "crash"}.get(name, "magic"))
         words = spells.cast(self.battle, hero, name, spot)
-        if tied and name in ("magic missile", "burning hands", "fireball", "lightning bolt"):
+        if tied and name in ("magic missile", "burning hands", *spells.AT_EVERYBODY):
             words += "\n\nBoth sides act at once: the damage lands when everybody has acted."
         news = self.battle.take_news()
         if news:
@@ -645,12 +645,14 @@ class FightScreen:
             draw_story(window, cap(self.casting), words + "\n\n(Esc to choose something else)")
             return
         ready = spells.prepared(hero)
-        top = min(STORY[1], STORY[3] - 84 - 34 * len(ready))              # a long list covers the panel above it too
+        step = 34 if len(ready) < 10 else 25
+        top = min(STORY[1], STORY[3] - 84 - step * len(ready))              # a long list covers the panel above it too
         draw_story(window, f"{hero.name}'s spells", "", top)
-        x, y, step = STORY[0] + 20, top + 44, 34
+        x, y = STORY[0] + 20, top + 44
         for i, (name, count) in enumerate(ready.items()):
             words = f"{i + 1}  {cap(name)}" + (f" x{count}" if count > 1 else "")
-            window.button(x, y + i * step, x + 258, y + i * step + step - 6, words, lambda name=name: self.aim(name), size=14)
+            window.button(x, y + i * step, x + 258, y + i * step + step - (6 if step > 30 else 3), words, lambda name=name: self.aim(name),
+                          size=14 if step > 30 else 12)
         small(window, x, STORY[3] - 34, "(Esc to do something else)", theme.DIM, size=12)
 
     def draw_aim(self, window):
@@ -733,7 +735,7 @@ class FightScreen:
             for a, b in ((.15, .1), (.5, .0), (.7, .25)):
                 window.text(x + wide * a + 1, y + wide * b + 1, "~", 20, "#101828")
                 window.text(x + wide * a, y + wide * b, "~", 20, "#8ac04a")
-        if "hold person" in piece.effects:
+        if piece.effects.keys() & {"hold person", "hold monster"}:
             self.frame(window, spot, MAGIC, 3, 5)
         if piece.helpless and not piece.asleep:
             return
