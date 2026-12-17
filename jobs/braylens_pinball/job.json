@@ -1,0 +1,15 @@
+{
+  "recipe": "tkinter_game",
+  "pause": "after_plan",
+  "phase": "plan",
+  "stages": [],
+  "stage": 0,
+  "fixes": 0,
+  "fix_for": "stage",
+  "review_round": 0,
+  "step": 0,
+  "problems": [],
+  "steps": [],
+  "created": "2026-12-16 23:56",
+  "model": "gemma4:26b"
+}
