@@ -1,6 +1,7 @@
 """The state of one game: the party, the day, what has been heard (no tkinter). Saving will write this down."""
 import random
 
+import feud
 import items
 import rules_tables as rules
 import spells
@@ -44,6 +45,8 @@ class Adventure:
         self.loot = 0                # gold found on this trip. It is shared out, and gives experience, at home
         self.news = []               # what the last trip brought home, in plain words
         self.grenn_paid = False      # the Grenn have paid for the Gnawers
+        self.arrows = False          # the party carries the Grenn's arrows, see feud.py
+        self.feud = None             # "coming" when the two clans have been tricked, "over" after their war
         self.broken = set()          # names of lairs whose master is beaten: the reward comes only once
 
     def rumour(self):
@@ -54,9 +57,13 @@ class Adventure:
             self.heard_on = self.day
         return RUMOURS[self.heard[-1]][1]
 
+    def cave_of(self, level):
+        """What is known of a lair, whether the party has been there or not."""
+        return self.caves.setdefault(level.name, Cave(level, self.easy))
+
     def enter(self, level):
         """Go into a lair by its way in. What was opened and seen there before is still so."""
-        cave = self.caves.setdefault(level.name, Cave(level, self.easy))
+        cave = self.cave_of(level)
         cave.steps, cave.heard = 0, False
         cave.at, cave.facing = level.start, level.facing
         cave.look()
@@ -174,7 +181,12 @@ class Adventure:
                 gold = rules.roll(find.gold) if find.gold else 0
                 self.loot += gold
                 words.append(f"{find.words}: {gold} gold." if gold else f"{find.words}.")
-                words += [items.find(self.heroes, what) for what in find.items]
+                for what in find.items:
+                    if what == feud.ARROWS:
+                        self.arrows = True
+                        words.append(feud.FOUND)
+                    else:
+                        words.append(items.find(self.heroes, what))
         return words
 
     # ---------- home ----------
@@ -196,6 +208,9 @@ class Adventure:
         for cave in self.caves.values():
             cave.scouted.clear()
             cave.survivors.clear()   # a half-cleared room fills up again while the party is away
+        if self.feud == "coming":
+            from lairs import LAIRS
+            self.news.append(feud.war(self, {level.name: level for level, _ in LAIRS}))
         self.night()
 
     def night(self):
@@ -273,6 +288,7 @@ class Cave:
     def __init__(self, level, easy=False):
         self.level, self.easy = level, easy
         self.away = {(room, n) for room, numbers in level.away.items() for n in numbers}    # see Level; nobody once alarmed
+        self.lost = set()            # {(room, n)}: those who died in the war of the clans, see feud.py
         self.alarm = False           # somebody got away and warned the others
         self.angry = False           # the party has fought here: no more talking
         self.scouted = set()         # rooms the thief has looked into, unseen
@@ -292,7 +308,7 @@ class Cave:
         """The numbers (see creatures.residents) of those who are in a room now."""
         if room in self.survivors:
             return sorted(self.survivors[room])
-        return [n for n in range(len(residents(self.level, room))) if (room, n) not in self.away]
+        return [n for n in range(len(residents(self.level, room))) if (room, n) not in self.away | self.lost]
 
     def raise_alarm(self):
         """Somebody ran for help and made it. True if that changes anything."""
@@ -301,6 +317,8 @@ class Cave:
         for room, numbers in self.level.away.items():
             if room in self.survivors:
                 for n in numbers:
+                    if (room, n) in self.lost:
+                        continue
                     one = Monster(residents(self.level, room)[n][0], self.easy)
                     self.survivors[room].setdefault(n, (one.hp, one.max_hp))
         return new

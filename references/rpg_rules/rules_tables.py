@@ -455,6 +455,7 @@ DEATH_AT = -10
 TRAINING_COST_PER_LEVEL = 0
 XP_PER_GOLD = 1
 FLED_XP = 1 / 2          # OUR RULE: a monster that ran away gives this part of its experience
+FEUD_TRUST = 20          # OUR RULE: added to the talking chance when the Grenn, once they have paid the party, hear a lie
 CARRIED_HOME_KEEPS = 1 / 2   # OUR RULE: when the whole party falls, this part of the trip's treasure is left
 HEALED_PER_DAY = 1       # by resting; a cleric's spells come on top
 

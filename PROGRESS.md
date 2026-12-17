@@ -9,14 +9,15 @@ step. Leave it alone and keep it out of commits.
 **Not part of the RPG, and not cut off:** on 2026-12-15 the owner had Star Swarm (`jobs/star_swarm/`) rewritten, and
 `tools/harness.py` now clicks Start in the games it tests. Finished, tested and committed.
 `rules/tkinter_games.md` also shows as changed: lessons written by the specialists, not by the RPG work. Not committed.
-**Next step:** milestone 4, step 3. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
+**Next step:** milestone 4, step 4. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
 first, so ask now and then how hard it feels, and fix what they find.
-Stop after every step so the owner can check usage.
+On 2026-12-17 the owner went to bed and asked Claude to complete the whole RPG without stopping between steps or milestones.
+Still test, log, commit and push after every step, and list every choice made for the owner to check.
 
 ## Milestone 4: stronger spells, the Tusk hall and the Coiled Dark (plan by Claude, shown to the owner on 2026-12-16)
 - [x] 1. The six second-level spells, from level 3 (`spells.py`, `tests/test_spells.py`)
 - [x] 2. The Tusk hall: big slow brutes and the cave-boar, drawn and with numbers; the map, very high and wide (`tusk_hall.py`)
-- [ ] 3. The feud: tricking the Tusks and the Grenn into fighting each other
+- [x] 3. The feud: tricking the Tusks and the Grenn into fighting each other (`feud.py`)
 - [ ] 4. The Coiled Dark: the maze, moving quietly, the blind wyrm that hunts by sound, the old adventurer's gear
 - [ ] 5. The third-level spells, from level 5
 - [ ] 6. A full check, and the owner plays it
@@ -91,6 +92,7 @@ The owner said no to a loot screen with drops from every monster: don't build it
 - `level.py`: `Level`, a cave drawn with letters (its top comment lists them), with rooms, groups, things and traps.
   It never changes in play: doors opened, traps found and squares seen belong in `Adventure`.
 - `warrens.py`, `grenn_caves.py`, `tusk_hall.py`: the lairs. Add later ones to LAIRS in `lairs.py`: the gate offers them and the tests check them.
+- `feud.py`: the war between the Grenn and the Tusks. `Cave.lost` holds who died in it, for good.
 - `treasure.py` draws treasure, `items.py` has potions, scrolls and found gear, `shop.py` and `shop_screen.py` the shops.
 - `adventure.py` also has `Cave`: where the party is in a lair, doors opened, rooms visited, and the rules for a step.
 - `cave_art.py`: `Painter` paints the first-person view in about 10 ms (its top comment explains how). Shown with
@@ -139,7 +141,7 @@ None yet.
 
 ## Questions for the owner
 Not needed for step 1. Ask before the step that needs them:
-- Before locks and traps are built (no step has them yet): when should they come?
+- None now. Answered on 2026-12-17: traps only from the shrine on; the traitor is a different person every game (see the design).
 
 ## What the owner likes
 - The old-school look (said so of the title screen), and the approved mock-ups.
@@ -148,6 +150,12 @@ Not needed for step 1. Ask before the step that needs them:
 - The sounds, except harsh or buzzy ones: the first door creak had to go. An AI can't hear, so ask.
 
 ## Log
+- 2026-12-17 (Claude): milestone 4 step 3, the feud. My choices, for the owner to check: two ways to start it. While the Grenn
+  on the ledge still talk, L tells them the Tusks are coming (the ordinary talking chance, +20 if they have paid the party;
+  one try, and a lie they see through means a fight). Or the quiver of Grenn arrows from the bow-maker's cave is left
+  beside the dead boar (L again). The war comes when the party is next in town: 4 Grenn and 3 Tusks are gone for good, never
+  a leader and never the last one in a room, for half their experience. It can't happen once either clan is beaten.
+  Tested by 8 new tests and the play-through; not played by hand, and the thinner lairs were not measured.
 - 2026-12-16 (Claude): milestone 4 step 2, the Tusk hall: 7 brutes, a warlord and the boar, for level 3; beating it is worth level 4.
   New for large enemies: weapons do the book's damage against larger creatures, giants get -4 to hit dwarves, and hold person
   doesn't work. The thief's way: pick the store's lock, then a secret door to the warlord. Simple automatic fights, 150 each,

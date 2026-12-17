@@ -1,4 +1,5 @@
 """Walking through a lair in first person."""
+import feud
 import theme
 import wandering
 from battle import Battle
@@ -60,7 +61,7 @@ class Explore:
     def in_sight(self):
         """Everybody at home, and the treasure nobody has taken yet."""
         cave = self.cave
-        return inhabitants(cave.level, cave.beaten, cave.survivors, cave.away) + treasures(cave.level, cave.taken)
+        return inhabitants(cave.level, cave.beaten, cave.survivors, cave.away | cave.lost) + treasures(cave.level, cave.taken)
 
     # ---------- moving ----------
     def stand(self):
@@ -80,6 +81,9 @@ class Explore:
             return
         if self.asking and not self.leaving and name in ("f", "t", "return", "space"):
             self.reply(name != "t")
+            return
+        if self.asking and not self.leaving and name == "l" and feud.possible(self.adventure):
+            self.lie()
             return
         if name == "m" or name == "escape" and self.big_map:
             self.leaving = False
@@ -108,6 +112,8 @@ class Explore:
             self.pick_lock()
         elif name == "s":
             self.search()
+        elif name == "l":
+            self.plant()
         elif name in ("left", "right"):
             self.turn(name, 1 if name == "right" else -1)
         elif name in ("up", "down"):
@@ -200,6 +206,32 @@ class Explore:
         self.window.play("coins" if gold else "click")
         self.stand()
         self.tell("Talking with the Grenn", words)
+
+    def lie(self):
+        """Tell the Grenn that the Tusks are coming for them."""
+        believed, rolled, chance = feud.lie(self.adventure, self.cave)
+        name = wandering.speaker(self.adventure.heroes)["name"].split()[0]
+        words = f"\"The Tusks are coming down for your stores,\" says {name}. \"We heard them counting clubs.\" Rolled {rolled}, " \
+                f"needs {chance} or less.\n\n"
+        asked, self.asking = self.asking, None
+        if believed:
+            self.cave.at = asked[1]
+            self.window.play("click")
+            self.stand()
+            self.tell("A useful lie", words + "The scout's eyes go wide. \"Let them come. No. Let's go first.\" Behind the ledge "
+                                              "somebody is already shouting for bows. Better be far away tonight.")
+            return
+        self.story = ("They don't believe it", words + "\"The Tusks can't count,\" says the scout, and draws a bow.")
+        self.fight = asked
+        self.start_fight()
+
+    def plant(self):
+        """Leave the Grenn's arrows where the Tusks will find them."""
+        if feud.can_plant(self.adventure, self.cave):
+            feud.plant(self.adventure)
+            self.window.play("cloth")
+            self.tell("Grey feathers", "You push the Grenn's arrows into the dead boar, one by one, and tread some grey feathers "
+                                       "into the straw.\n\nThe Tusks loved that beast. Better be far away tonight.")
 
     def scout(self):
         """Send the thief to look at the room ahead."""
@@ -454,12 +486,18 @@ class Explore:
                 window.button(x, bottom - 56, x + 176, bottom - 18, words, lambda what=what: self.answer(what), enabled=can)
             return
         if self.asking:
-            for i, (words, fight) in enumerate((("F  Fight", True), ("T  Talk", False))):
+            ways = [("F  Fight", lambda: self.reply(True)), ("T  Talk", lambda: self.reply(False))]
+            if feud.possible(self.adventure):
+                ways.append((f"L  Blame the Tusks ({feud.lie_chance(self.adventure)}%)", self.lie))
+            for i, (words, do) in enumerate(ways):
                 x = LEFT + 24 + i * 190
-                window.button(x, bottom - 56, x + 176, bottom - 18, words, lambda fight=fight: self.reply(fight))
+                window.button(x, bottom - 56, x + (176 if i < 2 else 330), bottom - 18, words, do)
             return
         for x0, x1, key in ((LEFT, LEFT + 200, "left"), (LEFT + 200, right - 200, "up"), (right - 200, right, "right")):
             window.click_area(x0, TOP, x1, bottom, lambda key=key: self.key(window, key))
+        if feud.can_plant(self.adventure, self.cave) and not self.coming:
+            window.button(LEFT + 24, bottom - 56, LEFT + 324, bottom - 18, "L  Leave the Grenn's arrows", self.plant)
+            return
         if self.cave.jammed_ahead() and not self.coming:
             window.button(LEFT + 24, bottom - 56, LEFT + 244, bottom - 18, "F  Force the door", self.force)
         if self.cave.locked_ahead() and not self.coming:

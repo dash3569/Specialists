@@ -295,6 +295,16 @@ keys("Up"); fight = w.screen; assert type(fight).__name__ == "FightScreen"; keys
 for foe in fight.battle.monsters: foe.body.hp = min(foe.body.hp, 3)
 assert play_fight("24_warlord") == "heroes"; keys("space"); assert w.screen is cave; shot("24_warlord_beaten")
 cave.cave.at = (17, 12); cave.cave.facing = 1; cave.stand(); keys("Up"); fight = w.screen; keys("space"); settle(); shot("24_boar_fight")
+for foe in fight.battle.monsters: foe.body.hp = 1
+assert play_fight("25_boar") == "heroes"; keys("space"); assert w.screen is cave
+game = town.adventure; game.broken -= {"The Grenn Caves", "The Tusk Hall"}; game.arrows = True; w.redraw(); shot("25_arrows_button")
+keys("l"); assert game.feud == "coming"; shot("25_arrows_left")
+grenn = game.caves["The Grenn Caves"]; grenn.beaten.clear(); cave.cave.beaten.clear()
+cave.cave.at = (13, 17); cave.cave.facing = 2; cave.stand(); keys("Up"); assert w.screen is town and game.feud == "over"; shot("25_war_news")
+game.feud, grenn.angry = None, False; rules_tables.roll = lambda dice: 1 if dice == "1d100" else real(dice)
+for hero in game.heroes: hero["hit_points"] = hero["max_hit_points"]
+click("gate"); click("lair 1"); cave = w.screen; keys("Up", "Up", "Up"); assert cave.asking; shot("25_lie_button"); keys("l"); shot("25_lie"); rules_tables.roll = real
+assert game.feud == "coming" and not cave.asking
 w.show(town); w.screen.leaving = False
 keys("Escape", "Escape"); assert w.screen is title
 print("sounds played:", dict(heard)); w.close(); print("ALL WELL")

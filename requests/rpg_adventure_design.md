@@ -69,6 +69,8 @@ usually make things more interesting (noise, a chase, a worse position), not jus
   rules_tables.py. So a fighter holding a monster's attention sets up the thief.
 - **Pick pockets:** keys from sleeping guards, letters from people at the inn. Getting caught has
   consequences.
+- **Where the traps are:** only from the Shrine of the Drowned Lantern on (the owner chose this on 2026-12-17). The early
+  caves stay free of them.
 - **Traps:** once one is found, the player chooses: disarm it, go around it, or lure a monster into it.
 - **Listen at doors:** hear what is on the other side before opening. It takes time but makes no noise.
 - **A thief's way through:** every lair has at least one secret way in or hidden stash that only a thief is
@@ -100,6 +102,8 @@ These come on top of what rules_tables.py already gives each class.
   are added later.
 - The Crooked Lamp inn: rumours. Each visit gives one random rumour; some are true, some are lies.
 - A traitor lives inside the walls, passing news to the cult. Clues in the gorge can expose them.
+  **Different every game** (the owner chose this on 2026-12-17): picked at random from a few townsfolk when a new game
+  starts, and the clues change to match. It is part of the save game.
 
 ## The wilds between
 A small outdoor map: the road, the Blackwater ford (a toll gang of deserters camps there),

@@ -61,7 +61,7 @@ THINGS = (
 )
 FINDS = (
     Find("the ledge", "A purse for the night watch", "4d10", "coins", (15.6, 13.4)),
-    Find("the bow-maker's cave", "The bow-maker's savings", "1d100", "chest", (8.4, 15.6), ("potion",)),
+    Find("the bow-maker's cave", "The bow-maker's savings", "1d100", "chest", (8.4, 15.6), ("potion", "grenn arrows")),
     Find("the sleeping cave", "Purses, left under the pillows", "2d100", "coins", (25.5, 2.5)),
     Find("the captain's hall", "The captain's chest", "1d100+150", "chest", (10.5, 1.6), ("potion",)),
     Find((25, 16), "Among the barrels", None, "pack", (25.5, 16.4), ("oil", "oil", "potion")),
