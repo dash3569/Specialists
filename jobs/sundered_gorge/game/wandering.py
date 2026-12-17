@@ -37,9 +37,20 @@ def rolls_one():
 
 def step_taken(cave):
     """After a step: a Band if somebody turns up, else None."""
-    cave.steps += 1
-    if cave.steps % (rules.STEPS_PER_TURN * rules.WANDER_EVERY_TURNS) == 0 and rolls_one():
-        cave.heard = True
+    if hunting(cave):
+        listen(cave)
+        if cave.noise >= rules.WYRM_COMES:
+            band = turn_up(cave, cave.level.hunter)
+            if band:
+                cave.noise = rules.WYRM_ASLEEP
+                return band
+    for _ in range(2 if cave.creeping else 1):               # creeping takes twice as long
+        cave.steps += 1
+        if cave.steps % (rules.STEPS_PER_TURN * rules.WANDER_EVERY_TURNS) == 0 and rolls_one():
+            if hunting(cave) and not cave.fooled and rules.percent(rules.WYRM_WARNS):     # only the sound of it, nearer than before
+                cave.warning, cave.noise = True, min(rules.WYRM_COMES - 1, cave.noise + 1)
+            else:
+                cave.heard = True
     if not cave.heard:
         return None
     band = turn_up(cave)
@@ -48,8 +59,41 @@ def step_taken(cave):
     return band
 
 
+def hunting(cave):
+    """Something hunts by sound here, and it is still alive."""
+    return bool(cave.level.hunter) and cave.level.hunter.home not in cave.beaten
+
+
+def listen(cave, loud=0):
+    """The hunter hears a step, or something loud (how much). A thief in front creeps best."""
+    if cave.fooled > 0:
+        cave.fooled -= not loud
+        return
+    if not loud:
+        chance = rules.WYRM_HEARS_STEP if not cave.creeping else \
+            rules.WYRM_HEARS_THIEF if cave.creeping == "thief" else rules.WYRM_HEARS_CREEPING
+        loud = int(rules.percent(chance))
+    cave.noise = min(rules.WYRM_COMES, cave.noise + loud)
+    cave.quiet = 0 if loud else cave.quiet + 1
+    if cave.quiet >= rules.WYRM_CALMS:
+        cave.noise, cave.quiet = max(0, cave.noise - 1), 0
+
+
+def how_near(cave):
+    """(words for the screen, 0 to 3 for how bad it is)."""
+    if cave.fooled:
+        return "chasing a noise", 0
+    if cave.noise < rules.WYRM_ASLEEP // 2:
+        return "asleep", 0
+    if cave.noise < rules.WYRM_ASLEEP:
+        return "stirring", 1
+    return ("listening", 2) if cave.noise < rules.WYRM_COMES - 2 else ("COMING", 3)
+
+
 def noise(cave):
     """Something loud happened. True if somebody heard it and is on their way."""
+    if hunting(cave):
+        listen(cave, rules.WYRM_HEARS_NOISE)
     if rolls_one() and choices(cave):
         cave.heard = True
         return True
@@ -73,9 +117,9 @@ def choices(cave):
     return [one for one in cave.level.wandering if at_home(cave, one) != [] and not (over and one.talks and not one.home)]
 
 
-def turn_up(cave):
-    """A Band somewhere near the party, or None if there is no place or nobody left for it."""
-    kinds, place = choices(cave), find_place(cave)
+def turn_up(cave, who=None):
+    """A Band somewhere near the party, or None if there is no place or nobody left for it. who: only this Wander."""
+    kinds, place = [who] if who else choices(cave), find_place(cave)
     if not kinds or not place:
         return None
     wander = random.choice(kinds)

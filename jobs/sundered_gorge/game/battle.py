@@ -514,7 +514,7 @@ class Battle:
         piece.free = False
         blow = strike(piece.body, target.body, rear=True, **self.magic(piece, target),
                       **({"low_roof": self.low_roof} if piece.side == "heroes" else {}))
-        blow = self.or_an_image(target, blow)
+        blow = blow if self.blind(piece) else self.or_an_image(target, blow)
         self.face(piece, target.at)
         self.tell(piece, "swings at", target, blow)
         return blow
@@ -549,7 +549,7 @@ class Battle:
             options["distance_ft"] = far(piece.at, target.at) * rules.SQUARE_FT
         options.update({"low_roof": self.low_roof} if piece.side == "heroes" else {"shot": shot})
         blow = strike(piece.body, target.body, **options, **self.magic(piece, target))
-        blow = self.or_an_image(target, blow)
+        blow = blow if self.blind(piece) else self.or_an_image(target, blow)
         piece.effects.pop("invisibility", None)
         self.face(piece, target.at)
         if not shot:
@@ -563,7 +563,7 @@ class Battle:
         if blow.multiplier > 1:
             words = "backstabs" if blow.hit else "fails to backstab"
         self.tell(piece, words, target, blow)
-        if piece.side == "monsters" or not self.targets(piece):
+        if piece.side == "monsters" and piece.swings >= piece.body.kind.attacks or not self.targets(piece):
             self.finish(piece)
         return blow
 
@@ -574,7 +574,11 @@ class Battle:
             extra += rules.SPELL_NUMBERS["protection from evil"]["enemy_to_hit"]
         chant = self.chant_for(piece)
         return {"extra": extra + chant, "more_damage": chant, "shielded": "shield" in target.effects,
-                "invisible": "invisibility" in target.effects}
+                "invisible": "invisibility" in target.effects and not self.blind(piece)}
+
+    def blind(self, piece):
+        """It hears its prey, so tricks for the eye are wasted on it."""
+        return piece.side == "monsters" and piece.body.kind.blind
 
     def chant_for(self, piece):
         """What a chanting friend or enemy near this one does to its rolls."""

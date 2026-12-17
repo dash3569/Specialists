@@ -9,7 +9,7 @@ step. Leave it alone and keep it out of commits.
 **Not part of the RPG, and not cut off:** on 2026-12-15 the owner had Star Swarm (`jobs/star_swarm/`) rewritten, and
 `tools/harness.py` now clicks Start in the games it tests. Finished, tested and committed.
 `rules/tkinter_games.md` also shows as changed: lessons written by the specialists, not by the RPG work. Not committed.
-**Next step:** milestone 4, step 4. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
+**Next step:** milestone 4, step 5. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
 first, so ask now and then how hard it feels, and fix what they find.
 On 2026-12-17 the owner went to bed and asked Claude to complete the whole RPG without stopping between steps or milestones.
 Still test, log, commit and push after every step, and list every choice made for the owner to check.
@@ -18,7 +18,7 @@ Still test, log, commit and push after every step, and list every choice made fo
 - [x] 1. The six second-level spells, from level 3 (`spells.py`, `tests/test_spells.py`)
 - [x] 2. The Tusk hall: big slow brutes and the cave-boar, drawn and with numbers; the map, very high and wide (`tusk_hall.py`)
 - [x] 3. The feud: tricking the Tusks and the Grenn into fighting each other (`feud.py`)
-- [ ] 4. The Coiled Dark: the maze, moving quietly, the blind wyrm that hunts by sound, the old adventurer's gear
+- [x] 4. The Coiled Dark: the maze, moving quietly, the blind wyrm that hunts by sound, the old adventurer's gear
 - [ ] 5. The third-level spells, from level 5
 - [ ] 6. A full check, and the owner plays it
 
@@ -130,6 +130,10 @@ The owner said no to a loot screen with drops from every monster: don't build it
 - `wandering.py`: wandering monsters, see its top comment. Each lair lists them in `wandering` (see `warrens.py`); numbers are
   in `rules_tables.py` under "exploring a lair". A fight can start on any square. Set `rules.WANDER_UP_TO = 0` in a test that
   must not be disturbed (play_through.py does). `Cave.fled` is still not used for anything.
+- The Coiled Dark (`coiled_dark.py`): `Level.hunter` is somebody who hunts by sound. `wandering.listen()` and `how_near()` keep
+  count in `Cave.noise`; numbers are the WYRM_ ones in rules_tables. Q creeps, N throws a noise (costs a spell).
+- `tests/balance.py [LEVEL] [TIMES] [easy]` lets a pretend party fight every room and prints how often it wins. Run it for
+  each new lair. With rest before each fight the party wins nearly always; the danger is several fights on one trip.
 - Nobody goes up a level yet: that is milestone 3. The sheet and the inn say when there is enough experience.
 
 ## Later milestones (see "Build order" in the design)
@@ -150,6 +154,12 @@ Not needed for step 1. Ask before the step that needs them:
 - The sounds, except harsh or buzzy ones: the first door creak had to go. An AI can't hear, so ask.
 
 ## Log
+- 2026-12-17 (Claude, overnight): milestone 4 step 4, the Coiled Dark. My choices, for the owner to check: the screen says how
+  awake the wyrm is; walking wakes it, creeping (Q) mostly doesn't and is best behind a thief, but takes twice as long; a
+  magic-user gives up the least spell that is ready to throw a noise (N), and the wyrm hears nothing for 25 steps; a sleeping wyrm
+  is taken by surprise; it bites twice a round, and invisibility and mirror image don't fool it. Beating it is worth level 5.
+  Measured with the pretend party at level 4: rested it wins 96 in 100, tired and out of spells 71 (Easy: 98 and 86).
+  Unit tests, full check and play-through passed, pictures looked at. Not played by hand.
 - 2026-12-17 (Claude): milestone 4 step 3, the feud. My choices, for the owner to check: two ways to start it. While the Grenn
   on the ledge still talk, L tells them the Tusks are coming (the ordinary talking chance, +20 if they have paid the party;
   one try, and a lie they see through means a fight). Or the quiver of Grenn arrows from the bow-maker's cave is left

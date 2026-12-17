@@ -305,6 +305,18 @@ game.feud, grenn.angry = None, False; rules_tables.roll = lambda dice: 1 if dice
 for hero in game.heroes: hero["hit_points"] = hero["max_hit_points"]
 click("gate"); click("lair 1"); cave = w.screen; keys("Up", "Up", "Up"); assert cave.asking; shot("25_lie_button"); keys("l"); shot("25_lie"); rules_tables.roll = real
 assert game.feud == "coming" and not cave.asking
+# ---- the Coiled Dark
+for hero in game.heroes: hero["hit_points"], hero["spells_prepared"] = hero["max_hit_points"], list(game.spells[hero["id"]])
+w.show(town); click("gate"); shot("26_gate"); click("lair 3"); cave = w.screen; shot("26_way_in")
+keys("q"); shot("26_creeping"); keys("n"); shot("26_noise"); cave.cave.fooled = 0
+stand((11, 21), 0, "26_dripping"); cave.cave.noise = 5; stand((3, 13), 1, "26_bone_shelf"); stand((9, 5), 3, "26_crickets_ahead")
+cave.cave.at, cave.cave.facing, cave.cave.noise = (1, 12), 0, 7; rules_tables.WYRM_HEARS_STEP = rules_tables.WYRM_HEARS_THIEF = 100
+keys("Up"); wait(.5); assert cave.band and cave.band.wander.kind == "cave-wyrm"; shot("26_wyrm_comes")
+keys("f"); fight = w.screen; keys("space"); settle(); shot("26_wyrm_tunnel_fight"); w.show(cave)
+rules_tables.WYRM_HEARS_STEP, rules_tables.WYRM_HEARS_THIEF = 40, 5; cave.cave.noise = 0
+stand((17, 11), 0, "26_coils_ahead"); keys("Up"); fight = w.screen; assert type(fight).__name__ == "FightScreen"; shot("26_wyrm_surprised"); keys("space"); settle(); shot("26_wyrm_fight")
+for foe in fight.battle.monsters: foe.body.hp = 1
+assert play_fight("26_wyrm") == "heroes"; keys("space"); assert w.screen is cave; shot("26_wyrm_beaten")
 w.show(town); w.screen.leaving = False
 keys("Escape", "Escape"); assert w.screen is title
 print("sounds played:", dict(heard)); w.close(); print("ALL WELL")

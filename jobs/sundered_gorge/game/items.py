@@ -61,12 +61,12 @@ def copy_scroll(hero):
     return name
 
 
-def scroll_for(heroes):
+def scroll_for(heroes, level=1):
     """(who gets a scroll that is found, the spell on it), or None if nobody could read one."""
     for job in ("magic-user", "cleric"):
         reader = next((hero for hero in heroes if hero["class"] == job), None)
         if reader:
-            first = [name for name, spell in rules.SPELLS.items() if spell["class"] == job and spell["level"] == 1]
+            first = [name for name, spell in rules.SPELLS.items() if spell["class"] == job and spell["level"] == level]
             new = [name for name in first if name not in reader["spells_known"]] if job == "magic-user" else first
             return reader, random.choice(new or first)
     return None
@@ -74,9 +74,9 @@ def scroll_for(heroes):
 
 # ---------- finding something ----------
 def find(heroes, what):
-    """what: "potion", "oil", "scroll", "weapon" or "armour". Gives it to whoever suits it best, and says so."""
-    if what == "scroll":
-        found = scroll_for(heroes)
+    """what: "potion", "oil", "scroll" (or "scroll 2": of the second level), "weapon" (+1), "blade" (+2) or "armour". Gives it to whoever suits it best, and says so."""
+    if what.startswith("scroll"):
+        found = scroll_for(heroes, int(what[7:] or 1))
         if found:
             reader, name = found
             reader.give_item(SCROLL + name)
@@ -93,11 +93,12 @@ def find(heroes, what):
         owner = min(heroes, key=lambda hero: count([hero], "flask of oil"))
         owner.give_item("flask of oil")
         return f"A flask of oil! {first_name(owner)} packs it."
-    if what == "weapon":
+    if what in ("weapon", "blade"):
+        magic = 2 if what == "blade" else 1
         job, name = next((job, name) for job, name in GOOD_WEAPONS if any(hero["class"] == job for hero in heroes))
         owner = next(hero for hero in heroes if hero["class"] == job)
-        owner.give_weapon(name, magic=1)
-        return f"A {name} +1! {first_name(owner)} packs it (C to use it)."
+        owner.give_weapon(name, magic=magic)
+        return f"A {name} +{magic}! {first_name(owner)} packs it (C to use it)."
     owner = min(heroes, key=lambda hero: count([hero], POTION))
     owner.give_item(POTION)
     return f"A healing potion! {first_name(owner)} packs it. Anybody can drink it."

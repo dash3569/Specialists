@@ -1,5 +1,6 @@
 """Walking through a lair in first person."""
 import feud
+import rules_tables as rules
 import theme
 import wandering
 from battle import Battle
@@ -114,6 +115,10 @@ class Explore:
             self.search()
         elif name == "l":
             self.plant()
+        elif name == "q":
+            self.creep()
+        elif name == "n":
+            self.throw_noise()
         elif name in ("left", "right"):
             self.turn(name, 1 if name == "right" else -1)
         elif name in ("up", "down"):
@@ -146,6 +151,11 @@ class Explore:
             self.meet(room, came_from)
             if not self.fight:
                 self.turning_up = wandering.step_taken(self.cave)
+                if self.cave.warning:
+                    self.cave.warning = False
+                    self.window.play("stuck", 0.3)
+                    self.story = ("Listen!", "Somewhere behind the rock something very long drags itself over stone, and stops. It is "
+                                             "nearer than it was.\n\nQ: creep along.  N: throw a noise.")
             self.go(name, [(x + (nx - x) * i / FRAMES, y + (ny - y) * i / FRAMES, turn, BOB[i - 1])
                            for i in range(1, FRAMES + 1)])
         elif happened == "out":
@@ -225,6 +235,31 @@ class Explore:
         self.fight = asked
         self.start_fight()
 
+    def creep(self):
+        """Slow and quiet, or back to walking. Only where something listens."""
+        if not wandering.hunting(self.cave):
+            return
+        thief = any(one["class"] == "thief" and one["condition"] == "alive" and one["hit_points"] > 0 for one in self.adventure.heroes)
+        self.cave.creeping = False if self.cave.creeping else "thief" if thief else "slowly"
+        self.window.play("cloth")
+        self.tell("On tiptoe" if self.cave.creeping else "Walking", (
+            "You wrap your boots in rags and move one at a time. It takes twice as long, but hardly makes a sound."
+            + (" The thief goes first, and shows you where to step." if thief else "")) if self.cave.creeping else
+            "You walk on as usual. Your steps ring through the tunnel.")
+
+    def throw_noise(self):
+        """The magic-user sends the hunter after a noise that isn't there."""
+        if not wandering.hunting(self.cave):
+            return
+        done = self.adventure.throw_noise(self.cave)
+        if not done:
+            self.tell("Fooling the wyrm", "That takes a magic-user with a spell still ready.")
+            return
+        hero, spell = done
+        self.window.play("magic")
+        self.tell("A voice in the dark", f"{hero['name'].split()[0]} bends the magic of {spell} into something else: far away, somebody "
+                                         "laughs, and runs. Stone scrapes as something very long turns round to follow.")
+
     def plant(self):
         """Leave the Grenn's arrows where the Tusks will find them."""
         if feud.can_plant(self.adventure, self.cave):
@@ -267,7 +302,10 @@ class Explore:
         self.window.play("danger")
         battle = Battle.in_room(self.cave, room, came_from, self.adventure.heroes)
         self.cave.angry = True
-        battle.scouted = room in self.cave.scouted
+        asleep = wandering.hunting(self.cave) and room == self.cave.level.hunter.home and self.cave.noise < rules.WYRM_ASLEEP
+        battle.scouted = room in self.cave.scouted or asleep
+        if asleep:
+            self.story = (self.story[0], self.story[1] + "\n\nIt hasn't heard you. Strike first!")
         self.cave.scouted.discard(room)
         battle.alone = next((piece for piece in battle.heroes if piece.body.character is alone), None)
 
@@ -287,7 +325,7 @@ class Explore:
         far = 2 if way[2] == (way[0][0] + 2 * dx, way[0][1] + 2 * dy) else 1
         x, y = way[0][0] + .5 + dx * far, way[0][1] + .5 + dy * far
         people = [standing_figure(look, x - dy * side + dx * .15 * i, y + dx * side + dy * .15 * i, i % 2 == 1)
-                  for i, ((_, look), side) in enumerate(zip(self.band.members, BESIDE))]
+                  for i, ((_, look), side) in enumerate(zip(self.band.members, BESIDE if len(self.band.members) > 1 else (0,)))]
         self.figures = self.in_sight() + people
         self.big_map = False
         self.window.play("danger")
@@ -308,7 +346,8 @@ class Explore:
             self.fight_band("You raise your weapons.")
         elif what == "hide":
             if wandering.hide():
-                self.let_go("Not a sound", "You press against the cold rock and hold your breath. They go by.")
+                self.let_go("Not a sound", "You press against the cold rock and hold your breath. " + (
+                    "Coil after coil slides past, close enough to touch." if band.wander is self.cave.level.hunter else "They go by."))
             else:
                 self.fight_band("They sniff the air, and look straight at you.")
         elif wandering.talk(self.adventure.heroes):
@@ -465,7 +504,8 @@ class Explore:
         draw_story(window, *(LEAVE if self.leaving else self.story))
         draw_cards(window, self.adventure.heroes, open_sheet=self.open_sheet)
         ends = (("M", "close the map"),) if self.big_map else (("M", "map"), ("Esc", "main menu"))
-        draw_keys(window, (("Up Down", "walk"), ("Left Right", "turn"), ("S", "search"), ("C", "character sheet"), *ends, ("F10", "sound"), ("F11", "full screen")))
+        quiet = (("Q", "walk" if self.cave.creeping else "creep"), ("N", "throw a noise")) if wandering.hunting(self.cave) else ()
+        draw_keys(window, (("Up Down", "walk"), ("Left Right", "turn"), ("S", "search"), *quiet, ("C", "sheet" if quiet else "character sheet"), *ends, ("F10", "sound"), *(() if quiet else (("F11", "full screen"),))))
 
     def draw_first_person(self, window):
         window.panel(*VIEW)
@@ -479,6 +519,11 @@ class Explore:
             words += f"  +{self.adventure.loot:,} found"
         window.box(right - window.text_width(words, 15) - 22, TOP, right, TOP + 30, theme.PANEL_DARK)
         window.text(right - 10, TOP + 15, words, 15, theme.GOLD, anchor="e")
+        if wandering.hunting(self.cave):
+            words, bad = wandering.how_near(self.cave)
+            words = f"The wyrm: {words}"
+            window.box(LEFT, TOP + 34, LEFT + window.text_width(words, 15) + 22, TOP + 60, theme.PANEL_DARK)
+            window.text(LEFT + 10, TOP + 47, words, 15, (theme.DIM, theme.TEXT, theme.GOLD, theme.WARM)[bad], anchor="w")
         if self.band:
             ways = [("F  Fight", "fight", True), ("H  Hide", "hide", True), ("T  Talk", "talk", self.band.wander.talks)]
             for i, (words, what, can) in enumerate(ways):

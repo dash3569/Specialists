@@ -65,6 +65,8 @@ class Adventure:
         """Go into a lair by its way in. What was opened and seen there before is still so."""
         cave = self.cave_of(level)
         cave.steps, cave.heard = 0, False
+        cave.noise = cave.quiet = cave.fooled = 0
+        cave.warning = False
         cave.at, cave.facing = level.start, level.facing
         cave.look()
         return cave
@@ -76,13 +78,28 @@ class Adventure:
         words = self.learn_from(battle) + self.warned(cave, battle)
         if battle.winner == "heroes":
             words += self.pick_up(cave, room)
-            master = cave.level.master
-            if master and master.room == room and cave.level.name not in self.broken:
-                self.broken.add(cave.level.name)
-                for hero in self.heroes:
-                    hero["experience"] += rules.lair_reward(hero["class"], master.level)
-                words.append(f"{master.words} It has taught each of you enough for level {master.level}.")
-        return words
+        return words + self.master_beaten(cave)
+
+    def master_beaten(self, cave):
+        """The one-time reward for breaking a lair, however its master fell."""
+        master = cave.level.master
+        if not master or master.room not in cave.beaten or cave.level.name in self.broken:
+            return []
+        self.broken.add(cave.level.name)
+        for hero in self.heroes:
+            hero["experience"] += rules.lair_reward(hero["class"], master.level)
+        return [f"{master.words} It has taught each of you enough for level {master.level}."]
+
+    def throw_noise(self, cave):
+        """A magic-user makes a noise far away, and the wyrm goes after it. It costs a spell that was ready, the least one.
+        Returns (hero, the spell), or None."""
+        for hero in self.heroes:
+            if hero["class"] == "magic-user" and Hero(hero).standing and hero["spells_prepared"]:
+                name = min(hero["spells_prepared"], key=lambda one: rules.SPELLS[one]["level"])
+                hero["spells_prepared"].remove(name)
+                cave.noise, cave.fooled = 0, rules.WYRM_FOOLED_STEPS
+                return hero, name
+        return None
 
     def after_wandering(self, cave, band, battle):
         """The same for a fight with wandering monsters. They only carry a few coins."""
@@ -92,7 +109,7 @@ class Adventure:
             gold = rules.roll(band.wander.gold)
             self.loot += gold
             words.append(f"In their pockets: {gold} gold.")
-        return words
+        return words + self.master_beaten(cave)
 
     def warned(self, cave, battle):
         """A runner who got away brings help to the lair's master."""
@@ -300,6 +317,11 @@ class Cave:
         self.taken = set()           # numbers of the treasures in level.finds that were picked up
         self.survivors = {}          # rooms the party ran from: {name: who is left, see Battle.survivors()}
         self.fled = []               # the kinds of monsters that got away from a fight, for the wandering ones later
+        self.creeping = False        # slow and quiet, where something listens (Level.hunter)
+        self.noise = 0               # how much the hunter has heard, see wandering.listen()
+        self.quiet = 0               # quiet steps since it last heard something
+        self.warning = False         # the hunter was just heard moving, and the player hasn't been told
+        self.fooled = 0              # steps for which it hears nothing but a noise far away
         self.steps = 0               # squares walked on this visit
         self.heard = False           # somebody is on their way to the party, see wandering.py
         self.look()

@@ -401,6 +401,14 @@ SEARCH_DIE = "1d6"
 # OUR RULE: a thief alone in the dark is quieter than one in a fight: this is added to "move quietly" for scouting ahead.
 SCOUT_BONUS = 40
 SEARCH_UP_TO, SEARCH_UP_TO_ELF, SEARCH_UP_TO_THIEF = 1, 2, 3
+# OUR RULES: the blind wyrm of the Coiled Dark hunts by sound. It has heard 0 to WYRM_COMES; at the top it finds the party. These
+# are chances in 100 that a step is heard, and what other things add. Creeping takes twice as long (for the wanderers' dice), and
+# every WYRM_CALMS quiet steps it forgets a little. Below WYRM_ASLEEP it is asleep in its coils, and can be surprised there.
+WYRM_COMES, WYRM_ASLEEP, WYRM_CALMS = 8, 4, 6
+WYRM_HEARS_STEP, WYRM_HEARS_CREEPING, WYRM_HEARS_THIEF = 40, 12, 5      # the last: creeping behind a thief
+WYRM_HEARS_NOISE = 2
+WYRM_WARNS = 50                  # how often a wanderer's die gives only the sound of the wyrm, moving closer
+WYRM_FOOLED_STEPS = 25           # a magic-user throws a noise far away, for the price of a spell: it hears nothing for so long
 # OUR RULE: a healing potion gives this many hit points back.
 POTION_HEALS = "1d8+1"
 # ---------------------------------------------------------------- the shops of Thornwatch (OUR RULES, all of them)

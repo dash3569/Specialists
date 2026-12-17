@@ -11,8 +11,9 @@ import rules_tables as rules
 # move: feet a turn, like a character's. sort: what "to_hit_bonus_vs" in rules.RACES looks at, or None.
 # evil: "protection from evil" works against it.
 # bow: (damage, how far each step of range is, in feet), or None. runner: goes for help as soon as a fight starts.
+# attacks: blows a round. blind: magic that fools the eye does nothing.
 # large: bigger than a person, so weapons do their other damage, and "hold person" doesn't work.
-Kind = namedtuple("Kind", "hd plus ac damage move sort evil bow runner large", defaults=(None, False, False))
+Kind = namedtuple("Kind", "hd plus ac damage move sort evil bow runner large attacks blind", defaults=(None, False, False, 1, False))
 
 MONSTERS = {
     "giant rat": Kind(1, -4, 8, "1d3", 120, None, False),
@@ -24,6 +25,8 @@ MONSTERS = {
     "grenn captain": Kind(3, 0, 4, "1d8+1", 90, "grenn", True),
     "tusk brute": Kind(3, 1, 6, "1d10", 60, "giant-kind", True, large=True),
     "tusk warlord": Kind(5, 0, 4, "1d10+2", 60, "giant-kind", True, large=True),
+    "cave cricket": Kind(2, 0, 6, "1d6", 120, None, False, blind=True),
+    "cave-wyrm": Kind(10, 0, 4, "2d8", 90, None, False, large=True, attacks=2, blind=True),
     "cave-boar": Kind(6, 0, 5, "3d4+1", 150, None, False, large=True),
 }
 

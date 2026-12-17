@@ -252,7 +252,67 @@ def boar():
     return p
 
 
+def wyrm():
+    """The blind wyrm of the Coiled Dark: white coils, and a head that is mostly mouth."""
+    p = Picture(104, 84, None)
+    pale, shade, deep, belly = (206, 204, 196), (160, 158, 160), (104, 100, 112), (232, 222, 208)
+    for x, y, w, h in ((62, 68, 40, 14), (66, 54, 34, 13), (58, 42, 26, 12)):      # the coils, lowest first
+        oval(p, x, y, w, h, INK)
+        oval(p, x, y, w - 2, h - 2, shade)
+        oval(p, x - 2, y - 3, w - 6, h - 6, pale)
+        for i in range(-w + 8, w - 6, 8):                                         # rings round the body
+            p.line([(x + i, y - h + 5), (x + i + 3, y + h - 4)], deep, 1)
+    p.line([(50, 46), (34, 40), (26, 24)], INK, 23)                                # the neck
+    p.line([(50, 46), (34, 40), (26, 24)], shade, 19)
+    p.line([(48, 43), (33, 37), (24, 24)], pale, 11)
+    for x, y in ((46, 46), (39, 43), (33, 38), (29, 31)):
+        p.line([(x - 3, y + 6), (x + 3, y - 7)], deep, 1)
+    oval(p, 24, 19, 20, 17, INK)
+    oval(p, 24, 19, 18, 15, pale)
+    oval(p, 27, 10, 11, 4, belly)
+    for x in (16, 33):                                                           # skin where eyes should be
+        oval(p, x, 11, 3, 2, shade)
+        p.line([(x - 3, 11), (x + 3, 11)], deep, 1)
+    oval(p, 21, 24, 14, 10, INK)
+    oval(p, 21, 24, 12, 8, (120, 34, 48))
+    oval(p, 21, 25, 7, 5, (60, 14, 28))
+    for i, x in enumerate(range(10, 34, 4)):
+        p.polygon([(x - 2, 17 + abs(x - 21) // 4), (x + 2, 17 + abs(x - 21) // 4), (x, 23)], TOOTH)
+        p.polygon([(x - 2, 32 - abs(x - 21) // 4), (x + 2, 32 - abs(x - 21) // 4), (x, 27)], TOOTH)
+    for a, b in (((8, 26), (0, 34)), ((34, 26), (42, 33))):                        # feelers, always moving
+        p.line([a, b], INK, 3)
+        p.line([a, b], belly, 1)
+    return p
+
+
+def cricket():
+    """A cave cricket as big as a dog: pale, with no eyes."""
+    p = Picture(78, 48, None)
+    shell, dark, pale = (186, 168, 140), (126, 106, 88), (222, 208, 180)
+    for a, b, c in (((46, 26), (62, 4), (72, 44)), ((42, 28), (54, 8), (60, 45))):  # the jumping legs
+        p.line([a, b, c], INK, 6)
+        p.line([a, b, c], dark, 3)
+    for x in (22, 30, 38):
+        p.line([(x, 30), (x - 8, 44)], INK, 4)
+        p.line([(x, 30), (x - 8, 44)], shell, 2)
+    oval(p, 40, 25, 19, 10, INK)
+    oval(p, 40, 25, 17, 8, shell)
+    oval(p, 38, 22, 13, 4, pale)
+    for x in range(28, 56, 6):
+        p.line([(x, 18), (x + 3, 32)], dark, 1)
+    oval(p, 18, 24, 10, 10, INK)
+    oval(p, 18, 24, 8, 8, shell)
+    oval(p, 16, 21, 5, 3, pale)
+    p.polygon([(10, 28), (15, 31), (9, 36)], INK)
+    p.polygon([(17, 31), (22, 30), (17, 37)], INK)
+    for path in (((15, 16), (8, 4), (0, 2)), ((20, 15), (22, 4), (34, 0))):        # long feelers
+        p.line(path, INK, 2)
+    return p
+
+
 def paint(role):
+    if role in ("wyrm", "cricket"):
+        return wyrm() if role == "wyrm" else cricket()
     for start, painter in (("grenn", grenn), ("tusk", tusk)):
         if role.startswith(start):
             return painter(role)
@@ -306,6 +366,8 @@ POSES = {
     "the boar's pen": ("boar",),
     "the sleeping pit": ("tusk club", "tusk bone"),
     "the warlord's seat": ("tusk club", "tusk warlord", "tusk bone"),
+    "the cricket cave": ("cricket",) * 4,
+    "the wyrm's coils": ("wyrm",),
 }
 SPOTS = {
     "the lookout": ((12.2, 14.8), (12.8, 14.3), (11.6, 14.4)),
@@ -322,6 +384,8 @@ SPOTS = {
     "the boar's pen": ((20.9, 12.6),),
     "the sleeping pit": ((23.5, 3.6), (24.6, 5.4)),
     "the warlord's seat": ((11.3, 2.5), (13.5, 1.8), (15.7, 2.5)),
+    "the cricket cave": ((6.5, 4.4), (5.4, 6.4), (4.4, 4.6), (7.4, 6.6)),
+    "the wyrm's coils": ((18.4, 7.6),),
 }
 
 
@@ -329,7 +393,7 @@ def residents(level, room):
     """Those who fight in a room: [(kind, role, x, y)]. kind is a name in fight.MONSTERS, role is how it looks."""
     kinds = [group.kind for group in level.groups if group.room == room and group.fights]
     named = {"chief": "gnawer chief", "rat": "giant rat", "grenn scout": "grenn scout", "grenn captain": "grenn captain",
-             "boar": "cave-boar", "tusk warlord": "tusk warlord"}
+             "boar": "cave-boar", "wyrm": "cave-wyrm", "cricket": "cave cricket", "tusk warlord": "tusk warlord"}
     others = [kind for kind in kinds if kind not in named.values()]
     return [(named.get(role) or others[0], role, x, y) for role, (x, y) in zip(POSES[room], SPOTS[room])] if kinds else []
 
@@ -337,7 +401,8 @@ def residents(level, room):
 def portrait(role):
     """Just the head, for the fight grid."""
     whole = paint(role)
-    left, top, right, bottom = (0, 0, 38, 36) if role == "rat" else (0, 4, 54, 58) if role == "boar" else \
+    left, top, right, bottom = (0, 0, 38, 36) if role == "rat" else (0, 4, 54, 58) if role == "boar" else (0, 0, 50, 44) if role == "wyrm" else \
+        (0, 0, 48, 42) if role == "cricket" else \
         (12, 0, 72, 54) if role.startswith("tusk") else (7, 0, 54, 42)
     p = Picture(right - left, bottom - top)
     p.rows = [[colour or PLATE for colour in row[left:right]] for row in whole.rows[top:bottom]]
@@ -346,7 +411,7 @@ def portrait(role):
 
 # how tall each looks in the first-person view; the others .60
 SIZES = {"young": .42, "chief": .73, "rat": .31, "grenn captain": .92, "grenn bow": .82, "grenn blade": .82, "grenn scout": .76,
-         "boar": .72, "tusk club": 1.3, "tusk bone": 1.3, "tusk warlord": 1.5}
+         "boar": .72, "wyrm": 1.1, "cricket": .5, "tusk club": 1.3, "tusk bone": 1.3, "tusk warlord": 1.5}
 
 
 def standing_figure(role, x, y, mirrored=False):
@@ -371,6 +436,6 @@ def inhabitants(level, beaten=(), survivors=None, away=()):
             if role not in pictures:
                 pictures[role] = paint(role)
             p = pictures[role]
-            rows = [row[::-1] for row in p.rows] if role in ("rat", "boar") and i % 2 else p.rows
+            rows = [row[::-1] for row in p.rows] if role in ("rat", "boar", "cricket") and i % 2 else p.rows
             figures.append((x, y, SIZES.get(role, .60), rows))
     return figures
