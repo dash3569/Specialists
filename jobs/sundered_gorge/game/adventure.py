@@ -342,6 +342,9 @@ class Cave:
         self.taken = set()           # numbers of the treasures in level.finds that were picked up
         self.survivors = {}          # rooms the party ran from: {name: who is left, see Battle.survivors()}
         self.fled = []               # the kinds of monsters that got away from a fight, for the wandering ones later
+        self.traps_known = set()     # squares of traps that were found, or went off
+        self.traps_gone = set()      # squares of traps that can't go off any more
+        self.traps_passed = set()    # squares of traps that a thief didn't notice in passing: one look each
         self.creeping = False        # slow and quiet, where something listens (Level.hunter)
         self.noise = 0               # how much the hunter has heard, see wandering.listen()
         self.quiet = 0               # quiet steps since it last heard something
@@ -375,7 +378,7 @@ class Cave:
         (x, y), (dx, dy), way = self.at, WAYS[self.facing], []
         for _ in range(SCOUTS):
             x, y = x + dx, y + dy
-            if self.looks_like(x, y) not in ("open", "doorway"):
+            if self.looks_like(x, y) not in ("open", "doorway") or (x, y) in self.traps_known - self.traps_gone:
                 break
             way.append((x, y))
             room = self.level.room_at(x, y)

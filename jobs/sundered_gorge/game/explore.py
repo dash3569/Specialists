@@ -3,17 +3,19 @@ import feud
 import mire_mound
 import rules_tables as rules
 import theme
+import traps
 import wandering
 from battle import Battle
 from cave_art import FLAME, Painter
 from creatures import inhabitants, residents, standing_figure
+from fight import Hero
 from fight_screen import LEAVE, FightScreen
 from level import WAY_NAMES, WAYS
 from maps import draw_big, draw_small
 from mire_trade import MireTrade
 from parts import VIEW, draw_cards, draw_keys, draw_story
 from sheet import Sheet
-from treasure import treasures
+from treasure import treasures, warnings
 
 FRAMES, PAUSE = 4, 38                # pictures for one step or turn, and the milliseconds between them
 BOB = (2, 3, 2, 0)                   # how far the torch drops during a step
@@ -66,7 +68,7 @@ class Explore:
     def in_sight(self):
         """Everybody at home, and the treasure nobody has taken yet."""
         cave = self.cave
-        return inhabitants(cave.level, cave.beaten, cave.survivors, cave.away | cave.lost) + treasures(cave.level, cave.taken)
+        return inhabitants(cave.level, cave.beaten, cave.survivors, cave.away | cave.lost) + treasures(cave.level, cave.taken) + warnings(cave)
 
     # ---------- moving ----------
     def stand(self):
@@ -104,6 +106,9 @@ class Explore:
         if self.leaving:
             self.leaving = False
             window.redraw()
+            return
+        if name in ("d", "e", "l") and not self.band and not self.asking and traps.ahead(self.cave):
+            {"d": self.disarm, "e": self.edge_past, "l": self.lure}[name]()
             return
         if name == "c":
             self.open_sheet(0)
@@ -148,14 +153,26 @@ class Explore:
         self.cave.turn(way)
         self.go(name, [(x, y, turn + way * i / FRAMES, 0) for i in range(1, FRAMES + 1)])
 
-    def walk(self, name):
+    def walk(self, name, careful=False):
+        """careful: they have edged past the trap in front."""
         (x, y, turn, _), room, came_from = self.pose, self.cave.room(), self.cave.at
+        way = self.cave.facing if name == "up" else (self.cave.facing + 2) % 4
+        onto = (came_from[0] + WAYS[way][0], came_from[1] + WAYS[way][1])
+        if not careful and traps.armed(self.cave, onto) and self.stopped_by_trap(onto, name):
+            return
         happened = self.cave.step(name == "up")
         if happened == "moved":
             self.left_foot = not self.left_foot
             self.window.play("step1" if self.left_foot else "step2")
             nx, ny = self.cave.at[0] + 0.5, self.cave.at[1] + 0.5
             self.look_round(room)
+            if not careful and traps.armed(self.cave, onto):
+                self.window.play("crash")
+                self.story = ("A trap!", "\n\n".join(traps.spring(self.cave, self.adventure.heroes, onto)))
+                if not any(Hero(hero).standing for hero in self.adventure.heroes):
+                    self.adventure.back_to_town(carried=True)
+                    self.go_home(True)
+                    return
             self.meet(room, came_from)
             if not self.fight:
                 self.turning_up = wandering.step_taken(self.cave)
@@ -178,6 +195,90 @@ class Explore:
             self.story = SAID[happened]
             self.rows = None
             self.window.redraw()
+
+    # ---------- traps ----------
+    def stopped_by_trap(self, spot, name):
+        """In front of a trap the party knows, or that the thief notices just in time."""
+        cave = self.cave
+        if spot not in cave.traps_known:
+            if spot in cave.traps_passed:
+                return False
+            cave.traps_passed.add(spot)
+            found = traps.notice(cave, self.adventure.heroes, [spot])
+            if not found:
+                return False
+            self.window.play("stuck", .3)
+            self.found_trap(*found)
+            return True
+        trap = traps.armed(cave, spot)
+        self.window.play("bump", .5)
+        self.tell(trap.name[0].upper() + trap.name[1:], trap.found + "\n\n" + (self.trap_choices() if name == "up" else "It is behind you."))
+        return True
+
+    def found_trap(self, hero, trap):
+        self.refresh()
+        self.tell("\"Stop!\"", f"{hero['name'].split()[0]} has found {trap.name}. {trap.found}\n\n{self.trap_choices()}")
+
+    def trap_choices(self):
+        hero, (clumsy, needs, rope) = traps.thief(self.adventure.heroes), traps.careful(self.adventure.heroes)
+        return (f"Disarm: {traps.chance(hero)} in 100. " if hero else "") + \
+            f"Edge past: {clumsy['name'].split()[0]} needs {needs} or less on 1d20{', with the rope' if rope else ''}."
+
+    def disarm(self):
+        done = traps.disarm(self.cave, self.adventure.heroes)
+        if not done:
+            self.tell("A trap", "None of you knows how to take one apart.")
+            return
+        hero, rolled, needs, how, words = done
+        self.window.play({"done": "locked", "fails": "stuck", "sprung": "crash"}[how])
+        self.refresh()
+        said = f"{hero['name'].split()[0]} kneels down. Rolled {rolled}, needs {needs} or less. "
+        heard = how != "done" and wandering.noise(self.cave)
+        if how == "sprung":
+            self.after_trap("A slip", [said, *words], heard)
+        else:
+            self.tell("Disarmed" if how == "done" else "Not yet", said + (
+                "A click, and it is only a thing on the floor." if how == "done" else "It won't come loose, but it hasn't gone off either."), heard)
+
+    def edge_past(self):
+        hero, rolled, needs, words = traps.edge_past(self.cave, self.adventure.heroes)
+        said = f"One at a time, backs to the wall. {hero['name'].split()[0]} goes last. Rolled {rolled}, needs {needs} or less."
+        if words:
+            self.window.play("crash")
+            self.refresh()
+            self.after_trap("So nearly", [said, *words], wandering.noise(self.cave))
+            return
+        self.walk("up", careful=True)
+        if not self.fight and not self.turning_up:
+            self.story = ("Past it", said + " Everybody is across.")
+
+    def after_trap(self, title, words, heard):
+        """It went off. If that was the last of them, the guards carry the party home."""
+        if not any(Hero(hero).standing for hero in self.adventure.heroes):
+            self.adventure.back_to_town(carried=True)
+            self.go_home(True)
+            return
+        self.tell(title, "\n\n".join(words), heard)
+
+    def lure(self):
+        """Make a noise and let whoever comes walk into it."""
+        came = traps.lure(self.cave, self.adventure.heroes)
+        if not came:
+            self.tell("Nobody comes", "You whistle, and wait. There is nobody left to hear it, or no way for them to come.")
+            return
+        band, battle, words = came
+        self.window.play("crash")
+        self.cave.angry = self.cave.angry or band.wander.talks
+
+        def is_over(winner):
+            self.finish_fight(winner, self.adventure.after_wandering(self.cave, band, battle), "In the tunnels")
+        if battle.winner:
+            gains = self.adventure.after_wandering(self.cave, band, battle)
+            self.refresh()
+            self.tell("Into the trap", "\n\n".join([words, *gains]))
+            return
+        self.refresh()
+        self.window.show(FightScreen(self.adventure, battle, ("Into the trap", words + "\n\n(Space to fight)"), is_over, self.title_screen))
 
     def look_round(self, room_before):
         """What to say after a step."""
@@ -439,6 +540,11 @@ class Explore:
 
     def search(self):
         hero, rolled, needs, found, heard = self.adventure.search(self.cave)
+        seen = traps.notice(self.cave, self.adventure.heroes, traps.near(self.cave))
+        if seen:
+            self.window.play("stuck", .3)
+            self.found_trap(*seen)
+            return
         name, where = hero["name"].split()[0], "the walls all round the room" if self.cave.room() else "the rock on both sides"
         words = f"{name} feels along {where}. Rolled {rolled}, needs {needs} or less. "
         if found:
@@ -576,6 +682,13 @@ class Explore:
             window.click_area(x0, TOP, x1, bottom, lambda key=key: self.key(window, key))
         if feud.can_plant(self.adventure, self.cave) and not self.coming:
             window.button(LEFT + 24, bottom - 56, LEFT + 324, bottom - 18, "L  Leave the Grenn's arrows", self.plant)
+            return
+        if traps.ahead(self.cave) and not self.coming:
+            able = traps.thief(self.adventure.heroes) is not None
+            for i, (words, do, can) in enumerate((("D  Disarm it", self.disarm, able), ("E  Edge past", self.edge_past, True),
+                                                  ("L  Lure one in", self.lure, True))):
+                x = LEFT + 24 + i * 200
+                window.button(x, bottom - 56, x + 188, bottom - 18, words, do, enabled=can)
             return
         if self.cave.jammed_ahead() and not self.coming:
             window.button(LEFT + 24, bottom - 56, LEFT + 244, bottom - 18, "F  Force the door", self.force)

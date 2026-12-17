@@ -67,6 +67,9 @@ def draw_squares(window, cave, squares, left, top, size):
                 (dx, dy), mx, my, far = WAYS[i], x + size / 2, y + size / 2, size * 0.95
                 window.polygon([(mx + dx * far, my + dy * far), (mx + dx * far * 0.6 + dy * 5, my + dy * far * 0.6 + dx * 5),
                                 (mx + dx * far * 0.6 - dy * 5, my + dy * far * 0.6 - dx * 5)], theme.INK)
+        if spot in cave.traps_known - cave.traps_gone:
+            for a, b in (((.25, .25), (.75, .75)), ((.75, .25), (.25, .75))):
+                window.line([(x + a[0] * size, y + a[1] * size), (x + b[0] * size, y + b[1] * size)], RED, 2.5)
         look = cave.looks_like(*spot)
         if look in ("door", "doorway"):
             middle, thick, upright = size / 2, size * 0.14, walls[0] == "rock"

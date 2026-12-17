@@ -57,3 +57,10 @@ def closer(battle, piece):
         return battle.way_closer(piece)
     ways = {piece.at: [], **battle.safe_ways(piece)}
     return min(ways.items(), key=lambda one: (away.get(one[0], 999), len(one[1])))[1]
+
+
+def shrink(battle, piece):
+    """The way to the square farthest from every hero."""
+    away = battle.away_from([hero.at for hero in battle.heroes if hero.standing])
+    ways = {piece.at: [], **battle.ways(piece)}
+    return max(ways.items(), key=lambda one: (away.get(one[0], 0), -len(one[1])))[1]

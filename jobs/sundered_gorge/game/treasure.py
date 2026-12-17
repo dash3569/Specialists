@@ -125,8 +125,20 @@ def ring():
     return p
 
 
-PAINT = {"coins": coins, "chest": chest, "hoard": hoard, "junk": junk, "pack": pack, "ring": ring}
-SIZES = {"coins": .12, "chest": .27, "hoard": .40, "junk": .62, "pack": .24, "ring": .13}    # height, like creatures.SIZES
+def trap():
+    """What the thief leaves in front of a trap: a chalk cross on the floor, and a small warning flag."""
+    p = Picture(44, 30, None)
+    p.line([(4, 27), (40, 18)], (226, 224, 214), 3)
+    p.line([(8, 18), (37, 28)], (226, 224, 214), 3)
+    p.line([(22, 23), (22, 2)], INK, 4)
+    p.line([(22, 22), (22, 3)], WOOD, 2)
+    p.polygon([(23, 2), (39, 7), (23, 13)], INK)
+    p.polygon([(24, 4), (36, 7), (24, 11)], (206, 60, 44))
+    return p
+
+
+PAINT = {"trap": trap, "coins": coins, "chest": chest, "hoard": hoard, "junk": junk, "pack": pack, "ring": ring}
+SIZES = {"trap": .24, "coins": .12, "chest": .27, "hoard": .40, "junk": .62, "pack": .24, "ring": .13}    # height, like creatures.SIZES
 made = {}                        # name -> rows
 
 
@@ -139,3 +151,10 @@ def treasures(level, taken=()):
                 made[find.look] = PAINT[find.look]().rows
             figures.append((*find.at, SIZES[find.look], made[find.look]))
     return figures
+
+
+def warnings(cave):
+    """Figures for the traps that were found and are still armed."""
+    if "trap" not in made:
+        made["trap"] = trap().rows
+    return [(x + .5, y + .5, SIZES["trap"], made["trap"]) for x, y in cave.traps_known - cave.traps_gone]

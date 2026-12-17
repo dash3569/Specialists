@@ -2,6 +2,7 @@
 from coiled_dark import COILED_DARK
 from grenn_caves import GRENN_CAVES
 from mire_mound import MIRE_MOUND
+from shrine import UPPER_SHRINE
 from tusk_hall import TUSK_HALL
 from warrens import WARRENS
 
@@ -10,6 +11,7 @@ LAIRS = (
     (GRENN_CAVES, "Higher up: grey raiders with bows, behind a guarded ledge. For a party of the second level."),
     (TUSK_HALL, "A hall as high as a church. Big, slow brutes and their boar. For a party of the third level."),
     (COILED_DARK, "A winding tunnel where something blind is listening. Tread softly. For a party of the fourth level."),
+    (UPPER_SHRINE, "The cult's own halls, at the very top, and what lies under them. Go in and out; nobody does it in one day. For the fifth level."),
 )
 
 # not in the gorge, and nobody has to be beaten there

@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "game"))
 import party  # noqa: E402
 import rules_tables as rules  # noqa: E402
 import spells  # noqa: E402
+import turning  # noqa: E402
 from adventure import Adventure, Cave  # noqa: E402
 from battle import Battle, far, ground, split, ways_out  # noqa: E402
 from creatures import residents  # noqa: E402
@@ -79,6 +80,9 @@ def act(battle):
                     continue
             spells.cast(battle, piece, name, best)
             return
+    if not turning.why_not(battle, piece) and sum(foe.body.kind.undead > 0 and not foe.fleeing for foe in battle.monsters) > 1:
+        turning.turn(battle, piece)
+        return
     tend = battle.tendable(piece)
     if tend and not piece.swings:
         battle.tend(piece, tend[0] if isinstance(tend, list) else tend)
@@ -116,6 +120,21 @@ def fight(level_map, room, heroes, scouted=False, easy=False):
     battle = Battle(heroes, foes, squares, start, level_map.low_roof, exits, out, easy)
     battle.scouted = scouted
     return play_out(battle)
+
+
+def trip(level_map, rooms, level, easy=False):
+    """Several rooms one after the other, with no rest between: the party drinks its potions and prays for healing. Returns the number won."""
+    heroes = grown(level)
+    for done, room in enumerate(rooms):
+        if fight(level_map, room, heroes, easy=easy).winner != "heroes":
+            return done
+        for healer in heroes:
+            if healer["class"] == "cleric" and healer["condition"] == "alive":
+                while any(spells.heal_outside(healer, one) for one in sorted(heroes, key=lambda one: one["hit_points"])):
+                    pass
+        if any(hero["condition"] == "dead" for hero in heroes):
+            return done + .5
+    return len(rooms)
 
 
 def play_out(battle):

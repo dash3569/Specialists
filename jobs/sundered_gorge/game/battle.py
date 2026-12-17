@@ -43,6 +43,7 @@ class Piece:
         self.tested = False          # a monster that has already checked its own nerve
         self.plan = None             # what a monster is about to do: the hero it goes for, or "run"
         self.gone = False            # out of the fight on their own feet; at is None then
+        self.prayed = False          # a cleric who has tried to turn the dead, see turning.py
         self.number = None           # a monster's place in creatures.residents()
 
     @property
@@ -197,9 +198,11 @@ class Battle:
                 if left <= 1:
                     del piece.effects[spell]
                     piece.images = 0 if spell == "mirror image" else piece.images
+                    if spell == "turned":
+                        piece.fleeing = False
                     if piece.standing:
                         self.log.append(f"{piece.name[0].upper()}{piece.name[1:]} " + (
-                            HELPLESS.get(spell) or f"loses the {spell}."))
+                            HELPLESS.get(spell) or ("turns round again!" if spell == "turned" else f"loses the {spell}.")))
         if self.round > 1:
             for piece in self.monsters:
                 piece.unaware = False
@@ -272,11 +275,12 @@ class Battle:
             return                                           # cornered, so they fight
         if not self.nerve_tested and len(self.monsters) * 2 <= self.band:
             self.nerve_tested = True
-            if self.nerve_breaks("Half of them are down"):
-                for piece in self.monsters:
+            brave = all(piece.body.kind.undead for piece in self.monsters)            # the dead fear nothing but a cleric
+            if not brave and self.nerve_breaks("Half of them are down"):
+                for piece in (one for one in self.monsters if not one.body.kind.undead):
                     piece.fleeing = True
         for piece in self.monsters:
-            if not piece.fleeing and not piece.tested and piece.body.hp < piece.body.max_hp * rules.MORALE_HURT_BELOW:
+            if not piece.fleeing and not piece.tested and not piece.body.kind.undead and piece.body.hp < piece.body.max_hp * rules.MORALE_HURT_BELOW:
                 piece.tested = True
                 piece.fleeing = self.nerve_breaks(f"{piece.name[0].upper()}{piece.name[1:]} is badly hurt")
 
@@ -708,6 +712,9 @@ class Battle:
             if way or way is not None and piece.at in self.exits:
                 piece.plan = "run"
                 return (piece, *self.run(piece))
+        if "turned" in piece.effects:
+            piece.plan = "run"                                   # no way out: as far from the holy sign as it can get
+            return (piece, *self.walk(piece, tactics.shrink(self, piece)))
         piece.plan, way = tactics.choose(self, piece)            # this is also for those who can't get away
         if not piece.plan:
             self.say_who_holds(piece)

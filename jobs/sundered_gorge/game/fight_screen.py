@@ -3,6 +3,7 @@ import math
 
 import spells
 import theme
+import turning
 from battle import WHILE, far
 from cave_art import dotted, light, stone
 from creatures import portrait
@@ -226,6 +227,10 @@ class FightScreen:
             else:
                 self.aim(spells.OIL)
                 return
+        elif name == "t":
+            self.casting = None
+            if self.turn_dead():
+                return
         elif name == "d":
             self.casting = None
             if self.drink():
@@ -392,6 +397,19 @@ class FightScreen:
         words = spells.drink(self.battle, hero)
         self.window.play("heal")
         self.say(f"{hero.name} {'drinks a potion' if friend is hero else f'gives {friend.name} a potion'}", words)
+        self.carry_on()
+        return True
+
+    def turn_dead(self):
+        """A cleric holds up the holy sign."""
+        hero = self.battle.active
+        reason = turning.why_not(self.battle, hero)
+        if reason:
+            self.say("Not now", reason)
+            return False
+        words = turning.turn(self.battle, hero)
+        self.window.play("magic")
+        self.say("The holy sign", words)
         self.carry_on()
         return True
 
@@ -592,11 +610,12 @@ class FightScreen:
         else:
             other = battle.next_weapon(battle.active) if active else None
             magic = (("C", "cast"),) if active and spells.prepared(battle.active) else ()
+            holy = (("T", "turn the dead"),) if active and not turning.why_not(battle, battle.active) else ()
             oil = (("O", "oil"),) if active and not battle.active.swings and spells.oil_left(battle) else ()
             drink = (("D", "drink"),) if active and spells.potion_for(battle, battle.active) else ()
             tend = (("B", "bandage"),) if active and any(piece.body.bleeding for piece in battle.heroes) else ()
             draw_keys(window, (("Click", "walk, attack"), ("Space", "again"), ("Tab", "next hero"),
-                               ("W", f"take {full_name(other)}" if other else "weapon"), *magic, *oil, *drink, *tend,
+                               ("W", f"take {full_name(other)}" if other else "weapon"), *magic, *holy, *oil, *drink, *tend,
                                ("R", "run"), ("E", "end"), ("Esc", "menu")))
 
     def clicked(self, spot):

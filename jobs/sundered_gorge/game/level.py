@@ -29,7 +29,8 @@ Master = namedtuple("Master", "room level words")
 # who walks about. count, gold: dice (gold may be None). home: the room they come from, or None. look: how they look if
 # they have no home. talks: can be talked to.
 Wander = namedtuple("Wander", "kind count home look gold talks")
-Trap = namedtuple("Trap", "at name found sprung damage")
+# found: what the thief sees. sprung: what happens. all: it hits everybody, not just one.
+Trap = namedtuple("Trap", "at name found sprung damage all", defaults=(False,))
 
 
 class Level:

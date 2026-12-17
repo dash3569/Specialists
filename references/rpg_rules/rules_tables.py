@@ -420,7 +420,7 @@ STORE_NOTES = {
     "healing potion": "Gives 2 to 9 hit points back. Anybody can drink it, in a fight too (D).",
     "flask of oil": "Burns. Throw it in a fight (O): 1 to 6 damage where it lands, and 1 to enemies beside that.",
     "torch": "Your torches don't burn down, so you won't need more for now.",
-    "rope": "It has no use in the lairs yet.",
+    "rope": "Helps everybody to edge past a trap. One is enough.",
     "rations": "For a night outside: one for each hero, and spells come back as in a bed.",
 }
 # ---------------------------------------------------------------- the wilds (OUR RULES, all of them)
@@ -432,6 +432,13 @@ ROAD_DIE, ROAD_UP_TO, ROAD_UP_TO_DARK, CAMP_UP_TO = "1d6", 1, 2, 2
 TOLL, SNEAK_BONUS = 8, 25        # the gang at the ford: gold for a day, and what is added to "move quietly" (twice in the dark)
 GUIDE_PRICE, MIRE_POTION, MIRE_SCROLL = 40, 28, 220      # what the elder of the Mire-folk asks, in gold
 VENOM_FOR = "1d4"                # rounds that a spider's bite stops somebody who doesn't save (kind "death")
+
+# ---------------------------------------------------------------- traps (OUR RULES; the thief's skill is from the book)
+TRAP_BONUS = 25                  # added to "find traps" for noticing one, and for disarming it: they are old and wet
+TRAP_SLIP = 40                   # who misses the disarming roll by more than this sets it off
+TRAP_SAVE = "wand"               # whoever saves takes half
+TRAP_ON_MONSTERS = 2             # they don't see it coming: the damage counts so many times
+ROPE_BONUS = 4                   # on the d20 for edging past, which needs the clumsiest hero's Dexterity or less
 
 # A burning flask always lands where it is thrown. range: fight squares.
 OIL = {"range": (4, 0), "reach": 1, "damage": "1d6", "splash": 1}

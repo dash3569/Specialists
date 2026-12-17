@@ -138,6 +138,15 @@ def deserter(role):
                   weapon="sword" if role == "deserter sword" else "bow")
 
 
+def cultist(role):
+    """The people of the Drowned Lantern: wet green robes."""
+    if role == "shrine warden":
+        return person((44, 82, 84), (120, 240, 190), hair=(188, 190, 186), robe=True, weapon="staff")
+    if role == "lantern guard":
+        return person((58, 92, 86), (120, 240, 190), helmet=True, hair=(60, 50, 44))
+    return person((74, 104, 92), (150, 200, 170), hood=(52, 76, 70), beard=False, robe=True, weapon="mace" if role == "acolyte" else "sword")
+
+
 def risen(role="risen"):
     """Bones in rags, with a cold light in the eyes. role: "risen", or "risen guard" with a helmet and a sword."""
     guard = role == "risen guard"
@@ -232,11 +241,14 @@ def frog(role):
 
 
 # looks that always belong to one kind of monster, see creatures.residents()
-KINDS = {"mire elder": "mire-folk elder"}
+KINDS = {"risen": "risen", "risen guard": "risen guard", "acolyte": "acolyte", "acolyte hook": "acolyte", "lantern guard": "lantern guard",
+         "shrine warden": "shrine warden", "mire elder": "mire-folk elder"}
 PAINT = {"mire spear": lambda: frog("mire spear"), "mire elder": lambda: frog("mire elder"), "risen": risen, "risen guard": lambda: risen("risen guard"),"wolf": lambda: hound("wolf"), "dog": lambda: hound("dog"), "spider": spider,
+         **{role: (lambda role=role: cultist(role)) for role in ("acolyte", "acolyte hook", "lantern guard", "shrine warden")},
          **{role: (lambda role=role: deserter(role)) for role in ("deserter sword", "deserter bow", "sergeant")}}
 # the part of the picture that is the head, for the fight grid
 HEAD = {"mire spear": (4, 0, 60, 48), "mire elder": (4, 0, 60, 48), "wolf": (0, 0, 44, 40), "dog": (0, 0, 44, 40), "spider": (8, 8, 60, 56)}
-SIZES = {"mire spear": .74, "mire elder": .82, "risen": .95, "risen guard": 1.0, "wolf": .72, "dog": .58, "spider": .62, "deserter sword": .98, "deserter bow": .98, "sergeant": 1.04}
+SIZES = {"mire spear": .74, "mire elder": .82, "risen": .95, "risen guard": 1.0, "wolf": .72, "dog": .58, "spider": .62, "deserter sword": .98, "deserter bow": .98, "sergeant": 1.04,
+         "acolyte": .96, "acolyte hook": .96, "lantern guard": 1.02, "shrine warden": 1.15}
 PERSON = (6, 0, 54, 42)
 BEASTS = ("wolf", "dog", "spider")

@@ -334,6 +334,24 @@ stand((17, 11), 0, "26_coils_ahead"); keys("Up"); fight = w.screen; assert type(
 for foe in fight.battle.monsters: foe.body.hp = 1
 assert play_fight("26_wyrm") == "heroes"; keys("space"); assert w.screen is cave; shot("26_wyrm_beaten")
 w.show(town); w.screen.leaving = False
+# ---- the upper shrine
+def well():
+    for hero in game.heroes: hero["hit_points"], hero["spells_prepared"], hero["condition"] = hero["max_hit_points"], list(game.spells[hero["id"]]), "alive"
+well(); click("gate"); lair(4); cave = w.screen; shot("30_way_in"); cave.cave.beaten.add("the porch"); cave.refresh()
+percent = rules_tables.percent; rules_tables.percent = lambda chance: True
+stand((7, 15), 3, "30_before_trap"); keys("Up"); shot("30_trap_found"); keys("m"); shot("30_trap_map"); keys("m"); real = rules_tables.roll
+rules_tables.roll = lambda dice: 99 if dice == "1d100" else real(dice); keys("d"); shot("30_slip"); rules_tables.roll = real; well()
+cave.cave.beaten.add("the lantern hall"); cave.cave.opened.update({(8, 3), (18, 3)}); cave.refresh()
+stand((8, 3), 3, "30_stairs_door"); keys("Up"); shot("30_stone_found"); keys("l"); shot("30_lured")
+if w.screen is not cave: w.show(cave); cave.refresh()
+rules_tables.percent = lambda chance: False; stand((19, 3), 1, "30_spear_ahead"); keys("Up"); shot("30_speared"); rules_tables.percent = percent; well(); cave.cave.beaten.discard("the lantern hall"); cave.refresh()
+cave.cave.at, cave.cave.facing, cave.cave.visited = (7, 9), 3, set(); cave.stand(); cave.walk("up"); fight = w.screen
+wait(.5); fight = w.screen; assert type(fight).__name__ == "FightScreen"; shot("30_chapel"); keys("space"); settle()
+for _ in range(40):
+    if fight.battle.turn == "heroes" and not fight.next and fight.battle.active.body.character["class"] == "cleric": break
+    keys("e") if fight.battle.turn == "heroes" else None; settle()
+shot("30_can_turn"); keys("t"); shot("30_turned"); settle(); shot("30_they_run"); w.show(cave)
+stand((13, 6), 0, "30_hall"); cave.cave.at, cave.cave.facing = (13, 6), 0; cave.stand(); keys("Up"); shot("30_hall_fight"); w.show(town); w.screen.leaving = False
 # ---- the wilds
 for hero in game.heroes: hero["hit_points"], hero["spells_prepared"], hero["gold"] = hero["max_hit_points"], list(game.spells[hero["id"]]), 50.0
 w.show(town); click("gate"); wild = w.screen; painted(); shot("28_gate"); keys("Return"); painted(); shot("28_toll"); keys("p"); shot("28_paid")

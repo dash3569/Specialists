@@ -17,7 +17,7 @@ from thornwatch import Thornwatch
 from warrens import WARRENS
 from wilds_screen import Wilds
 
-CAVE = "up up up up up up left right down f f h t c m s p".split()
+CAVE = "up up up up up up left right down f f h t c m s p d e l".split()
 FIGHT = "space space space space space space up left down right tab w b d o r e c 1 2 3".split()
 TOWN = "up down left right return return tab c".split()
 WILDS = "up down left right return return return return c f h t p s".split()

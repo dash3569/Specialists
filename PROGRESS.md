@@ -9,7 +9,7 @@ step. Leave it alone and keep it out of commits.
 **Not part of the RPG, and not cut off:** on 2026-12-15 the owner had Star Swarm (`jobs/star_swarm/`) rewritten, and
 `tools/harness.py` now clicks Start in the games it tests. Finished, tested and committed.
 `rules/tkinter_games.md` also shows as changed: lessons written by the specialists, not by the RPG work. Not committed.
-**Next step:** milestone 5, step 4. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
+**Next step:** milestone 5, step 5. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
 first, so ask now and then how hard it feels, and fix what they find.
 On 2026-12-17 the owner went to bed and asked Claude to complete the whole RPG without stopping between steps or milestones.
 Still test, log, commit and push after every step, and list every choice made for the owner to check.
@@ -27,7 +27,7 @@ Saving comes first, so that nothing the owner plays is lost any more.
 - [x] 1. Saving: several slots, from the town menu and by itself on coming home; loading from the title; export and import
 - [x] 2. The wilds: travelling with outdoor pictures, the ford, the Weeping Wood, encounters on the way
 - [x] 3. The Mire-folk mound
-- [ ] 4. The upper shrine: acolytes, risen dead and turning them, traps
+- [x] 4. The upper shrine: acolytes, risen dead and turning them, traps
 - [ ] 5. The crypts
 - [ ] 6. The drowned level and the Lantern-Keeper
 - [ ] 7. The traitor (different every game), the clues and the ending
@@ -151,6 +151,9 @@ The owner said no to a loot screen with drops from every monster: don't build it
   `Explore(outside=...)` is told when the party walks out of a lair. `Battle.outdoors` makes a fight on grass.
 - The mound: `mire_mound.py` (the lair, what is traded) and `mire_trade.py` (the screen). `Level.friendly` and `stores`, `Cave.friends`:
   who talks is a guest until something is taken from a storeroom. New lairs say who stands where in `Level.people`.
+- The shrine: `shrine.py` has the maps. `traps.py` has the rules for traps (found, disarmed, edged past, lured into), `Explore` the
+  keys (D, E, L); `Cave.traps_known`, `traps_gone` and `traps_passed` are saved. `turning.py`: the cleric and the dead (T in a fight);
+  `Kind.undead` says how hard they are to turn. `tests/balance.py` has `trip()`: several rooms with no rest between.
 - `Adventure.guests`: imported heroes. Use `learners()` wherever somebody gains experience, gold or things.
 - The Coiled Dark (`coiled_dark.py`): `Level.hunter` is somebody who hunts by sound. `wandering.listen()` and `how_near()` keep
   count in `Cave.noise`; numbers are the WYRM_ ones in rules_tables. Q creeps, N throws a noise (costs a spell).
@@ -176,6 +179,14 @@ Not needed for step 1. Ask before the step that needs them:
 - The sounds, except harsh or buzzy ones: the first door creak had to go. An AI can't hear, so ask.
 
 ## Log
+- 2026-12-17 (Claude, overnight): milestone 5 step 4, the upper shrine. My choices: a thief gets one look at each trap just before
+  the party walks into it, and more by searching (S); their book chance plus 25. Then: D disarm (a bad miss sets it off), E edge past
+  (the clumsiest hero rolls Dexterity; a rope gives +4, so rope is worth buying now), L lure somebody in (double damage, and the
+  rest are surprised). A trap that has gone off is used up. A party that all falls to a trap is carried home as after a lost fight.
+  Turning the dead (T) costs the cleric's turn, once a fight, by the rule book's table; the dead never lose their nerve otherwise.
+  The warden holds the stairs, but a secret door in the bone chapel goes round them. The stairs lead nowhere until step 5.
+  Measured: a rested party of level 5 wins any one room; storming porch, nave and hall without rest works 70 times in 100 at level 5,
+  23 at level 4, 93 at level 6. Unit tests, full check and play-through passed, pictures looked at. Not played by hand.
 - 2026-12-17 (Claude, overnight): milestone 5 step 3, the Mire-folk mound in the marsh. My choices: talking to the sentries always
   works, and makes the party guests; the elder trades a guide (40 gold: a dry way from the marsh to the gorge, past the ford),
   potions (28) and one third-level scroll (220), and warns about the shrine. A thief can rob their store; then the whole mound

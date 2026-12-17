@@ -16,7 +16,7 @@ from parts import VIEW, draw_cards, draw_keys, draw_story, draw_wilds
 from pixels import Picture
 from sheet import Sheet
 
-MOUTHS = ((76, 101), (46, 72), (32, 122), (198, 92))     # where the caves of LAIRS are in the picture of the gorge
+MOUTHS = ((76, 101), (46, 72), (32, 122), (198, 92), (214, 35))     # where the caves of LAIRS are in the picture of the gorge
 LOW, HIGH = 480, 430                                     # the two rows of buttons
 GATE_SHUT = "The gate is shut. A lantern swings over the wall. \"Come back when it's light!\" calls a guard, and then, more " \
             "quietly: \"Or is somebody dropping {bribe} gold?\""
@@ -63,7 +63,7 @@ class Wilds(Menu):
             rows += self.row(HIGH, [("mound", "Into the mound", lambda: self.enter(MIRE_MOUND), True)])
         if game.place == wilds.GORGE:
             for i, ((level, _), (x, y)) in enumerate(zip(LAIRS, MOUTHS)):
-                x0 = max(26, 18 + x * theme.PIXEL - 85)
+                x0 = min(654, max(26, 18 + x * theme.PIXEL - 85))
                 rows.append(Button(f"lair {i}", x0, 20 + y * theme.PIXEL, x0 + 170, 48 + y * theme.PIXEL, level.name,
                                    lambda level=level: self.enter(level), size=13))
         return rows
