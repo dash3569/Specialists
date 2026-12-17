@@ -68,7 +68,7 @@ class Combat(unittest.TestCase):
         self.pip.character.give_weapon("sling", in_hand=True)
         near = self.roll_strike(self.pip, self.foe, 9, distance_ft=35)
         far = self.roll_strike(self.pip, self.foe, 9, distance_ft=36)
-        self.assertEqual((near.bonus, near.damage, far.bonus, far.damage), (5, 3, 3, 0))
+        self.assertEqual((near.bonus, near.damage, far.bonus, far.damage), (6, 3, 4, 0))
 
     def test_monsters_and_extra_attacks(self):
         self.bram.character["level"] = 3

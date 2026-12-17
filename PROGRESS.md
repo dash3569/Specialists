@@ -199,7 +199,10 @@ Not needed for step 1. Ask before the step that needs them:
 ## Log
 - 2026-12-17 (Claude): the owner still found rolled scores low and chose: three dice, every 1, 2 and 3 rolled again
   (`ABILITY_LEAST_DIE`). Scores are 12 to 18 and average 15 (it was 13). All races and classes stay possible. The ready-made
-  party is unchanged, so heroes rolled up are now usually better than they are.
+  party got the same at the owner's wish: each hero's scores add up to 90, the average of a rolled one, best where the job
+  needs it. Measured at level 1 (pretend party, rested): the warrens were already won every time, the Grenn captain's hall went
+  from 97 to 100 in 100, the Tusk warlord from about 50 to about 60. The whole-fights test now sends in hurt heroes one time in three,
+  because healthy ones no longer lost any.
 - 2026-12-17 (Claude): the owner asked for a desktop launcher: `~/Desktop/The Sundered Gorge.desktop`, icon `sundered_gorge_icon.png` (the
   torch from the mock-up). It names the game folder's full path, so change it if the project moves. Started from its own settings on an
   invisible screen: the title came up. Also removed a stray old copy of `parts.py` with a garbled name, left by a typo of mine.

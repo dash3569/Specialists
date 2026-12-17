@@ -556,9 +556,11 @@ class WholeFights(unittest.TestCase):
                              for dx, dy in ((0, 1), (1, 0), (0, -1), (-1, 0)))
                 if WARRENS.room_at(*spot) or not beside:
                     continue
-                for _ in range(3):
+                for go in range(3):
                     heroes = party.ready_made()
                     for hero in heroes:
+                        if go == 2:                      # badly hurt, so that the monsters win now and then
+                            hero["hit_points"] = 1
                         mine = [name for name in spells.WORK if rules.SPELLS[name]["class"] == hero["class"]]
                         hero["spells_prepared"] = random.choices(mine, k=3) if mine else []
                     made = Battle.in_room(cave, room, spot, heroes)

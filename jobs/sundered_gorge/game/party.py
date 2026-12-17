@@ -228,15 +228,15 @@ def new_spells():
 
 
 # ---------- the ready-made four ----------
-# Scores are before the race's changes, in the order STR INT WIS DEX CON CHA.
+# Scores are before the race's changes, in the order STR INT WIS DEX CON CHA. Each adds up to 90, the average of a rolled hero.
 READY_MADE = (
-    ("Bram Holloway", "human", "fighter", (17, 10, 11, 15, 16, 12), 30, "Old soldier. Stands in front.",
+    ("Bram Holloway", "human", "fighter", (17, 13, 13, 16, 17, 14), 30, "Old soldier. Stands in front.",
      {"skin": "#d6a076", "hair": "#543620", "long_hair": False, "beard": True, "head": "helmet", "clothes": "#808694"}),
-    ("Dorra Flint", "dwarf", "cleric", (14, 10, 14, 12, 15, 12), 20, "Heals, scolds, and fears nothing dead.",
+    ("Dorra Flint", "dwarf", "cleric", (15, 13, 17, 14, 17, 14), 20, "Heals, scolds, and fears nothing dead.",
      {"skin": "#dea07c", "hair": "#ba5422", "long_hair": True, "beard": False, "head": "none", "clothes": "#cec8b4"}),
-    ("Ilyen Vale", "elf", "magic-user", (9, 17, 10, 15, 16, 13), 40, "Curious about all the wrong books.",
+    ("Ilyen Vale", "elf", "magic-user", (13, 18, 14, 16, 16, 13), 40, "Curious about all the wrong books.",
      {"skin": "#ecccac", "hair": "#e2d6a0", "long_hair": True, "beard": False, "head": "none", "clothes": "#424aa0"}),
-    ("Pip Tansy", "halfling", "thief", (12, 13, 9, 16, 15, 14), 50, "Goes first, quietly. Comes back richer.",
+    ("Pip Tansy", "halfling", "thief", (15, 14, 13, 17, 16, 15), 50, "Goes first, quietly. Comes back richer.",
      {"skin": "#e2ac7e", "hair": "#6e421e", "long_hair": False, "beard": False, "head": "hood", "clothes": "#48683a"}),
 )
 # What they have on top of the gear in KITS (the owner found them too weak without it): a potion each, and this.

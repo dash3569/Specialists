@@ -62,7 +62,7 @@ class After(unittest.TestCase):
         self.game.loot = 102
         self.game.back_to_town()
         self.assertEqual([hero["gold"] - was for hero, was in zip(self.game.heroes, before)], [25.5] * 4)
-        self.assertEqual((self.dorra["experience"], self.game.loot, self.game.day), (25, 0, 2))
+        self.assertEqual((self.dorra["experience"], self.game.loot, self.game.day), (28, 0, 2))      # 10% more: her wisdom
         self.assertIn("25.5 gold each", self.game.news[0])
         self.game.back_to_town()
         self.assertEqual(self.game.news, [])
