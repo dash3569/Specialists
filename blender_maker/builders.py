@@ -118,43 +118,119 @@ def rock(size, colors, style, seed):
             face.use_smooth = False
 
 
-def tree(size, colors, style, seed):
+def tree(size, colors, style, seed, crooked=0.3, age=0.5, leaves=0.8, extras="none"):
     random.seed(seed)
     bark, leaf = colors
-    high = {"tall": 3.4, "dead": 2.4}.get(style, 2.0) * size
-    thick = 0.36 * size
-    spots, at, lean = [], (0, 0, -0.05 * size), (random.uniform(-0.12, 0.12), random.uniform(-0.12, 0.12))
-    for x, y, angle in around(5, 0.3 * size):             # roots
-        beam((x * 0.2, y * 0.2, 0.28 * size), (x * random.uniform(1, 1.3), y * random.uniform(1, 1.3), -0.03 * size), 0.2 * size, 0.07 * size, color=shade(bark, -0.06), name="root")
-    for i in range(4):                                    # the trunk bends a little
-        up = (at[0] + lean[0] * size * random.uniform(0.2, 1.6), at[1] + lean[1] * size * random.uniform(0.2, 1.6), high * (i + 1) / 4)
-        beam(at, up, thick * (1 - 0.15 * i), thick * (1 - 0.15 * (i + 1)), color=bark, name="trunk")
-        ball(thick * (1 - 0.15 * (i + 1)) * 1.02, up, color=bark, name="knot")
-        at = up
-    def branch(start, way, long, wide, left):
-        end = [start[k] + way[k] * long for k in range(3)]
-        beam(start, end, wide, wide * 0.6, color=shade(bark, random.uniform(-0.06, 0.06)), sides=7, name="branch")
-        ball(wide * 0.62, end, color=bark, detail=2, name="knot")
+    full, moss, mushrooms = leaves, extras in ("moss", "both"), extras in ("mushrooms", "both")
+    fruit = "#c2362c" if extras == "fruit" else None
+    if style == "birch":
+        bark = "#e2ddd2"
+    high = {"tall": 3.6, "birch": 3.6, "willow": 2.1, "dead": 2.1}.get(style, 1.75) * size
+    thick = (0.14 + 0.16 * age) * size * (0.55 if style == "birch" else 0.8 if style == "tall" else 1)
+    tips = []
+    def wander(start, way, long, wide, steps, bend, lift):
+        """A path that bends, and how wide it is along the way."""
+        path, wides, p, d = [Vector(start)], [wide], Vector(start), Vector(way).normalized()
+        for i in range(steps):
+            d = (d + Vector((random.uniform(-1, 1), random.uniform(-1, 1), random.uniform(-0.6, 0.6))) * bend + Vector((0, 0, lift))).normalized()
+            p = p + d * long / steps
+            path.append(p.copy()); wides.append(wide * (1 - 0.6 * (i + 1) / steps))
+        return path, wides, d
+    def limb(start, way, long, wide, left):
+        path, wides, d = wander(start, way, long, wide, 4, 0.16 + 0.42 * crooked, 0.1 if style != "dead" else 0.04)
+        tube(path, wides, shade(bark, random.uniform(-0.06, 0.06)), sides=8 if left else 6, turn=random.random() * 9, name="branch")
         if left:
-            for _ in range(2 if style != "dead" else 3):
-                new = [way[0] + random.uniform(-0.8, 0.8), way[1] + random.uniform(-0.8, 0.8), way[2] + random.uniform(-0.1, 0.6)]
-                far = math.sqrt(sum(c * c for c in new))
-                branch(end, [c / far for c in new], long * 0.68, wide * 0.6, left - 1)
+            for k in range(random.choice((2, 3)) if style != "dead" else 3):
+                at = path[random.choice((2, 3, 4))] if k else path[4]
+                spread = Vector((random.uniform(-1, 1), random.uniform(-1, 1), random.uniform(-0.15, 0.75)))
+                limb(at, d * 0.75 + spread * 0.85, long * random.uniform(0.5, 0.72) * (1 if style == "dead" else 0.5), wide * (0.4 if k else 0.42), left - 1)
         else:
-            spots.append(end)
-    count = 5
+            tips.append((path[-1], long))
+        if left == 1: tips.append((path[-1], long))
+    lean = Vector((random.uniform(-1, 1), random.uniform(-1, 1), 0)) * 0.35 * crooked
+    trunk, wides, d = wander((0, 0, -0.04 * size), lean * 0.5 + Vector((0, 0, 1)), high, thick, 6, 0.04 + 0.26 * crooked, 0.22)
+    trunk[1].x, trunk[1].y = trunk[1].x * 0.3, trunk[1].y * 0.3          # it leaves the ground straight up
+    trunk.insert(0, Vector((0, 0, -0.35 * size)))
+    wides = [thick * 1.02] + [thick * (1 - 0.5 * i / 6) for i in range(7)]
+    tube(trunk, wides, bark, sides=16, flare=0.0, turn=seed, name="trunk")
+    trunk = trunk[1:]
+    for x, y, angle in around(5 + int(3 * age), 1):          # roots that run down the trunk and into the ground
+        a = math.radians(angle) + random.uniform(-0.3, 0.3) + seed; w = Vector((math.cos(a), math.sin(a), 0)); s2 = Vector((-w.y, w.x, 0)) * random.uniform(-0.5, 0.5)
+        far = thick * random.uniform(1.3, 2.3) * (0.75 + 0.6 * age)
+        tube([w * thick * 0.35 + Vector((0, 0, thick * 2.6)), w * thick * 0.72 + Vector((0, 0, thick * 1.1)), w * (thick + far * 0.35) + s2 * far * 0.2 + Vector((0, 0, thick * 0.22)), w * (thick + far) + s2 * far + Vector((0, 0, thick * 0.03))],
+             [thick * 0.42, thick * 0.5, thick * 0.34, thick * 0.05], shade(bark, random.uniform(-0.07, 0.04)), sides=10, turn=a, name="root")
+    if style == "birch":
+        for i in range(26):
+            k = random.uniform(0.3, 5.6); i0 = int(k); p = trunk[i0].lerp(trunk[i0 + 1], k - i0); r = thick * (1 - 0.5 * k / 6)
+            a = random.uniform(0, 360)
+            box((0.02 * size, r * random.uniform(0.6, 1.2), random.uniform(0.015, 0.05) * size), tuple(p + Vector((math.cos(math.radians(a)), math.sin(math.radians(a)), 0)) * r * 0.97), (0, 0, a), "#33302e", bevel=0, name="mark")
+    for wood in ("trunk", "root"): flat_bottom(wood)
+    count = {"birch": 11, "tall": 9, "dead": 6}.get(style, 6)
     for i in range(count):
-        a = i * math.tau / count + random.uniform(-0.3, 0.3)
-        level = random.uniform(0.72, 0.98)
-        start = (at[0] * level, at[1] * level, high * level)
-        branch(start, (math.cos(a) * 0.75, math.sin(a) * 0.75, 0.62), 0.75 * size, 0.15 * size, 2 if style == "dead" else 1)
+        a = i * 2.4 + random.uniform(-0.35, 0.35)
+        part = {"birch": 0.4, "tall": 0.5, "dead": 0.5}.get(style, 0.66); part += (1 - part) * i / (count - 1)
+        k = min(5.99, part * 6); p = trunk[int(k)].lerp(trunk[int(k) + 1], k - int(k))
+        long = {"birch": 0.8 * (1.35 - part), "tall": 1.15 * (1.5 - part), "dead": 1.15, "willow": 1.0}.get(style, 1.15) * size * random.uniform(0.85, 1.1)
+        up = 0.85 if style in ("birch",) else 0.55 + 0.5 * (part - 0.6)
+        limb(p, (math.cos(a), math.sin(a), up), long, thick * (0.42 if style != "birch" else 0.3), 2 if style == "dead" else 1)
+    limb(trunk[-1], d, 0.7 * size, thick * 0.48, 1)
     if style == "dead":
-        return
-    top = (at[0], at[1], high + 0.75 * size)
-    for number, spot in enumerate([top, (at[0], at[1], high + 0.2 * size)] + spots):
-        wide = (1.9 if number < 2 else random.uniform(1.05, 1.45)) * size
-        ball((wide, wide, wide * 0.78), spot, (0, 0, random.uniform(0, 360)), shade(leaf, 0.22 * (spot[2] - high) / size - 0.06 + random.uniform(-0.07, 0.07)),
-             lumpy=0.7, detail=3, seed=seed * 50 + number, rough=0.95, name="leaves")
+        p = trunk[2]; a = -0.8                                  # a dark hollow
+        ball((0.5 * thick, 0.9 * thick, 1.5 * thick), tuple(p + Vector((math.cos(a), math.sin(a), 0)) * thick * 0.72), (0, 0, math.degrees(a)), "#15100d", name="hollow")
+    clumps = []
+    if full > 0 and style != "dead":
+        random.shuffle(tips)
+        keep = tips[:max(3, int(len(tips) * min(1, 0.35 + 0.65 * full)))]
+        base = {"birch": 0.33, "tall": 0.46, "willow": 0.5}.get(style, 0.55) * size
+        middle = trunk[-1] + Vector((0, 0, 0.15 * size))
+        for p, long in keep:
+            if style != "birch":
+                p = p.lerp(middle, 0.28)                       # keeps the crown together
+            p.z = max(p.z, high * (0.8 if style != "tall" else 0.62)) if style != "birch" else p.z
+            r = base * random.uniform(0.6, 1.1) * (0.75 + 0.3 * full)
+            clumps.append((tuple(p + Vector((0, 0, 0.1 * size))), (r, r * random.uniform(0.85, 1.1), r * 0.68)))
+        if style != "birch":
+            top = trunk[-1]
+            for _ in range(int(9 * full)):
+                r = base * random.uniform(0.7, 1.15)
+                clumps.append((tuple(top + Vector((random.uniform(-0.75, 0.75), random.uniform(-0.75, 0.75), random.uniform(0.1, 0.75))) * size), (r, r, r * 0.75)))
+        foliage(clumps, leaf, leaf=0.15 * size * (0.75 if style == "birch" else 1))
+    if style == "willow":                                       # hanging curtains
+        verts, faces, kinds = [], [], []
+        shades = [shade(leaf, v) for v in (-0.3, -0.15, 0.0, 0.15, 0.3)]
+        for c, r in clumps:
+            for _ in range(11):
+                a = random.uniform(0, math.tau); x, y = c[0] + math.cos(a) * r[0] * 0.95, c[1] + math.sin(a) * r[1] * 0.95
+                z, end = c[2] + random.uniform(-0.1, 0.15) * size, random.uniform(0.45, 1.5) * size
+                drift = Vector((math.cos(a), math.sin(a), 0)) * 0.10
+                tone = random.randrange(5)
+                while z > end:
+                    for s in (-1, 1):
+                        b = random.uniform(0, math.tau); w = Vector((math.cos(b), math.sin(b), 0)); q = Vector((x, y, z)); n = len(verts)
+                        tip = q + w * 0.07 * size * s + Vector((0, 0, -0.15 * size)); cross = Vector((-w.y, w.x, 0)) * 0.026 * size
+                        mid = q.lerp(tip, 0.5)
+                        verts += [q, mid + cross, tip, mid - cross]; faces.append((n, n + 1, n + 2, n + 3))
+                        kinds.append(max(0, min(4, tone + random.choice((-1, 0, 0, 1)))))
+                    x += drift.x * 0.085 * size; y += drift.y * 0.085 * size; z -= 0.075 * size
+        data = bpy.data.meshes.new("curtain"); data.from_pydata([tuple(v) for v in verts], [], faces)
+        for one in shades: data.materials.append(paint(one, 0.8))
+        data.polygons.foreach_set("material_index", kinds)
+        bpy.context.scene.collection.objects.link(bpy.data.objects.new("curtain", data))
+    if fruit:
+        for c, r in clumps:
+            for _ in range(3):
+                a, z = random.uniform(0, math.tau), random.uniform(-0.5, 0.4); f = math.sqrt(1 - z * z)
+                ball(0.13 * size, (c[0] + math.cos(a) * f * r[0] * 1.04, c[1] + math.sin(a) * f * r[1] * 1.04, c[2] + z * r[2]), color=fruit, rough=0.35, detail=2, name="fruit")
+    if moss:
+        for _ in range(26):                                     # moss on the trunk and roots
+            k = random.uniform(0.0, 3.2); p = trunk[int(k)].lerp(trunk[int(k) + 1], k - int(k)); r = thick * (1 - 0.5 * k / 6)
+            a = random.uniform(0, math.tau)
+            ball((0.2 * size, 0.2 * size, 0.28 * size), tuple(p + Vector((math.cos(a), math.sin(a), 0)) * r * 1.0), color=random.choice(("#6f8a3a", "#5f7a34", "#82984a")), lumpy=0.5, detail=3, seed=a, rough=1, name="moss")
+    if mushrooms:
+        for _ in range(9):
+            a, far = random.uniform(-2.4, 0.7), thick * random.uniform(2.2, 3.8); x, y, h = math.cos(a) * far, math.sin(a) * far, random.uniform(0.08, 0.2) * size
+            cylinder(h * 0.16, h, (x, y, h / 2), color="#e8dcc4", sides=8, name="stem")
+            lathe([(0, h * 0.8), (h * 0.5, h * 0.82), (h * 0.42, h * 1.08), (h * 0.2, h * 1.25), (0, h * 1.3)], (x, y, 0), color=random.choice(("#b8402e", "#c8643a")), sides=12, name="cap")
 
 
 def pine(size, colors, style, seed):
@@ -427,8 +503,14 @@ def chest(size, colors, style, seed):
 # For each builder: its colours (names and their hex codes), its styles (the first is the normal one) and other words for it
 WOODS = {"oak": ("#9a6a3c", "#4b4e55"), "dark": ("#5d3f28", "#3d4046"), "pale": ("#c49a66", "#5c5f66"), "red": ("#8f4030", "#3d4046"),
          "gold": ("#7a4a2a", "#c9a24a")}
-LEAVES = {"green": ("#6b4a30", "#5d8f3c"), "dark": ("#4a3626", "#3c6636"), "autumn": ("#5d4230", "#d07a2c"), "red": ("#5d4230", "#b0402c"),
-          "pink": ("#54403a", "#e49ab4"), "yellow": ("#6b4a30", "#d8b23c")}
+LEAVES = {"green": ("#6e5038", "#5f8f3a"), "dark": ("#4a4038", "#3f6e36"), "autumn": ("#574030", "#d27a2a"), "red": ("#574030", "#b0402c"),
+          "pink": ("#4e3a36", "#eaa2bc"), "yellow": ("#6b4a30", "#d8b23c"), "swamp": ("#4f4a3c", "#76803c"), "purple": ("#4a3c48", "#8d62b8")}
+# More dials than size, color and style: {dial: {choice: its value}}. The normal choice of each is in NORMAL.
+TREE_DIALS = {"crooked": {"straight": 0.1, "slightly": 0.3, "crooked": 0.65, "twisted": 1.0},
+              "age": {"young": 0.15, "grown": 0.5, "old": 0.8, "ancient": 1.0},
+              "leaves": {"few": 0.35, "some": 0.6, "full": 0.85},
+              "extras": {one: one for one in ("none", "moss", "mushrooms", "both", "fruit")}}
+NORMAL = {"crooked": "slightly", "age": "grown", "leaves": "full", "extras": "none"}
 STONES = {"grey": ("#868a8c", "#6f8f3e"), "brown": ("#94806a", "#7a8f3e"), "dark": ("#56595f", "#55763a"), "sand": ("#c9ab7c", "#93a04c"),
           "red": ("#9c6050", "#7a8f3e")}
 KINDS = {
@@ -436,7 +518,10 @@ KINDS = {
     "crate": {"make": crate, "colors": {"oak": ("#a3743f", "#7d5530"), "dark": ("#6a4a30", "#49321f"), "pale": ("#c9a06a", "#a37a4a"),
                                        "red": ("#9a4a38", "#6d3024")}, "styles": ("braced", "plain", "iron"), "words": ("crates", "box", "boxes")},
     "rock": {"make": rock, "colors": STONES, "styles": ("boulder", "mossy", "pile", "tall"), "words": ("rocks", "stone", "stones", "boulders")},
-    "tree": {"make": tree, "colors": LEAVES, "styles": ("leafy", "tall", "dead"), "words": ("trees",)},
+    "tree": {"make": tree, "colors": LEAVES, "styles": ("round", "tall", "birch", "willow", "dead"), "words": ("trees", "oak", "birches", "willows"),
+             "dials": TREE_DIALS, "same": {"leafy": "round", "oak": "round", "bent": "crooked", "gnarled": "twisted", "mossy": "moss", "moss": "moss",
+                                           "mushroom": "mushrooms", "toadstools": "mushrooms", "apple": "fruit", "apples": "fruit", "sapling": "young",
+                                           "bare": "dead", "purple": "purple", "swampy": "swamp", "big": "big", "sparse": "few", "bushy": "full"}},
     "pine": {"make": pine, "colors": {"green": ("#5d4230", "#3f7a48"), "dark": ("#4a3626", "#2a5238"), "blue": ("#5d4a40", "#4a7c80"),
                                      "yellow": ("#5d4230", "#8f9a3c")}, "styles": ("full", "tall", "small", "snowy"),
              "words": ("pines", "fir", "firs", "spruce", "evergreen")},
@@ -473,7 +558,7 @@ def understand(words, kind=None):
     if kind is None:                                      # "a chest of gold", "sword in the stone": the first one named counts
         for word in left:
             kind = next((k for k, about in KINDS.items() if word == k or word in about["words"]
-                         or word in about["styles"] and word in ("hut", "cottage", "boulder")), None)
+                         or word in about["styles"] and word in ("hut", "cottage", "boulder", "birch", "willow")), None)
             if kind:
                 break
         if kind in ("tree", "chest", "rock"):             # "a pine tree", "a treasure chest"
@@ -482,10 +567,11 @@ def understand(words, kind=None):
         return None, {}, left
     about, found, strange = KINDS[kind], {}, []
     for word in left:
-        options = [word] + ([SAME[word]] if word in SAME else [])
+        same = {**SAME, **about.get("same", {})}
+        options = [word] + ([same[word]] if word in same else [])
         known = False
         for option in options:
-            for name, choices in (("size", SIZES), ("style", about["styles"]), ("color", about["colors"])):
+            for name, choices in (("size", SIZES), ("style", about["styles"]), ("color", about["colors"]), *about.get("dials", {}).items()):
                 if option in choices and name not in found:
                     found[name], known = option, True
                     break
@@ -505,21 +591,59 @@ def change(recipe, words):
         if re.search(names, text):
             place, text = max(0, min(len(sizes) - 1, place + step)), re.sub(names, " ", text)
     _, found, strange = understand(text, recipe["kind"])
-    new = {"size": sizes[place], "color": recipe["color"], "style": recipe["style"], **found}
-    return None if strange or all(new[key] == recipe[key] for key in new) else new
+    old = clean(recipe["kind"], recipe)
+    new = {**old, "size": sizes[place], **found}
+    return None if strange or new == old else new
 
 
 def normal(kind):
     about = KINDS[kind]
-    return {"size": "medium", "color": next(iter(about["colors"])), "style": about["styles"][0]}
+    return {"size": "medium", "color": next(iter(about["colors"])), "style": about["styles"][0],
+            **{dial: NORMAL[dial] for dial in about.get("dials", {})}}
 
 
-def script(kind, size, color, style, seed):
+def choices(kind):
+    """Every dial of a builder and what it can be set to."""
+    about = KINDS[kind]
+    return {"size": list(SIZES), "color": list(about["colors"]), "style": list(about["styles"]),
+            **{dial: list(values) for dial, values in about.get("dials", {}).items()}}
+
+
+def clean(kind, options):
+    """A complete set of options: anything missing or unknown (an older version's, or a mistake of the AI) becomes normal."""
+    return {dial: options[dial] if options.get(dial) in allowed else normal(kind)[dial] for dial, allowed in choices(kind).items()}
+
+
+# ---------- what the AI is told, and the shape its answer must have ----------
+MEANING = """Pick the 3D model builder that makes what the user names. Set its dials to fit the mood of the words.
+If none makes that thing, answer kind "none". A dragon is not a rock.
+
+"""
+
+
+def menu():
+    """Short on purpose: a local AI reads it again for every wish, at about 17 words a second."""
+    return MEANING + f"size: {' '.join(SIZES)}\n" + "\n".join(
+        f"{kind}: " + "; ".join(f"{dial} {' '.join(values)}" for dial, values in choices(kind).items() if dial != "size") for kind in KINDS)
+
+
+def answer_shape(kind=None):
+    def one(name):
+        dials = {"kind": {"type": "string", "enum": [name]}, **{d: {"type": "string", "enum": v} for d, v in choices(name).items()}}
+        return {"type": "object", "properties": dials, "required": list(dials)}
+    if kind:
+        return one(kind)
+    return {"anyOf": [one(name) for name in KINDS] + [{"type": "object", "properties": {"kind": {"type": "string", "enum": ["none"]}}, "required": ["kind"]}]}
+
+def script(kind, size, color, style, seed, **dials):
     """The complete asset script: the builder itself and the line that calls it."""
     about = KINDS[kind]
     return (f"{inspect.getsource(about['make'])}\n\n"
-            f"{kind}(size={SIZES[size]}, colors={about['colors'][color]}, style={style!r}, seed={seed})\n")
+            f"{kind}(size={SIZES[size]}, colors={about['colors'][color]}, style={style!r}, seed={seed}"
+            + "".join(f", {dial}={about['dials'][dial][value]!r}" for dial, value in dials.items()) + ")\n")
 
 
-def in_words(kind, size, color, style, seed=None):
-    return " ".join(word for word in (size if size != "medium" else "", color, style, kind) if word)
+def in_words(kind, size, color, style, seed=None, **dials):
+    more = [f"{value} leaves" if dial == "leaves" else {"both": "moss and mushrooms"}.get(value, value)
+            for dial, value in dials.items() if value != NORMAL[dial]]
+    return " ".join(word for word in (size if size != "medium" else "", color, style, kind) if word) + (", " + ", ".join(more) if more else "")

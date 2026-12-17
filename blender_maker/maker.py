@@ -1,6 +1,6 @@
 """Blender Maker: say what you want and see it in 3D. Start this file.
 
-Ten kinds of things have ready-made builders and need no AI. Your own AI can try anything else.
+Ten kinds of things have ready-made builders and need no AI. Your own AI can set their dials from your words.
 """
 import queue
 import subprocess
@@ -19,10 +19,11 @@ class Window:
     def __init__(self, root):
         self.root, self.settings = root, engine.load_settings()
         self.news, self.maker, self.version, self.picture = queue.Queue(), None, None, None
+        self.unfit = None                                # the last words that no builder could make
         root.title("Blender Maker")
         root.configure(bg=BG)
-        root.geometry("1120x930")
-        root.minsize(1100, 915)
+        root.geometry("1120x970")
+        root.minsize(1100, 955)
         style = ttk.Style(root)
         style.theme_use("clam")
         style.configure(".", background=BG, foreground=TEXT, font=FONT, fieldbackground=PANEL, bordercolor="#444a54",
@@ -80,11 +81,14 @@ class Window:
         self.picks["kind"]["values"] = list(builders.KINDS)
         self.picks["size"]["values"] = list(builders.SIZES)
         self.picks["kind"].bind("<<ComboboxSelected>>", lambda e: self.set_picks(self.picks["kind"].get()))
-        self.set_picks("barrel")
+        self.more = tk.Frame(self.root, bg=BG, height=34)          # the dials that only some builders have
+        self.more.pack(fill="x", padx=14, pady=(6, 0))
+        self.more.pack_propagate(False)
         self.another_button = ttk.Button(row, text="Another like it", command=self.another)
         self.another_button.pack(side="right")
         self.pick_button = ttk.Button(row, text="Build this", command=self.build_picks)
         self.pick_button.pack(side="right", padx=(0, 8))
+        self.set_picks("barrel")
 
         low = tk.Frame(self.root, bg=BG)                        # packed before the middle, so it never gets squeezed out
         low.pack(side="bottom", fill="x", padx=14, pady=(6, 12))
@@ -168,6 +172,9 @@ class Window:
             self.view.configure(image=self.picture, text="")
         except tk.TclError:
             self.view.configure(image="", text="The picture is missing.")
+        recipe = facts.get("builder")
+        if recipe:
+            self.set_picks(recipe["kind"], recipe)
         self.facts.configure(text=f"{facts.get('request', '')}\n\n{facts.get('made', '')}\n\nMade by {facts.get('model', '?')}")
         self.buttons()
 
@@ -190,9 +197,19 @@ class Window:
 
     # ---------- working ----------
     def set_picks(self, kind, options=None):
-        about, options = builders.KINDS[kind], {**builders.normal(kind), **(options or {})}
-        self.picks["color"]["values"], self.picks["style"]["values"] = list(about["colors"]), list(about["styles"])
-        for key, value in {"kind": kind, **options}.items():
+        choices = builders.choices(kind)
+        for old in self.more.winfo_children():
+            old.destroy()
+        for key in list(self.picks):
+            if key not in ("kind", "size", "color", "style"):
+                del self.picks[key]
+        for key, values in choices.items():
+            if key not in self.picks:
+                self.label(self.more, key).pack(side="left", padx=(0 if len(self.picks) == 4 else 14, 0))
+                self.picks[key] = ttk.Combobox(self.more, state="readonly", width=11)
+                self.picks[key].pack(side="left", padx=(6, 0))
+            self.picks[key]["values"] = values
+        for key, value in {"kind": kind, **builders.clean(kind, options or {})}.items():
             self.picks[key].set(value)
 
     def build_words(self):
@@ -211,7 +228,7 @@ class Window:
 
     def build_picks(self):
         kind = self.picks["kind"].get()
-        options = {key: self.picks[key].get() for key in ("size", "color", "style")}
+        options = {key: box.get() for key, box in self.picks.items() if key != "kind"}
         self.start(builders.in_words(kind, **options), lambda maker: maker.build(kind, options), "ready-made")
 
     def another(self):
@@ -223,7 +240,16 @@ class Window:
     def make(self):
         if self.wish.get().strip():
             words = self.wish.get().strip()
-            self.start(words, lambda maker: maker.make(words), self.model.get())
+            if words == self.unfit:                      # asked again: let it write the shape itself
+                self.start(words, lambda maker: maker.make(words), self.model.get())
+                return
+
+            def job(maker):
+                if maker.build_chosen(words) is None:
+                    self.news.put(("unfit", words))
+                    raise engine.Stop(f"None of the builders can make that. They make: {', '.join(builders.KINDS)}.\n"
+                                      "Press \"Ask the AI\" again to let it build the shape by itself. That takes minutes and often looks bad.")
+            self.start(words, job, self.model.get())
 
     def alter(self):
         if self.version and self.change.get().strip():
@@ -233,7 +259,8 @@ class Window:
             if new:                                      # the builder can do this by itself
                 self.start(change, lambda maker: maker.build(recipe["kind"], new, request, version.parent, change, recipe["seed"]), "ready-made")
             elif self.model.get():
-                self.start(change, lambda maker: maker.make(request, version.parent, version, change), self.model.get())
+                self.start(change, (lambda maker: maker.build_chosen(change, version.parent, recipe, request)) if recipe else
+                           (lambda maker: maker.make(request, version.parent, version, change)), self.model.get())
             else:
                 self.say("\nThe builder doesn't understand that change, and there is no AI to ask.")
 
@@ -264,6 +291,8 @@ class Window:
             kind, what = self.news.get()
             if kind == "made":
                 self.refresh(what.parent)
+            elif kind == "unfit":
+                self.unfit = what
             else:
                 self.say(what)
                 if kind == "done":

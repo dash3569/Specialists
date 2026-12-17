@@ -104,11 +104,13 @@ class Maker:
             raise Stop("Stopped.")
 
     # ----- the AI -----
-    def ask(self, messages, label):
+    def ask(self, messages, label, format=None, **options):
         self.check()
         s = self.settings
         body = {"model": s["model"], "messages": messages, "stream": True, "think": s["think"], "keep_alive": "10m",
-                "options": {"num_ctx": s["context"], "temperature": 0.4, "num_predict": 7000 + 4000 * s["think"]}}
+                "options": {"num_ctx": s["context"], "temperature": 0.4, "num_predict": 7000 + 4000 * s["think"], **options}}
+        if format:
+            body.update(format=format, think=False)
         request = urllib.request.Request(s["url"] + "/api/chat", json.dumps(body).encode(), {"Content-Type": "application/json"})
         started, shown, words, last = time.monotonic(), 0, [], {}
         self.say(f"{label}: reading the question...")
@@ -174,12 +176,46 @@ class Maker:
         return False, "Blender stopped without finishing:\n" + out[-600:]
 
     # ----- making -----
-    def build(self, kind, options, request="", asset=None, change="", seed=None):
+    def choose(self, words, recipe=None):
+        """Let the AI set the dials of a builder. Returns (kind, options), or (None, {}) if no builder fits.
+
+        With a recipe: new settings for something that was already built, and words say what to change.
+        """
+        wish = words
+        if recipe:
+            now = {"kind": recipe["kind"], **builders.clean(recipe["kind"], recipe)}
+            wish = f"The settings now: {json.dumps(now)}\nChange only what these words ask for, and keep the rest: {words}"
+        answer = self.ask([{"role": "system", "content": builders.menu()}, {"role": "user", "content": wish}], "Choosing the settings",
+                          format=builders.answer_shape(recipe and recipe["kind"]), num_ctx=4096, num_predict=300, temperature=0.3)
+        try:
+            picked = json.loads(answer)
+            kind = picked.get("kind")
+        except (ValueError, AttributeError):
+            raise Stop("The AI's answer made no sense. Try again, or use other words.")
+        if kind not in builders.KINDS:
+            return None, {}
+        options = builders.clean(kind, picked)
+        self.say(f"It chose: {builders.in_words(kind, **options)}")
+        return kind, options
+
+    def build_chosen(self, words, asset=None, recipe=None, request=""):
+        """The AI sets the dials and the builder builds. Returns the new version's folder, or None if no builder fits."""
+        kind, options = self.choose(words, recipe)
+        if kind is None:
+            return None
+        if recipe and options == builders.clean(kind, recipe):
+            raise Stop(f"The {kind} builder has no setting for that, so nothing was changed.")
+        by = f"ready-made builder, settings by {self.settings['model']}"
+        if recipe:
+            return self.build(kind, options, request, asset, words, recipe["seed"], by)
+        return self.build(kind, options, words, new_asset(words), by=by)
+
+    def build(self, kind, options, request="", asset=None, change="", seed=None, by="ready-made builder"):
         """Make something with a ready-made builder, without an AI. Returns the new version's folder."""
-        options = {**builders.normal(kind), **options}
+        options = builders.clean(kind, options)
         seed = random.randint(1, 9999) if seed is None else seed
         asset = Path(asset) if asset else new_asset(builders.in_words(kind, **options))
-        facts = {"request": request or builders.in_words(kind, **options), "change": change, "model": "ready-made builder",
+        facts = {"request": request or builders.in_words(kind, **options), "change": change, "model": by,
                  "builder": {"kind": kind, **options, "seed": seed}}
         work = asset / "work"
         try:

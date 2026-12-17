@@ -123,7 +123,8 @@ class Making(unittest.TestCase):
     def test_plain_words(self):
         for words, answer in {"a big dark barrel": ("barrel", {"size": "big", "color": "dark"}, []), "a dragon": (None, {}, ["a", "dragon"]),
                               "a snowy pine tree": ("pine", {"style": "snowy"}, []), "Sword in the stone": ("sword", {"style": "stone"}, []),
-                              "treasure chest": ("chest", {"style": "treasure"}, []), "a red house on fire": ("house", {"color": "red"}, ["fire"])}.items():
+                              "an old twisted willow with moss": ("tree", {"age": "old", "crooked": "twisted", "style": "willow", "extras": "moss"}, []),
+                              "autumn tree": ("tree", {"color": "autumn"}, []), "treasure chest": ("chest", {"style": "treasure"}, []), "a red house on fire": ("house", {"color": "red"}, ["fire"])}.items():
             self.assertEqual(builders.understand(words), answer)
 
     def test_changes_the_builder_understands(self):
@@ -133,11 +134,41 @@ class Making(unittest.TestCase):
         self.assertIsNone(builders.change(recipe, "make the roof blue and add a tower"))       # more than it can do: for the AI
         self.assertIsNone(builders.change(recipe, "make it red"))
 
+    def test_the_ai_sets_the_dials(self):
+        answer = json.dumps({"kind": "tree", "size": "huge", "color": "dark", "style": "dead", "crooked": "twisted", "age": "nonsense",
+                             "leaves": "few", "extras": "moss"})
+        maker = self.maker([answer], [(True, "x")])
+        made = maker.build_chosen("a creepy old tree")
+        recipe = engine.about(made)["builder"]
+        self.assertEqual((recipe["style"], recipe["crooked"], recipe["age"]), ("dead", "twisted", "grown"))      # nonsense becomes normal
+        self.assertIn("crooked=1.0", (made / "asset.py").read_text())
+        self.assertIn("anyOf", self.ai.asked[0]["format"])
+        self.assertEqual(made.parent.name, "a_creepy_old_tree")
+
+    def test_the_ai_may_say_that_nothing_fits(self):
+        self.assertIsNone(self.maker(['{"kind": "none"}'], []).build_chosen("a dragon"))
+        self.assertEqual(list(engine.ASSETS.iterdir()), [])
+
+    def test_the_ai_changes_a_built_thing(self):
+        first = self.maker([], [(True, "x")]).build("tree", {"style": "willow"}, seed=5)
+        recipe = engine.about(first)["builder"]
+        new = {**{key: value for key, value in recipe.items() if key != "seed"}, "color": "swamp"}
+        second = self.maker([json.dumps(new)], [(True, "y")]).build_chosen("more like a bog", first.parent, recipe, "tree")
+        after = engine.about(second)["builder"]
+        self.assertEqual((second.name, after["color"], after["style"], after["seed"]), ("v2", "swamp", "willow", 5))
+        with self.assertRaises(engine.Stop):
+            self.maker([json.dumps(new)], []).build_chosen("add a swing", first.parent, after, "tree")
+
+    def test_settings_from_before_the_new_trees_still_work(self):
+        old = {"kind": "tree", "size": "huge", "color": "green", "style": "leafy", "seed": 3}
+        self.assertEqual(builders.clean("tree", old)["style"], "round")
+        self.assertEqual(builders.change(old, "make it smaller")["size"], "big")
+
     def test_every_script_is_complete(self):
         for kind, about in builders.KINDS.items():
             for style in about["styles"]:
                 for color in about["colors"]:
-                    compile(builders.script(kind, "big", color, style, 1), kind, "exec")
+                    compile(builders.script(kind, seed=1, **builders.clean(kind, {"style": style, "color": color})), kind, "exec")
 
     def test_same_words_twice_make_two_assets(self):
         one, two = (self.maker([GOOD], [(True, "x")]).make("box") for _ in range(2))
