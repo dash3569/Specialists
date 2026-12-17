@@ -197,6 +197,9 @@ Not needed for step 1. Ask before the step that needs them:
 - [x] 5. A full check (the owner still has to play it)
 
 ## Log
+- 2026-12-17 (Claude): the owner still found rolled scores low and chose: three dice, every 1, 2 and 3 rolled again
+  (`ABILITY_LEAST_DIE`). Scores are 12 to 18 and average 15 (it was 13). All races and classes stay possible. The ready-made
+  party is unchanged, so heroes rolled up are now usually better than they are.
 - 2026-12-17 (Claude): the owner asked for a desktop launcher: `~/Desktop/The Sundered Gorge.desktop`, icon `sundered_gorge_icon.png` (the
   torch from the mock-up). It names the game folder's full path, so change it if the project moves. Started from its own settings on an
   invisible screen: the title came up. Also removed a stray old copy of `parts.py` with a garbled name, left by a typo of mine.

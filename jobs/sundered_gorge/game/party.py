@@ -115,7 +115,7 @@ class Maker:
         self.roll()
 
     def roll(self):
-        """The best of three rolls for each ability, all done again until at least one race and class is possible."""
+        """Three dice for each ability (1s, 2s and 3s rolled again), all done again until at least one race and class is possible."""
         while True:
             self.dice = rules.roll_ability_dice()
             if any(classes_allowed(self.rolled(), race) for race in rules.RACES):

@@ -326,7 +326,7 @@ class RollUp(Menu):
         window.text(30, 22, f"Character {self.number + 1} of {party.PARTY_SIZE}", 24, theme.GOLD)
         so_far = [f"{x.name} ({x.job})" for x in self.makers[:self.number]]
         small(window, 330, 20, "With you: " + ", ".join(so_far) if so_far else
-              "Each score is the best of three rolls. Roll as often as you like, then choose a race "
+              "Every 1, 2 and 3 is rolled again. Roll as often as you like, then choose a race "
               "and a class.", theme.DIM, 800)
 
         window.panel(10, 70, 500, 406)

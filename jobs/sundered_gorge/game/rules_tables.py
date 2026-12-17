@@ -36,15 +36,19 @@ def percent(chance):
 
 
 # ---------------------------------------------------------------- ability scores
-# Scores are 3d6 each, in order. OUR RULE: each score is rolled three times and the best one is kept, and the
-# player may re-roll the whole set as often as they like.
-ABILITY_TRIES = 3
+# Scores are 3d6 each, in order. OUR RULE: a die that shows less than ABILITY_LEAST_DIE is rolled again until it
+# doesn't (so scores are 12 to 18), and the player may re-roll the whole set as often as they like.
+ABILITY_LEAST_DIE = 4
 
 ABILITIES = ["STR", "INT", "WIS", "DEX", "CON", "CHA"]
 
 def roll_ability_dice():
-    """The three dice kept for each ability: the best of ABILITY_TRIES rolls of 3d6."""
-    return {a: max(([roll("1d6") for _ in range(3)] for _ in range(ABILITY_TRIES)), key=sum) for a in ABILITIES}
+    """The three dice kept for each ability: every 1, 2 and 3 is rolled again."""
+    def die():
+        while (shown := roll("1d6")) < ABILITY_LEAST_DIE:
+            pass
+        return shown
+    return {a: [die() for _ in range(3)] for a in ABILITIES}
 
 
 def roll_abilities():

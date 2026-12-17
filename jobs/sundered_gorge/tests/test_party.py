@@ -60,11 +60,11 @@ class Making(unittest.TestCase):
                     self.assertIsNotNone(hero.weapon_in_hand())
                     self.assertEqual(bool(hero["spells_prepared"]), job in ("cleric", "magic-user"))
 
-    def test_each_score_is_the_best_of_three_rolls(self):
-        rolls = iter([1, 1, 1, 6, 5, 4, 2, 2, 2] * 6)
+    def test_ones_twos_and_threes_are_rolled_again(self):
+        rolls = iter([1, 3, 6, 5, 2, 1, 1, 4] * 6)
         with mock.patch.object(rules, "roll", side_effect=lambda dice: next(rolls)):
             self.assertEqual(rules.roll_ability_dice(), {a: [6, 5, 4] for a in rules.ABILITIES})
-        self.assertIsNone(next(rolls, None))                 # nine dice were rolled for each
+        self.assertIsNone(next(rolls, None))                 # every die was used
 
     def test_new_names_are_not_like_the_others(self):
         others = ["Petra Harrow", "Petra Oakes", "Tobin Marsh"]

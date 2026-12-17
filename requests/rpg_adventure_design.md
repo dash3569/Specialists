@@ -11,7 +11,8 @@ goes out again. Treasure carried home is experience (1 xp per gold piece).
 - **Size:** 4 characters.
 - **Making the party:** a new game offers both: roll your own characters (dice, then race, class and name),
   or take a ready-made party of 4 and start right away.
-- **Rolling scores:** each score is rolled three times (3d6) and the best is kept. Re-roll as often as you like.
+- **Rolling scores:** three dice for each score, and every 1, 2 or 3 is rolled again (the owner, 2026-12-17), so
+  scores are 12 to 18. Re-roll the whole set as often as you like.
 - **The ready-made party:** Bram Holloway (human fighter), Dorra Flint (dwarf cleric), Ilyen Vale (elf
   magic-user) and Pip Tansy (halfling thief). They have good scores, Dorra has a shield, and each has a healing potion:
   the owner found them a little too weak for the warrens (2026-12-16).
