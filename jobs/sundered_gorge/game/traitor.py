@@ -150,6 +150,34 @@ def search_room(game, name):
     return "Nothing", words + f"{suspect(name).innocent} Whatever {name} hides, it isn't a drowned lantern."
 
 
+def pocket_chance(game):
+    able = [hero for hero in game.heroes if Hero(hero).standing and hero.thief_skill("pick pockets")]
+    hero = max(able, key=lambda one: one.thief_skill("pick pockets"), default=None)
+    return hero, min(95, hero.thief_skill("pick pockets") + rules.POCKET_BONUS) if hero else 0
+
+
+def pick_pocket(game, name):
+    """In the crowd at the Crooked Lamp. The traitor carries a note that gives one more clue. It shares the day with search_room()."""
+    hero, chance = pocket_chance(game)
+    if not hero:
+        return "No thief", "None of you has the fingers for that."
+    if game.searched_on == game.day:
+        return "Not twice a day", "Everybody has a hand on their purse now. Wait until tomorrow."
+    game.searched_on = game.day
+    rolled, thief = rules.roll("1d100"), items.first_name(hero)
+    words = f"{thief} bumps into {name} at the bar. Rolled {rolled}, needs {chance} or less.\n\n"
+    if rolled > chance:
+        return "Caught!", words + f"\"That is my pocket,\" says {name}, quite loudly. It costs {fine(game, rules.CAUGHT_FINE):g} gold to make it a joke."
+    if name != game.traitor:
+        return "Nothing", words + "A button, half a biscuit and a shopping list. Everything goes back where it was."
+    one = the_one(game)
+    new = [which for which in CLUES if f"clue {which}" not in game.done]
+    if new:
+        game.done.add(f"clue {new[0]}")
+    return "A note", words + f"A scrap of paper with a small green lantern drawn on it, and tonight's hour. In {one.ink} ink. That is no shopping " \
+                             "list, but the captain will want more than this."
+
+
 def fine(game, gold):
     """The party pays, as far as it can."""
     import shop

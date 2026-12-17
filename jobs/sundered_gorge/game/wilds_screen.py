@@ -1,6 +1,7 @@
 """The wilds on the screen: where the party is, what it sees there, and where it can go. The rules are in wilds.py."""
 import time
 
+import clans
 import creatures
 import outdoors
 import rules_tables as rules
@@ -8,6 +9,7 @@ import theme
 import wandering
 import wilds
 from explore import Explore
+from fight import plural
 from fight_screen import LEAVE, FightScreen
 from lairs import LAIRS
 from shrine import CRYPTS
@@ -83,7 +85,8 @@ class Wilds(Menu):
         self.leaving = False
         if name.startswith("lair") and name != self.at:
             level, words = LAIRS[int(name.split()[1])]
-            self.story = (level.name, words + (" You have beaten it." if level.name in self.adventure.broken else ""))
+            self.story = (level.name, words + ("" if level.name not in self.adventure.broken else " You have made peace with them." if level.name == clans.GRENN and "truce" in self.adventure.done
+                                                else " You have beaten it."))
         super().go_to(name)
 
     def tell(self, title, *words):
@@ -181,7 +184,7 @@ class Wilds(Menu):
     # ---------- somebody on the road ----------
     def name_of_band(self):
         wander, count = self.band
-        return f"a {wander.kind}" if count == 1 else f"{count} {'wolves' if wander.kind == 'wolf' else wander.kind + 's'}"
+        return f"a {wander.kind}" if count == 1 else f"{count} {plural(wander.kind)}"
 
     def face_band(self, before=""):
         self.window.play("danger")

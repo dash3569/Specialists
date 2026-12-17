@@ -10,7 +10,7 @@ import random
 import rules_tables as rules
 from battle import SPLIT, Battle, split
 from creatures import residents
-from fight import Hero, Monster
+from fight import Hero, Monster, plural
 from level import DOOR, DOORS, ROCK, WAYS, WAY_IN
 
 NEAR, AHEAD = 2, 4               # cave squares around the party, and how far away a band turns up at most
@@ -27,7 +27,7 @@ class Band:
     @property
     def name(self):
         count, kind = len(self.members), self.wander.kind
-        return f"a {kind}" if count == 1 else f"{count} {kind}s"
+        return f"a {kind}" if count == 1 else f"{count} {plural(kind)}"
 
 
 # ---------- when ----------

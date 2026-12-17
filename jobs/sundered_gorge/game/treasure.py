@@ -192,14 +192,15 @@ SIZES = {"trap": .24, "deep": .2, "wheel": .8, "down": .3, "up": 1.0, "coins": .
 made = {}                        # name -> rows
 
 
-def treasures(level, taken=()):
-    """Figures for the first-person view, for what is still there. taken: see Cave."""
+def treasures(level, taken=(), moved=None):
+    """Figures for the first-person view, for what is still there. taken, moved: see Cave."""
     figures = []
     for number, find in enumerate(level.finds):
         if find.look and number not in taken:
             if find.look not in made:
                 made[find.look] = PAINT[find.look]().rows
-            figures.append((*find.at, SIZES[find.look], made[find.look]))
+            at = moved[number][1] if moved and number in moved else find.at
+            figures.append((*at, SIZES[find.look], made[find.look]))
     return figures
 
 

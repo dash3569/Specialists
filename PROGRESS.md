@@ -9,7 +9,7 @@ step. Leave it alone and keep it out of commits.
 **Not part of the RPG, and not cut off:** on 2026-12-15 the owner had Star Swarm (`jobs/star_swarm/`) rewritten, and
 `tools/harness.py` now clicks Start in the games it tests. Finished, tested and committed.
 `rules/tkinter_games.md` also shows as changed: lessons written by the specialists, not by the RPG work. Not committed.
-**Next step:** milestone 5, step 8. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
+**Next step:** milestone 6, the random cave behind the crack. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
 first, so ask now and then how hard it feels, and fix what they find.
 On 2026-12-17 the owner went to bed and asked Claude to complete the whole RPG without stopping between steps or milestones.
 Still test, log, commit and push after every step, and list every choice made for the owner to check.
@@ -31,8 +31,8 @@ Saving comes first, so that nothing the owner plays is lost any more.
 - [x] 5. The crypts
 - [x] 6. The drowned level and the Lantern-Keeper
 - [x] 7. The traitor (different every game), the clues and the ending
-- [ ] 8. What is left of the design: clans that react, pick pockets, sense evil, reading strange writing
-- [ ] 9. A full check, and the owner plays it
+- [x] 8. What is left of the design: clans that react, pick pockets, sense evil, reading strange writing
+- [x] 9. A full check (the owner still has to play it)
 
 ## Making it easier (the owner chose these three on 2026-12-16; fewer monsters was offered and not chosen)
 - [x] 1. A better ready-made party: better scores, a shield for Dorra, a healing potion each
@@ -161,6 +161,8 @@ The owner said no to a loot screen with drops from every monster: don't build it
   `Battle.spoken`). In very wide rooms a fight only uses the part near the party (`battle.WIDEST`).
 - The story: `traitor.py` (the suspects, clues, searching rooms, accusing, the ending's reward), `people_screen.py` (the townsfolk and the
   ending). `Adventure.traitor` is picked with dice of its own when a game starts.
+- `clans.py`: how the clans react when a lair falls. `talents.py`: listening, picking pockets, sensing evil, old writing.
+  `tests/campaign.py` plays the whole adventure with the pretend party and shows the level each lair is reached at.
 - `Adventure.guests`: imported heroes. Use `learners()` wherever somebody gains experience, gold or things.
 - The Coiled Dark (`coiled_dark.py`): `Level.hunter` is somebody who hunts by sound. `wandering.listen()` and `how_near()` keep
   count in `Cave.noise`; numbers are the WYRM_ ones in rules_tables. Q creeps, N throws a noise (costs a spell).
@@ -186,6 +188,15 @@ Not needed for step 1. Ask before the step that needs them:
 - The sounds, except harsh or buzzy ones: the first door creak had to go. An AI can't hear, so ask.
 
 ## Log
+- 2026-12-17 (Claude, overnight): milestone 5 steps 8 and 9. The clans: when the first of the three falls, the others post more guards and
+  the Grenn move their treasure to the captain's hall; when two have fallen, the Tusks hold the miller (150 gold for freeing him), or the
+  Grenn offer peace at the ledge (200 gold, the same experience as beating them, and they are friends from then on). The thief listens at
+  closed doors (H) and, after scouting a room unseen, picks a pocket there (K: the lair's keys first, then coins; a bad roll means
+  a fight alone) or at the inn (a note in the traitor's pocket is one clue, not proof). The cleric gets a bad feeling near rooms of the
+  cult. The magic-user reads old writing in the shrine, which shows two secret doors and warns about the Keeper. Rumours that are old
+  news are dropped, five new ones are about the shrine, and every other day the cook tells a cleric whether the rumour is true.
+  Measured: nine whole games by the pretend party reached every lair at the level it was made for (1 2 3 4 5 5 6), in 56 to 78 days.
+  Unit tests, full check and play-through passed, pictures looked at. Nothing of milestone 5 was played by hand.
 - 2026-12-17 (Claude, overnight): milestone 5 step 7, the traitor and the ending. My choices: six townsfolk (Hobb, Ansa, Tam, Corvin, Wenna,
   Dorn) who differ in writing hand, ink and cloak; the reading room, the Keeper's desk and a freed prisoner each give one clue, and the
   Keeper's letters two. Once there is a clue, a thief can search one room a day (caught: 25 gold), and somebody tells a cleric of one who

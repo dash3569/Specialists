@@ -437,6 +437,11 @@ VENOM_FOR = "1d4"                # rounds that a spider's bite stops somebody wh
 CAUGHT_FINE, WRONG_FINE = 25, 100        # gold: for a thief caught in somebody's room, and for accusing the wrong one
 TRAITOR_REWARD, HERO_REWARD = 150, 1000  # gold for each hero: for exposing the traitor, and at the very end
 
+# ---------------------------------------------------------------- talents and clans (OUR RULES)
+LISTEN_BONUS, LISTEN_STEPS = 45, 10      # added to "hear noise" at a door, when there is time; it takes as long as so many squares
+POCKET_BONUS, POCKET_GOLD = 20, "3d10"   # added to "pick pockets" of people who suspect nothing
+TRUCE_PAY, MILLER_PAYS = 200, 150        # gold: from the Grenn for peace, and from the Tusks' hostage
+
 # ---------------------------------------------------------------- traps (OUR RULES; the thief's skill is from the book)
 TRAP_BONUS = 25                  # added to "find traps" for noticing one, and for disarming it: they are old and wet
 TRAP_SLIP = 40                   # who misses the disarming roll by more than this sets it off

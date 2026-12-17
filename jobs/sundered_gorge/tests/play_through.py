@@ -352,6 +352,10 @@ for _ in range(40):
     keys("e") if fight.battle.turn == "heroes" else None; settle()
 shot("30_can_turn"); keys("t"); shot("30_turned"); settle(); shot("30_they_run"); w.show(cave)
 stand((13, 6), 0, "30_hall"); cave.cave.at, cave.cave.facing = (13, 6), 0; cave.stand(); keys("Up"); shot("30_hall_fight"); w.show(town); w.screen.leaving = False
+# ---- talents
+well(); click("gate"); lair(4); cave = w.screen; cave.cave.beaten.discard("the bone chapel"); cave.cave.visited.clear(); cave.cave.opened.discard((7, 9)); cave.refresh(); real = rules_tables.roll
+stand((8, 9), 3, "34_door"); rules_tables.roll = lambda dice: 5 if dice == "1d100" else real(dice); keys("h"); shot("34_listen"); stand((13, 10), 0, "34_writing")
+cave.cave.sensed.clear(); cave.cave.opened.add((7, 9)); cave.refresh(); stand((7, 9), 3, "34_bad_feeling"); keys("t"); shot("34_scouted"); keys("k"); shot("34_pocket"); rules_tables.roll = real; w.show(town); w.screen.leaving = False
 # ---- the crypts
 from shrine import CRYPTS, FOOT_STAIRS, UPPER_STAIRS
 well(); click("gate"); lair(4); cave = w.screen; cave.cave.beaten.update(cave.cave.level.rooms); stand((3, 3), 3, "31_stairs_down")

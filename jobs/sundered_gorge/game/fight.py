@@ -54,6 +54,11 @@ MONSTERS = {
 }
 
 
+def plural(kind):
+    """ "gnawers", "wolves", "risen", "barrow dead" """
+    return kind if kind.endswith(("risen", "dead", "folk")) else kind[:-1] + "ves" if kind == "wolf" else kind + "s"
+
+
 class Monster:
     def __init__(self, name, easy=False):
         """easy: weaker, for an Easy game."""

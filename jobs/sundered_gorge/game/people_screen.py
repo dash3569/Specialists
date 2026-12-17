@@ -49,8 +49,9 @@ class People(Menu):
                 for i, name in enumerate(traitor.NAMES)]
         if traitor.suspicious(game) and "exposed" not in game.done:
             thief, chance = traitor.search_chance(game)
-            rows += [Button("search", 244, 416, 524, 452, f"Search the room ({chance}%)", self.search, False, thief is not None, 15),
-                     Button("accuse", 538, 416, 814, 452, f"Accuse {self.who}", self.accuse, size=15)]
+            rows += [Button("search", 244, 416, 442, 452, f"Search room ({chance}%)", self.search, False, thief is not None, 14),
+                     Button("pocket", 450, 416, 628, 452, f"Pocket ({traitor.pocket_chance(game)[1]}%)", self.pocket, False, thief is not None, 14),
+                     Button("accuse", 636, 416, 814, 452, f"Accuse {self.who}", self.accuse, size=14)]
         return rows + [Button("back", 34, 464, 264, 500, "Back", self.back, size=15)]
 
     def go_to(self, name):
@@ -65,6 +66,13 @@ class People(Menu):
     def search(self):
         title, words = traitor.search_room(self.adventure, self.who)
         self.window.play({"Found!": "won", "Caught!": "stuck"}.get(title, "cloth"))
+        self.story = (title, words)
+        self.town.keep()
+        self.redraw()
+
+    def pocket(self):
+        title, words = traitor.pick_pocket(self.adventure, self.who)
+        self.window.play({"A note": "page", "Caught!": "stuck"}.get(title, "cloth"))
         self.story = (title, words)
         self.town.keep()
         self.redraw()

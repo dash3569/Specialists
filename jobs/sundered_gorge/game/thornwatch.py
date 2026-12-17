@@ -70,7 +70,7 @@ class Thornwatch(Menu):
         if name == "inn":
             self.window.play("door")
             words = self.adventure.rumour()
-            self.story = ("At the Crooked Lamp", f"Somebody leans over and says:\n\n\"{words}\"\n\nIs it true? Hard to say.")
+            self.story = ("At the Crooked Lamp", f"Somebody leans over and says:\n\n\"{words}\"\n\n{self.adventure.whispered() or 'Is it true? Hard to say.'}")
             self.redraw()
             return
         if name == "beds":

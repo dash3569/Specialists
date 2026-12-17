@@ -49,7 +49,7 @@ GROUPS = (
     Group("the feasting hall", "tusk brute", 3),
     Group("the boar's pen", "cave-boar", 1),
     Group("the sleeping pit", "tusk brute", 2),
-    Group("the warlord's seat", "tusk brute", 2),
+    Group("the warlord's seat", "tusk brute", 3),
     Group("the warlord's seat", "tusk warlord", 1),
 )
 WANDERING = (Wander("tusk brute", "1d2", "the sleeping pit", None, "2d6", True),
@@ -70,5 +70,5 @@ FINDS = (
 MASTER = Master("the warlord's seat", 4, "Their warlord is down, and the hall is very quiet.")
 
 TUSK_HALL = Level("The Tusk Hall", ROWS, 0, ROOMS, GROUPS, THINGS, (), WANDERING, finds=FINDS, master=MASTER, roof=2.4,
-                  stone=(150, 104, 78), hello="The way in is as high as a barn door. You light a torch and feel very small.",
+                  away={"the warlord's seat": (3,)}, stone=(150, 104, 78), hello="The way in is as high as a barn door. You light a torch and feel very small.",
                   tunnels="Even the passages are as wide as a road. Far off, something heavy is being dragged.")

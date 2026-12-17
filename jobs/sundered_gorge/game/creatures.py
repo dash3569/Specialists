@@ -368,7 +368,7 @@ POSES = {
     "the feasting hall": ("tusk club", "tusk bone", "tusk club"),
     "the boar's pen": ("boar",),
     "the sleeping pit": ("tusk club", "tusk bone"),
-    "the warlord's seat": ("tusk club", "tusk warlord", "tusk bone"),
+    "the warlord's seat": ("tusk club", "tusk warlord", "tusk bone", "tusk club"),       # the last one: alarm
     "the cricket cave": ("cricket",) * 4,
     "the wyrm's coils": ("wyrm",),
 }
@@ -386,7 +386,7 @@ SPOTS = {
     "the feasting hall": ((5.4, 10.3), (3.4, 11.6), (4.4, 9.2)),
     "the boar's pen": ((20.9, 12.6),),
     "the sleeping pit": ((23.5, 3.6), (24.6, 5.4)),
-    "the warlord's seat": ((11.3, 2.5), (13.5, 1.8), (15.7, 2.5)),
+    "the warlord's seat": ((11.3, 2.5), (13.5, 1.8), (15.7, 2.5), (13.4, 3.6)),
     "the cricket cave": ((6.5, 4.4), (5.4, 6.4), (4.4, 4.6), (7.4, 6.6)),
     "the wyrm's coils": ((18.4, 7.6),),
 }

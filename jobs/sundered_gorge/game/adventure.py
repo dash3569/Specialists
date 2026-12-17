@@ -2,6 +2,7 @@
 must be a number, words, or a list, set, tuple or dictionary of those."""
 import random
 
+import clans
 import feud
 import items
 import rules_tables as rules
@@ -30,7 +31,16 @@ RUMOURS = (
     (False, "Nobody camps at the Blackwater ford these days. It's quite safe."),
     (False, "That crack in the gorge wall opens at the full moon."),
     (False, "Whatever else is wrong, you can trust everybody inside these walls."),
+    (True, "They set traps in that shrine. Take a thief, and take a rope."),
+    (True, "The Keeper up there says one word, and people freeze. Never stand close together."),
+    (True, "Hold up a holy sign, and the weak dead run from it. I've seen it done."),
+    (True, "The shrine has a back gate, they say. The monks carried their dead in through it."),
+    (False, "The Lantern-Keeper is only an old hermit with a cough. Harmless."),
 )
+# Rumours that are old news once something has happened: {number: names of broken lairs, or words in Adventure.done}
+OVER = {0: {"The Gnawer Warrens"}, 1: {"The Gnawer Warrens", "The Grenn Caves"}, 2: {"The Coiled Dark"}, 4: {"The Grenn Caves", "The Tusk Hall"},
+        5: {"grave"}, 6: {"The Gnawer Warrens"}, 7: {"The Grenn Caves"}, 9: {"The Gnawer Warrens"}, 11: {"The Coiled Dark"}, 12: {"gang"},
+        13: {"heroes"}, 14: {"exposed"}, 15: {"heroes"}, 16: {"The Drowned Level"}, 17: {"heroes"}, 18: {"back gate"}, 19: {"The Drowned Level"}}
 
 
 CAGES = "the cages"              # a room in the drowned level, with a prisoner
@@ -65,10 +75,18 @@ class Adventure:
     def rumour(self):
         """One rumour a day. Asking again the same day gives the same one. New ones come first."""
         if self.heard_on != self.day:
-            fresh = [i for i in range(len(RUMOURS)) if i not in self.heard]
-            self.heard.append(random.choice(fresh or [i for i in range(len(RUMOURS)) if i != self.heard[-1]]))
+            good = [i for i in range(len(RUMOURS)) if not (OVER.get(i, set()) & (self.broken | self.done)) and i != (self.heard or [None])[-1]]
+            self.heard.append(random.choice([i for i in good if i not in self.heard] or good))
             self.heard_on = self.day
         return RUMOURS[self.heard[-1]][1]
+
+    def whispered(self):
+        """Some people tell a priest what they wouldn't tell the others: is today's rumour true? Every other day. Or None."""
+        priest = next((hero for hero in self.heroes if hero["class"] == "cleric" and Hero(hero).standing), None)
+        if not priest or self.day % 2 or not self.heard:
+            return None
+        return f"The cook bends down to {items.first_name(priest)}: \"" + (
+            "That one is true, I'd swear to it.\"" if RUMOURS[self.heard[-1]][0] else "Don't believe a word of that.\"")
 
     def cave_of(self, level):
         """What is known of a lair, whether the party has been there or not."""
@@ -95,8 +113,8 @@ class Adventure:
 
     def master_beaten(self, cave):
         """The one-time reward for breaking a lair, however its master fell, and what a freed prisoner has to say."""
-        freed = traitor.freed(self) if CAGES in cave.beaten else None
-        return self.broken_now(cave) + [freed] * bool(freed)
+        words = [traitor.freed(self) if CAGES in cave.beaten else None, clans.freed(self, cave)]
+        return self.broken_now(cave) + [line for line in words if line]
 
     def broken_now(self, cave):
         master = cave.level.master
@@ -148,6 +166,8 @@ class Adventure:
 
     def parley(self, cave):
         """Talking with the Grenn on the ledge. They pay, once, to be rid of the Gnawers. Returns (words, gold)."""
+        if clans.truce_ready(self):
+            return clans.truce(self, cave)
         if "The Gnawer Warrens" not in self.broken:
             return f"\"You want to be useful? There are rats at the bottom of our gorge. Break them, and there's {GRENN_PAY} gold " \
                    "in it. Now get off our ledge.\"", 0
@@ -189,6 +209,11 @@ class Adventure:
             return hero, rolled, chance, False
         return hero, rolled, chance, wandering.noise(cave)
 
+    def unlock(self, cave):
+        """With the keys of this lair."""
+        cave.opened.add(cave.ahead())
+        cave.look()
+
     def search(self, cave):
         """Look for secret doors: all round the room, or beside the party in a tunnel. Returns (hero, the roll, the highest
         roll that finds one, the squares found, whether somebody is coming). The roll is the same if there is nothing."""
@@ -214,7 +239,7 @@ class Adventure:
         """Take the treasure of a room or a square, if it is still there. Returns a line of words for each thing."""
         words = []
         for number, find in enumerate(cave.level.finds):
-            if find.where == where and number not in cave.taken:
+            if (cave.moved[number][0] if number in cave.moved else find.where) == where and number not in cave.taken:
                 cave.taken.add(number)
                 gold = rules.roll(find.gold) if find.gold else 0
                 if cave.friends and where in cave.level.stores:
@@ -250,15 +275,18 @@ class Adventure:
         self.loot = 0
         self.place = "Thornwatch"
         self.refill()
+        from lairs import LAIRS
+        lairs = {level.name: level for level, _ in LAIRS}
         if self.feud == "coming":
-            from lairs import LAIRS
-            self.news.append(feud.war(self, {level.name: level for level, _ in LAIRS}))
+            self.news.append(feud.war(self, lairs))
+        self.news += clans.hear(self, lairs)
         self.night()
 
     def refill(self):
         """A night has passed: a half-cleared room fills up again."""
         for cave in self.caves.values():
             cave.scouted.clear()
+            cave.picked.clear()
             cave.survivors.clear()
 
     def night(self):
@@ -353,6 +381,10 @@ class Cave:
         self.taken = set()           # numbers of the treasures in level.finds that were picked up
         self.survivors = {}          # rooms the party ran from: {name: who is left, see Battle.survivors()}
         self.fled = []               # the kinds of monsters that got away from a fight, for the wandering ones later
+        self.moved = {}              # {number of a treasure: (where, at)}: somebody has put it somewhere else, see clans.py
+        self.picked = set()          # rooms where the thief has picked a pocket on this trip
+        self.key = False             # the party has the keys of this lair
+        self.sensed = set()          # rooms that a cleric has had a bad feeling about
         self.drained = False         # somebody turned the wheel, and the deep water is gone (Level.wheel)
         self.traps_known = set()     # squares of traps that were found, or went off
         self.traps_gone = set()      # squares of traps that can't go off any more

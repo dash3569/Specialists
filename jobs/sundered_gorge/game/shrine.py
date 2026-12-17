@@ -77,6 +77,7 @@ TRAPS = (
 )
 THINGS = (
     Thing((24, 3), "books", "The desks stand in rows, like in a school. On the last one somebody has scratched: I WANT TO GO HOME."),
+    Thing((13, 10), "floor writing", "The marble floor is covered with letters, worn smooth by knees."),
     Thing((13, 3), "lantern", "The lantern is full of water, and the flame burns at the bottom of it."),
 )
 FINDS = (
@@ -90,7 +91,7 @@ FINDS = (
 )
 
 UPPER_SHRINE = Level(
-    "The Drowned Lantern", UPPER, 0, ROOMS, GROUPS, THINGS, TRAPS, WANDERING, finds=FINDS,
+    "The Drowned Lantern", UPPER, 0, ROOMS, GROUPS, THINGS, TRAPS, WANDERING, finds=FINDS, evil=True,
     master=Master(HALL, 5, "The warden is beaten, and the halls of the cult are quiet."), roof=1.6, stone=(104, 132, 126), people=PEOPLE,
     hello="The doors stand open. Water runs down the steps, out of a shrine on top of a mountain. Mind your feet: these people set traps.",
     tunnels="Dressed stone, slick with water. Green light moves on the roof, as if you walked under a river.")
@@ -143,7 +144,8 @@ CRYPTS = Level(
     (Group(NICHES, "risen", 8), Group(NICHES, "risen guard", 3), Group(ABBOT, "barrow dead", 3), Group(KNIGHT, "barrow knight", 1),
      Group(KNIGHT, "risen guard", 2), Group(MERCHANT, "grave-eater", 5), Group(CANDLES, "acolyte", 4), Group(CANDLES, "lantern guard", 2),
      Group(WELL, "drowned prior", 1), Group(WELL, "barrow dead", 2), Group(WELL, "grave-eater", 2)),
-    (Thing((5, 16), "draught", "Fresh air! Grass roots hang from the roof. Somebody carried stones out this way once, and bodies in."),),
+    (Thing((13, 2), "names", "Names, and more names, and in between them longer lines in an older hand."),
+     Thing((5, 16), "draught", "Fresh air! Grass roots hang from the roof. Somebody carried stones out this way once, and bodies in."),),
     (
         Trap((5, 4), "a blade in the door frame", "A thin slot runs down the door frame, and there is oil in it.",
              "A long blade swings out of the door frame!", "3d6"),
@@ -161,7 +163,7 @@ CRYPTS = Level(
         Find(CANDLES, "What the spades have turned up", "2d100+100", "coins", (25.4, 11.6), ("potion", "oil")),
         Find(WELL, "Offerings round the well", "3d100+200", "coins", (9.6, 12.6), ("scroll 3", "potion", "potion")),
     ),
-    master=Master(WELL, 6, "The prior lies still at last, and so does everybody he woke."), roof=1.25, stone=(128, 120, 112),
+    master=Master(WELL, 6, "The prior lies still at last, and so does everybody he woke."), roof=1.25, stone=(128, 120, 112), evil=True,
     people={
         NICHES: tuple(("risen", 5.5 + 2.2 * n, 6.4 if n % 2 else 8.5) for n in range(8)) + (
             ("risen guard", 7, 7.4), ("risen guard", 13.5, 7.3), ("risen guard", 19, 7.5)),
@@ -222,7 +224,8 @@ DROWNED_LEVEL = Level(
     (Group(SLUICE, "pale swimmer", 4), Group(CAGES, "lantern guard", 4), Group(CAGES, "acolyte", 2), Group(LAKE, "pale swimmer", 3),
      Group(LAKE, "lake-worm", 1), Group(LANTERN, "Lantern-Keeper", 1), Group(LANTERN, "lantern guard", 4),
      Group(LANTERN, "pale swimmer", 2)),
-    (Thing((24, 15), "desk", "A map of Thornwatch lies on the desk, with every guard's round drawn in. Somebody inside the walls drew this."),
+    (Thing((14, 3), "tide marks", "Lines are scratched into the wall at the height of a hand, with small signs beside them."),
+     Thing((24, 15), "desk", "A map of Thornwatch lies on the desk, with every guard's round drawn in. Somebody inside the walls drew this."),
      Thing((4, 14), "tally", "A list on the wall, in many hands: what the Gnawers paid, what the Grenn paid, what the Tusks paid.")),
     (
         Trap((13, 12), "a hanging bell", "A thread over the water, and a bell as big as a man at the end of it.",
@@ -248,7 +251,7 @@ DROWNED_LEVEL = Level(
         LANTERN: (("lantern keeper", 13.5, 16.4), ("lantern guard", 12, 15.4), ("lantern guard", 15, 15.4), ("lantern guard", 10.7, 14.7),
                   ("lantern guard", 16.4, 14.7), ("pale swimmer", 11.2, 16.4), ("pale swimmer", 15.8, 16.4)),
     },
-    hello="You go down into the well.", start=LAST_STAIRS, water=True, wheel=(1, 3),
+    hello="You go down into the well.", start=LAST_STAIRS, evil=True, water=True, wheel=(1, 3),
     tunnels="Black water up to your ankles. It is cold enough to hurt, and it moves the wrong way.")
 CRYPTS.stairs[WELL_STAIRS] = (DROWNED_LEVEL.name, LAST_STAIRS, 2, "down")
 DROWNED_LEVEL.stairs[LAST_STAIRS] = (CRYPTS.name, WELL_STAIRS, 0, "up")

@@ -1,7 +1,9 @@
 """Walking through a lair in first person."""
+import clans
 import feud
 import mire_mound
 import rules_tables as rules
+import talents
 import theme
 import traitor
 import traps
@@ -9,7 +11,7 @@ import wandering
 from battle import Battle
 from cave_art import FLAME, Painter
 from creatures import inhabitants, residents, standing_figure
-from fight import Hero
+from fight import Hero, plural
 from fight_screen import LEAVE, FightScreen
 from level import WAY_NAMES, WAYS
 from maps import draw_big, draw_small
@@ -74,7 +76,7 @@ class Explore:
     def in_sight(self):
         """Everybody at home, and the treasure nobody has taken yet."""
         cave = self.cave
-        return inhabitants(cave.level, cave.beaten, cave.survivors, cave.away | cave.lost) + treasures(cave.level, cave.taken) + warnings(cave)
+        return inhabitants(cave.level, cave.beaten, cave.survivors, cave.away | cave.lost) + treasures(cave.level, cave.taken, cave.moved) + warnings(cave)
 
     # ---------- moving ----------
     def stand(self):
@@ -134,6 +136,10 @@ class Explore:
             self.steal()
         elif name == "p":
             self.pick_lock()
+        elif name == "h":
+            self.listen()
+        elif name == "k":
+            self.pick_pocket()
         elif name == "s":
             self.search()
         elif name == "l":
@@ -327,11 +333,18 @@ class Explore:
         if thing:
             here = {n for n, find in enumerate(cave.level.finds) if find.where == cave.at}
             self.story = (self.story[0], TAKEN if here and here <= cave.taken else thing.look)
+            read = talents.read(cave, self.adventure.heroes, thing.what)
+            if read:
+                self.story = (self.story[0], f"{thing.look}\n\n{read}")
             told = traitor.look_at(self.adventure, thing.what)
             if told:
                 self.story = ("A clue", told)
                 self.window.play("page")
-        found = self.adventure.pick_up(cave, cave.at)
+        feeling = talents.sense(cave, self.adventure.heroes)
+        if feeling:
+            self.window.play("stuck", .3)
+            self.story = ("A bad feeling", feeling)
+        found = self.adventure.pick_up(cave, cave.at) if not cave.friends else []
         if room and room.name in cave.beaten:        # everybody from here may have fallen while wandering about
             found += self.adventure.pick_up(cave, room.name) if not cave.friends else []      # a guest has to mean it: steal()
         if found:
@@ -347,7 +360,8 @@ class Explore:
     def will_talk(self, room):
         """The Grenn on the ledge talk first, as long as the party has done them no harm."""
         cave = self.cave
-        return room == cave.level.parley and not cave.angry and room not in cave.scouted
+        ready = clans.truce_ready(self.adventure) and cave.level.name == clans.GRENN           # then they swallow a lot
+        return room == cave.level.parley and (not cave.angry or ready) and room not in cave.scouted
 
     def reply(self, fight):
         """An answer to people who talk first: fight, or talk and go."""
@@ -366,6 +380,44 @@ class Explore:
         self.window.play("coins" if gold else "click")
         self.stand()
         self.tell("Talking with the Grenn", words)
+
+    def listen(self):
+        """The thief puts an ear to the door."""
+        if not talents.door_ahead(self.cave):
+            return
+        hero, rolled, chance, heard = talents.listen(self.cave, self.adventure.heroes)
+        if not hero:
+            self.tell("At the door", "You hear your own boots, and your own breath. A thief would hear more.")
+            return
+        self.window.play("cloth")
+        self.tell("At the door", f"{hero['name'].split()[0]} puts an ear to the wood. Rolled {rolled}, needs {chance} or less.\n\n{heard}")
+        self.turning_up = talents.pass_time(self.cave, rules.LISTEN_STEPS)
+        if self.turning_up:
+            self.face_band()
+
+    def pick_pocket(self):
+        """Back among people who suspect nothing."""
+        room = talents.pocket_room(self.cave)
+        if not room or not talents.best(self.adventure.heroes, "pick pockets"):
+            return
+        hero, rolled, chance, words = talents.pick_pocket(self.adventure, self.cave)
+        said = f"{hero['name'].split()[0]} goes back in. Rolled {rolled}, needs {chance} or less. "
+        if words:
+            self.window.play("coins")
+            self.tell("Light fingers", said + words)
+            return
+        self.caught(hero, room, said + "A hand closes round a wrist. The others will need a moment to get there!")
+
+    def caught(self, hero, room, words):
+        """The thief was noticed in a room, and is alone until the others catch up."""
+        way = self.cave.lived_in()[1]
+        came_from = ([self.cave.at] + way)[-2]
+        self.cave.at = way[-1]
+        self.cave.visited.add(room)
+        self.cave.look()
+        self.story = ("Heard!", words)
+        self.fight = room, came_from
+        self.start_fight(hero)
 
     def can_steal(self):
         """There is something to take in a storeroom of the people whose guest the party is."""
@@ -450,20 +502,13 @@ class Explore:
         words = f"{name} slips off into the dark. Rolled {rolled}, needs {chance} or less. "
         if rolled <= chance:
             people = [residents(self.cave.level, room)[n][0] for n in self.cave.present(room)]
-            counts = [f"{people.count(kind)} {kind}{'s' * (people.count(kind) > 1)}" for kind in dict.fromkeys(people)]
+            counts = [f"{people.count(kind)} {kind if people.count(kind) == 1 else plural(kind)}" for kind in dict.fromkeys(people)]
             self.window.play("cloth")
             self.tell("Back without a sound", f"{words}In {room}: {' and '.join(counts)}. " + (
                 "They suspect nothing: go in, and you take them by surprise." if room in self.cave.scouted else
                 "They have been warned, and they are waiting for you."))
             return
-        way = self.cave.lived_in()[1]
-        came_from = ([self.cave.at] + way)[-2]
-        self.cave.at = way[-1]
-        self.cave.visited.add(room)
-        self.cave.look()
-        self.story = ("Heard!", f"{words}A stone rolls. They are on their feet, and {name} is alone until you catch up.")
-        self.fight = room, came_from
-        self.start_fight(hero)
+        self.caught(hero, room, f"{words}A stone rolls. They are on their feet, and {name} is alone until you catch up.")
 
     def start_fight(self, alone=None):
         """alone: the hero who was caught scouting."""
@@ -560,6 +605,11 @@ class Explore:
 
     def pick_lock(self):
         if not self.cave.locked_ahead():
+            return
+        if self.cave.key:
+            self.adventure.unlock(self.cave)
+            self.window.play("door")
+            self.tell("The right key", "The third key on the ring fits. It turns without a sound.")
             return
         hero, rolled, chance, heard = self.adventure.pick_lock(self.cave)
         if not hero:
@@ -733,10 +783,15 @@ class Explore:
         if self.cave.jammed_ahead() and not self.coming:
             window.button(LEFT + 24, bottom - 56, LEFT + 244, bottom - 18, "F  Force the door", self.force)
         if self.cave.locked_ahead() and not self.coming:
-            window.button(LEFT + 24, bottom - 56, LEFT + 244, bottom - 18, "P  Pick the lock", self.pick_lock)
+            window.button(LEFT + 24, bottom - 56, LEFT + 244, bottom - 18, "P  Use the key" if self.cave.key else "P  Pick the lock", self.pick_lock)
+        if talents.door_ahead(self.cave) and not self.coming and talents.best(self.adventure.heroes, "hear noise"):
+            x = LEFT + (256 if self.cave.locked_ahead() or self.cave.jammed_ahead() else 24)
+            window.button(x, bottom - 56, x + 220, bottom - 18, "H  Listen", self.listen)
         if self.can_steal() and not self.coming:
             window.button(LEFT + 24, bottom - 56, LEFT + 244, bottom - 18, "P  Pocket it", self.steal)
         if self.can_trade() and not self.coming:
             window.button(LEFT + 24, bottom - 56, LEFT + 264, bottom - 18, "T  Sit with the elder", self.trade)
         elif not self.coming and not self.cave.friends and self.cave.lived_in()[0] and any(hero["class"] == "thief" for hero in self.adventure.heroes):
             window.button(LEFT + 24, bottom - 56, LEFT + 244, bottom - 18, "T  Scout ahead", self.scout)
+            if talents.pocket_room(self.cave):
+                window.button(LEFT + 256, bottom - 56, LEFT + 476, bottom - 18, "K  Pick a pocket", self.pick_pocket)
