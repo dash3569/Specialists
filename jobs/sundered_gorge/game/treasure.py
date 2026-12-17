@@ -2,6 +2,7 @@
 import random
 
 from creatures import INK, oval
+from level import DEEP
 from pixels import Picture
 
 GOLD, BRIGHT, OLD = (214, 168, 62), (255, 232, 140), (150, 106, 36)
@@ -159,8 +160,35 @@ def stairs(way):
     return p
 
 
+def deep():
+    """Deep water: a black pool with rings in it."""
+    p = Picture(90, 22, None)
+    oval(p, 45, 11, 44, 10, INK)
+    oval(p, 45, 11, 42, 9, (8, 16, 22))
+    for wide, high in ((30, 6), (17, 3)):
+        oval(p, 45, 11, wide, high, (52, 98, 104))
+        oval(p, 45, 11, wide - 2, high - 1, (8, 16, 22))
+    return p
+
+
+def wheel():
+    """The rusty wheel of the sluice."""
+    p = Picture(60, 72, None)
+    p.rect(25, 30, 34, 71, INK)
+    p.rect(27, 30, 32, 71, IRON)
+    oval(p, 30, 30, 29, 29, INK)
+    oval(p, 30, 30, 26, 26, (150, 84, 48))
+    oval(p, 30, 30, 20, 20, None)
+    for a, b in (((4, 30), (56, 30)), ((30, 4), (30, 56)), ((12, 12), (48, 48)), ((48, 12), (12, 48))):
+        p.line([a, b], INK, 6)
+        p.line([a, b], (150, 84, 48), 3)
+    oval(p, 30, 30, 6, 6, INK)
+    oval(p, 30, 30, 4, 4, (196, 120, 70))
+    return p
+
+
 PAINT = {"trap": trap, "coins": coins, "chest": chest, "hoard": hoard, "junk": junk, "pack": pack, "ring": ring}
-SIZES = {"trap": .24, "down": .3, "up": 1.0, "coins": .12, "chest": .27, "hoard": .40, "junk": .62, "pack": .24, "ring": .13}    # height, like creatures.SIZES
+SIZES = {"trap": .24, "deep": .2, "wheel": .8, "down": .3, "up": 1.0, "coins": .12, "chest": .27, "hoard": .40, "junk": .62, "pack": .24, "ring": .13}    # height, like creatures.SIZES
 made = {}                        # name -> rows
 
 
@@ -179,7 +207,12 @@ def warnings(cave):
     """Figures for stairs, and for the traps that were found and are still armed."""
     if "trap" not in made:
         made["trap"] = trap().rows
+    if cave.level.wheel and "wheel" not in made:
+        made["wheel"], made["deep"] = wheel().rows, deep().rows
+    water = [(x + .5, y + .5, SIZES["deep"], made["deep"]) for x, y in cave.level.squares(DEEP)] if not cave.drained else []
+    if cave.level.wheel:
+        water.append((cave.level.wheel[0] + .4, cave.level.wheel[1] + .5, SIZES["wheel"], made["wheel"]))
     for way in {one[3] for one in cave.level.stairs.values()} - made.keys():
         made[way] = stairs(way).rows
-    return [(x + .5, y + .5, SIZES[way], made[way]) for (x, y), (_, _, _, way) in cave.level.stairs.items()] + \
+    return water + [(x + .5, y + .5, SIZES[way], made[way]) for (x, y), (_, _, _, way) in cave.level.stairs.items()] + \
         [(x + .5, y + .5, SIZES["trap"], made["trap"]) for x, y in cave.traps_known - cave.traps_gone]

@@ -14,8 +14,9 @@ import rules_tables as rules
 # attacks: blows a round. blind: magic that fools the eye does nothing.
 # venom: whoever is bitten must save, or can do nothing for a while.
 # undead: 0, or how hard they are for a cleric to turn, 1 to 6 (rules.TURN_UNDEAD). 7: nobody turns these.
+# casts: how often it can cast "hold person" in a fight.
 # large: bigger than a person, so weapons do their other damage, and "hold person" doesn't work.
-Kind = namedtuple("Kind", "hd plus ac damage move sort evil bow runner large attacks blind venom undead", defaults=(None, False, False, 1, False, False, 0))
+Kind = namedtuple("Kind", "hd plus ac damage move sort evil bow runner large attacks blind venom undead casts", defaults=(None, False, False, 1, False, False, 0, 0))
 
 MONSTERS = {
     "giant rat": Kind(1, -4, 8, "1d3", 120, None, False),
@@ -41,6 +42,9 @@ MONSTERS = {
     "barrow dead": Kind(4, 0, 5, "1d8", 60, "undead", True, undead=4),
     "barrow knight": Kind(7, 0, 2, "1d10+2", 60, "undead", True, attacks=2, undead=5),
     "drowned prior": Kind(9, 0, 2, "1d10+3", 60, "undead", True, attacks=2, undead=7),
+    "pale swimmer": Kind(5, 0, 5, "1d10", 90, "undead", True, undead=5),
+    "lake-worm": Kind(9, 0, 4, "2d8", 90, None, False, large=True, attacks=2),
+    "Lantern-Keeper": Kind(10, 0, 1, "1d8+3", 90, "human", True, attacks=2, casts=rules.KEEPER_SPELLS),
     "acolyte": Kind(2, 0, 6, "1d6+1", 90, "human", True),
     "lantern guard": Kind(3, 0, 4, "1d8+1", 90, "human", True),
     "shrine warden": Kind(8, 0, 2, "1d10+3", 90, "human", True, attacks=2),

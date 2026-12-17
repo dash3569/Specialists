@@ -16,7 +16,7 @@ from fight import Hero, Monster, Strike
 from fight_screen import FightScreen
 from level import JAMMED, LOCKED, SECRET
 from lairs import level_called
-from shrine import CANDLES, CRYPTS, FOOT_STAIRS, HALL, UPPER_STAIRS, WELL, READING, STAIRS, UPPER_SHRINE as LAIR, WAX
+from shrine import CANDLES, CRYPTS, DROWNED_LEVEL, LAKE, LANTERN, LETTERS, SLUICE, FOOT_STAIRS, HALL, UPPER_STAIRS, WELL, READING, STAIRS, UPPER_SHRINE as LAIR, WAX
 from test_explore import FakeWindow
 from wilds_screen import Wilds
 
@@ -84,6 +84,81 @@ class Crypts(unittest.TestCase):
         screen.window = FakeWindow()
         screen.come_out(game.enter(CRYPTS))
         self.assertIn("back gate", game.done)
+
+
+class Drowned(unittest.TestCase):
+    def setUp(self):
+        random.seed(5)
+        self.window, self.game = FakeWindow(), Adventure(party.ready_made())
+        self.screen = Explore(self.game, DROWNED_LEVEL, None, None, stairs=(DROWNED_LEVEL.start, 2, 9))
+        self.window.show(self.screen)
+        self.screen.window = self.window
+        self.cave = self.screen.cave
+
+    def test_the_wheel_lets_the_water_out(self):
+        self.cave.at = (12, 4)
+        self.assertEqual(self.cave.step(), "deep")
+        self.assertEqual(self.cave.at, (12, 4))
+        self.cave.at = DROWNED_LEVEL.wheel
+        self.assertEqual(DROWNED_LEVEL.room_at(*self.cave.at).name, SLUICE)
+        self.screen.key(self.window, "g")
+        self.assertTrue(self.cave.drained)
+        self.cave.at = (12, 4)
+        self.assertEqual(self.cave.step(), "moved")
+        again = saving.from_record(saving.to_record(self.game)).caves[DROWNED_LEVEL.name]
+        self.assertTrue(again.drained)
+
+    def test_everything_below_lies_behind_the_water(self):
+        dry = {room.name for spot in DROWNED_LEVEL.reach(shut="~") if (room := DROWNED_LEVEL.room_at(*spot))}
+        self.assertIn(SLUICE, dry)
+        self.assertNotIn(LANTERN, dry)
+        self.assertIn(LANTERN, {room.name for spot in DROWNED_LEVEL.reach() if (room := DROWNED_LEVEL.room_at(*spot))})
+
+    def test_there_is_no_daylight_down_here(self):
+        self.assertIsNone(self.cave.outside())
+        self.cave.facing = 0
+        self.assertEqual(self.cave.step(), "rock")
+
+    def test_a_fight_in_a_huge_room_uses_the_part_near_the_party(self):
+        made = Battle.in_room(self.cave, LAKE, (21, 11), self.game.heroes)
+        xs = [x for x, _ in made.squares]
+        self.assertEqual((min(xs), max(xs)), (20, 45))
+        self.assertTrue(all(piece.at in made.squares for piece in made.monsters + made.heroes))
+        self.assertTrue(set(made.exits) <= made.squares)
+
+    def test_the_letters(self):
+        words = self.game.pick_up(self.cave, LANTERN)
+        self.assertIn(LETTERS, self.game.done)
+        self.assertTrue(any("inside the walls" in line for line in words))
+
+    def battle(self):
+        self.cave.at = (13, 13)
+        made = Battle.in_room(self.cave, LANTERN, (13, 12), self.game.heroes)
+        made.begin()
+        keeper = next(one for one in made.monsters if one.body.kind.casts)
+        for piece in made.monsters:
+            piece.done = piece is not keeper
+        for n, hero in enumerate(made.heroes):
+            hero.at, hero.effects = (26 + n % 2, 29 + n // 2), {}
+        keeper.at, keeper.hurt, keeper.steps, keeper.swings = (26, 33), False, 3, 0
+        made.turn, made.tied, made.coming = "monsters", False, ["heroes"]
+        return made, keeper
+
+    def test_the_keeper_says_stand_still(self):
+        battle, keeper = self.battle()
+        with patch.object(battle, "saves", lambda *a: False):
+            self.assertEqual(battle.monster_moves(), (keeper, [], []))
+            self.assertIsNone(battle.monster_strikes(keeper))
+        self.assertEqual(sum(hero.helpless for hero in battle.heroes), rules.SPELL_NUMBERS["hold person"]["most"])
+        self.assertIn("can't move", battle.spoken)
+        self.assertEqual(keeper.spells_left, rules.KEEPER_SPELLS - 1)
+
+    def test_wounding_the_keeper_stops_the_spell(self):
+        battle, keeper = self.battle()
+        keeper.hurt = True
+        self.assertIsNone(battle.spell_spot(keeper))
+        keeper.hurt, keeper.spells_left = False, 0
+        self.assertIsNone(battle.spell_spot(keeper))
 
 
 class Traps(unittest.TestCase):

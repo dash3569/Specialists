@@ -23,6 +23,7 @@ HELPLESS = {"sleep": "wakes up!", "hold person": "can move again!", "web": "tear
             "grave cold": "feels warm again."}              # spells that stop somebody, and what is said when they end
 AT_MERCY = {"sleep", "hold person"}      # one blow is enough
 WHILE = 99                   # rounds, for spells that last until something ends them
+WIDEST = 13                  # cave squares of a room that a fight uses, from left to right
 APART = 3                    # nobody starts closer to the party than this
 
 
@@ -44,6 +45,7 @@ class Piece:
         self.tested = False          # a monster that has already checked its own nerve
         self.plan = None             # what a monster is about to do: the hero it goes for, or "run"
         self.gone = False            # out of the fight on their own feet; at is None then
+        self.spells_left = body.kind.casts if side == "monsters" else 0
         self.prayed = False          # a cleric who has tried to turn the dead, see turning.py
         self.number = None           # a monster's place in creatures.residents()
 
@@ -78,9 +80,18 @@ def far(a, b):
     return max(abs(a[0] - b[0]), abs(a[1] - b[1]))
 
 
+def corners(cave, room, came_from):
+    """The corners of a room. Only the part near the party if it is very wide, or nobody could see who is who on the screen."""
+    left, top, right, bottom = cave.level.rooms[room].corners
+    if right - left >= WIDEST:
+        left = max(left, min(came_from[0] - WIDEST // 2, right - WIDEST + 1))
+        right = left + WIDEST - 1
+    return left, top, right, bottom
+
+
 def ground(cave, room, came_from):
     """The fight squares of a room, with the way the party came in by. Returns (all squares, where the party starts)."""
-    left, top, right, bottom = cave.level.rooms[room].corners
+    left, top, right, bottom = corners(cave, room, came_from)
     inside = {(x, y) for x in range(left, right + 1) for y in range(top, bottom + 1)}
     squares = {spot for spot in inside if cave.looks_like(*spot) == "open"}
     squares.add(came_from)
@@ -101,6 +112,7 @@ def ways_out(cave, room, came_from):
     out: the fight squares where a hero who runs leaves the fight."""
     left, top, right, bottom = cave.level.rooms[room].corners
     exits, inside = {}, {(x, y) for x in range(left, right + 1) for y in range(top, bottom + 1)}
+    left, top, right, bottom = corners(cave, room, came_from)
     opened = {cave.level.tile(*spot) for spot in cave.opened}
     shut = "".join(letter for letter in JAMMED + LOCKED + SECRET if letter not in opened)
     for x in range(left, right + 1):
@@ -143,6 +155,8 @@ class Battle:
         self.scouted = False         # the thief has seen them, and they haven't seen the thief
         self.alone = None            # the thief who was heard: nobody else can do anything in the first round
         self.stone = None            # the colour of the cave
+        self.wet = False             # black water on the floor
+        self.spoken = ""             # what came of a spell that a monster cast just now, for the screen
         self.outdoors = None         # "day" or "night" for a fight under the sky
         self.band, self.nerve_tested = len(self.monsters), False
         self.beaten = []             # monsters who fell
@@ -163,7 +177,7 @@ class Battle:
             piece.number = n
             if left and n in left:                   # the party ran from these before
                 piece.body.set_health(*left[n])
-        made.stone = cave.level.stone
+        made.stone, made.wet = cave.level.stone, cave.level.water
         return made
 
     def survivors(self):
@@ -713,6 +727,9 @@ class Battle:
             if way or way is not None and piece.at in self.exits:
                 piece.plan = "run"
                 return (piece, *self.run(piece))
+        if self.spell_spot(piece):
+            piece.plan = "cast"
+            return piece, [], []
         if "turned" in piece.effects:
             piece.plan = "run"                                   # no way out: as far from the holy sign as it can get
             happened = self.walk(piece, tactics.shrink(self, piece))
@@ -723,6 +740,33 @@ class Battle:
         if not piece.plan:
             self.say_who_holds(piece)
         return (piece, *self.walk(piece, way))
+
+    def spell_spot(self, piece):
+        """Where this one would cast "hold person": the square that reaches the most heroes who can still move. Or None."""
+        if not piece.spells_left or piece.hurt or piece.swings:
+            return None
+        numbers, free = rules.SPELL_NUMBERS["hold person"], [hero for hero in self.heroes if hero.standing and not hero.helpless]
+        spots = {hero.at: sum(far(other.at, hero.at) <= numbers["reach"] for other in free) for hero in free
+                 if far(hero.at, piece.at) <= numbers["range"][0] and self.in_sight(piece.at, hero.at)}
+        return max(spots, key=lambda spot: (spots[spot], -far(spot, piece.at)), default=None)
+
+    def cast_hold(self, piece):
+        """The Lantern-Keeper's word. Those who save shake it off. The result goes to spoken."""
+        numbers, spot = rules.SPELL_NUMBERS["hold person"], self.spell_spot(piece)
+        near = sorted((hero for hero in self.heroes if hero.standing and not hero.helpless and far(hero.at, spot) <= numbers["reach"]),
+                      key=lambda hero: far(hero.at, spot))[:numbers["most"]]
+        change = numbers["save_change"].get(len(near), 0)
+        held = [hero for hero in near if not self.saves(hero, numbers["save"], change)]
+        for hero in held:
+            hero.effects["hold person"], hero.done = rules.roll(rules.KEEPER_HOLDS) + 1, True
+            hero.caught_by["hold person"] = piece.body.kind.hd
+            self.stop_chanting(hero)
+        piece.spells_left -= 1
+        free = [hero.name for hero in near if hero not in held]
+        self.spoken = "\"Stand still.\" " + (f"{' and '.join(hero.name for hero in held)} can't move! " if held else "") + (
+            f"{' and '.join(free)} shake{'s' * (len(free) == 1)} it off." if free else "")
+        self.log.append(f"{piece.name}: hold person!")
+        self.finish(piece)
 
     def say_who_holds(self, piece):
         """It would have got at somebody, but a fighter is in the way."""
@@ -735,6 +779,9 @@ class Battle:
     def monster_strikes(self, piece):
         """Call it after monster_moves(). Returns the target and the Strike, or None if it strikes nobody."""
         if piece.done:                                           # gone, or brought down on the way
+            return None
+        if piece.plan == "cast":
+            self.cast_hold(piece)
             return None
         targets = self.targets(piece) if piece.plan != "run" else []
         if not targets:

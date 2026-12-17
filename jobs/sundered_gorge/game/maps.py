@@ -1,6 +1,6 @@
 """Draws the map of a lair: only what the party has seen so far."""
 import theme
-from level import WAYS
+from level import DEEP, WAYS
 from parts import MAP, VIEW
 
 PAPER, RED = "#e8d6ae", "#b02c22"
@@ -67,6 +67,8 @@ def draw_squares(window, cave, squares, left, top, size):
                 (dx, dy), mx, my, far = WAYS[i], x + size / 2, y + size / 2, size * 0.95
                 window.polygon([(mx + dx * far, my + dy * far), (mx + dx * far * 0.6 + dy * 5, my + dy * far * 0.6 + dx * 5),
                                 (mx + dx * far * 0.6 - dy * 5, my + dy * far * 0.6 - dx * 5)], theme.INK)
+        if cave.level.tile(*spot) == DEEP and not cave.drained:
+            window.box(x + 1, y + 1, x + size - 1, y + size - 1, "#4a7c86")
         if spot in cave.level.stairs:
             for i in range(1, 5):
                 window.line([(x + 3, y + size * i / 5), (x + size - 3, y + size * i / 5)], theme.INK, 2)

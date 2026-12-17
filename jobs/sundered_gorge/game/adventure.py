@@ -10,7 +10,7 @@ import wandering
 from creatures import residents
 from fight import Hero, Monster
 from mire_mound import THEFT
-from level import DOOR, DOORS, JAMMED, LOCKED, ROCK, SECRET, WAYS
+from level import DEEP, DOOR, DOORS, JAMMED, LOCKED, ROCK, SECRET, WAY_IN, WAYS
 
 # What people say at the Crooked Lamp: (is it true?, the words). The player is never told which are lies.
 RUMOURS = (
@@ -32,6 +32,7 @@ RUMOURS = (
 )
 
 
+LETTERS = "letters"              # the Keeper's, from the traitor
 GRENN_PAY = 100                  # gold
 
 
@@ -214,7 +215,10 @@ class Adventure:
                 self.loot += gold
                 words.append(f"{find.words}: {gold} gold." if gold else f"{find.words}.")
                 for what in find.items:
-                    if what == feud.ARROWS:
+                    if what == LETTERS:
+                        self.done.add(LETTERS)
+                        words.append("The letters are from somebody inside the walls of Thornwatch.")
+                    elif what == feud.ARROWS:
                         self.arrows = True
                         words.append(feud.FOUND)
                     else:
@@ -342,6 +346,7 @@ class Cave:
         self.taken = set()           # numbers of the treasures in level.finds that were picked up
         self.survivors = {}          # rooms the party ran from: {name: who is left, see Battle.survivors()}
         self.fled = []               # the kinds of monsters that got away from a fight, for the wandering ones later
+        self.drained = False         # somebody turned the wheel, and the deep water is gone (Level.wheel)
         self.traps_known = set()     # squares of traps that were found, or went off
         self.traps_gone = set()      # squares of traps that can't go off any more
         self.traps_passed = set()    # squares of traps that a thief didn't notice in passing: one look each
@@ -378,7 +383,8 @@ class Cave:
         (x, y), (dx, dy), way = self.at, WAYS[self.facing], []
         for _ in range(SCOUTS):
             x, y = x + dx, y + dy
-            if self.looks_like(x, y) not in ("open", "doorway") or (x, y) in self.traps_known - self.traps_gone:
+            if self.looks_like(x, y) not in ("open", "doorway") or (x, y) in self.traps_known - self.traps_gone \
+                    or self.level.tile(x, y) == DEEP and not self.drained:
                 break
             way.append((x, y))
             room = self.level.room_at(x, y)
@@ -420,6 +426,8 @@ class Cave:
         if spot == self.outside():
             return "out"
         tile = self.level.tile(*spot)
+        if tile == DEEP and not self.drained:
+            return "deep"
         if tile in (ROCK, SECRET) and spot not in self.opened:
             return "rock"
         if tile in DOORS and spot not in self.opened:
@@ -464,7 +472,9 @@ class Cave:
                     break
 
     def outside(self):
-        """The square of daylight beyond the way in."""
+        """The square of daylight beyond the way in, or None for a level that is only reached by stairs."""
+        if self.level.tile(*self.level.start) != WAY_IN:
+            return None
         (x, y), (dx, dy) = self.level.start, WAYS[self.level.facing]
         return (x - dx, y - dy)
 

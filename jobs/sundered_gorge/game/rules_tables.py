@@ -438,6 +438,9 @@ TRAP_BONUS = 25                  # added to "find traps" for noticing one, and f
 TRAP_SLIP = 40                   # who misses the disarming roll by more than this sets it off
 TRAP_SAVE = "wand"               # whoever saves takes half
 TRAP_ON_MONSTERS = 2             # they don't see it coming: the damage counts so many times
+# The Lantern-Keeper casts "hold person" as a cleric does (the same saves), but for fewer rounds than the book, and only so often.
+# Wounding the Keeper first stops it for that round, as with any caster.
+KEEPER_SPELLS, KEEPER_HOLDS = 3, "1d3+1"
 ROPE_BONUS = 4                   # on the d20 for edging past, which needs the clumsiest hero's Dexterity or less
 
 # A burning flask always lands where it is thrown. range: fight squares.

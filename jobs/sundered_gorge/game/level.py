@@ -10,6 +10,7 @@ A Level never changes while playing. What the party has opened, found or set off
 from collections import deque, namedtuple
 
 ROCK, FLOOR, WAY_IN, TRAP, DOOR, JAMMED, LOCKED, SECRET = "#.ETDJLS"
+DEEP = "~"                       # water too deep to cross, until somebody turns the wheel
 DOORS = DOOR + JAMMED + LOCKED + SECRET
 WAYS = ((0, -1), (1, 0), (0, 1), (-1, 0))
 WAY_NAMES = ("north", "east", "south", "west")
@@ -35,7 +36,7 @@ Trap = namedtuple("Trap", "at name found sprung damage all", defaults=(False,))
 
 class Level:
     def __init__(self, name, rows, facing, rooms, groups=(), things=(), traps=(), wandering=(), low_roof=False, finds=(), master=None,
-                 roof=1.0, stone=None, away=None, parley=None, people=None, friendly=False, stores=(), hello="You light a torch and duck inside.", hunter=None,
+                 roof=1.0, stone=None, away=None, parley=None, people=None, friendly=False, stores=(), start=None, water=False, wheel=None, hello="You light a torch and duck inside.", hunter=None,
                  tunnels="Low, narrow and dark. The torch hisses, and small things scurry away from the light."):
         """low_roof: tall people fight badly here. roof: how high it looks, 1 for the warrens. stone: the colour of the walls.
         away: {room: the numbers of those who only come there once the alarm is raised}. parley: a room whose people talk
@@ -53,7 +54,8 @@ class Level:
         self.finds, self.master = finds, master
         self.traps = {trap.at: trap for trap in traps}
         self.width, self.height = len(rows[0]), len(rows)
-        self.start = next((x, y) for y, row in enumerate(rows) for x, tile in enumerate(row) if tile == WAY_IN)
+        self.water, self.wheel = water, wheel    # black water on every floor; the square of the wheel that lets the deep water out
+        self.start = start or next((x, y) for y, row in enumerate(rows) for x, tile in enumerate(row) if tile == WAY_IN)
 
     def tile(self, x, y):
         """The letter at a square. Everything outside the map is rock."""

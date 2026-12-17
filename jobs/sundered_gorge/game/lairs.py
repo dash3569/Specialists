@@ -2,7 +2,7 @@
 from coiled_dark import COILED_DARK
 from grenn_caves import GRENN_CAVES
 from mire_mound import MIRE_MOUND
-from shrine import CRYPTS, UPPER_SHRINE
+from shrine import CRYPTS, DROWNED_LEVEL, UPPER_SHRINE
 from tusk_hall import TUSK_HALL
 from warrens import WARRENS
 
@@ -15,7 +15,7 @@ LAIRS = (
 )
 
 # not offered in the gorge from the start: the mound is in the marsh, the rest is under the shrine
-OTHERS = (MIRE_MOUND, CRYPTS)
+OTHERS = (MIRE_MOUND, CRYPTS, DROWNED_LEVEL)
 
 
 def level_called(name, game=None):

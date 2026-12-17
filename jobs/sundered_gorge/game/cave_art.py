@@ -46,6 +46,18 @@ def stone(seed, base, squares=1):
     return [times(base, i / 35) for i in range(48)], numbers
 
 
+def water(seed, base):
+    """Black water with a little light on it. The same kind of thing as stone()."""
+    r = random.Random(seed)
+    waves = [(r.randint(1, 3), r.randint(2, 6), r.uniform(0, 6.3)) for _ in range(5)]
+    numbers = []
+    for y in range(N):
+        for x in range(N):
+            v = sum(math.sin(2 * math.pi * (a * x + b * y) / N + c) for a, b, c in waves) / 5
+            numbers.append(max(4, min(47, round(13 + 12 * v + (20 if v > .52 else 0) + r.uniform(-2, 2)))))
+    return [times(base, i / 35) for i in range(48)], numbers
+
+
 def numbered(picture):
     """A texture from a Picture."""
     colours, numbers = {}, []
@@ -181,14 +193,14 @@ class Glow(dict):
 
 
 class Painter:
-    def __init__(self, roof=1.0, colour=None):
+    def __init__(self, roof=1.0, colour=None, wet=False):
         """roof: how high it is, 1 is a wall's own height. colour: of the stone."""
         self.over = TALL * (roof - 0.5)                      # from the eye up to the roof, as TALL / 2 is down to the floor
         base = colour or (150, 122, 96)
         floor, top = (times(colour, .78), times(colour, .56)) if colour else ((112, 94, 76), (78, 68, 64))
         wall = stone(1, base, 2)
         self.textures = {"rock": wall, "door": door(), "posts": posts(wall), "outside": outside(),
-                         "floor": stone(2, floor), "roof": stone(3, top)}
+                         "floor": water(2, (86, 134, 138)) if wet else stone(2, floor), "roof": stone(3, top)}
         self.made = {}               # (texture, light, side) -> shades
         self.grounds = {}            # (where in the square, direction) -> floor and roof, column by column
         self.torch = hand_and_torch()

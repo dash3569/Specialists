@@ -5,7 +5,7 @@ import spells
 import theme
 import turning
 from battle import WHILE, far
-from cave_art import dotted, light, stone
+from cave_art import dotted, light, stone, water
 from creatures import portrait
 from faces import face
 from fight import Harm
@@ -46,9 +46,10 @@ def meadow(squares, size, left, top, when):
     return picture
 
 
-def floor(squares, start, size, left, top, colour=None):
+def floor(squares, start, size, left, top, colour=None, wet=False):
     """The cave from above, by torchlight. size: fat pixels in a square. left, top: where square 0, 0 would be."""
     ground, rock = stone(21, times(colour, .95) if colour else (138, 120, 102)), stone(9, times(colour, .28) if colour else (42, 35, 32))
+    ground = water(21, (104, 150, 152)) if wet else ground
     x0, y0 = sum(x for x, _ in start) / len(start) + .5, sum(y for _, y in start) / len(start) + .5
     picture = Picture(WIDE, HIGH)
     for y in range(HIGH):
@@ -111,7 +112,7 @@ class FightScreen:
         self.top = (HIGH - down * self.size) // 2 - min(ys) * self.size
         self.floor = meadow(battle.squares, self.size, self.left, self.top, battle.outdoors) if battle.outdoors else floor(
             battle.squares, [piece.at for piece in battle.heroes], self.size, self.left, self.top,
-                           battle.stone)
+                           battle.stone, battle.wet)
         self.faces = {}              # piece -> (a name for the picture, the picture)
         for piece in battle.heroes:
             c = piece.body.character
@@ -531,6 +532,12 @@ class FightScreen:
         def strikes():
             tied = battle.tied
             struck = battle.monster_strikes(piece)
+            if battle.spoken:
+                self.window.play("magic")
+                words, battle.spoken = battle.spoken, ""
+                self.say(cap(piece.name), words)
+                self.carry_on(2 * READ)
+                return
             if struck:
                 near = struck[0].at in battle.steps_from(piece.at)
                 self.show_roll(piece, struck[0], tied, struck[1], "attacks" if near else "shoots at")

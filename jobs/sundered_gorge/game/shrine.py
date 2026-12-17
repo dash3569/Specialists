@@ -3,6 +3,7 @@
 The upper shrine: the cult's halls. Here are the first traps of the adventure. From the porch, the straight way goes through the
 nave; a side passage (with a trap) reaches the bone chapel, where a secret door comes out beside the stairs.
 """
+from adventure import LETTERS
 from level import Find, Group, Level, Master, Room, Thing, Trap, Wander
 
 #        0         1         2
@@ -177,3 +178,77 @@ CRYPTS = Level(
     tunnels="Dry, narrow and very old. Your footsteps sound as if somebody else were making them.")
 UPPER_SHRINE.stairs[UPPER_STAIRS] = (CRYPTS.name, FOOT_STAIRS, 2, "down")
 CRYPTS.stairs[FOOT_STAIRS] = (UPPER_SHRINE.name, UPPER_STAIRS, 1, "up")
+
+# ---------------------------------------------------------------- the drowned level
+#          0         1         2
+#          012345678901234567890123456
+DROWNED = ("###########################",     # 0
+           "#########.......###########",     # 1   the last stair
+           "#.....###.......###.......#",     # 2   the sluice, the cages
+           "#.....D...........D.......#",     # 3
+           "#.....######.######.......#",     # 4
+           "#.....######~######.......#",     # 5
+           "############~##############",     # 6
+           "####...................####",     # 7   the black lake
+           "####...................####",     # 8
+           "####...................####",     # 9
+           "####...................####",     # 10
+           "######S######D#######D#####",     # 11
+           "######.######T#######T#####",     # 12
+           "##.....##.........##......#",     # 13  the sunken store, the last lantern, the Keeper's study
+           "##.....##.........##......#",     # 14
+           "##.....S..........D.......#",     # 15
+           "##.....##.........##......#",     # 16
+           "#########.........#########",     # 17
+           "###########################")     # 18
+LAST_STAIR, SLUICE, CAGES, LAKE, SUNKEN, LANTERN, STUDY = (
+    "the last stair", "the sluice", "the cages", "the black lake", "the sunken store", "the last lantern", "the Keeper's study")
+WELL_STAIRS, LAST_STAIRS = (13, 16), (12, 1)
+DROWNED_LEVEL = Level(
+    "The Drowned Level", DROWNED, 2,
+    (
+        Room(LAST_STAIR, (9, 1, 15, 3), "The steps go on under black water, and you go with them, up to the ankles. Far off, a bell rings "
+                                        "by itself."),
+        Room(SLUICE, (1, 2, 5, 5), "A great rusty wheel stands in the wall, and water thunders behind it. Pale people stand under the surface, "
+                                   "side by side, with open eyes."),
+        Room(CAGES, (19, 2, 25, 5), "Iron cages, hung just above the water. In one of them somebody lifts their head. \"Behind you!\""),
+        Room(LAKE, (4, 7, 22, 10), "The roof is gone, the walls are gone, there is only black water and the light of your torch on it. Then "
+                                   "a long ripple comes towards you, against the stream."),
+        Room(SUNKEN, (2, 13, 6, 16), "Chests, under a hand of clear water. This is where the gorge's gold went."),
+        Room(LANTERN, (9, 13, 17, 17), "The lantern that drowned: a green flame in a well of glass, burning under water. The Keeper turns "
+                                       "round, quite calm. \"Stand still,\" says the Keeper, and it is not a request."),
+        Room(STUDY, (20, 13, 25, 16), "A dry room, with a desk, a good chair and a warm cup. Whoever lived here meant to come back."),
+    ),
+    (Group(SLUICE, "pale swimmer", 4), Group(CAGES, "lantern guard", 4), Group(CAGES, "acolyte", 2), Group(LAKE, "pale swimmer", 3),
+     Group(LAKE, "lake-worm", 1), Group(LANTERN, "Lantern-Keeper", 1), Group(LANTERN, "lantern guard", 4),
+     Group(LANTERN, "pale swimmer", 2)),
+    (Thing((24, 15), "desk", "A map of Thornwatch lies on the desk, with every guard's round drawn in. Somebody inside the walls drew this."),
+     Thing((4, 14), "tally", "A list on the wall, in many hands: what the Gnawers paid, what the Grenn paid, what the Tusks paid.")),
+    (
+        Trap((13, 12), "a hanging bell", "A thread over the water, and a bell as big as a man at the end of it.",
+             "The bell comes down from the roof and breaks among you!", "3d6", True),
+        Trap((21, 12), "a hooked net", "A net lies just under the water, sewn with hooks.", "The net closes, and the hooks go in!", "2d8"),
+    ),
+    (Wander("pale swimmer", "1d3", None, "pale swimmer", None, False), Wander("acolyte", "1d4", CAGES, None, "2d6", True)),
+    finds=(
+        Find(SLUICE, "Pearls, in the mud behind the wheel", "2d100+150", "coins", (1.6, 2.6), ("potion",)),
+        Find(CAGES, "The jailer's purse", "2d100+100", "coins", (25.4, 2.6), ("potion", "potion")),
+        Find(LAKE, "A drowned boat, with its cargo", "4d100+200", "hoard", (22.4, 7.6), ("scroll 3",)),
+        Find((4, 15), "The tribute of the clans", "5d100+600", "hoard", (4.5, 15.5), ("armour", "potion")),
+        Find(LANTERN, "The Keeper's chain of gold, and a case of letters", "3d100+400", "chest", (16.6, 13.6), ("blade", LETTERS)),
+        Find((24, 15), "A drawer with a false bottom", "1d100+200", "pack", (24.5, 15.5), ("scroll 3",)),
+    ),
+    master=Master(LANTERN, 6, "The Keeper falls, and the green light goes out. In the dark you hear the water begin to run away."),
+    roof=1.45, stone=(92, 116, 122),
+    people={
+        SLUICE: (("pale swimmer", 1.8, 2.6), ("pale swimmer", 3.2, 2.4), ("pale swimmer", 1.8, 4.6), ("pale swimmer", 3.2, 4.7)),
+        CAGES: (("lantern guard", 21, 2.5), ("lantern guard", 23, 2.6), ("lantern guard", 21.6, 4.6), ("lantern guard", 24, 4.5),
+                ("acolyte", 22.4, 3.5), ("acolyte hook", 24.6, 3.4)),
+        LAKE: (("pale swimmer", 8.5, 9.4), ("pale swimmer", 17.5, 9.4), ("pale swimmer", 14.6, 9.9), ("lake-worm", 11.6, 9.6)),
+        LANTERN: (("lantern keeper", 13.5, 16.4), ("lantern guard", 12, 15.4), ("lantern guard", 15, 15.4), ("lantern guard", 10.7, 14.7),
+                  ("lantern guard", 16.4, 14.7), ("pale swimmer", 11.2, 16.4), ("pale swimmer", 15.8, 16.4)),
+    },
+    hello="You go down into the well.", start=LAST_STAIRS, water=True, wheel=(1, 3),
+    tunnels="Black water up to your ankles. It is cold enough to hurt, and it moves the wrong way.")
+CRYPTS.stairs[WELL_STAIRS] = (DROWNED_LEVEL.name, LAST_STAIRS, 2, "down")
+DROWNED_LEVEL.stairs[LAST_STAIRS] = (CRYPTS.name, WELL_STAIRS, 0, "up")

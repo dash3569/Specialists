@@ -9,7 +9,7 @@ step. Leave it alone and keep it out of commits.
 **Not part of the RPG, and not cut off:** on 2026-12-15 the owner had Star Swarm (`jobs/star_swarm/`) rewritten, and
 `tools/harness.py` now clicks Start in the games it tests. Finished, tested and committed.
 `rules/tkinter_games.md` also shows as changed: lessons written by the specialists, not by the RPG work. Not committed.
-**Next step:** milestone 5, step 6. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
+**Next step:** milestone 5, step 7. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
 first, so ask now and then how hard it feels, and fix what they find.
 On 2026-12-17 the owner went to bed and asked Claude to complete the whole RPG without stopping between steps or milestones.
 Still test, log, commit and push after every step, and list every choice made for the owner to check.
@@ -29,7 +29,7 @@ Saving comes first, so that nothing the owner plays is lost any more.
 - [x] 3. The Mire-folk mound
 - [x] 4. The upper shrine: acolytes, risen dead and turning them, traps
 - [x] 5. The crypts
-- [ ] 6. The drowned level and the Lantern-Keeper
+- [x] 6. The drowned level and the Lantern-Keeper
 - [ ] 7. The traitor (different every game), the clues and the ending
 - [ ] 8. What is left of the design: clans that react, pick pockets, sense evil, reading strange writing
 - [ ] 9. A full check, and the owner plays it
@@ -156,6 +156,9 @@ The owner said no to a loot screen with drops from every monster: don't build it
   `Kind.undead` says how hard they are to turn. `tests/balance.py` has `trip()`: several rooms with no rest between.
 - Stairs: `Level.stairs` (G to take them); each level of the shrine is a lair of its own with its own `Cave`. `"back gate"` in
   `Adventure.done`: the crypts can be entered straight from the gorge.
+- The drowned level: `~` is deep water until `Cave.drained` (`Level.wheel`); `Level.water` paints black water on the floor. A level that is
+  only reached by stairs has `start=` and no `E`. `Kind.casts`: a monster that casts hold person (`Battle.cast_hold`, and what came of it in
+  `Battle.spoken`). In very wide rooms a fight only uses the part near the party (`battle.WIDEST`).
 - `Adventure.guests`: imported heroes. Use `learners()` wherever somebody gains experience, gold or things.
 - The Coiled Dark (`coiled_dark.py`): `Level.hunter` is somebody who hunts by sound. `wandering.listen()` and `how_near()` keep
   count in `Cave.noise`; numbers are the WYRM_ ones in rules_tables. Q creeps, N throws a noise (costs a spell).
@@ -181,6 +184,12 @@ Not needed for step 1. Ask before the step that needs them:
 - The sounds, except harsh or buzzy ones: the first door creak had to go. An AI can't hear, so ask.
 
 ## Log
+- 2026-12-17 (Claude, overnight): milestone 5 step 6, the drowned level. My choices: black water everywhere; deep water bars the way to
+  the lake until somebody turns the sluice wheel; a lake-worm; cages with a jailer; the clans' tribute in a store that only a thief
+  finds, with a back way to the Keeper. The Lantern-Keeper casts hold person three times a fight at up to three heroes who stand close
+  together (2 to 4 rounds, shorter than the book's 13, or the fight would be over at once); wounding the Keeper first stops it that
+  round. The letters are in the Keeper's chest. Measured at level 6, rested: the Keeper 92 in 100, everything else 100;
+  sluice, lake and Keeper without rest: 57 in 100. Unit tests, full check and play-through passed. Not played by hand.
 - 2026-12-17 (Claude, overnight): milestone 5 step 5, the crypts. My choices: three tombs to rob (an abbot, a knight, a merchant), two
   of them behind traps; acolytes digging in a chapel; a drowned prior at the well, whom no cleric can turn. Grave-eaters' claws numb
   like the spiders' bite. The shortcut is an old gate behind a secret door: walk out through it once, and "The old gate" can be chosen

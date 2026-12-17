@@ -212,7 +212,7 @@ def fight(cave, band, heroes):
     made = Battle(heroes, foes, {small for spot in band.squares for small in split(spot)}, split(cave.at), cave.level.low_roof,
                   exits, {small for spot in out for small in split(spot)}, cave.easy)
     band.back = min(out, key=lambda spot: (abs(spot[0] - cave.at[0]) + abs(spot[1] - cave.at[1]), spot)) if out else cave.at
-    made.stone = cave.level.stone
+    made.stone, made.wet = cave.level.stone, cave.level.water
     left = cave.survivors.get(band.wander.home, {})
     for (number, _), piece in zip(band.members, made.monsters):
         piece.number = number

@@ -21,8 +21,8 @@ class EveryLevel(unittest.TestCase):
     def test_the_map_is_drawn_properly(self):
         for cave in self.each():
             self.assertEqual({len(row) for row in cave.rows}, {cave.width})
-            self.assertLessEqual(set("".join(cave.rows)), set("#.ETDJLS"))
-            self.assertEqual(len(cave.squares(WAY_IN)), 1)
+            self.assertLessEqual(set("".join(cave.rows)), set("#.ETDJLS~"))
+            self.assertTrue(len(cave.squares(WAY_IN)) == 1 or cave.start in cave.stairs)
             for x, y in cave.squares("".join(set("".join(cave.rows)) - {ROCK})):      # a rock border all round
                 self.assertTrue(0 < x < cave.width - 1 and 0 < y < cave.height - 1, (x, y))
 

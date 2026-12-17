@@ -361,6 +361,22 @@ stand((13, 5), 2, "31_niches"); stand((5, 5), 0, "31_abbot"); stand((21, 4), 0, 
 keys("m"); shot("31_map"); keys("m"); cave.cave.at, cave.cave.facing = (19, 13), 3; cave.stand(); keys("Up"); keys("Up"); fight = w.screen; assert type(fight).__name__ == "FightScreen"; keys("space"); settle(); shot("31_prior_fight")
 w.show(cave); cave.cave.beaten.update(CRYPTS.rooms); cave.cave.opened.add((8, 16)); cave.refresh(); stand((4, 16), 3, "31_gate_near"); keys("Up", "Left"); shot("31_daylight")
 w.show(town); w.screen.leaving = False
+# ---- the drowned level
+from shrine import DROWNED_LEVEL, LAST_STAIRS, WELL_STAIRS
+well(); click("gate"); lair(4); cave = w.screen; cave.window.show(type(cave)(game, CRYPTS, town.come_home, title, None, (WELL_STAIRS, 2, 0))); cave = w.screen
+cave.cave.beaten.update(CRYPTS.rooms); cave.refresh(); w.redraw(); keys("g"); cave = w.screen; assert cave.cave.level is DROWNED_LEVEL; shot("32_last_stair")
+cave.cave.opened.update(DROWNED_LEVEL.squares("D")); cave.refresh(); stand((12, 3), 2, "32_deep_water"); keys("Up", "Up"); shot("32_too_deep")
+stand((6, 3), 3, "32_sluice"); cave.cave.beaten.add("the sluice"); cave.refresh(); stand((3, 3), 3, "32_wheel"); cave.cave.at = (1, 3); cave.refresh(); w.redraw(); shot("32_at_wheel"); keys("g"); shot("32_turned")
+stand((18, 3), 1, "32_cages"); stand((12, 6), 2, "32_lake"); keys("Up"); fight = w.screen; assert type(fight).__name__ == "FightScreen"; keys("space"); settle(); shot("32_lake_fight"); w.show(cave)
+cave.cave.beaten.add("the black lake"); cave.refresh(); stand((13, 11), 2, None or "32_bell"); cave.cave.traps_gone.add((13, 12)); stand((13, 12), 2, "32_keeper"); keys("Up"); fight = w.screen; assert type(fight).__name__ == "FightScreen"
+keeper = next(one for one in fight.battle.monsters if one.body.kind.casts); fight.battle.scouted = False; saves = fight.battle.saves; fight.battle.saves = lambda *a: False; keeper.at = (26, 30)
+keys("space")
+for _ in range(400):
+    if "Stand still" in fight.story[1] and not fight.roll: break
+    if fight.battle.turn == "heroes" and not fight.next: keys("e")
+    wait(.05)
+assert "Stand still" in fight.story[1]; w.redraw(); shot("32_stand_still"); w.show(cave); cave.cave.beaten.add("the last lantern"); cave.refresh(); stand((13, 14), 2, "32_chest")
+w.show(town); w.screen.leaving = False
 # ---- the wilds
 game.place = "Thornwatch"
 for hero in game.heroes: hero["hit_points"], hero["spells_prepared"], hero["gold"] = hero["max_hit_points"], list(game.spells[hero["id"]]), 50.0

@@ -23,6 +23,8 @@ LEFT, TOP = VIEW[0] + 6, VIEW[1] + 6
 
 SAID = {
     "opened": ("The door", "The latch lifts, and it swings heavily open."),
+    "deep": ("Deep water", "The floor stops here. The torch shows black water, and no bottom, and once, something white. Nobody swims "
+                           "that in armour.\n\nThere must be a way to let it out."),
     "jammed": ("A jammed door", "It is swollen tight in its frame. The strongest of you could force it, with a lot of "
                                 "noise.\n\nFace it and press F to try."),
     "locked": ("A locked door", "A good lock, and well oiled. Somebody cares about what is in there.\n\n"
@@ -44,7 +46,7 @@ class Explore:
         it goes home then too. stairs: (square, direction, steps so far) when it comes from another level."""
         self.outside = outside
         if level.name not in Explore.painters:
-            Explore.painters[level.name] = Painter(level.roof, level.stone)
+            Explore.painters[level.name] = Painter(level.roof, level.stone, level.water)
         self.painter = Explore.painters[level.name]
         self.adventure, self.cave = adventure, adventure.enter(level, *(stairs or ()))
         self.figures = self.in_sight()
@@ -119,6 +121,8 @@ class Explore:
             return                   # no walking away from them without hiding, talking or fighting
         elif name == "f":
             self.force()
+        elif name == "g" and self.at_wheel():
+            self.turn_wheel()
         elif name == "g" and self.cave.at in self.cave.level.stairs:
             self.climb()
         elif name == "t" and self.can_trade():
@@ -196,10 +200,21 @@ class Explore:
         elif happened == "rock":
             self.window.play("bump", 0.5)
         elif happened in SAID:
-            self.window.play({"opened": "door", "jammed": "stuck", "locked": "locked"}[happened], 0.6)
+            self.window.play({"opened": "door", "jammed": "stuck", "locked": "locked", "deep": "bump"}[happened], 0.6)
             self.story = SAID[happened]
             self.rows = None
             self.window.redraw()
+
+    def at_wheel(self):
+        return self.cave.at == self.cave.level.wheel and not self.cave.drained
+
+    def turn_wheel(self):
+        """Let the deep water out."""
+        self.cave.drained = True
+        self.window.play("crash")
+        self.refresh()
+        self.tell("The wheel turns", "It takes all of you. Rust breaks, the wheel screams, and far below a gate falls open. The thunder in the "
+                                     "wall grows quiet, and somewhere a long, long breath is drawn. The deep water is running out.", wandering.noise(self.cave))
 
     def climb(self):
         """Take the stairs the party stands on."""
@@ -696,6 +711,9 @@ class Explore:
             window.click_area(x0, TOP, x1, bottom, lambda key=key: self.key(window, key))
         if feud.can_plant(self.adventure, self.cave) and not self.coming:
             window.button(LEFT + 24, bottom - 56, LEFT + 324, bottom - 18, "L  Leave the Grenn's arrows", self.plant)
+            return
+        if self.at_wheel() and not self.coming:
+            window.button(LEFT + 24, bottom - 56, LEFT + 264, bottom - 18, "G  Turn the wheel", self.turn_wheel)
             return
         if self.cave.at in self.cave.level.stairs and not self.coming:
             window.button(LEFT + 24, bottom - 56, LEFT + 244, bottom - 18, f"G  Go {self.cave.level.stairs[self.cave.at][3]}", self.climb)
