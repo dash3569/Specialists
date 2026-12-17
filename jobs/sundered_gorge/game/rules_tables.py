@@ -421,8 +421,17 @@ STORE_NOTES = {
     "flask of oil": "Burns. Throw it in a fight (O): 1 to 6 damage where it lands, and 1 to enemies beside that.",
     "torch": "Your torches don't burn down, so you won't need more for now.",
     "rope": "It has no use in the lairs yet.",
-    "rations": "It has no use yet. The journeys through the wilds come later.",
+    "rations": "For a night outside: one for each hero, and spells come back as in a bed.",
 }
+# ---------------------------------------------------------------- the wilds (OUR RULES, all of them)
+# The party leaves at GATE_OPENS o'clock. The gate shuts at dark; then the guards want a bribe, or the party sleeps outside.
+GATE_OPENS, GATE_SHUTS, GATE_BRIBE = 7, 20, 10
+STEPS_PER_HOUR = 60              # in a lair: one square a minute
+# Each leg of a journey rolls ROAD_DIE: up to this, somebody turns up. So does a night outside.
+ROAD_DIE, ROAD_UP_TO, ROAD_UP_TO_DARK, CAMP_UP_TO = "1d6", 1, 2, 2
+TOLL, SNEAK_BONUS = 8, 25        # the gang at the ford: gold for a day, and what is added to "move quietly" (twice in the dark)
+VENOM_FOR = "1d4"                # rounds that a spider's bite stops somebody who doesn't save (kind "death")
+
 # A burning flask always lands where it is thrown. range: fight squares.
 OIL = {"range": (4, 0), "reach": 1, "damage": "1d6", "splash": 1}
 

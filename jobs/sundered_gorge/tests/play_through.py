@@ -53,6 +53,13 @@ def click(name):
     assert b.enabled, name
     w.canvas.event_generate("<Button-1>", x=int(w.x((b.x0 + b.x1) / 2)), y=int(w.y((b.y0 + b.y1) / 2))); root.update()
 
+def painted():
+    while w.screen.scene() is None or w.screen.work: root.update(); time.sleep(.01)
+    w.redraw()
+def lair(number):
+    """Straight from the town gate to a lair, and home again when the party walks out of it."""
+    w.screen.adventure.place = "The Gorge"; w.redraw(); painted(); click(f"lair {number}"); w.screen.outside = None
+rules_tables.ROAD_UP_TO = rules_tables.ROAD_UP_TO_DARK = rules_tables.CAMP_UP_TO = 0
 while not title.art: root.update(); time.sleep(.005)
 wait(.3)
 keys("Return"); shot("0_ready_made"); click("roll")
@@ -72,7 +79,7 @@ print("party:", [h["name"] for h in town.adventure.heroes])
 keys("c"); shot("13_sheet_fighter"); keys("2"); shot("13_sheet_cleric"); keys("4"); shot("13_sheet_thief")
 keys("3"); click("spell shield"); click("weapon 1"); shot("13_sheet_mage"); click("spell sleep"); keys("Escape")
 assert w.screen is town
-click("inn"); click("gate"); click("lair 0"); cave = w.screen
+click("inn"); click("gate"); lair(0); cave = w.screen
 assert w.sounds.music == "torch"
 shot("4_lookout")
 keys("Up"); shot("5_gnawers")
@@ -187,9 +194,9 @@ heroes[0]["condition"], heroes[0]["hit_points"] = "dead", -10; w.redraw()
 click("gate"); assert w.screen is town and town.note; shot("16_cannot_go"); keys("Return")
 click("beds"); shot("16_rested"); click("chapel"); shot("16_raised"); click("beds")
 assert all(hero["hit_points"] == 60 for hero in heroes); day = town.adventure.day
-click("gate"); click("lair 0"); cave = w.screen; keys("Down")
+click("gate"); lair(0); cave = w.screen; keys("Down")
 assert w.screen is town and town.adventure.day == day + 1 and w.sounds.music is None
-click("gate"); click("lair 0"); cave = w.screen; cave.cave.beaten.discard("the chief's den")          # the chief, his hoard, and home
+click("gate"); lair(0); cave = w.screen; cave.cave.beaten.discard("the chief's den")          # the chief, his hoard, and home
 cave.cave.opened.add((12, 5)); cave.cave.at = (12, 5); cave.cave.facing = 0; cave.stand(); keys("Up"); fight = w.screen
 keys("space"); settle()
 for foe in fight.battle.monsters: foe.body.hp = 1; foe.fleeing = False
@@ -231,7 +238,7 @@ click("tab sell"); shot("21_sell"); keys("Escape"); assert w.screen is town
 click("store"); click("buy flask of oil"); shot("21_store"); keys("Escape"); click("chapel"); shot("21_chapel"); keys("Escape")
 # ---- the Grenn caves
 for hero in town.adventure.heroes: hero["hit_points"] = hero["max_hit_points"]
-click("gate"); shot("22_gate"); click("lair 1"); cave = w.screen; shot("22_grenn_way_in")
+click("gate"); shot("22_gate"); lair(1); cave = w.screen; shot("22_grenn_way_in")
 keys("Up"); shot("22_scout_button"); keys("Up", "Up"); assert cave.asking; shot("22_ledge_asks"); keys("t"); shot("22_ledge_pays")
 assert town.adventure.grenn_paid and not cave.asking
 keys("Up", "f"); fight = w.screen; shot("22_ledge_fight"); keys("space"); settle(); shot("22_ledge_runs")
@@ -293,7 +300,7 @@ keys("c"); shot("23_long_list"); keys("Escape")
 rules_tables.save_needed = saved
 # ---- the Tusk hall
 for hero in town.adventure.heroes: hero["hit_points"] = hero["max_hit_points"]
-w.show(town); click("gate"); shot("24_gate"); click("lair 2"); cave = w.screen; shot("24_way_in")
+w.show(town); click("gate"); shot("24_gate"); lair(2); cave = w.screen; shot("24_way_in")
 keys("Up", "Up"); keys("Up"); shot("24_road")
 def stand(at, facing, name):
     cave.cave.at, cave.cave.facing, cave.cave.heard = at, facing, False; cave.refresh(); cave.look_round(None); w.redraw(); shot(name)
@@ -312,11 +319,11 @@ grenn = game.caves["The Grenn Caves"]; grenn.beaten.clear(); cave.cave.beaten.cl
 cave.cave.at = (13, 17); cave.cave.facing = 2; cave.stand(); keys("Up"); assert w.screen is town and game.feud == "over"; shot("25_war_news")
 game.feud, grenn.angry = None, False; rules_tables.roll = lambda dice: 1 if dice == "1d100" else real(dice)
 for hero in game.heroes: hero["hit_points"] = hero["max_hit_points"]
-click("gate"); click("lair 1"); cave = w.screen; keys("Up", "Up", "Up"); assert cave.asking; shot("25_lie_button"); keys("l"); shot("25_lie"); rules_tables.roll = real
+click("gate"); lair(1); cave = w.screen; keys("Up", "Up", "Up"); assert cave.asking; shot("25_lie_button"); keys("l"); shot("25_lie"); rules_tables.roll = real
 assert game.feud == "coming" and not cave.asking
 # ---- the Coiled Dark
 for hero in game.heroes: hero["hit_points"], hero["spells_prepared"] = hero["max_hit_points"], list(game.spells[hero["id"]])
-w.show(town); click("gate"); shot("26_gate"); click("lair 3"); cave = w.screen; shot("26_way_in")
+w.show(town); click("gate"); shot("26_gate"); lair(3); cave = w.screen; shot("26_way_in")
 keys("q"); shot("26_creeping"); keys("n"); shot("26_noise"); cave.cave.fooled = 0
 stand((11, 21), 0, "26_dripping"); cave.cave.noise = 5; stand((3, 13), 1, "26_bone_shelf"); stand((9, 5), 3, "26_crickets_ahead")
 cave.cave.at, cave.cave.facing, cave.cave.noise = (1, 12), 0, 7; rules_tables.WYRM_HEARS_STEP = rules_tables.WYRM_HEARS_THIEF = 100
@@ -327,6 +334,17 @@ stand((17, 11), 0, "26_coils_ahead"); keys("Up"); fight = w.screen; assert type(
 for foe in fight.battle.monsters: foe.body.hp = 1
 assert play_fight("26_wyrm") == "heroes"; keys("space"); assert w.screen is cave; shot("26_wyrm_beaten")
 w.show(town); w.screen.leaving = False
+# ---- the wilds
+for hero in game.heroes: hero["hit_points"], hero["spells_prepared"], hero["gold"] = hero["max_hit_points"], list(game.spells[hero["id"]]), 50.0
+w.show(town); click("gate"); wild = w.screen; painted(); shot("28_gate"); keys("Return"); painted(); shot("28_toll"); keys("p"); shot("28_paid")
+keys("Return"); painted(); shot("28_gorge"); keys("Up"); shot("28_gorge_choice")
+game.place = "Weeping Wood"; game.hour = 15; wild.arrive(); painted(); shot("28_wood"); click("search"); fight = w.screen; shot("28_spiders"); keys("space"); settle(); shot("28_spiders_fight")
+for foe in fight.battle.monsters: foe.body.hp = 1
+assert play_fight("28_spiders") == "heroes"; keys("space"); assert w.screen is wild; painted(); shot("28_grave"); click("pray"); shot("28_prayed")
+game.place, game.hour = "Marsh", 19; wild.arrive(); painted(); shot("28_marsh")
+from level import Wander
+wild.band = Wander("wolf", "1", None, "wolf", None, False), 4; wild.face_band(); shot("28_wolves"); wild.band = Wander("deserter", "1", None, "deserter sword", "1", True), 3; wild.face_band(); shot("28_deserters"); keys("f"); keys("space"); settle(); shot("28_night_fight"); w.show(wild); wild.band = None
+game.place, game.hour = "Thornwatch", 21; wild.arrive(); painted(); shot("28_gate_shut"); click("bribe"); assert w.screen is town
 w.redraw(); shot("27_town"); click("export"); shot("27_export"); keys("Return")
 click("save"); shot("27_save"); click("3"); keys("Return"); shot("27_saved"); click("1"); assert w.screen.sure == 1; shot("27_replace"); click("back")
 keys("Escape"); assert w.screen is title; shot("27_title"); click_title = title.load(); shot("27_load"); click("3")

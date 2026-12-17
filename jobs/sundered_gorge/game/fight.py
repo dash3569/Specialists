@@ -12,8 +12,9 @@ import rules_tables as rules
 # evil: "protection from evil" works against it.
 # bow: (damage, how far each step of range is, in feet), or None. runner: goes for help as soon as a fight starts.
 # attacks: blows a round. blind: magic that fools the eye does nothing.
+# venom: whoever is bitten must save, or can do nothing for a while.
 # large: bigger than a person, so weapons do their other damage, and "hold person" doesn't work.
-Kind = namedtuple("Kind", "hd plus ac damage move sort evil bow runner large attacks blind", defaults=(None, False, False, 1, False))
+Kind = namedtuple("Kind", "hd plus ac damage move sort evil bow runner large attacks blind venom", defaults=(None, False, False, 1, False, False))
 
 MONSTERS = {
     "giant rat": Kind(1, -4, 8, "1d3", 120, None, False),
@@ -27,6 +28,12 @@ MONSTERS = {
     "tusk warlord": Kind(5, 0, 4, "1d10+2", 60, "giant-kind", True, large=True),
     "cave cricket": Kind(2, 0, 6, "1d6", 120, None, False, blind=True),
     "cave-wyrm": Kind(10, 0, 4, "2d8", 90, None, False, large=True, attacks=2, blind=True),
+    "wild dog": Kind(1, -1, 7, "1d4", 120, None, False),
+    "wolf": Kind(2, 2, 7, "1d4+1", 150, None, False),
+    "deserter": Kind(1, 1, 6, "1d6", 90, "human", False, ("1d6", 60)),
+    "deserter sergeant": Kind(3, 0, 4, "1d8+1", 90, "human", False),
+    "giant spider": Kind(2, 2, 6, "1d6", 120, None, False, venom=True),
+    "risen pilgrim": Kind(4, 0, 6, "1d8", 60, "undead", True),
     "cave-boar": Kind(6, 0, 5, "3d4+1", 150, None, False, large=True),
 }
 

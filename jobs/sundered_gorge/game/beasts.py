@@ -1,0 +1,190 @@
+"""More figures for creatures.py, painted the same way: the wilds (no tkinter)."""
+from creatures import DARK, GOLD, INK, TOOTH, eye, oval
+from pixels import Picture
+
+SKIN, SKIN_DARK = (206, 158, 120), (156, 108, 80)
+
+
+def hound(role):
+    """role: "wolf" or "dog", side on."""
+    big = role == "wolf"
+    coat, dark, pale = ((112, 112, 122), (72, 72, 84), (160, 158, 160)) if big else ((150, 116, 72), (104, 76, 48), (190, 156, 108))
+    p = Picture(84, 56, None)
+    p.line([(66, 22), (78, 18), (82, 28)], INK, 7)
+    p.line([(66, 22), (78, 18), (81, 27)], coat, 5)
+    for x in (30, 38, 58, 66):
+        p.line([(x, 34), (x - 2, 52)], INK, 7)
+        p.line([(x, 34), (x - 2, 51)], dark if x in (38, 66) else coat, 5)
+        p.rect(x - 6, 52, x + 1, 54, INK)
+    oval(p, 48, 26, 24, 12, INK)
+    oval(p, 48, 26, 22, 10, coat)
+    oval(p, 48, 31, 16, 5, pale)
+    for x in range(30, 66, 5):
+        p.polygon([(x - 3, 19), (x + 1, 11 if big else 15), (x + 4, 19)], dark)
+    oval(p, 24, 20, 14, 12, INK)
+    oval(p, 24, 20, 12, 10, coat)
+    for x in (20, 31):
+        p.polygon([(x - 5, 13), (x, 0), (x + 5, 13)], INK)
+        p.polygon([(x - 3, 12), (x, 4), (x + 3, 12)], dark)
+    p.polygon([(16, 17), (0, 23), (2, 30), (18, 32)], INK)
+    p.polygon([(16, 19), (2, 24), (3, 27), (17, 28)], pale)
+    p.rect(0, 22, 3, 25, INK)
+    p.polygon([(4, 29), (16, 29), (14, 33)], (120, 34, 40))
+    for x in (5, 9, 13):
+        p.polygon([(x - 1, 28), (x + 2, 28), (x, 32)], TOOTH)
+    eye(p, 19, 17)
+    return p
+
+
+def spider():
+    p = Picture(92, 58, None)
+    body, pale = (66, 56, 70), (112, 96, 112)
+    for k, (kx, ky, fx) in enumerate(((10, 8, 0), (18, 2, 10), (30, 0, 26), (62, 0, 66), (74, 2, 82), (82, 8, 91))):
+        start = (40 + (k - 2.5) * 5, 30)
+        p.line([start, (kx, ky), (fx, 55)], INK, 5)
+        p.line([start, (kx, ky), (fx, 54)], body, 3)
+        p.line([(kx - 2, ky + 2), (kx + 2, ky + 2)], pale, 2)
+    oval(p, 56, 26, 20, 17, INK)
+    oval(p, 56, 26, 18, 15, body)
+    oval(p, 52, 20, 10, 6, pale)
+    for x, y in ((58, 18), (62, 26), (56, 32)):
+        oval(p, x, y, 3, 3, (150, 52, 60))
+    oval(p, 30, 34, 13, 12, INK)
+    oval(p, 30, 34, 11, 10, body)
+    for x, y in ((24, 29), (31, 27), (37, 31), (27, 34), (34, 35)):
+        oval(p, x, y, 2, 2, INK)
+        p.rect(x, y, x + 1, y + 1, (255, 90, 60))
+    for x in (25, 34):
+        p.polygon([(x - 3, 42), (x + 3, 42), (x, 53)], INK)
+        p.polygon([(x - 1, 42), (x + 1, 42), (x, 50)], TOOTH)
+    return p
+
+
+def person(cloth, trim, *, hood=None, hair=(86, 56, 36), skin=SKIN, beard=True, helmet=False, robe=False, weapon="sword"):
+    """Somebody from the front, 60 x 70."""
+    p = Picture(60, 70, None)
+    shade = tuple(c * 2 // 3 for c in cloth)
+    bright = tuple(min(255, c * 5 // 4) for c in cloth)
+    if robe:
+        p.polygon([(20, 30), (40, 30), (48, 68), (12, 68)], INK)
+        p.polygon([(21, 32), (39, 32), (46, 66), (14, 66)], cloth)
+        p.polygon([(22, 34), (28, 34), (24, 66), (16, 66)], bright)
+        p.polygon([(34, 34), (38, 34), (45, 66), (38, 66)], shade)
+    else:
+        for x in (24, 36):
+            p.rect(x - 5, 50, x + 4, 68, INK)
+            p.rect(x - 4, 50, x + 3, 63, (76, 62, 52))
+            p.rect(x - 4, 63, x + 3, 67, (48, 36, 30))
+        p.polygon([(16, 31), (44, 31), (42, 55), (18, 55)], INK)
+        p.polygon([(18, 32), (42, 32), (40, 54), (20, 54)], cloth)
+        p.polygon([(19, 33), (28, 33), (27, 53), (21, 53)], bright)
+    p.rect(19, 46, 41, 48, (48, 36, 30))
+    p.rect(28, 45, 32, 49, trim)
+    for arm in ([(18, 34), (10, 47)], [(42, 34), (50, 47)]):
+        p.line(arm, INK, 8)
+        p.line(arm, shade if not robe else cloth, 6)
+        oval(p, *arm[1], 4, 4, INK)
+        oval(p, *arm[1], 3, 3, skin)
+    oval(p, 30, 19, 12, 13, INK)
+    oval(p, 30, 19, 10, 11, skin)
+    if beard:
+        p.polygon([(21, 22), (39, 22), (36, 31), (30, 33), (24, 31)], hair)
+        p.rect(26, 25, 34, 26, (110, 50, 44))
+    else:
+        p.rect(26, 27, 33, 27, (120, 64, 56))
+    for x in (26, 34):
+        p.rect(x - 2, 17, x + 2, 20, (236, 228, 212))
+        p.rect(x, 17, x + 1, 20, INK)
+        p.line([(x - 3, 15), (x + 3, 15)], INK)
+    p.rect(29, 20, 31, 23, tuple(c * 4 // 5 for c in skin))
+    if helmet:
+        p.polygon([(17, 15), (20, 5), (30, 1), (40, 5), (43, 15)], INK)
+        p.polygon([(19, 14), (22, 6), (30, 3), (38, 6), (41, 14)], (148, 152, 162))
+        p.polygon([(20, 13), (23, 7), (29, 4), (27, 13)], (198, 202, 212))
+        p.rect(29, 10, 31, 20, (120, 124, 134))
+    elif hood:
+        p.polygon([(15, 30), (16, 10), (30, 1), (44, 10), (45, 30), (40, 16), (30, 9), (20, 16)], INK)
+        p.polygon([(17, 27), (18, 11), (30, 3), (42, 11), (43, 27), (39, 14), (30, 7), (21, 14)], hood)
+    else:
+        p.polygon([(18, 18), (19, 8), (30, 3), (41, 8), (42, 18), (38, 11), (22, 11)], INK)
+        p.polygon([(20, 14), (21, 9), (30, 5), (39, 9), (40, 14), (37, 10), (23, 10)], hair)
+    if weapon == "sword":
+        p.line([(51, 47), (55, 14)], INK, 5)
+        p.line([(51, 47), (55, 14)], (206, 212, 222), 3)
+        p.line([(46, 43), (56, 44)], trim, 3)
+    elif weapon == "bow":
+        bend = [(50, 22), (57, 34), (57, 56), (50, 68)]
+        p.line(bend, INK, 5)
+        p.line(bend, (140, 96, 56), 3)
+        p.line([(50, 22), (50, 68)], (220, 214, 200))
+    elif weapon == "staff":
+        p.line([(51, 68), (51, 8)], INK, 5)
+        p.line([(51, 67), (51, 9)], (120, 82, 50), 3)
+        oval(p, 51, 7, 5, 5, INK)
+        oval(p, 51, 7, 4, 4, trim)
+    elif weapon == "mace":
+        p.line([(51, 47), (54, 24)], INK, 5)
+        p.line([(51, 47), (54, 24)], (120, 82, 50), 3)
+        oval(p, 54, 20, 6, 6, INK)
+        oval(p, 54, 20, 5, 5, (128, 130, 140))
+        p.rect(51, 17, 53, 19, (200, 204, 214))
+    return p
+
+
+def deserter(role):
+    if role == "sergeant":
+        return person((122, 44, 40), GOLD, helmet=True, hair=(70, 66, 64))
+    return person((96, 100, 78), (150, 144, 130), hood=None if role == "deserter sword" else (86, 74, 58), hair=(112, 76, 44),
+                  weapon="sword" if role == "deserter sword" else "bow")
+
+
+def risen(role="risen"):
+    """Bones in rags, with a cold light in the eyes. role: "risen", or "risen guard" with a helmet and a sword."""
+    guard = role == "risen guard"
+    p = Picture(60, 70, None)
+    bone, shade, rag = (214, 206, 182), (150, 140, 122), (74, 68, 78) if not guard else (84, 60, 56)
+    for x in (24, 36):
+        p.line([(x, 48), (x - 1, 66)], INK, 6)
+        p.line([(x, 48), (x - 1, 66)], bone, 3)
+        p.rect(x - 2, 55, x, 58, shade)
+        p.rect(x - 6, 65, x + 2, 68, INK)
+        p.rect(x - 5, 66, x + 1, 67, bone)
+    p.rect(27, 30, 32, 50, INK)
+    p.rect(28, 30, 31, 50, shade)
+    for y in (33, 37, 41):                                                       # ribs
+        p.line([(19, y + 2), (30, y), (41, y + 2)], INK, 5)
+        p.line([(20, y + 2), (30, y), (40, y + 2)], bone, 2)
+    p.polygon([(17, 44), (43, 44), (46, 60), (40, 56), (36, 62), (30, 56), (24, 63), (20, 56), (14, 60)], INK)
+    p.polygon([(19, 45), (41, 45), (43, 57), (39, 54), (35, 60), (30, 54), (24, 60), (20, 54), (17, 57)], rag)
+    p.polygon([(15, 30), (28, 30), (22, 44), (17, 42)], rag)
+    for arm in ([(17, 32), (11, 42), (6, 36)], [(43, 32), (50, 41), (51, 48)]):
+        p.line(arm, INK, 5)
+        p.line(arm, bone, 3)
+    for dx in (-3, 0, 3):
+        p.line([(6, 36), (6 + dx, 30)], bone)
+    oval(p, 30, 17, 11, 12, INK)
+    oval(p, 30, 17, 9, 10, bone)
+    p.rect(24, 26, 36, 31, INK)
+    p.rect(25, 26, 35, 30, shade)
+    for x in (26, 29, 32, 35):
+        p.rect(x, 27, x, 30, INK)
+    for x in (26, 34):
+        oval(p, x, 17, 3, 3, INK)
+        p.rect(x - 1, 16, x, 17, (110, 240, 216))
+    p.rect(29, 21, 31, 23, INK)
+    if guard:
+        p.polygon([(17, 14), (20, 5), (30, 1), (40, 5), (43, 14)], INK)
+        p.polygon([(19, 13), (22, 6), (30, 3), (38, 6), (41, 13)], (110, 104, 92))
+        p.line([(51, 48), (55, 14)], INK, 5)
+        p.line([(51, 48), (55, 14)], (150, 132, 112), 3)
+        p.line([(46, 43), (56, 45)], (120, 92, 52), 3)
+    return p
+
+
+PAINT = {"risen": risen, "risen guard": lambda: risen("risen guard"),"wolf": lambda: hound("wolf"), "dog": lambda: hound("dog"), "spider": spider,
+         **{role: (lambda role=role: deserter(role)) for role in ("deserter sword", "deserter bow", "sergeant")}}
+# the part of the picture that is the head, for the fight grid
+HEAD = {"wolf": (0, 0, 44, 40), "dog": (0, 0, 44, 40), "spider": (8, 8, 60, 56)}
+SIZES = {"risen": .95, "risen guard": 1.0, "wolf": .72, "dog": .58, "spider": .62, "deserter sword": .98, "deserter bow": .98, "sergeant": 1.04}
+PERSON = (6, 0, 54, 42)
+BEASTS = ("wolf", "dog", "spider")

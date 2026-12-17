@@ -1,12 +1,12 @@
 """Thornwatch, the safe town: a menu of its places. Pictures of them come later."""
 import saving
 import theme
-from gate import Gate
 from menu import Button, Menu
 from parts import VIEW, draw_cards, draw_keys, draw_story, draw_wilds, small
 from saves_screen import Saves
 from sheet import Sheet
 from shop_screen import Shop
+from wilds_screen import Wilds
 
 # name, what the sign says, what is seen from outside, what it is for (None: it is open)
 PLACES = (
@@ -89,7 +89,7 @@ class Thornwatch(Menu):
                 return
             self.keep()
             self.window.play("door")
-            self.window.show(Gate(self.adventure, self, self.title_screen))
+            self.window.show(Wilds(self.adventure, self, self.title_screen))
             return
         for one, sign, _, not_yet in PLACES:
             if one == name:

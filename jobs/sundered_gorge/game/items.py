@@ -74,7 +74,7 @@ def scroll_for(heroes, level=1):
 
 # ---------- finding something ----------
 def find(heroes, what):
-    """what: "potion", "oil", "scroll" (or "scroll 2": of the second level), "weapon" (+1), "blade" (+2) or "armour". Gives it to whoever suits it best, and says so."""
+    """what: "potion", "oil", "scroll" (or "scroll 2": of the second level), "weapon" (+1), "blade" (+2), "relic" or "armour". Gives it to whoever suits it best, and says so."""
     if what.startswith("scroll"):
         found = scroll_for(heroes, int(what[7:] or 1))
         if found:
@@ -93,6 +93,12 @@ def find(heroes, what):
         owner = min(heroes, key=lambda hero: count([hero], "flask of oil"))
         owner.give_item("flask of oil")
         return f"A flask of oil! {first_name(owner)} packs it."
+    if what == "relic":                              # the pilgrim's: for somebody who prays, if there is one
+        owner = next((hero for hero in heroes if hero["class"] == "cleric"), None)
+        if owner:
+            owner.give_weapon("mace", magic=2)
+            return f"The pilgrim's mace +2! {first_name(owner)} packs it (C to use it)."
+        what = "blade"
     if what in ("weapon", "blade"):
         magic = 2 if what == "blade" else 1
         job, name = next((job, name) for job, name in GOOD_WEAPONS if any(hero["class"] == job for hero in heroes))

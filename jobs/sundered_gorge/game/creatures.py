@@ -311,6 +311,9 @@ def cricket():
 
 
 def paint(role):
+    import beasts
+    if role in beasts.PAINT:
+        return beasts.PAINT[role]()
     if role in ("wyrm", "cricket"):
         return wyrm() if role == "wyrm" else cricket()
     for start, painter in (("grenn", grenn), ("tusk", tusk)):
@@ -400,8 +403,9 @@ def residents(level, room):
 
 def portrait(role):
     """Just the head, for the fight grid."""
+    import beasts
     whole = paint(role)
-    left, top, right, bottom = (0, 0, 38, 36) if role == "rat" else (0, 4, 54, 58) if role == "boar" else (0, 0, 50, 44) if role == "wyrm" else \
+    left, top, right, bottom = beasts.HEAD.get(role, beasts.PERSON) if role in beasts.PAINT else (0, 0, 38, 36) if role == "rat" else (0, 4, 54, 58) if role == "boar" else (0, 0, 50, 44) if role == "wyrm" else \
         (0, 0, 48, 42) if role == "cricket" else \
         (12, 0, 72, 54) if role.startswith("tusk") else (7, 0, 54, 42)
     p = Picture(right - left, bottom - top)
@@ -414,10 +418,15 @@ SIZES = {"young": .42, "chief": .73, "rat": .31, "grenn captain": .92, "grenn bo
          "boar": .72, "wyrm": 1.1, "cricket": .5, "tusk club": 1.3, "tusk bone": 1.3, "tusk warlord": 1.5}
 
 
+def size_of(role):
+    import beasts
+    return SIZES.get(role) or beasts.SIZES.get(role, .60)
+
+
 def standing_figure(role, x, y, mirrored=False):
     """One figure for the first-person view."""
     rows = paint(role).rows
-    return x, y, SIZES.get(role, .60), [row[::-1] for row in rows] if mirrored else rows
+    return x, y, size_of(role), [row[::-1] for row in rows] if mirrored else rows
 
 
 def inhabitants(level, beaten=(), survivors=None, away=()):
@@ -437,5 +446,5 @@ def inhabitants(level, beaten=(), survivors=None, away=()):
                 pictures[role] = paint(role)
             p = pictures[role]
             rows = [row[::-1] for row in p.rows] if role in ("rat", "boar", "cricket") and i % 2 else p.rows
-            figures.append((x, y, SIZES.get(role, .60), rows))
+            figures.append((x, y, size_of(role), rows))
     return figures

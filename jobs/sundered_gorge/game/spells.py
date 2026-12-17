@@ -48,8 +48,9 @@ SAYS = {
 }
 TOUCH = ("cure light wounds", "protection from evil", "invisibility")
 AT_ENEMIES = ("sleep", "magic missile", "burning hands", "hold person", "web", "stinking cloud")
+NOT_UNDEAD = ("sleep", "hold person", "stinking cloud")      # the dead don't sleep, breathe or listen
 AT_EVERYBODY = ("fireball", "lightning bolt")
-HARMFUL = tuple(HELPLESS)         # what dispel magic ends on a friend; anything else it ends on an enemy
+HARMFUL = tuple(name for name in HELPLESS if name in rules.SPELLS)         # what dispel magic ends on a friend; anything else it ends on an enemy
 FIRST_CHOICE = ("cure light wounds", "hold person")     # what a cleric has ready until the player chooses
 
 
@@ -193,7 +194,7 @@ def touched(battle, caster, name, spot):
         foes = [foe for foe in battle.monsters if foe.at in covered and not battle.falling(foe) and name not in foe.effects]
         if name == "hold person":                    # no beasts, and those nearest the middle first
             foes = sorted((foe for foe in foes if foe.body.kind.sort and not foe.body.kind.large), key=lambda foe: far(foe.at, spot))[:table(name)["most"]]
-        return foes
+        return [foe for foe in foes if not (foe.body.kind.sort == "undead" and name in NOT_UNDEAD)]
     standing = [friend for friend in battle.heroes if friend.at in covered and can_help(friend, name)]
     return sorted(standing, key=lambda friend: friend.standing)[:1]          # somebody lying there comes first
 

@@ -42,6 +42,10 @@ class Adventure:
         self.slot = None             # where it is saved
         self.guests = {}             # {id: the record they came with} of heroes from another game: they gain nothing here
         self.day = 1
+        self.hour = rules.GATE_OPENS     # the time of day, 0 to 24
+        self.place = "Thornwatch"    # where the party is, see wilds.py
+        self.toll_day = 0            # the day for which the toll at the ford is paid
+        self.done = set()            # what has happened in the story, in short words: see wilds.py
         self.heard = []              # numbers of the rumours heard so far, in order
         self.heard_on = 0            # the day of the last one
         self.caves = {}              # level name -> Cave
@@ -229,17 +233,23 @@ class Adventure:
                 hero["gold"] = round(hero["gold"] + share, 2)
             self.news.append(f"{lost}Treasure: {share:g} gold each. Experience: {self.learn(self.loot * rules.XP_PER_GOLD)}.")
         self.loot = 0
-        for cave in self.caves.values():
-            cave.scouted.clear()
-            cave.survivors.clear()   # a half-cleared room fills up again while the party is away
+        self.place = "Thornwatch"
+        self.refill()
         if self.feud == "coming":
             from lairs import LAIRS
             self.news.append(feud.war(self, {level.name: level for level, _ in LAIRS}))
         self.night()
 
+    def refill(self):
+        """A night has passed: a half-cleared room fills up again."""
+        for cave in self.caves.values():
+            cave.scouted.clear()
+            cave.survivors.clear()
+
     def night(self):
         """A night in town: one day on, a little healing, and the spells are ready again."""
         self.day += 1
+        self.hour = rules.GATE_OPENS
         for hero in self.heroes:
             if hero["condition"] == "alive":
                 hero["hit_points"] = min(hero["max_hit_points"], hero["hit_points"] + rules.HEALED_PER_DAY)

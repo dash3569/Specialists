@@ -9,8 +9,9 @@ from creatures import portrait
 from faces import face
 from fight import Harm
 from parts import MAGIC, MAP, STORY, VIEW, called, draw_cards, draw_keys, draw_story, full_name, small
-from pixels import Picture, times
+from pixels import Picture, mix, times
 from sheet import Sheet
+from title_art import rough
 
 LEFT, TOP = VIEW[0] + 6, VIEW[1] + 6
 WIDE, HIGH = (VIEW[2] - VIEW[0] - 12) // theme.PIXEL, (VIEW[3] - VIEW[1] - 12) // theme.PIXEL
@@ -22,6 +23,26 @@ WAY_OUT = "#7fb069"
 GOOD, BAD = "#82d26e", "#e0705c"
 LEAVE = ("Leave the game?", "This trip will be forgotten: the game was saved when you left Thornwatch.\n\nPress Esc again to leave, or any "
                             "other key to stay.")
+
+
+def meadow(squares, size, left, top, when):
+    """The open field from above. when: "day" or "night". Squares that can't be entered have a bush."""
+    shine = (1.15, 1.2, 1.1) if when == "day" else (.42, .5, .72)
+    picture = Picture(WIDE, HIGH)
+    for y in range(HIGH):
+        b, down = divmod(y - top, size)
+        for x in range(WIDE):
+            a, along = divmod(x - left, size)
+            green = mix((112, 116, 66), (72, 94, 48), rough(x / 34, y / 30 + 7) * 1.4)
+            colour = times(green, .72 + .5 * rough(x / 4, y / 3 + 30))
+            if (a, b) in squares:
+                colour = times(colour, .82) if not along or not down else colour
+            else:
+                off = math.hypot(along - size / 2, down - size / 2) / size
+                bush = off + .3 * (rough(x / 3, y / 3) - .5) < .46 or min(abs(x - left), abs(y - top)) < 0
+                colour = times((46, 70, 42), .5 + 1.1 * rough(x / 2.5, y / 2.5) - off * .4) if bush else times(colour, .7)
+            picture.rows[y][x] = dotted(tuple(c * s for c, s in zip(colour, shine)), x, y)
+    return picture
 
 
 def floor(squares, start, size, left, top, colour=None):
@@ -87,7 +108,8 @@ class FightScreen:
         self.size = min(WIDE // across, HIGH // down, 20)
         self.left = (WIDE - across * self.size) // 2 - min(xs) * self.size
         self.top = (HIGH - down * self.size) // 2 - min(ys) * self.size
-        self.floor = floor(battle.squares, [piece.at for piece in battle.heroes], self.size, self.left, self.top,
+        self.floor = meadow(battle.squares, self.size, self.left, self.top, battle.outdoors) if battle.outdoors else floor(
+            battle.squares, [piece.at for piece in battle.heroes], self.size, self.left, self.top,
                            battle.stone)
         self.faces = {}              # piece -> (a name for the picture, the picture)
         for piece in battle.heroes:
@@ -510,7 +532,8 @@ class FightScreen:
             words = "The last of them falls, and it is quiet." if not ran else \
                 f"It is quiet. {'One of them' if ran == 1 else f'{ran} of them'} got away into the dark."
             if self.battle.winner == "fled":
-                words = "You stumble back down the tunnel. Nobody comes after you."
+                words = "You stumble back down the tunnel. Nobody comes after you." if not self.battle.outdoors else \
+                    "You run until your breath gives out. Nobody comes after you."
             if down:
                 words += f"\n\n{'Dragged along' if self.battle.winner == 'fled' else 'Bandaged'}, but out cold: {', '.join(down)}."
             if dead:

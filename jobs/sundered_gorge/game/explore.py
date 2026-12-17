@@ -35,8 +35,10 @@ class Explore:
     loop = "torch"                   # the sound that goes on all the time
     painters = {}                    # level name -> Painter: made the first time it is needed, then kept
 
-    def __init__(self, adventure, level, go_home, title_screen):
-        """go_home(carried): called when the party walks out, or is carried out after losing a fight."""
+    def __init__(self, adventure, level, go_home, title_screen, outside=None):
+        """go_home(carried): called when the party is carried home after losing a fight. outside(cave): when it walks out; without it,
+        it goes home then too."""
+        self.outside = outside
         if level.name not in Explore.painters:
             Explore.painters[level.name] = Painter(level.roof, level.stone)
         self.painter = Explore.painters[level.name]
@@ -158,6 +160,8 @@ class Explore:
                                              "nearer than it was.\n\nQ: creep along.  N: throw a noise.")
             self.go(name, [(x + (nx - x) * i / FRAMES, y + (ny - y) * i / FRAMES, turn, BOB[i - 1])
                            for i in range(1, FRAMES + 1)])
+        elif happened == "out" and self.outside:
+            self.outside(self.cave)
         elif happened == "out":
             self.adventure.back_to_town()
             self.go_home(False)

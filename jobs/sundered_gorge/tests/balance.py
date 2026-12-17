@@ -115,6 +115,10 @@ def fight(level_map, room, heroes, scouted=False, easy=False):
     foes = [(kind, look, round(x * 2), round(y * 2)) for kind, look, x, y in residents(level_map, room)]
     battle = Battle(heroes, foes, squares, start, level_map.low_roof, exits, out, easy)
     battle.scouted = scouted
+    return play_out(battle)
+
+
+def play_out(battle):
     battle.begin()
     for _ in range(3000):
         if battle.turn == "over":

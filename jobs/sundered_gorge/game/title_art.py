@@ -93,7 +93,8 @@ def meadow(x, y, middle):
     return times(colour, 0.66) if off < wide + 2 + 3 * t else colour
 
 
-def paint():
+def paint(tidy=True):
+    """tidy: False leaves the last step, finish(), to somebody else: see outdoors.py."""
     picture = Picture(WIDTH, HEIGHT)
     across = [x / K + LEFT for x in range(WIDTH)]
     hills = [[base - amp * rough(x / 26 + layer * 9, 5 + layer) for x in across]
@@ -137,7 +138,8 @@ def paint():
         x, y = place(x, y)
         picture.line([(x - 4, y - 2), (x, y + 1), (x + 4, y - 2)], (48, 38, 56))
     paint_party(picture)
-    picture.finish()
+    if tidy:
+        picture.finish()
     return picture
 
 
