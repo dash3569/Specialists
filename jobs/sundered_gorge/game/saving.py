@@ -147,14 +147,13 @@ def newest():
 
 # ---------- heroes who go on to other adventures ----------
 def export(game):
-    """One file for each hero. Somebody who was only a guest goes back as they came. Returns the folder, or None."""
+    """One file for each hero. Returns the folder, or None."""
     if PLACE["party"] is None:
         return None
     try:
         for hero in game.heroes:
-            record = game.guests.get(hero["id"], hero.record)
-            json.loads(Character(record).to_json())                  # never write a broken one over a good one
-            write(PLACE["party"] / f"{''.join(letter for letter in hero['id'] if letter.isalnum())}.json", record)
+            json.loads(Character(hero.record).to_json())                  # never write a broken one over a good one
+            write(PLACE["party"] / f"{''.join(letter for letter in hero['id'] if letter.isalnum())}.json", hero.record)
     except (OSError, BadCharacter):
         return None
     return PLACE["party"]

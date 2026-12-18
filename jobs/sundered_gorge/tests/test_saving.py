@@ -88,7 +88,7 @@ class Saving(Temporary):
         self.assertEqual((saving.slots(), saving.exported(), saving.export(game)), ([], [], None))
 
 
-class Guests(Temporary):
+class OldHeroes(Temporary):
     def test_there_and_back(self):
         game = Adventure(party.ready_made())
         folder = saving.export(game)
@@ -97,21 +97,20 @@ class Guests(Temporary):
         (Path(folder) / "broken.json").write_text("{")
         self.assertEqual(len(saving.exported()), 4)
 
-    def test_guests_gain_nothing(self):
+    def test_old_saves_with_guests(self):
+        """Games from before 2026-12-18 could hold guests, who earned nothing. They earn like the others now."""
         game = Adventure(party.ready_made())
-        guest, other = game.heroes[0], game.heroes[1]
-        game.guests = {guest["id"]: json.loads(json.dumps(guest.record))}
-        gold, others_gold = guest["gold"], other["gold"]
-        cave = game.enter(COILED_DARK)
-        cave.beaten.add("the wyrm's coils")
-        game.master_beaten(cave)
-        game.pick_up(cave, "the wyrm's coils")
-        game.back_to_town()
-        self.assertEqual((guest["experience"], guest["gold"]), (0, gold))
-        self.assertGreater(other["gold"], others_gold)
-        guest["gold"] = 9999.0
-        saving.export(game)
-        self.assertEqual(next(hero for hero in saving.exported() if hero["id"] == guest["id"])["gold"], gold)
+        record = saving.to_record(game)
+        record["adventure"]["guests"] = {"dict": [[hero["id"], saving.pack(hero.record)] for hero in game.heroes]}
+        saving.write(saving.path_of(1), record)
+        again = saving.load(1)
+        gold = [hero["gold"] for hero in again.heroes]
+        again.loot = 400
+        again.back_to_town()
+        self.assertTrue(all(hero["experience"] >= 100 for hero in again.heroes))
+        self.assertEqual([hero["gold"] for hero in again.heroes], [one + 100 for one in gold])
+        saving.export(again)
+        self.assertTrue(all(hero["experience"] >= 100 for hero in saving.exported()))
 
     def test_the_screens(self):
         window = FakeWindow()
@@ -136,11 +135,9 @@ class Guests(Temporary):
         window.screen.window = window
         window.screen.go()
         game = window.screen.adventure
-        self.assertEqual(set(game.guests), {veteran["id"]})      # only who finished this adventure is a guest
         self.assertTrue(all(hero["condition"] == "alive" and hero["hit_points"] == hero["max_hit_points"] for hero in game.heroes))
         game.learn(400)
-        self.assertEqual(veteran["experience"], 0)
-        self.assertGreater(fresh["experience"], 0)
+        self.assertGreater(min(veteran["experience"], fresh["experience"]), 0)      # finished it before or not
         self.assertTrue(saving.path_of(1).exists())
 
 

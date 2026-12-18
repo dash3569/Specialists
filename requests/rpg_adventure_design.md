@@ -210,9 +210,8 @@ the characters from this one.
   higher. Experience keeps counting past 6
   so nothing is lost, and the expansion's training hall lets the character catch up on levels.
 - **Imported characters:** this adventure can also import exported characters (for example to
-  replay it). Heroes who have already finished this adventure are guests: they get no experience or
-  treasure beyond what they had, so it can't be used to farm. Heroes who haven't finished it earn both as
-  usual (the owner's choice, 2026-12-18).
+  replay it). They earn experience and treasure like anybody else, with no restriction, even if they have
+  finished it before (the owner's choice, 2026-12-18).
 
 ## Build order (fits the milestones)
 - Milestone 1 (party + first-person dungeon): Thornwatch's menu and the Gnawer warrens. The character

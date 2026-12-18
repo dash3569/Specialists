@@ -152,7 +152,7 @@ def pray(game):
     """Say a prayer at the grave: the pilgrim gives what they carried, gladly."""
     import items
     game.done.add("grave")
-    people = game.learners()
+    people = game.heroes
     return items.find(people, "relic") if people else "You leave the pilgrim in peace."
 
 

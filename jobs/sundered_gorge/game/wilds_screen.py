@@ -358,7 +358,7 @@ class Wilds(Menu):
                 return
             self.adventure.done.add("grave")
             import items
-            people = self.adventure.learners()
+            people = self.adventure.heroes
             found = items.find(people, "relic") if people else ""
             self.arrive("The pilgrim lies down again. You take what you came for.", found, *self.gains)
         self.fight(wilds.PILGRIM, "The spade hits wood. Something hits back.", then, "1d100+100")

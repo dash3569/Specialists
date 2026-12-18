@@ -201,7 +201,7 @@ def accuse(game, name):
         return "The wrong one", f"The captain lays the letters beside {name}'s own writing, and looks at them for a long time. \"No. That isn't the " \
                                 f"same hand. You owe {name} an apology, and {paid:g} gold.\""
     game.done.add("exposed")
-    for hero in game.learners():
+    for hero in game.heroes:
         hero["gold"] = round(hero["gold"] + rules.TRAITOR_REWARD, 2)
     return "The traitor", f"{name} reads the first line, and doesn't read on. \"They said the water would take all of you, whatever I did,\" says " \
                           f"{name}. \"I only wanted to be on the dry side.\" The guards take {name} away.\n\nThe captain gives each of you " \
@@ -221,7 +221,7 @@ def finished(game):
 def make_heroes(game):
     """The captain's reward. The crack in the gorge is open from now on."""
     game.done.add("heroes")
-    for hero in game.learners():
+    for hero in game.heroes:
         hero["gold"] = round(hero["gold"] + rules.HERO_REWARD, 2)
         if TITLE not in hero["adventures_finished"]:
             hero["adventures_finished"].append(TITLE)

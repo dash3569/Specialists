@@ -48,7 +48,7 @@ def truce(game, cave):
     game.broken.add(GRENN)
     cave.friends = True
     game.loot += rules.TRUCE_PAY
-    for hero in game.learners():
+    for hero in game.heroes:
         hero["experience"] += rules.lair_reward(hero["class"], cave.level.master.level)
     return f"The captain comes down to the ledge herself, without her sword. \"The rats are gone. The Tusks are gone. I can count.\" She drops " \
            f"{rules.TRUCE_PAY} gold at your feet. \"We don't raid the farms, and you don't come up here at night.\" You shake hands on it.\n\n" \
