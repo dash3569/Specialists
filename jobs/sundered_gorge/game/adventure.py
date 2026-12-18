@@ -54,7 +54,7 @@ class Adventure:
         self.easy = easy             # weaker monsters; chosen when the game starts
         self.spells = {hero["id"]: list(hero["spells_prepared"]) for hero in heroes}     # what each prepares every night
         self.slot = None             # where it is saved
-        self.guests = {}             # {id: the record they came with} of heroes from another game: they gain nothing here
+        self.guests = {}             # {id: the record they came with} of heroes who finished this adventure before: they gain nothing here
         self.day = 1
         self.hour = rules.GATE_OPENS     # the time of day, 0 to 24
         self.place = "Thornwatch"    # where the party is, see wilds.py

@@ -6,6 +6,7 @@ from pathlib import Path
 
 import party
 import saving
+import theme
 from adventure import Adventure
 from coiled_dark import COILED_DARK
 from party_screens import ChooseParty, LookOver, OldFriends
@@ -117,17 +118,29 @@ class Guests(Temporary):
         choose = ChooseParty("the title")
         choose.window = window
         self.assertNotIn("friends", [button.name for button in choose.buttons()])
-        saving.export(Adventure(party.ready_made()))
+        done = Adventure(party.ready_made())
+        done.heroes[0]["adventures_finished"].append(theme.TITLE)
+        for hero in done.heroes:
+            hero["condition"], hero["hit_points"] = "dead", 0
+        saving.export(done)
         self.assertIn("friends", [button.name for button in choose.buttons()])
         friends = OldFriends(choose)
         friends.window = window
-        friends.pick(friends.all[0])
+        veteran = next(hero for hero in friends.all if hero["id"] == done.heroes[0]["id"])
+        fresh = next(hero for hero in friends.all if hero["id"] == done.heroes[1]["id"])
+        friends.pick(veteran)
+        friends.pick(fresh)
         friends.go()
         self.assertIsInstance(window.screen, LookOver)
         self.assertEqual(len({hero["name"] for hero in window.screen.heroes}), 4)
         window.screen.window = window
         window.screen.go()
-        self.assertEqual(len(window.screen.adventure.guests), 1)
+        game = window.screen.adventure
+        self.assertEqual(set(game.guests), {veteran["id"]})      # only who finished this adventure is a guest
+        self.assertTrue(all(hero["condition"] == "alive" and hero["hit_points"] == hero["max_hit_points"] for hero in game.heroes))
+        game.learn(400)
+        self.assertEqual(veteran["experience"], 0)
+        self.assertGreater(fresh["experience"], 0)
         self.assertTrue(saving.path_of(1).exists())
 
 

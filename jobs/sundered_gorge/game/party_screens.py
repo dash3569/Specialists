@@ -91,7 +91,7 @@ class ChooseParty(Menu):
 
 
 class OldFriends(Menu):
-    """Heroes written down for later adventures, by this game or another. They are guests here."""
+    """Heroes written down for later adventures, by this game or another. Who has finished this adventure is a guest here."""
     MOST = 10
 
     def __init__(self, before):
@@ -103,6 +103,10 @@ class OldFriends(Menu):
                        lambda hero=hero: self.pick(hero), hero in self.chosen, size=14) for i, hero in enumerate(self.all)]
         return rows + [Button("back", 26, 696, 166, 728, "Back", self.back),
                        Button("go", 850, 696, 1130, 728, "Take them", self.go, False, bool(self.chosen))]
+
+    @staticmethod
+    def finished(hero):
+        return theme.TITLE in hero["adventures_finished"]
 
     def pick(self, hero):
         self.at = hero["id"]
@@ -117,24 +121,24 @@ class OldFriends(Menu):
 
     def go(self):
         """Places left over go to the ready-made ones, first those of a class that is missing."""
-        guests = {hero["id"]: copy.deepcopy(hero.record) for hero in self.chosen}
+        guests = {hero["id"]: copy.deepcopy(hero.record) for hero in self.chosen if self.finished(hero)}
         have = {hero["class"] for hero in self.chosen}
         names = {hero["name"] for hero in self.chosen}
         others = sorted((hero for hero in self.before.heroes if hero["name"] not in names), key=lambda hero: hero["class"] in have)
         order = list(rules.CLASSES)
         heroes = sorted(self.chosen + others[:4 - len(self.chosen)], key=lambda hero: order.index(hero["class"]))
         for hero in heroes:
-            if hero["id"] in guests:
+            if hero in self.chosen:
                 hero["condition"], hero["hit_points"] = "alive", hero["max_hit_points"]
         self.window.show(LookOver(self, heroes, self.before.title_screen, guests))
 
     def draw_page(self, window):
         window.panel(10, 10, 1146, 676)
         window.text(34, 26, "Old friends", 28, theme.GOLD)
-        small(window, 34, 78, "Choose up to four. They are guests in this adventure: they gain no experience and no treasure, and go home "
-                              "as they came.", theme.DIM, 1080)
+        small(window, 34, 78, "Choose up to four. Those who have already finished this adventure are guests: they gain no experience and no "
+                              "treasure, and go home as they came. The others earn both as usual.", theme.DIM, 1080)
         for i, hero in enumerate(self.all):
-            small(window, 280 + i % 2 * 550, 134 + i // 2 * 90, f"{describe(hero)}\n{hero['max_hit_points']} health", theme.TEXT)
+            small(window, 280 + i % 2 * 550, 134 + i // 2 * 90, f"{describe(hero)}\n{hero['max_hit_points']} health" + (", guest" if self.finished(hero) else ""), theme.TEXT)
         window.panel(10, 684, 1146, 740)
         small(window, 190, 703, f"{len(self.chosen)} chosen. Places left over go to the ready-made heroes.", theme.DIM)
 

@@ -166,7 +166,7 @@ The owner said no to a loot screen with drops from every monster: don't build it
   `tests/campaign.py` plays the whole adventure with the pretend party and shows the level each lair is reached at.
 - `rolled_cave.py`: the cave behind the crack. `roll()` makes a plan of plain values (saved as `Adventure.rolled`), `levels()` makes Levels
   of it. `tests/cave_balance.py` measures how hard the caves are; `tests/test_rolled.py` runs the checks for hand-drawn maps on 40 of them.
-- `Adventure.guests`: imported heroes. Use `learners()` wherever somebody gains experience, gold or things.
+- `Adventure.guests`: imported heroes who have finished this adventure before (the others earn as usual). Use `learners()` wherever somebody gains experience, gold or things.
 - The Coiled Dark (`coiled_dark.py`): `Level.hunter` is somebody who hunts by sound. `wandering.listen()` and `how_near()` keep
   count in `Cave.noise`; numbers are the WYRM_ ones in rules_tables. Q creeps, N throws a noise (costs a spell).
 - `tests/balance.py [LEVEL] [TIMES] [easy]` lets a pretend party fight every room and prints how often it wins. Run it for
@@ -198,6 +198,10 @@ Not needed for step 1. Ask before the step that needs them:
 - [x] 5. A full check (the owner still has to play it)
 
 ## Log
+- 2026-12-18 (Claude): the owner got no experience: their new heroes had been exported and brought back with "Bring old friends", which
+  made them guests. At the owner's wish only heroes who have finished this adventure are guests now; the screen marks them. The guest
+  marks were taken off the owner's game 5 (backup in `sundered_gorge/backups/` beside the saves). Game 3 is a level 6 party, ending
+  done, made so the owner can try the cave behind the crack.
 - 2026-12-17 (Claude): the owner still found rolled scores low and chose: three dice, every 1, 2 and 3 rolled again
   (`ABILITY_LEAST_DIE`). Scores are 12 to 18 and average 15 (it was 13). All races and classes stay possible. The ready-made
   party got the same at the owner's wish: each hero's scores add up to 90, the average of a rolled one, best where the job
