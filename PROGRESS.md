@@ -10,6 +10,9 @@ step. Leave it alone and keep it out of commits.
 `tools/harness.py` now clicks Start in the games it tests. Finished, tested and committed.
 **Also not part of the RPG:** `blender_maker/` (2026-12-17) makes 3D models for the owner's next game idea, an online RPG. See its README.
 `rules/tkinter_games.md` also shows as changed: lessons written by the specialists, not by the RPG work. Not committed.
+**Trouble at Millbrook (a separate game), paused 2026-12-18:** the owner read both sample stories and likes Claude's (`jobs/millbrook_story_2`)
+better than gemma's (`jobs/millbrook_story_1`). Ask: should Claude write all the stories from now on? The design still says the Specialists do.
+Step 2, the town, waits for the owner's go. The owner is getting the other PC (the 7060) online.
 **Next step:** nothing is left to build: every milestone is done. The owner plays it, and we fix what they find. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
 first, so ask now and then how hard it feels, and fix what they find.
 On 2026-12-17 the owner went to bed and asked Claude to complete the whole RPG without stopping between steps or milestones.

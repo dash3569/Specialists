@@ -1,0 +1,14 @@
+{
+  "recipe": "millbrook_story",
+  "pause": "none",
+  "phase": "done",
+  "stages": [],
+  "stage": 0,
+  "fixes": 0,
+  "fix_for": "stage",
+  "review_round": 0,
+  "step": 0,
+  "problems": [],
+  "steps": [],
+  "created": "2026-12-18"
+}
