@@ -1,3 +1,0 @@
-FAILED: Reading the code found 1 mistake(s) that will crash the program when that code runs.
-
-- Line 287: in check_explosion_enemy_collisions(), `high_score` is read before it has a value. Because check_explosion_enemy_collisions() assigns `high_score`, Python treats it as a local variable of that function, so this crashes with UnboundLocalError when it runs. It is also a module-level variable: add `global high_score` as the first line of check_explosion_enemy_collisions().
