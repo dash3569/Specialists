@@ -45,6 +45,10 @@ other. You can't see each other's conversations, so everything that matters must
   real saves: use a temporary folder.
 
 ## Testing
+**The owner watches all tests.** Say what is about to run, then run it in a terminal window on their screen (`gnome-terminal`,
+`DISPLAY=:0`), never hidden in the background. This goes for unit tests, the full check, play-throughs and AI model tests.
+Keep the window open at the end, and save the output to a file outside the project so you can read the results.
+
     python3 tools/check_game.py jobs/sundered_gorge
 
 It reads the code for mistakes, runs the tests, plays the game in a sandbox on an invisible screen and
