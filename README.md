@@ -85,7 +85,8 @@ something another file doesn't have.
 - `jobs/` one folder per job: request, plan, program, reviews, lessons, summary,
   screenshot of the last test, earlier versions, and `log/` with exactly what
   each specialist was sent and answered (useful when tuning a specialist).
-- `settings.txt` which model to use and how much it can hold at once.
+- `settings.txt` which model to use, how much it can hold at once, processor threads (`cpu_threads`), and a
+  different model for one specialist (`model_story_checker: NAME`). The window's Settings tab changes this file.
 - `tools/soundkit.py` the sound kit: makes retro sound effects and little tunes
   from simple waves and plays them without freezing the game. Games import it,
   and when a job finishes it is built into one file you can run

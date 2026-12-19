@@ -67,6 +67,8 @@ def load_settings(path):
     return {"model": s.get("model", "qwen4:35b-a3b"),
             "url": s.get("ollama_url", "http://127.0.0.1:11434").rstrip("/"),
             "context": int(s.get("context_size", "32768")),
+            "threads": int(s["cpu_threads"]) if s.get("cpu_threads", "").isdigit() else 0,       # 0: Ollama decides
+            "models": {key[len("model_"):]: value for key, value in s.items() if key.startswith("model_") and value},
             "think_level": s.get("think_level", "low").lower()}
 
 
@@ -112,9 +114,9 @@ def load_recipe(name):
               "artist": r.get("artist", ""),
               "sound_kit": r.get("sound_kit", "no").lower() in ("yes", "true", "on"),
               "layout": r.get("layout", "single").lower()}
-    if recipe["layout"] not in ("single", "multi"):
-        raise Stop(f"Recipe {name}: layout must be single or multi.")
-    for job in ("planner", "builder", "fixer", "reviewer", "lesson_writer"):
+    if recipe["layout"] not in ("single", "multi", "story"):
+        raise Stop(f"Recipe {name}: layout must be single, multi or story.")
+    for job in ("planner", "builder", "fixer", "reviewer", "lesson_writer", "story_planner", "story_checker", "quest_writer"):
         recipe[job] = r.get(job, job)
     if recipe["pause"] not in PAUSES:
         raise Stop(f"Recipe {name}: pause must be one of {', '.join(PAUSES)}.")
@@ -156,12 +158,14 @@ def post(url, payload, timeout):
 
 def ask(settings, spec, system, user, label):
     """Send one request to the model, showing progress. Returns (answer, stats)."""
-    model = spec["model"] or settings["model"]
+    model = settings.get("models", {}).get(spec["file"]) or spec["model"] or settings["model"]
     payload = {"model": model, "stream": True, "keep_alive": "20m",
                "messages": [{"role": "system", "content": system},
                             {"role": "user", "content": user}],
                "options": {"num_ctx": settings["context"], "temperature": spec["temperature"],
                            "num_predict": spec["max_output"]}}
+    if settings.get("threads"):
+        payload["options"]["num_thread"] = settings["threads"]
     if "thinking" in model_capabilities(settings, model):
         if model.startswith(LEVEL_THINKERS):
             payload["think"] = "medium" if spec["think"] else settings.get("think_level", "low")
@@ -218,8 +222,12 @@ def fresh_start(settings, seconds=60):
         pass                     # the request itself reports an Ollama that doesn't answer
 
 
+LIVE = "live.txt"                # in the job's folder: what is being written right now, for the window
+
+
 def receive(settings, payload, label):
     """Send the request and collect the answer as it is written. Returns (answer, stats)."""
+    live, live_at, head = settings.get("live"), 0.0, f"# {label}\n\n"
     started, last_shown, answer, thinking, final = time.monotonic(), 0.0, [], 0, {}
     tty = sys.stdout.isatty()
     with post(settings["url"] + "/api/chat", payload, timeout=1800) as response:
@@ -231,6 +239,9 @@ def receive(settings, payload, label):
             answer.append(message.get("content", ""))
             thinking += bool(message.get("thinking"))
             now = time.monotonic()
+            if live and answer and (chunk.get("done") or now - live_at > 1):
+                live_at = now
+                Path(live).write_text(head + "".join(answer) + "\n")
             if chunk.get("done"):
                 final = chunk
             elif now - last_shown > (2 if tty else 60):
@@ -601,7 +612,9 @@ def call(job, settings, role, user, label):
         system += "\n\n# Rules for this kind of program\n\n" + rules
     job.state["step"] += 1
     n = job.state["step"]
-    answer, stats = ask(settings, spec, system, user, f"{spec['name']} ({label})")
+    live = job.dir / LIVE
+    live.write_text(f"# {spec['name']}: {label}\n\n(reading what it was given...)\n")
+    answer, stats = ask({**settings, "live": live}, spec, system, user, f"{spec['name']} ({label})")
     (job.dir / "log").mkdir(exist_ok=True)
     (job.dir / "log" / f"{n:02d}_{spec['file']}.md").write_text(
         f"# Step {n}: {spec['name']}: {label}\n\n{json.dumps(stats)}\n\n## Instructions\n\n{system}\n\n"
@@ -1017,6 +1030,10 @@ def after_good_run(job):
 def advance(job, settings):
     """Carry the job forward until it pauses, gets stuck or is done."""
     s, r = job.state, job.recipe
+    if r["layout"] == "story":
+        import story_maker
+        story_maker.advance(job, settings)
+        return
     while True:
         phase = s["phase"]
         made_call = True

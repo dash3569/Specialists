@@ -1,0 +1,5 @@
+1. Task 4 (The Bandit Toll): The player is required to have "a scrap of dark cloth" to pass the bandits, but the plan does not specify how the cloth helps (e.g., as a disguise or a signal). Smallest change: Change the "needs" for Task 4 to "a map of the tunnels" or change the "gives" in Task 1 to "a bandit's signet/cloth used for signaling."
+
+2. Task 6 (The Drowned Passage): The task gives "the key to the upper halls" as a reward, but the player already possesses this item from Task 5. Smallest change: Change the "gives" in Task 6 to "a way to drain the water" or "a shortcut to the crypt."
+
+3. Villain's Plan: The villain is poisoning the town's water to "clear the area" so he can excavate, but the source of the sludge is located in the "deepest chamber" of the old tunnels. If the sludge is coming from the deepest part of the dungeon, it would be flowing *into* the stream, but the villain's presence at the source would mean he is actively poisoning himself and his own excavation site. Smallest change: State that the sludge is being dumped into the stream at the "old ruins" or "forest road" rather than being the contents of the relic itself.

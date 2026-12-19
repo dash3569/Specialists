@@ -19,12 +19,15 @@ import tkinter.font as tkfont
 from pathlib import Path
 from tkinter import messagebox, ttk
 
+from settings_tab import SettingsTab
+
 HOME = Path(__file__).resolve().parent
 JOBS = HOME / "jobs"
 REQUESTS = HOME / "requests"
 LOGS = HOME / "logs"
 PROGRAM = HOME / "specialists.py"
 REFRESH_MS = 2000
+STORY = "millbrook_story"        # the recipe whose jobs are stories, not games
 
 BG, PANEL, TEXT, DIM, ACCENT, GOOD, BAD, WARN = ("#1e2128", "#272b33", "#e6e6e6", "#9aa3ad",
                                                  "#6cb6ff", "#7ee787", "#ff7b72", "#f2cc60")
@@ -35,7 +38,8 @@ MONO = ("DejaVu Sans Mono", 10)
 
 PHASES = {"plan": "planning", "plan_ready": "plan ready", "art": "designing the look",
           "build": "building", "fix": "fixing a test failure", "review_fix": "fixing review problems",
-          "review": "reviewing", "lessons": "writing lessons", "done": "done", "stuck": "stuck"}
+          "review": "reviewing", "lessons": "writing lessons", "story_check": "checking the story",
+          "story_repair": "improving the story", "story_words": "writing the words", "done": "done", "stuck": "stuck"}
 
 
 # ---------- reading jobs and processes ----------
@@ -375,7 +379,7 @@ class Window:
         s.theme_use("clam")
         s.configure(".", background=BG, foreground=TEXT, font=FONT)
         s.configure("TNotebook", background=BG, borderwidth=0)
-        s.configure("TNotebook.Tab", background=PANEL, foreground=DIM, padding=(12, 5))
+        s.configure("TNotebook.Tab", background=PANEL, foreground=DIM, padding=(6, 5))
         s.map("TNotebook.Tab", background=[("selected", BG)], foreground=[("selected", TEXT)])
         s.configure("Treeview", background=PANEL, fieldbackground=PANEL, foreground=TEXT, rowheight=26,
                     borderwidth=0)
@@ -396,6 +400,7 @@ class Window:
         self.busy = tk.Label(top, text="", font=FONT, bg=BG, fg=DIM)
         self.busy.pack(side="left", padx=16)
         ttk.Button(top, text="New game…", style="Accent.TButton", command=self.new_job).pack(side="right")
+        ttk.Button(top, text="New story…", style="Accent.TButton", command=self.new_story).pack(side="right", padx=(0, 8))
         self.terminal_button = ttk.Button(top, text="Hide terminal", command=self.toggle_terminal)
         self.terminal_button.pack(side="right", padx=8)
 
@@ -450,13 +455,14 @@ class Window:
         self.tabs = ttk.Notebook(right)
         self.tabs.pack(fill="both", expand=True, padx=(10, 0))
         self.texts = {}
-        for name in ("Progress", "Plan", "Summary"):
+        for name in ("Progress", "Live", "Plan", "Story", "Summary"):
             self.texts[name] = self.text_tab(name)
         self.look_tab = self.picture_tab("Look")
         self.sound_tab = tk.Frame(self.tabs, bg=BG)
         self.tabs.add(self.sound_tab, text="Sounds")
-        self.shot_tab = self.picture_tab("Test screenshot")
+        self.shot_tab = self.picture_tab("Screenshot")
         self.texts["Play log"] = self.text_tab("Play log")
+        self.settings = SettingsTab(self.tabs, {"bg": BG, "panel": PANEL, "text": TEXT, "dim": DIM, "accent": ACCENT, "good": GOOD, "bad": BAD, "warn": WARN})
         self.tabs.bind("<<NotebookTabChanged>>", lambda e: self.show_job(force=True))
         self.enable(None, None)
 
@@ -512,6 +518,7 @@ class Window:
         try:
             self.update_list()
             self.show_job()
+            self.settings.tick()
         finally:
             self.root.after(REFRESH_MS, self.refresh)
 
@@ -565,6 +572,8 @@ class Window:
         detail = ""
         if running:
             detail = live_line(name)
+        elif state.get("recipe") == STORY and state.get("phase") == "done":
+            detail = "Finished. Read it in the Story tab."
         elif state.get("phase") == "plan_ready":
             detail = "Read the Plan and Look tabs (and listen to the Sounds). Change them in the job folder if " \
                      "you like, then press Continue to build the game."
@@ -586,6 +595,11 @@ class Window:
                 if live and "words written" in live:
                     text += f"\n{live}\n"
             self.set_text("Progress", text, follow=True)
+        elif tab == "Live":
+            self.set_text("Live", read_text(folder / "live.txt") or "Nothing yet. What the specialists write shows up here while they work.", follow=True)
+        elif tab == "Story":
+            self.set_text("Story", read_text(folder / "story.md") or ("The story is put together when the job finishes. Watch the Live tab until then."
+                          if state.get("recipe") == STORY else "This job is a game, not a story."))
         elif tab == "Plan":
             self.set_text("Plan", read_text(folder / "plan.md") or "No plan yet.")
         elif tab == "Summary":
@@ -598,7 +612,7 @@ class Window:
             self.set_picture(self.look_tab, folder / "look.png",
                              "No look yet. The artist designs it right after the plan.\n(Jobs whose request "
                              "already contains drawing code skip the artist.)", force)
-        elif tab == "Test screenshot":
+        elif tab == "Screenshot":
             self.set_picture(self.shot_tab, folder / "screenshot.png",
                              "No screenshot yet: one is taken during each test.", force)
         elif tab == "Sounds":
@@ -688,10 +702,11 @@ class Window:
 
     def enable(self, state, running):
         phase = state.get("phase") if state else None
+        story = bool(state) and state.get("recipe") == STORY
         rules = {
-            "play": bool(state) and phase == "done",
+            "play": bool(state) and phase == "done" and not story,
             "continue": bool(state) and not running and phase not in ("done",),
-            "fix": bool(state) and not running and phase in ("done", "stuck"),
+            "fix": bool(state) and not running and phase in ("done", "stuck") and not story,
             "stop": bool(running),
             "lessons": bool(state) and phase == "done" and bool(read_text(JOBS / self.selected / "lessons.md")
                                                                 if self.selected else ""),
@@ -833,6 +848,28 @@ class Window:
                 dialog.destroy()
                 self.selected = None
                 self.root.after(1500, lambda: self.tree.exists(name) and self.tree.selection_set(name))
+        dialog.add_buttons("Start", start)
+
+    def new_story(self):
+        dialog = self.dialog("New story for Trouble at Millbrook", "The story planner, story checker and quest writer make a new story. Leave the box "
+                             "empty for a surprise, or say what it should be about, for example: \"Something is wrong with the bread.\"")
+        text = dialog.add_text(8)
+        pause = tk.BooleanVar(value=False)
+        tk.Checkbutton(dialog, text="Stop after the plan so I can read it first", variable=pause, bg=BG, fg=TEXT, selectcolor=PANEL,
+                       activebackground=BG, activeforeground=TEXT, font=FONT).pack(anchor="w", padx=14)
+
+        def start():
+            number = 1
+            while (JOBS / f"{STORY}_{number}").exists():
+                number += 1
+            name, wish = f"{STORY}_{number}", text.get("1.0", "end").strip()
+            REQUESTS.mkdir(exist_ok=True)
+            path = REQUESTS / f"{name}.txt"
+            path.write_text((wish or "Surprise me with the ingredients.") + "\n")
+            if self.launch(name, "new", name, str(path), "--recipe", STORY, "--pause", "after_plan" if pause.get() else "none"):
+                dialog.destroy()
+                self.selected = None
+                self.root.after(1500, lambda: self.tree.exists(name) and (self.tree.selection_set(name), self.tabs.select(1)))
         dialog.add_buttons("Start", start)
 
     def dialog(self, title, help_text):

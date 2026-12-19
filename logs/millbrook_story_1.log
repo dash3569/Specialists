@@ -1,0 +1,36 @@
+18:13:05  Story planner: plan
+  Story planner (plan): 82s, 1 words written
+  Story planner (plan): 142s, 225 words written
+  Story planner (plan): 202s, 403 words written
+  Story planner (plan): 262s, 610 words written
+  Story planner (plan): done in 5 min 16 s (1,798 tokens, 7.7/s)                    
+18:18:21    Passed: every task can be finished.
+18:18:21  Story checker: does it make sense?
+  Story checker (does it make sense?): 125s, 1 words written
+  Story checker (does it make sense?): done in 2 min 52 s (294 tokens, 6.1/s)                    
+18:21:15    Story checker found:
+1. Task 4 (The Bandit Toll): The player is required to have "a scrap of dark cloth" to pass the bandits, but the plan does not specify how the cloth helps (e.g., as a disguise or a signal). Smallest change: Change the "needs" for Task 4 to "a map of the tunnels" or change the "gives" in Task 1 to "a bandit's signet/cloth used for signaling."
+
+2. Task 6 (The Drowned Passage): The task gives "the key to the upper halls" as a reward, but the player already possesses this item from Task 5. Smallest change: Change the "gives" in Task 6 to "a way to drain the water" or "a shortcut to the crypt."
+
+3. Villain's Plan: The villain is poisoning the town's water to "clear the area" so he can excavate, but the source of the sludge is located in the "deepest chamber" of the old tunnels. If the sludge is coming from the deepest part of the dungeon, it would be flowing *into* the stream, but the villain's presence at the source would mean he is actively poisoning himself and his own excavation site. Smallest change: State that the sludge is being dumped into the stream at the "old ruins" or "forest road" rather than being the contents of the relic itself.
+18:21:16  Story planner: improve the plan
+  Story planner (improve the plan): 151s, 1 words written
+  Story planner (improve the plan): 211s, 264 words written
+  Story planner (improve the plan): 272s, 469 words written
+  Story planner (improve the plan): 332s, 664 words written
+  Story planner (improve the plan): done in 6 min 10 s (1,799 tokens, 8.2/s)                    
+18:27:27    Passed: every task can be finished.
+18:27:27  Quest writer: tasks 1 to 4
+  Quest writer (tasks 1 to 4): 125s, 1 words written
+  Quest writer (tasks 1 to 4): 185s, 281 words written
+  Quest writer (tasks 1 to 4): done in 3 min 20 s (490 tokens, 6.5/s)                    
+18:30:48  Quest writer: tasks 5 to 8
+  Quest writer (tasks 5 to 8): 124s, 1 words written
+  Quest writer (tasks 5 to 8): 185s, 271 words written
+  Quest writer (tasks 5 to 8): done in 3 min 22 s (473 tokens, 6.1/s)                    
+18:34:12  Quest writer: rumours and side quests
+  Quest writer (rumours and side quests): 133s, 1 words written
+  Quest writer (rumours and side quests): 193s, 248 words written
+  Quest writer (rumours and side quests): done in 3 min 29 s (444 tokens, 5.8/s)                    
+18:37:43  Done. Read the Story tab.

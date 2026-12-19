@@ -1,0 +1,69 @@
+{
+  "recipe": "millbrook_story",
+  "pause": "none",
+  "phase": "done",
+  "stages": [],
+  "stage": 0,
+  "fixes": 0,
+  "fix_for": "stage",
+  "review_round": 0,
+  "step": 6,
+  "problems": [],
+  "steps": [
+    {
+      "step": 1,
+      "who": "Story planner",
+      "what": "plan",
+      "seconds": 316,
+      "prompt_tokens": 997,
+      "answer_tokens": 1798,
+      "cut_off": false
+    },
+    {
+      "step": 2,
+      "who": "Story checker",
+      "what": "does it make sense?",
+      "seconds": 173,
+      "prompt_tokens": 2307,
+      "answer_tokens": 294,
+      "cut_off": false
+    },
+    {
+      "step": 3,
+      "who": "Story planner",
+      "what": "improve the plan",
+      "seconds": 370,
+      "prompt_tokens": 3106,
+      "answer_tokens": 1799,
+      "cut_off": false
+    },
+    {
+      "step": 4,
+      "who": "Quest writer",
+      "what": "tasks 1 to 4",
+      "seconds": 200,
+      "prompt_tokens": 2371,
+      "answer_tokens": 490,
+      "cut_off": false
+    },
+    {
+      "step": 5,
+      "who": "Quest writer",
+      "what": "tasks 5 to 8",
+      "seconds": 203,
+      "prompt_tokens": 2387,
+      "answer_tokens": 473,
+      "cut_off": false
+    },
+    {
+      "step": 6,
+      "who": "Quest writer",
+      "what": "rumours and side quests",
+      "seconds": 210,
+      "prompt_tokens": 2390,
+      "answer_tokens": 444,
+      "cut_off": false
+    }
+  ],
+  "created": "2026-12-18 18:13"
+}

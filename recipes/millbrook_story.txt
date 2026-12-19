@@ -1,0 +1,8 @@
+# Recipe: a story for Trouble at Millbrook (words, not a program). story_maker.py does the steps.
+layout: story
+story_planner: story_planner
+story_checker: story_checker
+quest_writer: quest_writer
+
+# When to stop and wait for you: after_plan, every_step or none
+pause: none
