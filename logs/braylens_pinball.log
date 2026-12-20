@@ -1,0 +1,5 @@
+23:56:39  New job 'braylens_pinball' using the tkinter_game recipe (pause: after_plan), model gemma4:26b.
+23:56:39  Planner: writing the plan
+  Planner (plan): 95s, 1 words written
+  Planner (plan): 155s, 294 words written
+  Planner (plan): 215s, 563 words written
