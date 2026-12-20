@@ -9,7 +9,7 @@ step. Leave it alone and keep it out of commits.
 **Not part of the RPG, and not cut off:** on 2026-12-15 the owner had Star Swarm (`jobs/star_swarm/`) rewritten, and
 `tools/harness.py` now clicks Start in the games it tests. Finished, tested and committed.
 **Also not part of the RPG:** `blender_maker/` (2026-12-17) makes 3D models for the owner's next game idea, an online RPG. See its README.
-`rules/tkinter_games.md` also shows as changed: lessons written by the specialists, not by the RPG work. Not committed.
+`rules/tkinter_games.md` holds lessons written by the specialists, not by the RPG work. Committed 2026-12-20.
 **Trouble at Millbrook (a separate game), paused 2026-12-18:** the owner read both sample stories and likes Claude's (`jobs/millbrook_story_2`)
 better than gemma's (`jobs/millbrook_story_1`). Ask: should Claude write all the stories from now on? The design still says the Specialists do.
 Step 2, the town, waits for the owner's go. The owner is getting the other PC (the 7060) online.
