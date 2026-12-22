@@ -22,16 +22,54 @@ import traceback
 from collections import Counter
 from pathlib import Path
 
-if Path("/home").exists():
-    print("HARNESS: not isolated", flush=True)
-    sys.exit(3)
-
-import builtins
-import tkinter as tk
-
 program, seconds = sys.argv[1], float(sys.argv[2])
 options = sys.argv[3].split(",") if len(sys.argv) > 3 else []
 sys.argv = [program]
+WINDOWS = os.name == "nt"
+
+if WINDOWS:
+    if "guard" not in options:              # Windows has no sandbox: the guard below is the protection
+        print("HARNESS: not isolated", flush=True)
+        sys.exit(3)
+elif Path("/home").exists():
+    print("HARNESS: not isolated", flush=True)
+    sys.exit(3)
+
+if WINDOWS:
+    # The program's window goes on a desktop of its own that nobody sees, so the test never covers
+    # the owner's windows or takes their keyboard. Must happen before the first window is made.
+    import ctypes
+    import zlib
+    from ctypes import wintypes
+    user32 = ctypes.WinDLL("user32", use_last_error=True)
+    gdi32 = ctypes.WinDLL("gdi32", use_last_error=True)
+    user32.CreateDesktopW.restype = wintypes.HANDLE
+    user32.CreateDesktopW.argtypes = [wintypes.LPCWSTR, wintypes.LPCWSTR, ctypes.c_void_p, wintypes.DWORD,
+                                      wintypes.DWORD, ctypes.c_void_p]
+    user32.SetThreadDesktop.argtypes = [wintypes.HANDLE]
+    user32.PrintWindow.argtypes = [wintypes.HWND, wintypes.HDC, wintypes.UINT]
+    user32.GetWindowRect.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.RECT)]
+    user32.GetClientRect.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.RECT)]
+    user32.GetDC.argtypes = [wintypes.HWND]
+    user32.GetDC.restype = wintypes.HDC
+    user32.ReleaseDC.argtypes = [wintypes.HWND, wintypes.HDC]
+    gdi32.CreateCompatibleDC.argtypes = [wintypes.HDC]
+    gdi32.CreateCompatibleDC.restype = wintypes.HDC
+    gdi32.CreateCompatibleBitmap.argtypes = [wintypes.HDC, ctypes.c_int, ctypes.c_int]
+    gdi32.CreateCompatibleBitmap.restype = wintypes.HBITMAP
+    gdi32.SelectObject.argtypes = [wintypes.HDC, wintypes.HGDIOBJ]
+    gdi32.SelectObject.restype = wintypes.HGDIOBJ
+    gdi32.GetDIBits.argtypes = [wintypes.HDC, wintypes.HBITMAP, wintypes.UINT, wintypes.UINT, ctypes.c_void_p,
+                                ctypes.c_void_p, wintypes.UINT]
+    gdi32.DeleteObject.argtypes = [wintypes.HGDIOBJ]
+    gdi32.DeleteDC.argtypes = [wintypes.HDC]
+    if "visible" not in options:
+        desktop = user32.CreateDesktopW(f"SpecialistsTest{os.getpid()}", None, None, 0, 0x10000000, None)
+        if not desktop or not user32.SetThreadDesktop(desktop):
+            print(f"HARNESS: tester problem: no hidden desktop (error {ctypes.get_last_error()})", flush=True)
+
+import builtins
+import tkinter as tk
 errors = 0
 started = False
 finished = False
@@ -304,12 +342,76 @@ def watch(root):
         pass
 
 
-def screenshot():
+def screenshot(root=None):
+    if WINDOWS:
+        try:
+            with harness_access():
+                windows_screenshot(root)
+        except Exception as e:
+            print(f"HARNESS: tester problem: screenshot failed: {e!r}", flush=True)
+        return
     try:
         subprocess.run(["xwd", "-root", "-silent", "-out", "/workspace/screenshot.xwd"],
                        timeout=5, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     except Exception:
         pass
+
+
+class BITMAPINFOHEADER(ctypes.Structure if WINDOWS else object):
+    _fields_ = [("biSize", ctypes.c_uint32), ("biWidth", ctypes.c_int32), ("biHeight", ctypes.c_int32),
+                ("biPlanes", ctypes.c_uint16), ("biBitCount", ctypes.c_uint16), ("biCompression", ctypes.c_uint32),
+                ("biSizeImage", ctypes.c_uint32), ("biXPelsPerMeter", ctypes.c_int32),
+                ("biYPelsPerMeter", ctypes.c_int32), ("biClrUsed", ctypes.c_uint32),
+                ("biClrImportant", ctypes.c_uint32)] if WINDOWS else []
+
+
+def grab(hwnd, width, height, flags):
+    """The window's picture as BGRA bytes, drawn by the window itself (works on a hidden desktop)."""
+    screen = user32.GetDC(hwnd)
+    memory = gdi32.CreateCompatibleDC(screen)
+    bitmap = gdi32.CreateCompatibleBitmap(screen, width, height)
+    old = gdi32.SelectObject(memory, bitmap)
+    try:
+        user32.PrintWindow(hwnd, memory, flags)
+        header = BITMAPINFOHEADER()
+        header.biSize, header.biWidth, header.biHeight = ctypes.sizeof(header), width, -height
+        header.biPlanes, header.biBitCount, header.biCompression = 1, 32, 0
+        pixels = ctypes.create_string_buffer(width * height * 4)
+        gdi32.GetDIBits(memory, bitmap, 0, height, pixels, ctypes.byref(header), 0)
+        return pixels.raw
+    finally:
+        gdi32.SelectObject(memory, old)
+        gdi32.DeleteObject(bitmap)
+        gdi32.DeleteDC(memory)
+        user32.ReleaseDC(hwnd, screen)
+
+
+def windows_screenshot(root):
+    """Save the program's window as screenshot.png in the workspace (plain zlib: nothing to install)."""
+    root.update_idletasks()
+    hwnd = root.winfo_id()
+    rect = wintypes.RECT()
+    user32.GetClientRect(hwnd, ctypes.byref(rect))
+    width, height = rect.right - rect.left, rect.bottom - rect.top
+    if width < 2 or height < 2:
+        return
+    pixels = b""
+    for flags in (3, 1, 0):         # 3: everything incl. what the screen composer draws; 1: client area
+        pixels = grab(hwnd, width, height, flags)
+        if len(set(pixels[i:i + 3] for i in range(0, len(pixels), 4 * 97))) > 1:
+            break                    # not one flat colour: a real picture
+    rgb = bytearray(width * height * 3)
+    rgb[0::3], rgb[1::3], rgb[2::3] = pixels[2::4], pixels[1::4], pixels[0::4]
+    rows = b"".join(b"\0" + bytes(rgb[y * width * 3:(y + 1) * width * 3]) for y in range(height))
+
+    def chunk(kind, data):
+        return (len(data).to_bytes(4, "big") + kind + data
+                + (zlib.crc32(kind + data) & 0xFFFFFFFF).to_bytes(4, "big"))
+    png = (b"\x89PNG\r\n\x1a\n"
+           + chunk(b"IHDR", width.to_bytes(4, "big") + height.to_bytes(4, "big") + bytes([8, 2, 0, 0, 0]))
+           + chunk(b"IDAT", zlib.compress(rows, 6)) + chunk(b"IEND", b""))
+    with open(os.path.join(os.path.dirname(os.path.abspath(program)), "screenshot.png"), "wb") as f:
+        f.write(png)
 
 
 def finish(root, early):
@@ -339,7 +441,7 @@ def mainloop(self, n=0):
         root.after(400, poke, root)
         root.after(1000, watch, root)
         root.after(1300, press_start, root)
-        root.after(int(seconds * 700), screenshot)
+        root.after(int(seconds * 700), screenshot, root)
         root.after(int(seconds * 1000), finish, root, False)
     original_mainloop(self, n)
     if not finished:
@@ -349,7 +451,85 @@ def mainloop(self, n=0):
 tk.Misc.mainloop = mainloop
 tk.mainloop = lambda n=0: mainloop(tk._default_root, n)
 
+# ---------- the Windows guard ----------
+# Linux runs the program in bubblewrap, which can't see the owner's files at all. Windows has nothing
+# like it, so Python's own audit hooks stand guard: every file the program opens, every program it
+# tries to start and every network connection is checked first. It is meant for code written by the
+# owner's own AI models, not for code written to break out on purpose.
+
+guard_off = [False]           # True while the tester itself works (screenshots)
+
+
+class harness_access:
+    def __enter__(self):
+        guard_off[0] = True
+
+    def __exit__(self, *exc):
+        guard_off[0] = False
+
+
+BLOCKED = {
+    "subprocess.Popen": "starting another program", "os.system": "starting another program",
+    "os.exec": "starting another program", "os.spawn": "starting another program",
+    "os.posix_spawn": "starting another program", "os.startfile": "opening files or programs",
+    "os.kill": "stopping other programs", "ctypes.dlopen": "loading system libraries",
+    "ctypes.call_function": "calling Windows directly", "socket.connect": "using the network",
+    "socket.bind": "using the network", "socket.sendto": "using the network",
+    "socket.getaddrinfo": "using the network", "socket.gethostbyname": "using the network",
+    "winreg.OpenKey": "reading the Windows registry", "winreg.CreateKey": "changing the Windows registry",
+    "winreg.ConnectRegistry": "reading the Windows registry", "webbrowser.open": "opening a web browser",
+}
+WRITE_EVENTS = {"os.remove": [0], "os.rename": [0, 1], "os.mkdir": [0], "os.rmdir": [0], "os.chmod": [0],
+                "os.truncate": [0], "os.utime": [0], "shutil.rmtree": [0], "shutil.copyfile": [1],
+                "shutil.move": [0, 1], "os.symlink": [1], "os.link": [1]}
+READ_EVENTS = {"os.listdir": [0], "os.scandir": [0], "glob.glob": [0]}
+
+
+def install_guard():
+    scratch = os.path.dirname(os.path.dirname(os.path.abspath(program)))   # workspace and home live here
+    norm = lambda p: os.path.normcase(os.path.abspath(p))
+    readable = [norm(p) for p in {sys.base_prefix, sys.prefix, sys.exec_prefix, scratch}]
+    writable = [norm(scratch)]
+
+    def inside(path, roots):
+        if isinstance(path, int) or path is None:
+            return True          # an already open file
+        if isinstance(path, bytes):
+            path = path.decode(errors="replace")
+        path = norm(os.fspath(path) or ".")
+        return any(path == r or path.startswith(r.rstrip(os.sep) + os.sep) for r in roots)
+
+    def refuse(what):
+        print(f"HARNESS: blocked: the program tried {what}", flush=True)
+        raise PermissionError(f"The Specialists test blocked this: {what}. A game must only use its own "
+                              "folder and the player's home folder, and must not start programs or use the network.")
+
+    def hook(event, args):
+        if guard_off[0]:
+            return
+        if event in BLOCKED:
+            refuse(BLOCKED[event])
+        elif event == "open":
+            path, mode, flags = (list(args) + [None, None, 0])[:3]
+            writing = bool(mode and any(c in str(mode) for c in "wax+")) or bool(
+                (flags or 0) & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_APPEND | os.O_TRUNC))
+            if not inside(path, writable if writing else readable):
+                refuse(f"{'writing' if writing else 'reading'} a file outside the game's folders ({path})")
+        elif event in WRITE_EVENTS:
+            for i in WRITE_EVENTS[event]:
+                if i < len(args) and not inside(args[i], writable):
+                    refuse(f"changing files outside the game's folders ({args[i]})")
+        elif event in READ_EVENTS:
+            for i in READ_EVENTS[event]:
+                if i < len(args) and args[i] is not None and not inside(args[i], readable):
+                    refuse(f"looking through folders outside the game's folders ({args[i]})")
+
+    sys.addaudithook(hook)
+
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(program)))   # so the game can import the sound kit
+if WINDOWS:
+    install_guard()
 try:
     runpy.run_path(program, run_name="__main__")
 except SystemExit as e:

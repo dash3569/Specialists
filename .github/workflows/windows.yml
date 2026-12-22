@@ -1,0 +1,69 @@
+# Specialists for Windows: test on a real Windows computer, build Specialists-Setup.exe, try installing it,
+# and publish it as the "windows-installer" release on this repository's GitHub page.
+name: Windows installer
+
+on:
+  push:
+    branches: [main, windows]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests and Windows tests
+        run: python -X utf8 -m unittest discover -s tests -v
+      - name: The setup script has no PowerShell mistakes
+        shell: pwsh
+        run: |
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile("$PWD\windows\setup.ps1", [ref]$null, [ref]$errors) | Out-Null
+          if ($errors.Count) { $errors | ForEach-Object { Write-Error $_.ToString() }; exit 1 }
+          Write-Host "setup.ps1 reads fine"
+
+  build:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build Specialists-Setup.exe
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Null }
+          & $iscc "/DAppVersion=1.0.$env:GITHUB_RUN_NUMBER" windows\specialists.iss
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Get-Item Output\Specialists-Setup.exe
+      - name: Try the installer on this Windows computer
+        shell: pwsh
+        run: |
+          $dir = "$env:RUNNER_TEMP\SpecialistsTry"
+          Start-Process Output\Specialists-Setup.exe -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/DIR=$dir" -Wait
+          foreach ($f in "specialists.py", "specialists_window.py", "tools\harness.py", "tools\soundkit.py", "specialists\builder.md", "rules\tkinter_games.md", "windows\setup.ps1", "jobs\trouble_at_millbrook\world.md") {
+            if (-not (Test-Path "$dir\$f")) { Write-Error "missing after install: $f"; exit 1 }
+          }
+          python -X utf8 "$dir\specialists.py" status
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Write-Host "Installed and starts."
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Specialists-Setup
+          path: Output/Specialists-Setup.exe
+      - name: Publish on the repository's Releases page
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete windows-installer --yes --cleanup-tag 2>$null
+          $notes = "Specialists for Windows, built from the $env:GITHUB_REF_NAME branch ($($env:GITHUB_SHA.Substring(0,7))). Download Specialists-Setup.exe and run it. Windows may warn that the app is unrecognised (it isn't signed): choose More info, then Run anyway."
+          gh release create windows-installer Output\Specialists-Setup.exe --title "Specialists for Windows" --notes $notes --prerelease --target $env:GITHUB_SHA

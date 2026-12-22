@@ -208,6 +208,36 @@ def write_wav(path, samples):
         f.writeframes(data.tobytes())
 
 
+class WindowsSound:
+    """One sound playing through Windows' own player (MCI), so several can play at once.
+    Looks like a running program to the rest of the kit: poll() and kill()."""
+    count = 0
+
+    def __init__(self, path):
+        import ctypes
+        self.send = ctypes.windll.winmm.mciSendStringW
+        self.buffer = ctypes.create_unicode_buffer(32)
+        WindowsSound.count += 1
+        self.alias = f"sk{os.getpid()}x{WindowsSound.count}"
+        if self.send(f'open "{path}" type waveaudio alias {self.alias}', None, 0, None) != 0:
+            self.alias = None
+            raise OSError("Windows can't play sounds here")
+        self.send(f"play {self.alias}", None, 0, None)
+
+    def poll(self):
+        if self.alias:
+            self.send(f"status {self.alias} mode", self.buffer, 32, None)
+            if self.buffer.value == "playing":
+                return None
+            self.kill()
+        return 0
+
+    def kill(self):
+        if self.alias:
+            self.send(f"close {self.alias}", None, 0, None)
+            self.alias = None
+
+
 class Sounds:
     """Makes every sound in the list when created, then plays them by name."""
 
@@ -223,8 +253,12 @@ class Sounds:
         self.music_job = None
         self.music_proc = None
         self.test_hook = getattr(builtins, "_specialists_sound_played", None)   # set by the tester
-        self.player = None if self.test_hook else next(
-            (p for p in ("pw-play", "paplay", "aplay") if shutil.which(p)), None)
+        if self.test_hook:
+            self.player = None
+        elif os.name == "nt":
+            self.player = "windows"
+        else:
+            self.player = next((p for p in ("pw-play", "paplay", "aplay") if shutil.which(p)), None)
         self.folder = tempfile.mkdtemp(prefix="game_sounds_")
         atexit.register(self.close)
         for name, parts in sounds.items():
@@ -243,6 +277,14 @@ class Sounds:
         self.playing = [p for p in self.playing if p.poll() is None]
         if len(self.playing) >= MAX_PLAYING:
             return None
+        if self.player == "windows":
+            try:
+                proc = WindowsSound(os.path.join(self.folder, f"{name}.wav"))
+            except (OSError, AttributeError):
+                self.player = None      # no sound device: stay silent
+                return None
+            self.playing.append(proc)
+            return proc
         command = [self.player, os.path.join(self.folder, f"{name}.wav")]
         if self.player == "aplay":
             command.insert(1, "-q")

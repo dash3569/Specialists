@@ -13,6 +13,12 @@ step. Leave it alone and keep it out of commits.
 **Trouble at Millbrook (a separate game), paused 2026-12-18:** the owner read both sample stories and likes Claude's (`jobs/millbrook_story_2`)
 better than gemma's (`jobs/millbrook_story_1`). Ask: should Claude write all the stories from now on? The design still says the Specialists do.
 Step 2, the town, waits for the owner's go. The owner is getting the other PC (the 7060) online.
+**Windows version, on the `windows` branch (2026-12-22, Claude), in progress:** the owner wants Specialists on a Windows 11
+PC (under 32 GB of memory, NVIDIA card) and chose a real Windows version (not WSL), the Python safety guard instead of a
+sandbox, GitHub building the installer, and the program and rules only (no jobs). See "Windows" in README.md. Nobody has
+run it on the owner's Windows PC yet; GitHub's Windows computer runs `tests/test_windows.py` and tries the installer on
+every push (`.github/workflows/windows.yml`). Linux behaviour is unchanged: every Windows part checks `os.name == "nt"`.
+Merge into `main` only when the owner has tried it on Windows and says so.
 **Next step:** nothing is left to build: every milestone is done. The owner plays it, and we fix what they find. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
 first, so ask now and then how hard it feels, and fix what they find.
 On 2026-12-17 the owner went to bed and asked Claude to complete the whole RPG without stopping between steps or milestones.

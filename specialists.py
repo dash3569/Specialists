@@ -400,6 +400,8 @@ def run_program(code_path, seconds, screenshot_to=None, project_dir=None):
     The sandbox can't see your files (only a scratch copy of the program) and
     has no network. Returns {passed, reason, output}.
     """
+    if os.name == "nt":
+        return run_program_windows(code_path, seconds, screenshot_to, project_dir)
     bwrap, xvfb = shutil.which("bwrap"), find_xvfb()
     if not bwrap:
         raise Stop("bubblewrap (bwrap) isn't installed, so the program can't be tested safely.")
@@ -441,6 +443,56 @@ def run_program(code_path, seconds, screenshot_to=None, project_dir=None):
         shot = work / "screenshot.xwd"
         if screenshot_to and shot.exists():
             save_screenshot(shot, screenshot_to)
+    return judge_run(output, proc.returncode, timed_out, seconds)
+
+
+def windows_python():
+    """python.exe beside the running Python (the window itself may run as pythonw.exe)."""
+    exe = Path(sys.executable)
+    console = exe.with_name("python.exe")
+    return str(console if console.exists() else exe)
+
+
+def run_program_windows(code_path, seconds, screenshot_to=None, project_dir=None):
+    """The Windows test run. There is no bubblewrap, so the tester guards the program itself
+    (tools/harness.py, "guard"): it may only read Python's own files and its scratch folder, may only
+    write in the scratch folder, and may not start programs or use the network. Its window opens on
+    a hidden desktop, so it never covers or takes the keyboard from yours. Returns {passed, reason, output}."""
+    name = Path(code_path).name
+    with tempfile.TemporaryDirectory(prefix="specialists_run_", ignore_cleanup_errors=True) as tmp:
+        root = Path(tmp)
+        work, home = root / "workspace", root / "home"
+        for folder in (work, home, home / "AppData" / "Roaming", home / "AppData" / "Local", home / "Temp"):
+            folder.mkdir(parents=True)
+        sources = sorted(Path(project_dir).glob("*.py")) if project_dir else [Path(code_path)]
+        for source in sources:
+            shutil.copy(source, work / source.name)
+        if any("soundkit" in source.read_text() for source in sources):
+            shutil.copy(SOUNDKIT, work / "soundkit.py")
+        shutil.copy(HARNESS, root / "harness.py")
+        env = {"SYSTEMROOT": os.environ.get("SYSTEMROOT", r"C:\Windows"),
+               "PATH": str(Path(sys.executable).parent), "USERPROFILE": str(home), "HOME": str(home),
+               "HOMEDRIVE": str(home)[:2], "HOMEPATH": str(home)[2:],
+               "APPDATA": str(home / "AppData" / "Roaming"), "LOCALAPPDATA": str(home / "AppData" / "Local"),
+               "TEMP": str(home / "Temp"), "TMP": str(home / "Temp")}
+        for key in ("TCL_LIBRARY", "TK_LIBRARY"):
+            if os.environ.get(key):
+                env[key] = os.environ[key]
+        cmd = [windows_python(), "-I", "-B", "-X", "utf8", str(root / "harness.py"), str(work / name),
+               str(seconds), "focus,guard"]
+        timed_out = False
+        proc = subprocess.Popen(cmd, cwd=str(work), env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                stderr=subprocess.STDOUT, creationflags=subprocess.CREATE_NO_WINDOW)
+        try:
+            raw, _ = proc.communicate(timeout=seconds + 20)
+        except subprocess.TimeoutExpired:
+            timed_out = True
+            proc.kill()
+            raw, _ = proc.communicate()
+        output = raw.decode("utf-8", "replace")
+        shot = work / "screenshot.png"
+        if screenshot_to and shot.exists():
+            shutil.copy(shot, screenshot_to)
     return judge_run(output, proc.returncode, timed_out, seconds)
 
 
@@ -1368,6 +1420,46 @@ def write_summary(job):
 
 # ---------- command line ----------
 
+RUNNING = "running.txt"          # in a job's folder while a command works on it: the process id
+STOP = "stop.txt"                # the window writes this to ask the job to stop (Windows has no Ctrl+C to send)
+
+
+class Working:
+    """While a job is being worked on: mark it as running, and stop safely when asked to."""
+
+    def __init__(self, job):
+        self.job = job
+
+    def __enter__(self):
+        (self.job.dir / STOP).unlink(missing_ok=True)
+        (self.job.dir / RUNNING).write_text(f"{os.getpid()}\n")
+        import threading
+        threading.Thread(target=self.watch, daemon=True).start()
+        return self
+
+    def watch(self):
+        while True:
+            time.sleep(1)
+            stop = self.job.dir / STOP
+            if stop.exists():
+                stop.unlink(missing_ok=True)
+                print("\nStopped. Nothing is lost: continue later with 'continue'.", flush=True)
+                self.done()
+                os._exit(130)          # the step being written is lost; every finished step is saved
+
+    def done(self):
+        try:
+            marker = self.job.dir / RUNNING
+            if marker.read_text().strip() == str(os.getpid()):
+                marker.unlink()
+        except OSError:
+            pass
+
+    def __exit__(self, *exc):
+        self.done()
+        return False
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description="Build programs with a local model, one specialist at a time.")
     p.add_argument("--settings", default=str(HOME / "settings.txt"))
@@ -1406,10 +1498,12 @@ def run_command(a, jobs_dir):
                 job.save()
             job.note(f"New job '{a.name}' using the {a.recipe} recipe (pause: {job.state['pause']})"
                      + (f", model {a.model}." if a.model else "."))
-            advance(job, job_settings(job, load_settings(a.settings)))
+            with Working(job):
+                advance(job, job_settings(job, load_settings(a.settings)))
         elif a.command == "continue":
             job = open_job(jobs_dir, a.name)
-            advance(job, job_settings(job, load_settings(a.settings)))
+            with Working(job):
+                advance(job, job_settings(job, load_settings(a.settings)))
         elif a.command == "status":
             show_status(jobs_dir, a.name)
         elif a.command == "test":
@@ -1425,7 +1519,8 @@ def run_command(a, jobs_dir):
         elif a.command == "fix":
             job = open_job(jobs_dir, a.name)
             report_problems(job, a.problems)
-            advance(job, job_settings(job, load_settings(a.settings)))
+            with Working(job):
+                advance(job, job_settings(job, load_settings(a.settings)))
     except Stop as e:
         print(f"\n{e}")
         return 1
@@ -1514,4 +1609,7 @@ def accept_lessons(job):
 
 
 if __name__ == "__main__":
+    if os.name == "nt" and not sys.flags.utf8_mode:
+        # Windows reads and writes text in its old code page unless asked; the files here are UTF-8
+        sys.exit(subprocess.call([sys.executable, "-X", "utf8", *sys.argv]))
     sys.exit(main())

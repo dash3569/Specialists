@@ -108,7 +108,7 @@ class SettingsTab:
         inside.bind("<Configure>", lambda e: canvas.configure(scrollregion=canvas.bbox("all")))
 
         def heading(row, words, more):
-            tk.Label(inside, text=words, bg=bg, fg=colours["accent"], font=("DejaVu Sans", 11, "bold")).grid(row=row, column=0, columnspan=4, sticky="w",
+            tk.Label(inside, text=words, bg=bg, fg=colours["accent"], font=("Segoe UI" if os.name == "nt" else "DejaVu Sans", 11, "bold")).grid(row=row, column=0, columnspan=4, sticky="w",
                                                                                                           pady=(10, 0))
             tk.Label(inside, text=more, bg=bg, fg=dim, justify="left", wraplength=640).grid(row=row + 1, column=0, columnspan=4, sticky="w", pady=(0, 4))
 

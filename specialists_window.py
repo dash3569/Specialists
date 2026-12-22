@@ -31,10 +31,12 @@ STORY = "millbrook_story"        # the recipe whose jobs are stories, not games
 
 BG, PANEL, TEXT, DIM, ACCENT, GOOD, BAD, WARN = ("#1e2128", "#272b33", "#e6e6e6", "#9aa3ad",
                                                  "#6cb6ff", "#7ee787", "#ff7b72", "#f2cc60")
-FONT = ("DejaVu Sans", 10)
-BOLD = ("DejaVu Sans", 10, "bold")
-TITLE = ("DejaVu Sans", 13, "bold")
-MONO = ("DejaVu Sans Mono", 10)
+WINDOWS = os.name == "nt"
+SANS = "Segoe UI" if WINDOWS else "DejaVu Sans"
+FONT = (SANS, 10)
+BOLD = (SANS, 10, "bold")
+TITLE = (SANS, 13, "bold")
+MONO = ("Consolas" if WINDOWS else "DejaVu Sans Mono", 10)
 
 PHASES = {"plan": "planning", "plan_ready": "plan ready", "art": "designing the look",
           "build": "building", "fix": "fixing a test failure", "review_fix": "fixing review problems",
@@ -66,9 +68,31 @@ def read_text(path, limit=None):
     return text[-limit:] if limit else text
 
 
+def windows_alive(pid):
+    """True if the Windows process with this id is still running."""
+    handle = ctypes.windll.kernel32.OpenProcess(0x1000, False, pid)      # may only ask about it
+    if not handle:
+        return False
+    code = ctypes.c_ulong()
+    try:
+        ctypes.windll.kernel32.GetExitCodeProcess(handle, ctypes.byref(code))
+        return code.value == 259                                         # STILL_ACTIVE
+    finally:
+        ctypes.windll.kernel32.CloseHandle(handle)
+
+
 def running_jobs():
     """Specialists commands running right now (from this window, the terminal, or anywhere): name -> pid."""
     found = {}
+    if WINDOWS:       # no /proc: specialists.py leaves running.txt in the job's folder while it works
+        for marker in JOBS.glob("*/running.txt"):
+            try:
+                pid = int(marker.read_text().strip())
+            except (OSError, ValueError):
+                continue
+            if windows_alive(pid):
+                found[marker.parent.name] = pid
+        return found
     for proc in Path("/proc").iterdir():
         if not proc.name.isdigit():
             continue
@@ -361,6 +385,41 @@ class Terminal(tk.Frame):
         self.proc = None
 
 
+class WindowsTerminal(tk.Frame):
+    """Windows can't put a terminal inside another window, so this panel opens one beside it,
+    already in the Specialists folder (for specialists.py commands or Claude Code)."""
+
+    def __init__(self, parent):
+        super().__init__(parent, bg=PANEL)
+        tk.Label(self, text="Terminal commands run in a window of their own on Windows.", bg=PANEL, fg=DIM,
+                 font=FONT).pack(pady=(24, 8))
+        ttk.Button(self, text="Open a terminal in the Specialists folder", command=self.open).pack()
+        tk.Label(self, text="In it, type for example:   specialists status", bg=PANEL, fg=DIM,
+                 font=MONO).pack(pady=(10, 0))
+
+    def open(self):
+        if shutil.which("wt"):
+            subprocess.Popen(["wt", "-d", str(HOME)])
+        else:
+            subprocess.Popen(["cmd", "/k", "title Specialists"], cwd=str(HOME),
+                             creationflags=subprocess.CREATE_NEW_CONSOLE)
+
+    def start(self):
+        pass
+
+    def stop(self):
+        pass
+
+    def busy_with(self):
+        return ""
+
+    def lose_keyboard(self):
+        pass
+
+    def take_keyboard(self):
+        pass
+
+
 # ---------- the window ----------
 
 class Window:
@@ -401,7 +460,7 @@ class Window:
     def build(self):
         top = tk.Frame(self.root, bg=BG)
         top.pack(fill="x", padx=12, pady=(10, 4))
-        tk.Label(top, text="Specialists", font=("DejaVu Sans", 16, "bold"), bg=BG, fg=TEXT).pack(side="left")
+        tk.Label(top, text="Specialists", font=(SANS, 16, "bold"), bg=BG, fg=TEXT).pack(side="left")
         self.busy = tk.Label(top, text="", font=FONT, bg=BG, fg=DIM)
         self.busy.pack(side="left", padx=16)
         ttk.Button(top, text="New game…", style="Accent.TButton", command=self.new_job).pack(side="right")
@@ -413,7 +472,7 @@ class Window:
         self.rows.pack(fill="both", expand=True, padx=12, pady=(4, 12))
         body = tk.PanedWindow(self.rows, orient="horizontal", bg=BG, sashwidth=6, bd=0)
         self.rows.add(body, minsize=260, stretch="always")
-        self.terminal = Terminal(self.rows)
+        self.terminal = (WindowsTerminal if WINDOWS else Terminal)(self.rows)
         self.rows.add(self.terminal, minsize=100, height=280, stretch="never")
 
         left = tk.Frame(body, bg=BG)
@@ -479,7 +538,7 @@ class Window:
         text.configure(yscrollcommand=bar.set)
         bar.pack(side="right", fill="y")
         text.pack(fill="both", expand=True)
-        text.tag_configure("h", font=("DejaVu Sans", 12, "bold"), foreground=ACCENT, spacing1=8)
+        text.tag_configure("h", font=(SANS, 12, "bold"), foreground=ACCENT, spacing1=8)
         text.tag_configure("dim", foreground=DIM)
         text.tag_configure("good", foreground=GOOD)
         text.tag_configure("bad", foreground=BAD)
@@ -699,6 +758,10 @@ class Window:
         return uses
 
     def play_sound(self, path):
+        if WINDOWS:
+            import winsound
+            winsound.PlaySound(str(path), winsound.SND_FILENAME | winsound.SND_ASYNC)
+            return
         player = next((p for p in ("pw-play", "paplay", "aplay") if shutil.which(p)), None)
         if not player:
             messagebox.showinfo("Sounds", "No sound player found (pw-play, paplay or aplay).")
@@ -737,8 +800,13 @@ class Window:
         log = open(LOGS / f"{name}.log", "a")
         log.write(f"\n===== {time.strftime('%Y-%m-%d %H:%M')}: {' '.join(args)} =====\n")
         log.flush()
-        subprocess.Popen([sys.executable, "-u", str(PROGRAM), *args], cwd=str(HOME), stdout=log,
-                         stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
+        if WINDOWS:
+            subprocess.Popen([sys.executable, "-X", "utf8", "-u", str(PROGRAM), *args], cwd=str(HOME), stdout=log,
+                             stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                             creationflags=subprocess.CREATE_NO_WINDOW)
+        else:
+            subprocess.Popen([sys.executable, "-u", str(PROGRAM), *args], cwd=str(HOME), stdout=log,
+                             stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
         log.close()
         self.root.after(800, self.refresh_once)
         return True
@@ -753,8 +821,12 @@ class Window:
         if not game.exists():
             messagebox.showinfo("Play", "This job has no game file yet.")
             return
-        subprocess.Popen([sys.executable, str(game)], cwd=str(game.parent), stdin=subprocess.DEVNULL,
-                         start_new_session=True)
+        if WINDOWS:
+            subprocess.Popen([sys.executable, "-X", "utf8", str(game)], cwd=str(game.parent),
+                             stdin=subprocess.DEVNULL)
+        else:
+            subprocess.Popen([sys.executable, str(game)], cwd=str(game.parent), stdin=subprocess.DEVNULL,
+                             start_new_session=True)
 
     def do_continue(self):
         self.launch(self.selected, "continue", self.selected)
@@ -763,10 +835,23 @@ class Window:
         pid = self.running.get(self.selected)
         if pid and messagebox.askyesno("Stop", f"Stop working on {self.selected}?\n\nNothing is lost: press "
                                                "Continue later to carry on from the last finished step."):
+            if WINDOWS:          # no Ctrl+C to send: ask the job to stop itself, and make sure it does
+                (JOBS / self.selected / "stop.txt").write_text("stop\n")
+                self.root.after(10000, self.make_sure_stopped, self.selected, pid)
+                return
             try:
                 os.kill(pid, signal.SIGINT)
             except OSError:
                 pass
+
+    def make_sure_stopped(self, name, pid):
+        if running_jobs().get(name) == pid:
+            try:
+                os.kill(pid, signal.SIGTERM)
+            except OSError:
+                pass
+            (JOBS / name / "running.txt").unlink(missing_ok=True)
+        self.refresh_once()
 
     def do_lessons(self):
         lessons = read_text(JOBS / self.selected / "lessons.md").strip()
@@ -789,6 +874,9 @@ class Window:
         self.refresh_once()
 
     def do_folder(self):
+        if WINDOWS:
+            os.startfile(str(JOBS / self.selected))
+            return
         subprocess.Popen(["xdg-open", str(JOBS / self.selected)], stdout=subprocess.DEVNULL,
                          stderr=subprocess.DEVNULL)
 
@@ -910,4 +998,8 @@ def main():
 
 
 if __name__ == "__main__":
+    if WINDOWS and not sys.flags.utf8_mode:
+        # Windows reads text in its old code page unless asked; every file here is UTF-8
+        subprocess.Popen([sys.executable, "-X", "utf8", *sys.argv])
+        sys.exit(0)
     main()

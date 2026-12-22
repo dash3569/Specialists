@@ -96,3 +96,28 @@ something another file doesn't have.
   official Ubuntu package because it wasn't installed).
 
 To add a specialist, add a file to `specialists/` and name it in a recipe.
+
+## Windows
+
+Specialists also runs on Windows 10 or 11. GitHub builds the installer: on the repository page,
+open **Releases**, then **Specialists for Windows**, and download `Specialists-Setup.exe`. Windows may
+warn that the app is unrecognised (it isn't signed): choose **More info**, then **Run anyway**.
+
+The installer puts Specialists in your user folder (`C:\Users\YOU\Specialists`), then runs a setup
+window that installs Python and Ollama if they are missing, picks AI models that fit the computer's
+memory and graphics card, downloads them if you say yes, and makes the desktop and Start menu
+shortcuts. Run **Specialists setup** from the Start menu to do any of that again.
+
+What is different on Windows:
+- **Testing games:** Windows has no sandbox like Linux's bubblewrap, so the tester guards the game
+  itself: while being tested, a game may only read Python's own files and its scratch folder, may
+  only write in its scratch folder (its high score goes there), and may not start programs, use the
+  network or call Windows directly. Its window opens on a hidden desktop, so tests never cover your
+  windows or take your keyboard. It is meant for code your own AI models write.
+- **The terminal** opens as a window of its own (button at the bottom of the Specialists window).
+  In it, `specialists status`, `specialists continue NAME` and so on work as on Linux.
+- **Sounds** play through Windows' own player. Finished games carry the sound kit inside them, so
+  they have sound on Windows too.
+- **Stop** asks the job to stop itself (Windows has no Ctrl+C to send); only the step being written is lost.
+- Blender Maker isn't included (it needs Linux).
+
