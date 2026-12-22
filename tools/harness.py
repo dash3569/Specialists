@@ -509,6 +509,8 @@ def install_guard():
             return
         if event in BLOCKED:
             refuse(BLOCKED[event])
+        elif event == "import" and args and str(args[0]).split(".")[0] in ("ctypes", "_ctypes"):
+            refuse("calling Windows directly (ctypes)")
         elif event == "open":
             path, mode, flags = (list(args) + [None, None, 0])[:3]
             writing = bool(mode and any(c in str(mode) for c in "wax+")) or bool(
@@ -524,6 +526,10 @@ def install_guard():
                 if i < len(args) and args[i] is not None and not inside(args[i], readable):
                     refuse(f"looking through folders outside the game's folders ({args[i]})")
 
+    # The tester keeps its own hold on ctypes (for screenshots); forget it here, so a game's
+    # "import ctypes" really imports, and the import can be refused.
+    for name in [n for n in sys.modules if n.split(".")[0] in ("ctypes", "_ctypes")]:
+        del sys.modules[name]
     sys.addaudithook(hook)
 
 
