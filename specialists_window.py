@@ -77,8 +77,13 @@ def running_jobs():
         except OSError:
             continue
         for i, a in enumerate(args):
-            if a.endswith("specialists.py") and i + 2 < len(args) and args[i + 1] in ("new", "continue", "fix"):
-                found[args[i + 2]] = int(proc.name)
+            if not a.endswith("specialists.py"):
+                continue
+            j = i + 1
+            while j < len(args) and args[j].startswith("--"):      # skip options such as --settings FILE
+                j += 1 if "=" in args[j] else 2
+            if j + 1 < len(args) and args[j] in ("new", "continue", "fix"):
+                found[args[j + 1]] = int(proc.name)
     return found
 
 
