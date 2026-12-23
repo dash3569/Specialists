@@ -19,6 +19,10 @@ sandbox, GitHub building the installer, and the program and rules only (no jobs)
 run it on the owner's Windows PC yet; GitHub's Windows computer runs `tests/test_windows.py` and tries the installer on
 every push (`.github/workflows/windows.yml`). Linux behaviour is unchanged: every Windows part checks `os.name == "nt"`.
 Merge into `main` only when the owner has tried it on Windows and says so.
+**The Bells of Kestrel Hollow (a separate, original party RPG), finished 2026-12-23:** `jobs/kestrel_hollow/`. Claude planned and
+drew it, gemma built a first stage 1, then the owner asked Claude to fix that and finish the game. The owner hasn't played it yet: ask how hard it
+feels (all numbers are in `game/world.py`). Tests: `python3 -m unittest discover -s tests` in that folder; `python3 tests/player.py watch` plays the
+whole game in the window, `python3 tests/player.py many 12 1` plays 12 quick games. Lessons are in `rules/tkinter_games.md`.
 **Next step:** nothing is left to build: every milestone is done. The owner plays it, and we fix what they find. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
 first, so ask now and then how hard it feels, and fix what they find.
 On 2026-12-17 the owner went to bed and asked Claude to complete the whole RPG without stopping between steps or milestones.

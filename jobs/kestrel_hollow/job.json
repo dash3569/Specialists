@@ -1,0 +1,198 @@
+{
+  "recipe": "tkinter_big_game",
+  "pause": "every_step",
+  "phase": "done",
+  "stages": [
+    {
+      "title": "The window, the heroes and the title",
+      "text": "Files: main.py, heroes.py, title.py\n- heroes.py complete as described above (except save_game and load_game: stage 6).\n- main.py: the App, with the sounds from the look reference, M to mute, and the loop in root.mainloop().\n- TitleScreen: art.draw_title, buttons at y 420 and below, 300 wide and centred: \"Start with the ready-made party\" and \"Roll your own heroes\". Keys 1 and 2 do the same.\n- MakePartyScreen: for each of the four heroes in turn: pick a class (4 buttons with the class text), see the four stats, \"Roll again\", type a name (letters, BackSpace, at most 12), \"Keep this hero\". An empty name gets the ready-made hero's name. After the fourth hero the game begins.\n- When the party is ready, say the INTRO lines and show the town. Until stage 2 exists, town.py is a small TownScreen that calls app.draw_frame() and art.draw_town."
+    },
+    {
+      "title": "The town",
+      "text": "Files: town.py, main.py, heroes.py\n- TownScreen: the town picture on the left; in the side panel the gold, the pieces found, and buttons (30 high, one under the other) with number keys: 1 Inn (costs INN_PRICE, free if the party has less; rest, then say a random rumour), 2 Shop, 3 Heroes and gear, 4 to 6 the three places. A place whose needs are not in party.pieces is off and says what is missing.\n- ShopScreen: SHOP_STOCK with prices as buttons in the side panel, greyed when too dear; each line shows what the item does. Bought items go in the bag. Escape or \"Back\" returns.\n- HeroScreen: keys 1 to 4 or a click on a card choose a hero. The left area shows the big figure, stats, attack, guard, weapon, armour, experience and what the next level needs. The side panel lists the bag; clicking an item equips it or drinks it."
+    },
+    {
+      "title": "Exploring",
+      "text": "Files: explore.py, town.py\n- ExploreScreen: starts on E facing an open neighbour. Up or w: a step forward; Down or s: a step back; Left, Right, a, d: a quarter turn. The same as four buttons in the side panel under the map. Walls block with a message.\n- Draw with art.draw_view and art.draw_map, giving a copy of the map with taken squares turned to '.'. Show the place's name and the facing above the map.\n- Entering a square: C: gold from half to all of chest_gold, plus 1 chance in 3 of a Honey tonic; T: the next of the place's notes (by the order of T squares); E: ask with a \"Leave\" button; m: a random group from groups; X: the boss; any '.' square: a chance encounter with the place's chance.\n- Until stage 4 an encounter only says who was met and marks the square taken.\n- h opens HeroScreen and returns here."
+    },
+    {
+      "title": "Battles: moving and striking",
+      "text": "Files: battle.py, battle_screen.py, explore.py\n- Fighter: name, picture (class name or monster key), hero (or None), side (\"hero\" or \"monster\"), hp, hp_max, attack, guard, damage dice, reach, move, col, row, stunned. Heroes start in columns 0 to 1, monsters in 10 to 11. 4 to 7 random blocked squares in columns 3 to 8.\n- Order: every fighter rolls 1d20 at the start (heroes add their Grace bonus); highest first, the same order every round. Fallen fighters are skipped.\n- A turn: move up to `move` squares (8 directions, not through fighters or blocked squares; found with a breadth-first search) and strike once, in any order. Distance = max(abs(dcol), abs(drow)); a strike needs distance <= reach.\n- To hit: 1d20 + attack >= the target's guard. A 20 always hits and doubles the damage; a 1 always misses. Say it like \"Oda Varn strikes Muffling: 14 + 6 = 20 against 10, hits for 7.\"\n- Monsters: walk towards the nearest hero that stands and strike if in reach. One monster acts every 450 ms with root.after, so the player can follow it. Input is ignored meanwhile. Cancel the timer when the battle ends.\n- BattleScreen: art.draw_battlefield, draw_mark for the squares the hero can reach ('move'), enemies in reach ('target') and the hero whose turn it is ('active'), draw_token for all who stand. Click a blue square to walk, a red one to strike. Side panel: the turn order, and buttons. Space ends the turn.\n- Won: the experience of all monsters is shared by the heroes who stand, their gold goes to the party; say both. Lost: gold is halved, party.rest(), back to town. Hero hp is copied back after every battle.\n- explore.py: real battles. The square is marked taken only when the battle is won."
+    },
+    {
+      "title": "Spells, tonics and fleeing",
+      "text": "Files: battle.py, battle_screen.py\n- A spell takes the place of the strike and costs breath. Every kind in world.SPELLS: heal, guard, ring, bolt, blast, stun. Damage and healing: the dice + Wits bonus. Bolt, blast and ring always hit; blast also hurts heroes in the area.\n- One button for each spell the hero knows, with its cost; then the squares or fighters in range are marked and a click casts. Escape cancels.\n- \"Tonic\": drinks a Honey tonic from the bag instead of striking.\n- \"Flee\": 1d20 + Grace bonus of the hero, 11 or more succeeds and ends the battle with \"fled\"; else the turn is lost. No fleeing from an X battle. After fleeing, the party steps back to the square it came from."
+    },
+    {
+      "title": "The bell, the ending and saving",
+      "text": "Files: heroes.py, title.py, explore.py\n- Beating the master of a place adds its piece to party.pieces, with a message and the \"bell\" sound. With the Rim: EndingScreen shows ENDING over art.draw_title, then a click goes to the title.\n- save_game writes ~/.local/share/specialists-games/kestrel_hollow/save.json and load_game reads it (None if missing or damaged). The town saves by itself every time the party comes to it (import inside town.py if needed), and TitleScreen has \"Go on with the saved game\" (key 3), off when there is none.\n- Every sound in the look reference plays at its moment; \"music\" only on the title."
+    }
+  ],
+  "stage": 6,
+  "fixes": 0,
+  "fix_for": "stage",
+  "review_round": 0,
+  "step": 2,
+  "problems": [
+    {
+      "stage": 1,
+      "found_by": "test",
+      "problem": "Reading the code found 1 mistake(s) that will crash the program when that code runs.",
+      "error": "heroes.py: Line 163: `item_name` is used in drink() but never defined anywhere in the program (NameError when that line runs).",
+      "fixes": [
+        "The issue is in the `drink` method of the `Party` class in heroes.py. The variable `item_name` is used but never defined in the method, causing a NameError. Let me fix this by properly implementing the drink method to remove an item from the bag and return a message:"
+      ]
+    },
+    {
+      "stage": "review",
+      "found_by": "reviewer",
+      "problem": "main.py, App.button: it only stores the button, so every button is invisible. It must also call art.draw_button(self.canvas, x, y, w, h, label, on=on).",
+      "fixes": [
+        "Fixed by Claude"
+      ]
+    },
+    {
+      "stage": "review",
+      "found_by": "reviewer",
+      "problem": "title.py, TitleScreen.start_ready: passes the plain dicts of world.READY_PARTY to Party, so the town crashes. Build heroes.Hero(d[\"name\"], d[\"job\"], dict(d[\"stats\"])) for each.",
+      "fixes": [
+        "Fixed by Claude"
+      ]
+    },
+    {
+      "stage": "review",
+      "found_by": "reviewer",
+      "problem": "heroes.py, Hero.bonus: returns the raw score. It must return (score - 10) // 2. hp_max must use self.bonus(\"Heart\"), not the raw score.",
+      "fixes": [
+        "Fixed by Claude"
+      ]
+    },
+    {
+      "stage": "review",
+      "found_by": "reviewer",
+      "problem": "heroes.py, Hero.__init__: weapon and armour are None. They must start as CLASSES[job][\"weapon\"] and CLASSES[job][\"armour\"].",
+      "fixes": [
+        "Fixed by Claude"
+      ]
+    },
+    {
+      "stage": "review",
+      "found_by": "reviewer",
+      "problem": "heroes.py, roll: \"2d6+2\" gives 0. It must add the number after \"+\". Hero.damage must use roll(...) instead of its own parser.",
+      "fixes": [
+        "Fixed by Claude"
+      ]
+    },
+    {
+      "stage": "review",
+      "found_by": "reviewer",
+      "problem": "heroes.py, Hero.add_xp: off by one, and it can pass MAX_LEVEL. Use: while self.level < MAX_LEVEL and self.xp >= XP_FOR_LEVEL[self.level + 1]. On each level, hp grows by new hp_max() minus old hp_max() (not a full heal).",
+      "fixes": [
+        "Fixed by Claude"
+      ]
+    },
+    {
+      "stage": "review",
+      "found_by": "reviewer",
+      "problem": "heroes.py, new_stats: defined twice. Delete the first one with its notes, and make it new_stats() with no argument, using world.STATS. title.py, roll_stats: use heroes.new_stats() instead of rolling itself.",
+      "fixes": [
+        "Fixed by Claude"
+      ]
+    },
+    {
+      "stage": "review",
+      "found_by": "reviewer",
+      "problem": "heroes.py, Party.from_dict: seen and taken come back from JSON as lists of lists, so set(v) fails and the save is lost. Use {tuple(p) for p in v}.",
+      "fixes": [
+        "Fixed by Claude"
+      ]
+    },
+    {
+      "stage": "review",
+      "found_by": "reviewer",
+      "problem": "main.py, draw_frame: it draws a panel over VIEW, which hides the town picture. Remove that panel. All cards are highlighted: pass active=(i == getattr(self.screen, \"active_hero\", -1)). Remove the unused y_pos.",
+      "fixes": [
+        "Fixed by Claude"
+      ]
+    },
+    {
+      "stage": "review",
+      "found_by": "reviewer",
+      "problem": "main.py, _key_pressed: M also mutes while a name is typed. Skip the mute when getattr(self.screen, \"typing\", False) is true. MakePartyScreen.typing must be True once a class is picked and False before.",
+      "fixes": [
+        "Fixed by Claude"
+      ]
+    },
+    {
+      "stage": "review",
+      "found_by": "reviewer",
+      "problem": "main.py, on_close: it must not save. Only destroy the window.",
+      "fixes": [
+        "Fixed by Claude"
+      ]
+    },
+    {
+      "stage": "review",
+      "found_by": "reviewer",
+      "problem": "title.py: the music must start in TitleScreen.__init__ (app.sounds.start_music(\"music\")) and stop with app.sounds.stop_music() when the town is shown. Do not start it anywhere else. TitleScreen.draw reads the save file on every redraw: load it once in __init__.",
+      "fixes": [
+        "Fixed by Claude"
+      ]
+    },
+    {
+      "stage": "review",
+      "found_by": "reviewer",
+      "problem": "title.py, MakePartyScreen: names come out in capitals and can't have spaces. Add the letter as typed (keysym as it is), and a space for keysym \"space\". Return keeps the hero. Before a class is picked, keys 1 to 4 pick it. Show each class's text from world.CLASSES[job][\"text\"] under its button.",
+      "fixes": [
+        "Fixed by Claude"
+      ]
+    },
+    {
+      "stage": "review",
+      "found_by": "reviewer",
+      "problem": "title.py, MakePartyScreen.draw: everything is off centre and crosses the panel's edge at x 592. Keep it all between x 40 and x 570, centred on x 304. Show the picked class with art.draw_figure(canvas, job, 480, 260, 150).",
+      "fixes": [
+        "Fixed by Claude"
+      ]
+    },
+    {
+      "stage": "review",
+      "found_by": "reviewer",
+      "problem": "town.py, TownScreen.draw: call app.draw_frame() first and art.draw_town second, or the background covers the picture. The Save button at y 580 lies on the message box: move it to y 340. All side panel buttons: x 624, width 304.",
+      "fixes": [
+        "Fixed by Claude"
+      ]
+    },
+    {
+      "stage": "review",
+      "found_by": "reviewer",
+      "problem": "town.py, TownScreen.key: \"forest\" doesn't exist, and key 6 skips the lock. Use list(world.PLACES)[int(keysym) - 4], and go only when every piece in its \"needs\" is in party.pieces. Until stage 3, go_place must only say \"The road there is not open yet.\" (explore does not exist, so importing it crashes). Until stage 2, the shop and heroes buttons must only say that they open later: their empty screen",
+      "fixes": [
+        "Fixed by Claude"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "who": "Builder",
+      "what": "stage 1",
+      "seconds": 1610,
+      "prompt_tokens": 8524,
+      "answer_tokens": 6566,
+      "cut_off": false
+    },
+    {
+      "step": 2,
+      "who": "Fixer",
+      "what": "fix, stage 1",
+      "seconds": 642,
+      "prompt_tokens": 10131,
+      "answer_tokens": 165,
+      "cut_off": false
+    }
+  ],
+  "created": "2026-12-23 00:28",
+  "runs": 1,
+  "play_file": "/home/al/Projects/Specialists/jobs/kestrel_hollow/game/main.py"
+}
