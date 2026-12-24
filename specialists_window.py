@@ -550,7 +550,7 @@ class Window:
         self.tabs.bind("<<NotebookTabChanged>>", lambda e: self.show_job(force=True))
         self.enable(None, None)
         self.chat = ChatPage(self.root, {"bg": BG, "panel": PANEL, "text": TEXT, "dim": DIM, "accent": ACCENT, "good": GOOD, "bad": BAD}, SANS, running_jobs,
-                             on_build=self.build_from_chat)
+                             on_build=self.build_from_chat, on_pick=self.settings.chat.set)
         self.switch("build")
 
     def switch(self, mode):
@@ -564,6 +564,9 @@ class Window:
             button.configure(style="Accent.TButton" if name == mode else "TButton")
         if mode == "chat":
             self.chat.entry.focus_set()
+            self.chat.shown()
+        else:
+            self.chat.hidden()
 
     def text_tab(self, name):
         frame = tk.Frame(self.tabs, bg=BG)

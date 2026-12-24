@@ -26,7 +26,7 @@ REQUEST_ANSWER = ("NAME: Lantern Run!\nREQUEST:\nA small lantern floats through 
 
 
 class Ollama(BaseHTTPRequestHandler):
-    asked, slow = [], False
+    asked, slow, memory, loads = [], False, {}, []
 
     def log_message(self, *a):
         pass
@@ -39,12 +39,21 @@ class Ollama(BaseHTTPRequestHandler):
             self.wfile.flush()
 
     def do_GET(self):
+        if self.path == "/api/ps":
+            return self.reply({"models": [{"name": n, "size": 2_200_000_000} for n in Ollama.memory]})
         self.reply({"models": [{"name": "seer"}, {"name": "coder"}]})
 
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         if self.path == "/api/show":
             return self.reply({"capabilities": ["completion"] + (["vision", "thinking"] if body["model"] == "seer" else [])})
+        if self.path == "/api/generate":                 # loading (or with keep_alive 0, unloading) an AI
+            Ollama.loads.append((body["model"], body.get("keep_alive")))
+            if body.get("keep_alive") == 0:
+                Ollama.memory.pop(body["model"], None)
+            else:
+                Ollama.memory[body["model"]] = True
+            return self.reply({"done": True})
         Ollama.asked.append(body)
         if body.get("stream") is False:
             return self.reply({"message": {"role": "assistant", "content": REQUEST_ANSWER}, "done": True})
@@ -72,7 +81,7 @@ class Chat(unittest.TestCase):
         self.dir = Path(self.tmp.name)
         self.server = ThreadingHTTPServer(("127.0.0.1", 0), Ollama)
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
-        Ollama.asked, Ollama.slow = [], False
+        Ollama.asked, Ollama.slow, Ollama.memory, Ollama.loads = [], False, {}, []
         self.kept = W.JOBS, C.CHATS, C.settings_tab.SETTINGS, C.messagebox.showinfo, C.messagebox.askyesno
         W.JOBS, C.CHATS, C.settings_tab.SETTINGS = self.dir / "jobs", self.dir / "chats", self.dir / "settings.txt"
         W.JOBS.mkdir()
@@ -214,6 +223,40 @@ class Chat(unittest.TestCase):
             self.until(root, lambda: page.answer is None)
             messages = Ollama.asked[-1]["messages"]
             self.assertNotIn("## Page", json.dumps(messages))        # old pages don't go again
+        finally:
+            root.destroy()
+
+    def test_loading_and_unloading(self):
+        root = tk.Tk()
+        try:
+            window = W.Window(root)
+            page = window.chat
+            self.until(root, lambda: page.model.get() == "seer")
+            root.update()
+            self.assertEqual(Ollama.loads, [])                       # nothing is loaded while the jobs are shown
+            window.switch("chat")
+            self.until(root, lambda: "seer" in page.loaded)          # opening the chat loads its AI
+            self.assertEqual(Ollama.loads[0][0], "seer")
+            self.assertIn("In memory", page.memory_note.cget("text"))
+            self.assertEqual(page.load_button.cget("text"), "Unload")
+            page.load_or_unload()
+            self.until(root, lambda: "seer" not in page.loaded)
+            self.assertEqual(Ollama.loads[-1], ("seer", 0))
+            self.assertEqual(page.load_button.cget("text"), "Load")
+            page.model.set("coder")                                  # another chat AI: remembered and loaded
+            page.picked()
+            self.until(root, lambda: "coder" in page.loaded)
+            self.assertIn("chat_model: coder", C.settings_tab.SETTINGS.read_text())
+            self.assertEqual(window.settings.chat.get(), "coder")
+            self.assertNotIn("model: coder", C.settings_tab.SETTINGS.read_text().replace("chat_model", ""))   # building keeps its AI
+            window.running = {"game": 1}
+            page.busy_jobs = lambda: ["game"]
+            page.model.set("seer")                                   # the main AI, busy building: it stays
+            Ollama.memory["seer"] = True
+            page.look_at_memory()
+            self.until(root, lambda: "seer" in page.loaded)
+            page.load_or_unload()
+            self.assertIn("stays in memory", self.said[-1])
         finally:
             root.destroy()
 

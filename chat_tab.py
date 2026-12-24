@@ -27,6 +27,7 @@ PICTURES = (".png", ".jpg", ".jpeg")
 MOST_TEXT = 60_000                  # characters of one attached file
 MOST_PICTURE = 15_000_000           # bytes
 REPLY_ROOM = 8000                   # tokens kept free for the answer
+STAY = "30m"                        # how long the chat's AI stays in memory after its last use
 PICTURE_TOKENS = 1200               # a guess at what one picture takes
 SYSTEM = ("You are a friendly, helpful assistant in a chat window on the user's own computer. Explain things in plain words. "
           "You see only what the user writes and attaches: you can't open, change or run anything yourself, so never say that you did. "
@@ -180,9 +181,26 @@ def models(url):
     return found
 
 
+def in_memory(url):
+    """The AIs Ollama has in memory now: {"gemma4:e4b": 2.2, ...} (GB)."""
+    with request(url + "/api/ps", timeout=5) as r:
+        return {m["name"]: m.get("size", 0) / 1e9 for m in json.loads(r.read()).get("models", [])}
+
+
+def load(url, model, context):
+    """Put the AI in memory now, so the first answer doesn't wait for it (an empty request only loads it)."""
+    with request(url + "/api/generate", {"model": model, "keep_alive": STAY, "options": {"num_ctx": context}}, timeout=600) as r:
+        r.read()
+
+
+def unload(url, model):
+    with request(url + "/api/generate", {"model": model, "keep_alive": 0}, timeout=60) as r:
+        r.read()
+
+
 def talk(url, model, abilities, messages, context, say, stopped):
     """Send the chat and hand over the answer as it is written: say("words", text), then say("done" or "error", text)."""
-    payload = {"model": model, "stream": True, "keep_alive": "5m", "messages": [{"role": "system", "content": SYSTEM}] + messages,
+    payload = {"model": model, "stream": True, "keep_alive": STAY, "messages": [{"role": "system", "content": SYSTEM}] + messages,
                "options": {"num_ctx": context, "num_predict": min(REPLY_ROOM, context // 2)}}
     if "thinking" in abilities:
         payload["think"] = False
@@ -237,7 +255,7 @@ def build_request(answer):
 
 def ask_once(url, model, abilities, messages, context, timeout=1800):
     """One whole answer, not streamed. Raises OSError or ValueError with a reason when there is none."""
-    payload = {"model": model, "stream": False, "keep_alive": "5m", "messages": [{"role": "system", "content": SYSTEM}] + messages,
+    payload = {"model": model, "stream": False, "keep_alive": STAY, "messages": [{"role": "system", "content": SYSTEM}] + messages,
                "options": {"num_ctx": context, "num_predict": min(REPLY_ROOM, context // 2)}}
     if "thinking" in abilities:
         payload["think"] = False
@@ -254,10 +272,12 @@ def ask_once(url, model, abilities, messages, context, timeout=1800):
 # ---------- the page ----------
 
 class ChatPage:
-    def __init__(self, parent, colours, sans, busy_jobs, folder=None, on_build=None):
-        """on_build(name, request) opens the New game window with them filled in (the "Build this" button)."""
+    def __init__(self, parent, colours, sans, busy_jobs, folder=None, on_build=None, on_pick=None):
+        """on_build(name, request) opens the New game window with them filled in (the "Build this" button).
+        on_pick(name) tells the window that a new chat AI was chosen (saved as the Chat AI in settings.txt)."""
         self.c, self.sans, self.busy_jobs, self.folder = colours, sans, busy_jobs, folder or CHATS
-        self.on_build, self.building = on_build, False
+        self.on_build, self.on_pick, self.building = on_build, on_pick, False
+        self.loaded, self.loading, self.visible, self.next_look = {}, None, False, 0
         self.frame = tk.Frame(parent, bg=colours["bg"])
         self.attached, self.pictures, self.abilities = [], [], {}
         self.chat, self.answer, self.stopped, self.round = None, None, None, 0
@@ -289,7 +309,11 @@ class ChatPage:
         tk.Label(top, text="AI:", bg=bg, fg=dim).pack(side="left")
         self.model = ttk.Combobox(top, state="readonly", width=24)
         self.model.pack(side="left", padx=8)
-        self.model.bind("<<ComboboxSelected>>", lambda e: self.show_ability())
+        self.model.bind("<<ComboboxSelected>>", lambda e: self.picked())
+        self.memory_note = tk.Label(top, bg=bg, fg=dim)
+        self.memory_note.pack(side="left", padx=(0, 6))
+        self.load_button = ttk.Button(top, text="Load", width=8, command=self.load_or_unload)
+        self.load_button.pack(side="left", padx=(0, 8))
         self.use_book = tk.BooleanVar(value=False)
         if rulebook.BOOK.exists():
             tk.Checkbutton(top, text="Rule book: OSRIC", variable=self.use_book, bg=bg, fg=text, selectcolor=panel, activebackground=bg,
@@ -356,6 +380,92 @@ class ChatPage:
             return
         self.note.configure(fg=self.c["dim"], text="Reads text files and pictures. Runs on your own AI." if "vision" in self.abilities.get(self.model.get(), ())
                             else "Reads text files, but can't see pictures. Runs on your own AI.")
+
+    # ----- the AI in memory -----
+
+    def picked(self):
+        """A new chat AI: remember it as the Chat AI, and put it in memory if the chat is open."""
+        model = self.model.get()
+        try:
+            settings_tab.save_settings(settings_tab.SETTINGS, {"chat_model": model})
+        except OSError:
+            pass
+        if self.on_pick:
+            self.on_pick(model)
+        self.show_ability()
+        if self.visible:
+            self.start_loading()
+
+    def shown(self):
+        """Chat mode was opened: load its AI now, while you type."""
+        self.visible = True
+        self.start_loading()
+
+    def hidden(self):
+        self.visible = False
+
+    def start_loading(self, model=None):
+        model = model or self.model.get()
+        if not model or self.loading or model in self.loaded:
+            return
+        url, context, _ = self.settings()
+        self.loading, inbox = model, self.inbox
+        self.show_memory()
+
+        def work():
+            try:
+                load(url, model, context)
+                inbox.put((None, "loaded", model))
+            except (OSError, ValueError) as e:
+                inbox.put((None, "not loaded", f"{model}: {e}"))
+        threading.Thread(target=work, daemon=True).start()
+
+    def load_or_unload(self):
+        model = self.model.get()
+        if not model or self.loading:
+            return
+        if model not in self.loaded:
+            self.start_loading()
+            return
+        if model in self.busy_models() and self.busy_jobs():
+            messagebox.showinfo("Unload", f"{model} is also the AI that is building {', '.join(self.busy_jobs())} now, so it stays in memory.")
+            return
+        url, inbox = self.settings()[0], self.inbox
+
+        def work():
+            try:
+                unload(url, model)
+            except (OSError, ValueError):
+                pass
+            inbox.put((None, "unloaded", model))
+        threading.Thread(target=work, daemon=True).start()
+
+    def busy_models(self):
+        """The AIs that building uses (the main AI and the specialists' own)."""
+        s = settings_tab.read_settings(settings_tab.SETTINGS)
+        return {v for k, v in s.items() if k == "model" or k.startswith("model_")}
+
+    def look_at_memory(self):
+        url, inbox = self.settings()[0], self.inbox
+
+        def work():
+            try:
+                inbox.put((None, "memory", in_memory(url)))
+            except (OSError, ValueError):
+                inbox.put((None, "memory", {}))
+        threading.Thread(target=work, daemon=True).start()
+
+    def show_memory(self):
+        model = self.model.get()
+        if self.loading:
+            self.memory_note.configure(text=f"Loading {self.loading}…", fg=self.c["dim"])
+            self.load_button.configure(text="Load", state="disabled")
+        elif model in self.loaded:
+            self.memory_note.configure(text=f"In memory ({self.loaded[model]:.1f} GB)", fg=self.c["good"])
+            self.load_button.configure(text="Unload", state="normal")
+        else:
+            self.memory_note.configure(text="Not in memory", fg=self.c["dim"])
+            self.load_button.configure(text="Load", state="normal" if model else "disabled")
 
     def book_switched(self):
         if self.use_book.get():
@@ -702,6 +812,16 @@ class ChatPage:
                         main = self.settings()[2]
                         self.model.set(main if main in more else next(iter(more), ""))
                     self.show_ability()
+                    if self.visible:
+                        self.start_loading()
+                elif kind == "memory":
+                    self.loaded = more
+                    self.show_memory()
+                elif kind in ("loaded", "unloaded", "not loaded"):
+                    self.loading = None
+                    if kind == "not loaded":
+                        self.say(f"Couldn't load {more}", "bad")
+                    self.look_at_memory()
                 elif kind == "request":
                     self.request_written(more)
                 elif kind == "no request":
@@ -728,5 +848,8 @@ class ChatPage:
                 if at_end:
                     self.view.see("end")
                 self.say("Writing…")
+            if time.monotonic() > self.next_look:            # what is in memory, every few seconds
+                self.next_look = time.monotonic() + (3 if self.visible else 15)
+                self.look_at_memory()
         finally:
             self.timer = self.frame.after(80, self.tick)
