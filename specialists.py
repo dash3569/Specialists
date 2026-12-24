@@ -773,7 +773,7 @@ def new_job(name, request, recipe_name, pause, jobs_dir):
 
 def call(job, settings, role, user, label):
     """Run one specialist and keep a full record of what was sent and received."""
-    spec = load_specialist(job.recipe[role])
+    spec = load_specialist(job.recipe.get(role) or role)
     system = spec["instructions"]
     rules = rules_text(job.recipe)
     if rules and role in ("builder", "fixer", "reviewer"):
@@ -1813,6 +1813,25 @@ def start_problem(job):
     s["phase"], s["fix_for"], s["fixes"] = "review_fix", s.get("todo_kind", "review"), 0
 
 
+LONG_PROBLEM = 600      # characters: a reviewer problem longer than this is usually thinking out loud
+
+
+def shorten_problems(job, settings, problems):
+    """The review's problems, with each one that wanders on asked again as a short finding.
+    The fixer then reads what is wrong, where, and what should happen, not the reviewer's guesses on the way there."""
+    short = []
+    for i, item in enumerate(split_problems(problems), 1):
+        if len(item) > LONG_PROBLEM:
+            job.note(f"  Problem {i} is long ({len(item):,} characters): asking for a short version")
+            answer = call(job, settings, "problem_shortener", f"# The problem as the reviewer wrote it\n\n{item}",
+                          f"shorten problem {i}").strip()
+            answer = re.sub(r"^\d{1,2}[.)]\s+", "", answer)
+            if 20 <= len(answer) < len(item):
+                item = answer
+        short.append(item)
+    return short
+
+
 def set_problems(job, problems, said_by, kind="review"):
     """Put problems (a list, or a text with a numbered list) in line for the fixer, which gets them one by one."""
     job.state["todo"] = split_problems(problems) if isinstance(problems, str) else list(problems)
@@ -2053,9 +2072,10 @@ def advance(job, settings):
                 s["phase"] = "lessons"
             else:
                 job.note("  Reviewer: problems found, sending them to the fixer")
-                for line in re.findall(r"^\s*\d+[.)]\s*(.+)$", problems, re.M)[:8]:
-                    s["problems"].append({"stage": "review", "found_by": "reviewer", "problem": line[:400]})
-                set_problems(job, problems or review,
+                short = shorten_problems(job, settings, problems or review)
+                for item in short[:8]:
+                    s["problems"].append({"stage": "review", "found_by": "reviewer", "problem": item[:400]})
+                set_problems(job, short,
                              "The reviewer read the code and the play log and found this problem. If the code shows that "
                              "the reviewer is mistaken, make the smallest harmless edit (a comment) and say so.")
         elif phase == "lessons":

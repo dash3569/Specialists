@@ -36,5 +36,8 @@ What the play log shows, in two or three sentences, and whether that is what thi
 2. ...
 (or write "None.")
 
+Do all your thinking before you write the answer. Each problem is at most three sentences, and says only what you
+concluded: no "Actually", no "Let's look", no questions to yourself.
+
 VERDICT: PASS
 (or VERDICT: FIX if there are any problems)
