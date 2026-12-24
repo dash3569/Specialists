@@ -106,11 +106,12 @@ def size(message):
     return len(message["content"]) // 3 + PICTURE_TOKENS * len(message.get("images", [])) + 10
 
 
-def fit(messages, context):
-    """The newest messages that fit in the AI's memory. Returns (messages for Ollama, how many old ones were left out)."""
-    room = context - min(REPLY_ROOM, context // 2) - len(SYSTEM) // 3
+def fit(messages, context, system=SYSTEM, convert=for_ollama):
+    """The newest messages that fit in the AI's memory. Returns (messages for Ollama, how many old ones were left out).
+    convert(message, newest) turns one saved message into what Ollama gets."""
+    room = context - min(REPLY_ROOM, context // 2) - len(system) // 3
     kept = []
-    for message in reversed([for_ollama(m, i == len(messages) - 1) for i, m in enumerate(messages)]):
+    for message in reversed([convert(m, i == len(messages) - 1) for i, m in enumerate(messages)]):
         room -= size(message)
         if room < 0:
             break
@@ -198,9 +199,9 @@ def unload(url, model):
         r.read()
 
 
-def talk(url, model, abilities, messages, context, say, stopped):
+def talk(url, model, abilities, messages, context, say, stopped, system=SYSTEM):
     """Send the chat and hand over the answer as it is written: say("words", text), then say("done" or "error", text)."""
-    payload = {"model": model, "stream": True, "keep_alive": STAY, "messages": [{"role": "system", "content": SYSTEM}] + messages,
+    payload = {"model": model, "stream": True, "keep_alive": STAY, "messages": [{"role": "system", "content": system}] + messages,
                "options": {"num_ctx": context, "num_predict": min(REPLY_ROOM, context // 2)}}
     if "thinking" in abilities:
         payload["think"] = False
@@ -253,9 +254,9 @@ def build_request(answer):
     return clean, request
 
 
-def ask_once(url, model, abilities, messages, context, timeout=1800):
+def ask_once(url, model, abilities, messages, context, timeout=1800, system=SYSTEM):
     """One whole answer, not streamed. Raises OSError or ValueError with a reason when there is none."""
-    payload = {"model": model, "stream": False, "keep_alive": STAY, "messages": [{"role": "system", "content": SYSTEM}] + messages,
+    payload = {"model": model, "stream": False, "keep_alive": STAY, "messages": [{"role": "system", "content": system}] + messages,
                "options": {"num_ctx": context, "num_predict": min(REPLY_ROOM, context // 2)}}
     if "thinking" in abilities:
         payload["think"] = False
@@ -272,6 +273,8 @@ def ask_once(url, model, abilities, messages, context, timeout=1800):
 # ---------- the page ----------
 
 class ChatPage:
+    NEW, DELETE, BOOK = "New chat", "Delete this chat", True      # the RPG page changes these
+
     def __init__(self, parent, colours, sans, busy_jobs, folder=None, on_build=None, on_pick=None):
         """on_build(name, request) opens the New game window with them filled in (the "Build this" button).
         on_pick(name) tells the window that a new chat AI was chosen (saved as the Chat AI in settings.txt)."""
@@ -295,16 +298,16 @@ class ChatPage:
         left = tk.Frame(self.frame, bg=bg, width=230)
         left.pack(side="left", fill="y", padx=(0, 10))
         left.pack_propagate(False)
-        ttk.Button(left, text="New chat", style="Accent.TButton", command=self.new_chat).pack(fill="x", pady=(0, 6))
-        ttk.Button(left, text="Delete this chat", command=self.delete_chat).pack(side="bottom", fill="x", pady=(6, 0))
+        ttk.Button(left, text=self.NEW, style="Accent.TButton", command=self.new_pressed).pack(fill="x", pady=(0, 6))
+        ttk.Button(left, text=self.DELETE, command=self.delete_chat).pack(side="bottom", fill="x", pady=(6, 0))
         self.list = tk.Listbox(left, bg=panel, fg=text, bd=0, highlightthickness=0, selectbackground="#3a4150", selectforeground=text,
                                activestyle="none", exportselection=False, font=(self.sans, 10))
         self.list.pack(fill="both", expand=True)
         self.list.bind("<<ListboxSelect>>", lambda e: self.pick())
 
-        right = tk.Frame(self.frame, bg=bg)
+        right = self.right = tk.Frame(self.frame, bg=bg)
         right.pack(side="left", fill="both", expand=True)
-        top = tk.Frame(right, bg=bg)
+        top = self.top = tk.Frame(right, bg=bg)
         top.pack(fill="x", pady=(0, 6))
         tk.Label(top, text="AI:", bg=bg, fg=dim).pack(side="left")
         self.model = ttk.Combobox(top, state="readonly", width=24)
@@ -315,14 +318,14 @@ class ChatPage:
         self.load_button = ttk.Button(top, text="Load", width=8, command=self.load_or_unload)
         self.load_button.pack(side="left", padx=(0, 8))
         self.use_book = tk.BooleanVar(value=False)
-        if rulebook.BOOK.exists():
+        if self.BOOK and rulebook.BOOK.exists():
             tk.Checkbutton(top, text="Rule book: OSRIC", variable=self.use_book, bg=bg, fg=text, selectcolor=panel, activebackground=bg,
                            activeforeground=text, command=self.book_switched).pack(side="right")
         self.note = tk.Label(top, bg=bg, fg=dim, anchor="w")
         self.note.pack(side="left", fill="x", expand=True)
 
         # From the bottom up, so the chat bar stays in view in a small window
-        bar = tk.Frame(right, bg=panel, padx=8, pady=8)
+        bar = self.bar = tk.Frame(right, bg=panel, padx=8, pady=8)
         bar.pack(side="bottom", fill="x")
         self.send_button = ttk.Button(bar, text="Send", style="Accent.TButton", command=self.send)
         self.send_button.pack(side="right", anchor="s", padx=(8, 0))
@@ -486,6 +489,9 @@ class ChatPage:
             if chat["id"] == self.chat["id"]:
                 self.list.selection_set(i)
 
+    def new_pressed(self):
+        self.new_chat()
+
     def new_chat(self):
         self.stop()
         self.chat = {"id": f"{time.strftime('%Y%m%d_%H%M%S')}_{time.time_ns() % 1000000:06d}", "title": "", "messages": []}
@@ -519,13 +525,16 @@ class ChatPage:
         self.view.configure(state="normal")
         self.view.delete("1.0", "end")
         if not self.chat["messages"]:
-            self.view.insert("end", "What would you like to talk about?\n", "head")
-            self.view.insert("end", "Ask a question, or add a program or a picture and ask about it.\n"
-                                    "Enter sends. Shift+Enter starts a new line. Ctrl+V also pastes screenshots and copied files.\n", "dim")
+            self.welcome()
         for message in self.chat["messages"]:
             self.show_message(message)
         self.view.configure(state="disabled")
         self.view.see("end")
+
+    def welcome(self):
+        self.view.insert("end", "What would you like to talk about?\n", "head")
+        self.view.insert("end", "Ask a question, or add a program or a picture and ask about it.\n"
+                                "Enter sends. Shift+Enter starts a new line. Ctrl+V also pastes screenshots and copied files.\n", "dim")
 
     def show_message(self, message):
         yours = message["role"] == "user"
@@ -672,11 +681,29 @@ class ChatPage:
         self.send()
         return "break"
 
-    def send(self):
+    # What the RPG page changes: the AI's instructions, how messages are made ready, and what happens after an answer
+    def system(self):
+        return SYSTEM
+
+    def ready(self, messages, context):
+        return fit(messages, context)
+
+    def dress(self, message):
+        """Add to a new message before it is saved (here: the rule book pages)."""
+        if self.use_book.get() and message["content"] and rulebook.book():
+            pages, found = rulebook.book().look_up(message["content"])
+            if pages:
+                message["book"] = {"pages": pages, "found": found}
+
+    def answered(self, message):
+        """An answer was kept (message is already in the chat)."""
+
+    def send(self, words=None):
         if self.answer is not None:
             self.stop()
             return
-        words, model = self.entry.get("1.0", "end").strip(), self.model.get()
+        typed = words is None
+        words, model = (self.entry.get("1.0", "end").strip() if typed else words), self.model.get()
         if not words and not self.attached:
             return
         if not model:
@@ -684,10 +711,7 @@ class ChatPage:
             self.look_for_models()
             return
         message = {"role": "user", "content": words or "Please look at what I attached.", "attached": self.attached}
-        if self.use_book.get() and words and rulebook.book():
-            pages, found = rulebook.book().look_up(words)
-            if pages:
-                message["book"] = {"pages": pages, "found": found}
+        self.dress(message)
         pictures = any("picture" in a for m in self.chat["messages"] + [message] for a in m.get("attached", []))
         if pictures and self.abilities.get(model) and "vision" not in self.abilities[model]:
             able = [n for n, a in self.abilities.items() if "vision" in a]
@@ -696,7 +720,7 @@ class ChatPage:
             return
         url, context, _ = self.settings()
         try:
-            ready, left_out = fit(self.chat["messages"] + [message], context)
+            ready, left_out = self.ready(self.chat["messages"] + [message], context)
         except Unusable as e:
             messagebox.showinfo("Too much at once", str(e))
             return
@@ -711,7 +735,8 @@ class ChatPage:
         save_chat(self.folder, self.chat)
         self.attached = []
         self.show_chips()
-        self.entry.delete("1.0", "end")
+        if typed:
+            self.entry.delete("1.0", "end")
         self.fill_list()
         self.show_chat()
         self.answer, self.stopped, self.round = "", threading.Event(), self.round + 1
@@ -727,7 +752,7 @@ class ChatPage:
                  + (f" ({left_out} old messages no longer fit.)" if left_out else ""))
         inbox = self.inbox
         threading.Thread(target=talk, daemon=True, args=(url, model, self.abilities.get(model, set()), ready, context,
-                                                         lambda kind, text: inbox.put((number, kind, text)), self.stopped)).start()
+                                                         lambda kind, text: inbox.put((number, kind, text)), self.stopped, self.system())).start()
 
     def build_this(self):
         """Ask the AI to turn this chat into a build request, then open the New game window with it to check."""
@@ -771,6 +796,9 @@ class ChatPage:
         self.show_ability()
         self.on_build(*result)
 
+    def news(self, kind, more):
+        """Other news from a helper thread (the RPG page has its own)."""
+
     def stop(self):
         if self.answer is not None:
             self.stopped.set()
@@ -782,6 +810,7 @@ class ChatPage:
         self.round += 1                          # whatever still comes in belongs to the past
         if content.strip():
             self.chat["messages"].append({"role": "assistant", "content": content, "model": self.writing_model, **({"note": note} if note else {})})
+            self.answered(self.chat["messages"][-1])
             save_chat(self.folder, self.chat)
         self.send_button.configure(text="Send")
         self.show_chat()
@@ -833,6 +862,8 @@ class ChatPage:
                     self.show_chips()
                     if more[1]:
                         messagebox.showinfo("Paste", "\n\n".join(more[1]))
+                elif number is None:
+                    self.news(kind, more)
                 elif number == self.round and self.answer is not None:
                     if kind == "words":
                         self.answer += more

@@ -6,3 +6,5 @@ references/osric/osric_core_rules.pdf
 training/
 # Private chats from the window's Chat mode
 chats/
+# Private RPG adventures from the window's RPG mode
+games/

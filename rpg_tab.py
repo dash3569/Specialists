@@ -1,0 +1,678 @@
+"""RPG mode of the Specialists window: the AI is the game master, you play a whole party.
+
+The program does what a small AI gets wrong: it rolls the dice (the AI is given them and must use them in order) and keeps the
+record (character sheets, gold, XP, people met, quests). The AI ends an answer with RECORD lines when something changed, and the
+program applies them. A long adventure stays quick: older turns are folded into "the story so far", and only the newest turns
+are sent whole. Every adventure is one file in the games folder.
+"""
+import random
+import re
+import threading
+import time
+import tkinter as tk
+from tkinter import messagebox, ttk
+
+import chat_tab
+from chat_tab import ChatPage, ask_once, fit, save_chat, size
+
+GAMES = chat_tab.HOME / "games"
+STORY_AT = 5000          # tokens of whole turns before the older ones are folded into the story so far
+KEEP = 8                 # the newest turns that are always sent whole
+MOST_PARTY = 6
+DICE = ((20, 8), (12, 2), (10, 2), (8, 4), (6, 6), (4, 3), (100, 1))     # (sides, how many) rolled for every turn
+ATTRIBUTES = ("might", "agility", "wits", "spirit")
+
+CLASSES = {
+    "Fighter": {"hp": 12, "die": 10, "armor": 15, "might": 3, "agility": 1, "wits": 0, "spirit": 0, "good": "fighting, strength, endurance",
+                "gear": ["Longsword (d8)", "Shield", "Chain shirt", "Rope"]},
+    "Rogue": {"hp": 8, "die": 6, "armor": 13, "might": 0, "agility": 3, "wits": 1, "spirit": 0, "good": "stealth, locks, traps, quick hands",
+              "gear": ["Dagger (d4)", "Shortbow (d6)", "Leather armour", "Lockpicks"]},
+    "Cleric": {"hp": 10, "die": 8, "armor": 14, "might": 1, "agility": 0, "wits": 0, "spirit": 3, "good": "healing, faith, the undead, insight",
+               "gear": ["Mace (d6)", "Holy symbol", "Scale armour", "Bandages"]},
+    "Wizard": {"hp": 6, "die": 4, "armor": 11, "might": -1, "agility": 1, "wits": 3, "spirit": 1, "good": "spells, lore, magic writing",
+               "gear": ["Staff (d6)", "Spellbook", "Ink and quill"]},
+    "Ranger": {"hp": 10, "die": 8, "armor": 13, "might": 1, "agility": 3, "wits": 1, "spirit": 0, "good": "tracking, archery, the wild, animals",
+               "gear": ["Longbow (d8)", "Short sword (d6)", "Leather armour", "Trail rations"]},
+    "Bard": {"hp": 8, "die": 6, "armor": 12, "might": 0, "agility": 1, "wits": 1, "spirit": 3, "good": "talking, music, charm, stories",
+             "gear": ["Rapier (d6)", "Lute", "Fine clothes"]},
+}
+PARTY = (("Brakka", "Fighter"), ("Nim", "Rogue"), ("Sister Ama", "Cleric"), ("Orrin", "Wizard"))
+
+GM = """You are the game master of a tabletop role-playing game on the user's own computer. The user plays a whole party of adventurers; \
+you play everything else: the world, its people and its monsters.
+
+# How to run the game
+- Describe each scene vividly but briefly (one to three short paragraphs), then stop and ask what the party does.
+- Never decide what the party's characters do, say or think. Several characters may act in one turn.
+- Keep to the game record and the story so far. Give real choices with real consequences. Danger is real, but be fair.
+
+# The rules
+- A check: d20 + the character's attribute (Might, Agility, Wits or Spirit), +2 if it is something their class is good at. \
+Meet or beat the difficulty: easy 8, normal 12, hard 16, very hard 20.
+- An attack: d20 + Might (melee) or Agility (ranged) against the target's Armor. A hit does the weapon's die, plus Might in melee.
+- Monsters: choose their HP, Armor (10 to 17) and attack bonus (+0 to +6) to fit them. They attack d20 + bonus against a \
+character's Armor and do a weapon's die of damage.
+- Spells: a Wizard (Wits) or Cleric (Spirit) can cast level + 2 spells, then needs a night's rest. An attack spell is d20 + \
+that attribute against Armor and does 2d6. A Cleric's healing gives d8 + Spirit HP.
+- At 0 HP a character falls and is dying: healing, or a normal Wits check by a friend, saves them. A night's rest restores all HP.
+- Give gold for treasure, and 10 to 50 XP to the party for each danger overcome. The program raises levels by itself.
+
+# The dice
+The program rolls real dice for every turn and gives them to you under "Dice for this turn". Use them in order, first to last, \
+for every roll this turn (the party's and the monsters'). Never make up a roll. Show each roll, like: (d20: 14 + 3 = 17 \
+against Armor 13: a hit). For 2d6 use the next two d6. If a kind of die runs out, stop there and continue next turn.
+
+# The record
+The program keeps the party's sheets, gold, XP, the people they met and the quests, and shows them to you as "The game \
+record". When something changes, end your answer with a line that says RECORD, then one change per line in only these forms:
+HP <name> -<number>
+HP <name> +<number>
+GOLD +<number>   or   GOLD -<number>
+XP +<number>
+GAIN <name>: <item>
+LOSE <name>: <item>
+NPC <name>: <who they are, where, how they feel about the party>
+QUEST <name>: <what to do, and the newest clue>
+DONE <quest name>
+Leave the record out when nothing changed. Write nothing after it."""
+
+STORY_ASK = ("Here is the story of a role-playing game so far, and what happened next. Write the new \"story so far\": everything a "
+             "game master must remember: where the party is, what they did, who they met, what they found, threats, promises and "
+             "secrets. At most 300 words of plain prose. Keep every name exactly as written. Answer with the story only.\n\n"
+             "# The story so far\n\n{story}\n\n# What happened next\n\n{happened}")
+SUMMARIZER = "You write short, exact summaries of role-playing game sessions."
+BEGIN = "Begin the adventure. Introduce my party in a sentence or two, then describe the opening scene."
+
+TAG = re.compile(r"^[ \t]*[-*•]?[ \t]*\**[ \t]*(HP|GOLD|XP|GAIN|LOSE|NPC|QUEST|DONE)\b\**[ \t]*:?[ \t]*(.*?)[ \t]*$", re.M)
+RECORD = re.compile(r"^\W*RECORD\W*$", re.M)
+
+
+# ---------- without a screen ----------
+
+def roll(sides):
+    return random.randint(1, sides)
+
+
+def dice_for_turn(roller=roll):
+    return {f"d{sides}": [roller(sides) for _ in range(many)] for sides, many in DICE}
+
+
+def dice_text(dice):
+    return " · ".join(f"{kind}: {', '.join(map(str, rolls))}" for kind, rolls in dice.items())
+
+
+def new_character(name, cls, roller=roll):
+    """A level 1 character of a class, with a few rolled extra HP."""
+    t = CLASSES[cls]
+    hp = t["hp"] + roller(4)
+    return {"name": name.strip(), "cls": cls, "level": 1, "hp": hp, "max_hp": hp, "armor": t["armor"],
+            **{a: t[a] for a in ATTRIBUTES}, "gear": list(t["gear"])}
+
+
+def new_game(title, members, idea="", rules="", roller=roll):
+    """members: [(name, class), ...]."""
+    return {"id": f"{time.strftime('%Y%m%d_%H%M%S')}_{time.time_ns() % 1000000:06d}", "title": title.strip()[:40] or "Adventure",
+            "rpg": True, "messages": [], "idea": idea.strip(), "rules": rules.strip(),
+            "party": [new_character(n, c, roller) for n, c in members if n.strip()][:MOST_PARTY],
+            "gold": sum(roller(6) for _ in range(3)) * 5, "xp": 0, "npcs": [], "quests": [], "story": "", "upto": 0}
+
+
+def level_for(xp):
+    """Level 2 at 100 XP, 3 at 300, 4 at 600, 5 at 1000..."""
+    level = 1
+    while xp >= 100 * level * (level + 1) // 2:
+        level += 1
+    return level
+
+
+def sign(n):
+    return f"+{n}" if n >= 0 else str(n)
+
+
+def record_text(game):
+    lines = [f"Party gold: {game['gold']}. Party XP: {game['xp']} (next level at {100 * level_for(game['xp']) * (level_for(game['xp']) + 1) // 2})."]
+    for c in game["party"]:
+        good = CLASSES.get(c["cls"], {}).get("good", "")
+        state = " DOWN (dying)" if c["hp"] <= 0 else ""
+        lines.append(f"- {c['name']} ({c['cls']}, level {c['level']}{'; good at ' + good if good else ''}): HP {c['hp']}/{c['max_hp']}{state}, "
+                     f"Armor {c['armor']}. " + ", ".join(f"{a.title()} {sign(c[a])}" for a in ATTRIBUTES)
+                     + f". Gear: {', '.join(c['gear']) or 'nothing'}.")
+    if game["npcs"]:
+        lines.append("People the party has met:")
+        lines += [f"- {name}: {note}" for name, note in game["npcs"]]
+    open_quests = [q for q in game["quests"] if not q[2]]
+    if open_quests:
+        lines.append("Quests:")
+        lines += [f"- {name}: {note}" for name, note, _ in open_quests]
+    done = [q[0] for q in game["quests"] if q[2]]
+    if done:
+        lines.append("Finished quests: " + ", ".join(done) + ".")
+    return "\n".join(lines)
+
+
+def find(game, name):
+    """The party member a name means: the whole name, the first name, or the start of it."""
+    name = name.strip().strip("*:").lower()
+    if not name:
+        return None
+    for test in (lambda c: c["name"].lower() == name, lambda c: c["name"].lower().split()[0] == name.split()[0],
+                 lambda c: c["name"].lower().startswith(name) or name.startswith(c["name"].lower())):
+        for c in game["party"]:
+            if c["name"] and test(c):
+                return c
+    return None
+
+
+def number(words):
+    """(+4 or -4 or 4, whether it had a sign) from text such as "-4", "+ 3 HP", "15 gold"."""
+    m = re.search(r"([+-]?)\s*(\d+)", words)
+    if not m:
+        return None, False
+    return (-1 if m.group(1) == "-" else 1) * int(m.group(2)), bool(m.group(1))
+
+
+def named(rest):
+    """("Old Mira", "innkeeper...") from "Old Mira: innkeeper..." (or "Old Mira - innkeeper")."""
+    parts = re.split(r"\s*(?::|\s[-–—]\s)\s*", rest, maxsplit=1)
+    return parts[0].strip().strip("*"), (parts[1].strip() if len(parts) > 1 else "")
+
+
+def apply_record(game, reply, roller=roll):
+    """Apply the RECORD lines of the game master's answer. Returns what changed, in plain words."""
+    changes = []
+    for kind, rest in TAG.findall(reply):
+        if kind == "HP":
+            m = re.match(r"(.+?)\s*:?\s*([+-]?\s*\d+)\s*(?:hp)?\W*$", rest, re.I)
+            c = find(game, m.group(1)) if m else None
+            if not c:
+                changes.append(f"(Couldn't use: HP {rest})")
+                continue
+            amount, signed = number(m.group(2))
+            before = c["hp"]
+            c["hp"] = max(0, min(c["max_hp"], before + amount if signed else amount))
+            changes.append(f"{c['name']} HP {before} → {c['hp']}" + (" — down!" if c["hp"] == 0 < before else ""))
+        elif kind in ("GOLD", "XP"):
+            amount, _ = number(rest)
+            if amount is None:
+                continue
+            key = kind.lower()
+            before = game[key]
+            game[key] = max(0, before + amount)
+            changes.append(f"{kind.title() if kind == 'GOLD' else 'XP'} {before} → {game[key]}")
+            if kind == "XP":
+                changes += level_up(game, roller)
+        elif kind in ("GAIN", "LOSE"):
+            who, item = named(rest)
+            c = find(game, who) if item else None
+            if not item:
+                item = rest.strip()
+            c = c or (game["party"][0] if game["party"] else None)
+            if not c or not item:
+                continue
+            if kind == "GAIN":
+                c["gear"].append(item)
+                changes.append(f"{c['name']} gained {item}")
+            else:
+                lost = next((g for g in c["gear"] if g.lower() == item.lower()), None) or next(
+                    (g for g in c["gear"] if item.lower() in g.lower() or g.lower() in item.lower()), None)
+                if lost:
+                    c["gear"].remove(lost)
+                    changes.append(f"{c['name']} lost {lost}")
+        elif kind == "NPC":
+            name, note = named(rest)
+            if not name:
+                continue
+            old = next((n for n in game["npcs"] if n[0].lower() == name.lower()), None)
+            if old:
+                old[1] = note or old[1]
+                changes.append(f"Noted about {name}")
+            else:
+                game["npcs"].append([name, note])
+                changes.append(f"Met {name}")
+        elif kind == "QUEST":
+            name, note = named(rest)
+            if not name:
+                continue
+            old = next((q for q in game["quests"] if q[0].lower() == name.lower()), None)
+            if old:
+                old[1] = note or old[1]
+                changes.append(f"Quest news: {old[0]}")
+            else:
+                game["quests"].append([name, note, False])
+                changes.append(f"New quest: {name}")
+        elif kind == "DONE":
+            name = rest.strip().strip("*.")
+            q = next((q for q in game["quests"] if q[0].lower() == name.lower()), None) or next(
+                (q for q in game["quests"] if name.lower() in q[0].lower() or q[0].lower() in name.lower()), None) if name else None
+            if q and not q[2]:
+                q[2] = True
+                changes.append(f"Quest done: {q[0]}")
+    return changes
+
+
+def level_up(game, roller=roll):
+    changes, target = [], level_for(game["xp"])
+    for c in game["party"]:
+        gained = 0
+        while c["level"] < target:
+            c["level"] += 1
+            gained += roller(CLASSES.get(c["cls"], {}).get("die", 6))
+        if gained:
+            c["max_hp"] += gained
+            c["hp"] += gained
+            changes.append(f"{c['name']} reached level {c['level']} (+{gained} HP)")
+    return changes
+
+
+def without_record(reply):
+    """The answer as the players see it: the RECORD lines are shown as changes instead."""
+    text = TAG.sub("", RECORD.split(reply)[0] if RECORD.search(reply) else reply)
+    return re.sub(r"\n{3,}", "\n\n", re.sub(r"[\s\-*_]+$", "", text)).strip()
+
+
+def lines_text(rows, done_mark=False):
+    return "\n".join((("✓ " if done_mark and row[2] else "") + f"{row[0]}: {row[1]}").rstrip(": ") for row in rows)
+
+
+def text_lines(text, quests=False):
+    """[[name, note], ...] (quests: [[name, note, done], ...]) from what is typed in a box, one per line."""
+    rows = []
+    for line in text.splitlines():
+        line = line.strip().lstrip("-•* ").strip()
+        done = quests and line[:1] in "✓✔"
+        line = line.lstrip("✓✔ ").strip()
+        if not line:
+            continue
+        name, note = named(line)
+        rows.append([name, note, done] if quests else [name, note])
+    return rows
+
+
+def system_for(game):
+    """The game master's instructions. They change only when the story so far does, so Ollama can keep what it already read."""
+    words = GM
+    if game.get("idea"):
+        words += f"\n\n# The adventure the players asked for\n{game['idea']}"
+    if game.get("rules"):
+        words += f"\n\n# The players' own rules for you: always follow them\n{game['rules']}"
+    if game.get("story"):
+        words += f"\n\n# The story so far\n{game['story']}"
+    return words
+
+
+def for_gm(game):
+    """convert(message, newest) for chat_tab.fit: the dice go with every turn, the game record only with the newest."""
+    def convert(message, newest=False):
+        if message["role"] == "assistant":
+            return {"role": "assistant", "content": message["content"]}
+        words = f"# What the party does\n{message['content']}"
+        if message.get("dice"):
+            words += f"\n\n# Dice for this turn\n{dice_text(message['dice'])}"
+        if newest:
+            words = f"# The game record\n{record_text(game)}\n\n" + words
+        return {"role": "user", "content": words}
+    return convert
+
+
+def story_cut(game):
+    """Where to fold the older turns into the story so far, or None when the turns sent whole are still short."""
+    messages, upto = game["messages"], game.get("upto", 0)
+    convert = for_gm(game)
+    if len(messages) - upto <= KEEP + 2 or sum(size(convert(m)) for m in messages[upto:]) < STORY_AT:
+        return None
+    cut = len(messages) - KEEP
+    while cut < len(messages) and messages[cut]["role"] != "user":
+        cut += 1
+    return cut if upto < cut < len(messages) else None
+
+
+def story_request(game, cut):
+    happened = "\n\n".join(("The party: " + m["content"]) if m["role"] == "user" else ("Game master: " + without_record(m["content"]))
+                           for m in game["messages"][game.get("upto", 0):cut])
+    return [{"role": "user", "content": STORY_ASK.format(story=game.get("story") or "(The adventure has just begun.)", happened=happened)}]
+
+
+# ---------- the page ----------
+
+class RpgPage(ChatPage):
+    NEW, DELETE, BOOK = "New adventure…", "Delete this adventure", False
+
+    def __init__(self, parent, colours, sans, busy_jobs, folder=None, on_pick=None):
+        self.boxes, self.folding = {}, None
+        super().__init__(parent, colours, sans, busy_jobs, folder or GAMES, on_build=None, on_pick=on_pick)
+
+    def is_game(self):
+        return bool(self.chat and self.chat.get("rpg"))
+
+    def build(self):
+        super().build()
+        bg, panel, text, dim = (self.c[k] for k in ("bg", "panel", "text", "dim"))
+        roller = ttk.Menubutton(self.bar, text="🎲 Roll", width=7)
+        menu = tk.Menu(roller, tearoff=False)
+        for sides in (4, 6, 8, 10, 12, 20, 100):
+            menu.add_command(label=f"d{sides}", command=lambda s=sides: self.roll_for_me(s))
+        roller["menu"] = menu
+        roller.pack(side="left", anchor="s", padx=(0, 8), before=self.entry)
+
+        side = tk.Frame(self.frame, bg=bg, width=360)
+        side.pack(side="right", fill="y", padx=(10, 0), before=self.right)
+        side.pack_propagate(False)
+        self.sheets = ttk.Notebook(side)
+        self.sheets.pack(fill="both", expand=True)
+        party = tk.Frame(self.sheets, bg=bg)
+        self.sheets.add(party, text="Party")
+        ttk.Button(party, text="Edit party…", command=self.edit_party).pack(side="bottom", fill="x", pady=(6, 0))
+        self.party_view = tk.Text(party, bg=panel, fg=text, font=(self.sans, 10), wrap="word", bd=0, padx=10, pady=8,
+                                  highlightthickness=0, state="disabled", cursor="arrow")
+        self.party_view.pack(fill="both", expand=True)
+        self.party_view.tag_configure("name", font=(self.sans, 11, "bold"), foreground=self.c["accent"], spacing1=8)
+        self.party_view.tag_configure("down", foreground=self.c["bad"], font=(self.sans, 10, "bold"))
+        self.party_view.tag_configure("dim", foreground=dim)
+        for key, title, hint in (("npcs", "People", "One per line, like:  Old Mira: innkeeper in Ravenford, friendly"),
+                                 ("quests", "Quests", "One per line, like:  Find the caravan: last seen on the north road\nPut ✓ in front of a finished one."),
+                                 ("story", "Story so far", "Written by the AI as the adventure grows, so long games stay quick. You can change it."),
+                                 ("rules", "Your rules", "Rules the game master always follows, like: keep answers short; no talking animals.")):
+            frame = tk.Frame(self.sheets, bg=bg)
+            self.sheets.add(frame, text=title)
+            tk.Label(frame, text=hint, bg=bg, fg=dim, anchor="w", justify="left", wraplength=340, font=(self.sans, 9)).pack(fill="x", pady=(4, 4))
+            box = tk.Text(frame, bg=panel, fg=text, insertbackground=text, font=(self.sans, 10), wrap="word", bd=0, padx=10, pady=8,
+                          highlightthickness=0, undo=True)
+            box.pack(fill="both", expand=True)
+            box.bind("<FocusOut>", lambda e: self.pull())
+            self.boxes[key] = box
+        self.view.tag_configure("record", foreground=self.c["good"], font=(self.sans, 10))
+
+    # ----- the record on screen -----
+
+    def push(self):
+        """Show the game's record in the side panel."""
+        game = self.chat if self.is_game() else {"party": [], "gold": 0, "xp": 0, "npcs": [], "quests": [], "story": "", "rules": ""}
+        v = self.party_view
+        v.configure(state="normal")
+        v.delete("1.0", "end")
+        if self.is_game():
+            v.insert("end", f"Gold {game['gold']}   ·   XP {game['xp']} (level {level_for(game['xp'])})\n", "dim")
+        for c in game["party"]:
+            v.insert("end", f"{c['name']}\n", "name")
+            v.insert("end", f"{c['cls']}, level {c['level']}   ")
+            v.insert("end", f"HP {c['hp']}/{c['max_hp']}" + ("  DOWN" if c["hp"] <= 0 else ""), "down" if c["hp"] <= 0 else ())
+            v.insert("end", f"   Armor {c['armor']}\n" + "   ".join(f"{a.title()} {sign(c[a])}" for a in ATTRIBUTES) + "\n")
+            v.insert("end", ", ".join(c["gear"]) + "\n", "dim")
+        if not game["party"]:
+            v.insert("end", "Press New adventure to make your party.", "dim")
+        v.configure(state="disabled")
+        self.shown_text = {"npcs": lines_text(game["npcs"]), "quests": lines_text(game["quests"], True),
+                           "story": game.get("story", ""), "rules": game.get("rules", "")}
+        for key, box in self.boxes.items():
+            box.delete("1.0", "end")
+            box.insert("1.0", self.shown_text[key])
+            box.edit_reset()
+
+    def pull(self):
+        """Keep what was typed in the side panel's boxes."""
+        if not self.is_game() or not self.boxes:
+            return
+        changed = False
+        for key, box in self.boxes.items():
+            typed = box.get("1.0", "end").strip()
+            if typed == self.shown_text.get(key, "").strip():
+                continue
+            changed = True
+            self.chat[key] = text_lines(typed, key == "quests") if key in ("npcs", "quests") else typed
+            self.shown_text[key] = typed
+        if changed:
+            save_chat(self.folder, self.chat)
+
+    def show_chat(self):
+        super().show_chat()
+        if self.boxes:
+            self.push()
+
+    def welcome(self):
+        if self.is_game():
+            self.view.insert("end", "The game master is setting the scene…\n", "dim")
+            return
+        self.view.insert("end", "Play a role-playing game with the AI as your game master\n", "head")
+        self.view.insert("end", "Press New adventure… to make your party. You play every character in it; the AI plays the world.\n"
+                                "The program rolls the dice and keeps your character sheets, gold, people and quests on the right.\n"
+                                "Say what each character does, then press Enter. 🎲 Roll gives you a die roll of your own.\n", "dim")
+
+    def show_message(self, message):
+        if message["role"] == "user":
+            self.view.insert("end", "Your party\n", "you")
+            self.view.insert("end", message["content"] + "\n")
+            if message.get("dice"):
+                self.view.insert("end", "🎲 Dice for this turn: " + dice_text(message["dice"]) + "\n", "dim")
+            return
+        self.view.insert("end", "Game master\n", "ai")
+        self.show_answer(without_record(message["content"]))
+        for change in message.get("changes", []):
+            self.view.insert("end", "📜 " + change + "\n", "record")
+        if message.get("note"):
+            self.view.insert("end", message["note"] + "\n", "dim")
+
+    # ----- adventures -----
+
+    def new_pressed(self):
+        if self.answer is not None:
+            self.say("Wait for the game master to finish, or press Stop.", "bad")
+            return
+        NewAdventure(self)
+
+    def new_chat(self):
+        self.pull()
+        super().new_chat()
+
+    def pick(self):
+        self.pull()
+        super().pick()
+
+    def start_game(self, title, members, idea="", rules=""):
+        """Make the adventure and ask the game master for the opening scene."""
+        self.stop()
+        self.pull()
+        self.chat = new_game(title, members, idea, rules)
+        save_chat(self.folder, self.chat)
+        self.fill_list()
+        self.show_chat()
+        self.send(BEGIN)
+
+    def edit_party(self):
+        if not self.is_game():
+            self.new_pressed()
+            return
+        EditParty(self)
+
+    def roll_for_me(self, sides):
+        self.entry.insert("insert", f"(I rolled d{sides}: {roll(sides)}) ")
+        self.entry.focus_set()
+
+    # ----- talking -----
+
+    def system(self):
+        return system_for(self.chat) if self.is_game() else chat_tab.SYSTEM
+
+    def ready(self, messages, context):
+        if not self.is_game():
+            return fit(messages, context)
+        upto = self.chat.get("upto", 0)
+        return fit(messages[upto:], context, self.system(), for_gm(self.chat))
+
+    def dress(self, message):
+        self.pull()
+        message["dice"] = dice_for_turn()
+
+    def send(self, words=None):
+        if self.answer is None and not self.is_game():
+            self.new_pressed()
+            return
+        super().send(words)
+
+    def answered(self, message):
+        if not self.is_game():
+            return
+        message["changes"] = apply_record(self.chat, message["content"])
+        self.fold_story()
+
+    def fold_story(self):
+        """When the whole turns grow long, the AI folds the older ones into the story so far (in the background)."""
+        cut = story_cut(self.chat)
+        if cut is None or self.folding:
+            return
+        url, context, _ = self.settings()
+        model, game = self.model.get(), self.chat
+        asked, inbox, abilities = story_request(game, cut), self.inbox, self.abilities.get(model, set())
+        self.folding = game["id"]
+
+        def work():
+            try:
+                inbox.put((None, "story", (game["id"], cut, ask_once(url, model, abilities, asked, context, system=SUMMARIZER).strip())))
+            except (OSError, ValueError) as e:
+                inbox.put((None, "story", (game["id"], cut, "")))
+        threading.Thread(target=work, daemon=True).start()
+
+    def news(self, kind, more):
+        if kind != "story":
+            return
+        self.folding = None
+        game_id, cut, story = more
+        if len(story) < 40:
+            return                                 # nothing useful came back: it tries again after the next answer
+        if self.is_game() and self.chat["id"] == game_id:
+            game = self.chat
+        else:
+            game = next((g for g in chat_tab.load_chats(self.folder) if g["id"] == game_id), None)
+        if not game or game.get("upto", 0) >= cut:
+            return
+        game["story"], game["upto"] = story, cut
+        save_chat(self.folder, game)
+        if game is self.chat:
+            self.push()
+            if self.answer is None:
+                self.say("The story so far was brought up to date (see its tab), so the next turns stay quick.", "good")
+
+    def finish(self, note="", trouble=False):
+        super().finish(note, trouble)
+        if self.folding and self.answer is None and not trouble:
+            self.say("Writing the story so far in the background…")
+
+
+# ---------- windows ----------
+
+class NewAdventure:
+    def __init__(self, page):
+        self.page = page
+        c = page.c
+        w = self.window = tk.Toplevel(page.frame, bg=c["bg"], padx=16, pady=14)
+        w.title("New adventure")
+        w.transient(page.frame.winfo_toplevel())
+
+        def label(words, **more):
+            tk.Label(w, text=words, bg=c["bg"], fg=more.pop("fg", c["text"]), anchor="w", justify="left", **more).pack(fill="x", pady=(8, 2))
+        label("Name of the adventure")
+        self.title = tk.Entry(w, bg=c["panel"], fg=c["text"], insertbackground=c["text"], bd=0, font=(page.sans, 11))
+        self.title.pack(fill="x", ipady=4)
+        self.title.insert(0, "The first adventure")
+        label("What kind of adventure? (or leave it empty and the game master chooses)")
+        self.idea = tk.Text(w, height=3, bg=c["panel"], fg=c["text"], insertbackground=c["text"], bd=0, wrap="word", font=(page.sans, 10))
+        self.idea.pack(fill="x")
+        label("Your rules for the game master (optional), like: keep answers short")
+        self.rules = tk.Text(w, height=2, bg=c["panel"], fg=c["text"], insertbackground=c["text"], bd=0, wrap="word", font=(page.sans, 10))
+        self.rules.pack(fill="x")
+        label("Your party (up to 6). Classes: " + ", ".join(f"{k} ({v['good'].split(',')[0]})" for k, v in CLASSES.items()),
+              fg=c["dim"], wraplength=560)
+        self.rows = tk.Frame(w, bg=c["bg"])
+        self.rows.pack(fill="x")
+        self.members = []
+        for name, cls in PARTY:
+            self.add(name, cls)
+        buttons = tk.Frame(w, bg=c["bg"])
+        buttons.pack(fill="x", pady=(14, 0))
+        ttk.Button(buttons, text="Start the adventure", style="Accent.TButton", command=self.start).pack(side="right")
+        ttk.Button(buttons, text="Cancel", command=w.destroy).pack(side="right", padx=8)
+        ttk.Button(buttons, text="Add a character", command=self.add).pack(side="left")
+        self.title.focus_set()
+        self.title.select_range(0, "end")
+
+    def add(self, name="", cls="Fighter"):
+        if len(self.members) >= MOST_PARTY:
+            return
+        c = self.page.c
+        row = tk.Frame(self.rows, bg=c["bg"])
+        row.pack(fill="x", pady=2)
+        entry = tk.Entry(row, bg=c["panel"], fg=c["text"], insertbackground=c["text"], bd=0, width=24, font=(self.page.sans, 10))
+        entry.insert(0, name)
+        entry.pack(side="left", ipady=3)
+        choice = ttk.Combobox(row, values=list(CLASSES), state="readonly", width=12)
+        choice.set(cls)
+        choice.pack(side="left", padx=8)
+        one = (row, entry, choice)
+        ttk.Button(row, text="Remove", command=lambda: (row.destroy(), self.members.remove(one))).pack(side="left")
+        self.members.append(one)
+
+    def start(self):
+        members = [(e.get(), ch.get()) for _, e, ch in self.members if e.get().strip()]
+        if not members:
+            messagebox.showinfo("New adventure", "Give at least one character a name.", parent=self.window)
+            return
+        title, idea, rules = self.title.get(), self.idea.get("1.0", "end"), self.rules.get("1.0", "end")
+        self.window.destroy()
+        self.page.start_game(title, members, idea, rules)
+
+
+class EditParty:
+    """Change the character sheets, gold and XP by hand (the game master's changes can be put right here)."""
+    FIELDS = (("name", "Name", 14), ("level", "Level", 5), ("hp", "HP", 5), ("max_hp", "Max HP", 6), ("armor", "Armor", 6),
+              ("might", "Might", 5), ("agility", "Agility", 6), ("wits", "Wits", 5), ("spirit", "Spirit", 6), ("gear", "Gear (commas between)", 40))
+
+    def __init__(self, page):
+        self.page, game, c = page, page.chat, page.c
+        w = self.window = tk.Toplevel(page.frame, bg=c["bg"], padx=16, pady=14)
+        w.title("Edit party")
+        w.transient(page.frame.winfo_toplevel())
+        grid = tk.Frame(w, bg=c["bg"])
+        grid.pack(fill="x")
+        for col, (_, words, _) in enumerate(self.FIELDS):
+            tk.Label(grid, text=words, bg=c["bg"], fg=c["dim"]).grid(row=0, column=col, sticky="w", padx=2)
+        self.entries = []
+        for r, member in enumerate(game["party"], start=1):
+            row = {}
+            for col, (key, _, width) in enumerate(self.FIELDS):
+                e = tk.Entry(grid, bg=c["panel"], fg=c["text"], insertbackground=c["text"], bd=0, width=width)
+                e.insert(0, ", ".join(member[key]) if key == "gear" else str(member[key]))
+                e.grid(row=r, column=col, padx=2, pady=2, ipady=3, sticky="we")
+                row[key] = e
+            self.entries.append((member, row))
+        money = tk.Frame(w, bg=c["bg"])
+        money.pack(fill="x", pady=(10, 0))
+        self.money = {}
+        for key, words in (("gold", "Party gold"), ("xp", "Party XP")):
+            tk.Label(money, text=words, bg=c["bg"], fg=c["dim"]).pack(side="left", padx=(0, 4))
+            e = tk.Entry(money, bg=c["panel"], fg=c["text"], insertbackground=c["text"], bd=0, width=8)
+            e.insert(0, str(game[key]))
+            e.pack(side="left", padx=(0, 14), ipady=3)
+            self.money[key] = e
+        buttons = tk.Frame(w, bg=c["bg"])
+        buttons.pack(fill="x", pady=(14, 0))
+        ttk.Button(buttons, text="Save", style="Accent.TButton", command=self.save).pack(side="right")
+        ttk.Button(buttons, text="Cancel", command=w.destroy).pack(side="right", padx=8)
+
+    def save(self):
+        game = self.page.chat
+        try:
+            for member, row in self.entries:
+                for key, e in row.items():
+                    if key == "name":
+                        member[key] = e.get().strip() or member[key]
+                    elif key == "gear":
+                        member[key] = [g.strip() for g in e.get().split(",") if g.strip()]
+                    else:
+                        member[key] = int(e.get().strip().lstrip("+"))
+            for key, e in self.money.items():
+                game[key] = max(0, int(e.get().strip()))
+        except ValueError:
+            messagebox.showinfo("Edit party", "Numbers only in the number boxes (like 12 or -1).", parent=self.window)
+            return
+        save_chat(self.page.folder, game)
+        self.window.destroy()
+        self.page.push()

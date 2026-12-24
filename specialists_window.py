@@ -21,6 +21,7 @@ from tkinter import messagebox, ttk
 
 import settings_tab
 from chat_tab import ChatPage
+from rpg_tab import RpgPage
 from settings_tab import SettingsTab
 
 HOME = Path(__file__).resolve().parent
@@ -467,7 +468,7 @@ class Window:
         top.pack(fill="x", padx=12, pady=(10, 4))
         tk.Label(top, text="Specialists", font=(SANS, 16, "bold"), bg=BG, fg=TEXT).pack(side="left")
         self.modes = {}
-        for mode, words in (("build", "Build"), ("chat", "Chat")):
+        for mode, words in (("build", "Build"), ("chat", "Chat"), ("rpg", "RPG")):
             self.modes[mode] = ttk.Button(top, text=words, command=lambda m=mode: self.switch(m))
             self.modes[mode].pack(side="left", padx=(14 if mode == "build" else 4, 0))
         self.busy = tk.Label(top, text="", font=FONT, bg=BG, fg=DIM)
@@ -549,24 +550,36 @@ class Window:
         self.settings = SettingsTab(self.tabs, {"bg": BG, "panel": PANEL, "text": TEXT, "dim": DIM, "accent": ACCENT, "good": GOOD, "bad": BAD, "warn": WARN})
         self.tabs.bind("<<NotebookTabChanged>>", lambda e: self.show_job(force=True))
         self.enable(None, None)
-        self.chat = ChatPage(self.root, {"bg": BG, "panel": PANEL, "text": TEXT, "dim": DIM, "accent": ACCENT, "good": GOOD, "bad": BAD}, SANS, running_jobs,
-                             on_build=self.build_from_chat, on_pick=self.settings.chat.set)
+        colours = {"bg": BG, "panel": PANEL, "text": TEXT, "dim": DIM, "accent": ACCENT, "good": GOOD, "bad": BAD}
+        self.chat = ChatPage(self.root, colours, SANS, running_jobs, on_build=self.build_from_chat, on_pick=self.chat_ai_picked)
+        self.rpg = RpgPage(self.root, colours, SANS, running_jobs, on_pick=self.chat_ai_picked)
         self.switch("build")
 
+    def chat_ai_picked(self, model):
+        """The chat and the RPG game master share one AI (the Settings tab's Chat AI)."""
+        self.settings.chat.set(model)
+        for page in (self.chat, self.rpg):
+            if page.model.get() != model and model in page.model["values"]:
+                page.model.set(model)
+                page.show_ability()
+
     def switch(self, mode):
-        """Show the jobs or the chat. Whatever is going on in the other one carries on."""
-        show, hide = (self.chat.frame, self.rows) if mode == "chat" else (self.rows, self.chat.frame)
-        if mode == "chat" and self.terminal:
+        """Show the jobs, the chat or the RPG. Whatever is going on in the others carries on."""
+        pages = {"build": self.rows, "chat": self.chat.frame, "rpg": self.rpg.frame}
+        if mode != "build" and self.terminal:
             self.terminal.lose_keyboard()
-        hide.pack_forget()
-        show.pack(fill="both", expand=True, padx=12, pady=(4, 12))
+        for name, frame in pages.items():
+            if name != mode:
+                frame.pack_forget()
+        pages[mode].pack(fill="both", expand=True, padx=12, pady=(4, 12))
         for name, button in self.modes.items():
             button.configure(style="Accent.TButton" if name == mode else "TButton")
-        if mode == "chat":
-            self.chat.entry.focus_set()
-            self.chat.shown()
-        else:
-            self.chat.hidden()
+        for name, page in (("chat", self.chat), ("rpg", self.rpg)):
+            if name == mode:
+                page.entry.focus_set()
+                page.shown()
+            else:
+                page.hidden()
 
     def text_tab(self, name):
         frame = tk.Frame(self.tabs, bg=BG)

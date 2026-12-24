@@ -20,6 +20,12 @@ files). `.github/workflows/windows.yml` now also runs `tests/` on Linux, and the
 (`tools/godot_kit.py`, Windows only for now), online help when a Godot game is stuck (`tools/online_helper.py`; off unless
 `online_helper: claude`), Copy for online AI / Paste answer, lessons after each stage, an online check of the lessons
 (`check_lessons`), Chat mode (`chat_tab.py`, local AI only: the owner said no to Claude Code in it) and `show_terminal: no`. See README.md.
+**RPG mode (2026-12-24, Claude; the owner chose simple rules, program-rolled dice, a whole party, and sheets/people/quests/story
+on screen):** `rpg_tab.py`, a third button beside Build and Chat. The AI is the game master and uses the Chat AI. The program rolls dice
+for every turn (the AI must use them in order) and keeps the record; the AI ends an answer with RECORD lines (HP, GOLD, XP, GAIN, LOSE, NPC,
+QUEST, DONE) that the program applies; levels go up by XP on their own. The record goes only with the newest turn and older turns fold into
+"the story so far" (STORY_AT, KEEP), so Ollama can keep what it already read and long adventures stay quick. Saved in `games/` (not in git).
+Not yet tried with a real model: the owner plays it first.
 When a review problem or a stage has used up its tries, online help is asked first; only then is it skipped or stuck.
 Online answers are left out of `training/`. The tester's "Must be true" checks don't run for Godot games or on Windows.
 **The Bells of Kestrel Hollow (a separate, original party RPG), finished 2026-12-23:** `jobs/kestrel_hollow/`. Claude planned and
