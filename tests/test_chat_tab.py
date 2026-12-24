@@ -1,0 +1,174 @@
+"""Chat mode with a pretend Ollama and scratch folders.
+
+    python -X utf8 tests/test_chat_tab.py          (a window shows for a moment; no AI model is used)
+"""
+import base64
+import json
+import sys
+import tempfile
+import threading
+import time
+import tkinter as tk
+import unittest
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+HOME = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(HOME))
+import chat_tab as C  # noqa: E402
+import specialists_window as W  # noqa: E402
+
+PNG = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==")
+ANSWER = "Here **you** go:\n\n```python\nprint('hi')\n```\nDone."
+
+
+class Ollama(BaseHTTPRequestHandler):
+    asked, slow = [], False
+
+    def log_message(self, *a):
+        pass
+
+    def reply(self, *things):
+        self.send_response(200)
+        self.end_headers()
+        for thing in things:
+            self.wfile.write(json.dumps(thing).encode() + b"\n")
+            self.wfile.flush()
+
+    def do_GET(self):
+        self.reply({"models": [{"name": "seer"}, {"name": "coder"}]})
+
+    def do_POST(self):
+        body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        if self.path == "/api/show":
+            return self.reply({"capabilities": ["completion"] + (["vision", "thinking"] if body["model"] == "seer" else [])})
+        Ollama.asked.append(body)
+        if Ollama.slow:
+            self.send_response(200)
+            self.end_headers()
+            try:
+                for _ in range(200):
+                    self.wfile.write(json.dumps({"message": {"content": "word "}}).encode() + b"\n")
+                    self.wfile.flush()
+                    time.sleep(0.02)
+            except OSError:
+                pass
+            return None
+        return self.reply(*({"message": {"content": c}} for c in ANSWER), {"done": True, "done_reason": "stop"})
+
+
+class Chat(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(prefix="test_chat_")
+        self.dir = Path(self.tmp.name)
+        self.server = ThreadingHTTPServer(("127.0.0.1", 0), Ollama)
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        Ollama.asked, Ollama.slow = [], False
+        self.kept = W.JOBS, C.CHATS, C.settings_tab.SETTINGS, C.messagebox.showinfo, C.messagebox.askyesno
+        W.JOBS, C.CHATS, C.settings_tab.SETTINGS = self.dir / "jobs", self.dir / "chats", self.dir / "settings.txt"
+        W.JOBS.mkdir()
+        C.settings_tab.SETTINGS.write_text(f"model: seer\nollama_url: http://127.0.0.1:{self.server.server_port}\ncontext_size: 32768\n")
+        self.said = []
+        C.messagebox.showinfo = lambda title, words, **more: self.said.append(words)
+        C.messagebox.askyesno = lambda title, words, **more: self.said.append(words) or True
+
+    def tearDown(self):
+        W.JOBS, C.CHATS, C.settings_tab.SETTINGS, C.messagebox.showinfo, C.messagebox.askyesno = self.kept
+        self.server.shutdown()
+        self.server.server_close()
+        self.tmp.cleanup()
+
+    def until(self, root, true, seconds=8):
+        end = time.monotonic() + seconds
+        while not true():
+            self.assertLess(time.monotonic(), end, "took too long")
+            root.update()
+            time.sleep(0.01)
+
+    def test_a_chat_in_the_window(self):
+        root = tk.Tk()
+        try:
+            window = W.Window(root)
+            root.update()
+            window.switch("chat")
+            root.update()
+            page = window.chat
+            self.assertTrue(page.entry.winfo_ismapped())
+            self.assertFalse(window.tree.winfo_ismapped())
+            self.until(root, lambda: page.model.get() == "seer")
+            (self.dir / "game.py").write_text("SECRET = 1\n")
+            (self.dir / "shot.png").write_bytes(PNG)
+            (self.dir / "bad.exe").write_bytes(b"MZ\0\0")
+            page.attach([self.dir / "game.py", self.dir / "shot.png", self.dir / "bad.exe"])
+            self.assertEqual(len(page.attached), 2)
+            self.assertIn("bad.exe", self.said[-1])
+            page.entry.insert("1.0", "What is this?")
+            page.send()
+            self.until(root, lambda: page.answer is None)
+            asked = Ollama.asked[0]
+            self.assertIn("SECRET = 1", asked["messages"][1]["content"])
+            self.assertEqual(asked["messages"][1]["images"], [base64.b64encode(PNG).decode()])
+            self.assertFalse(asked["think"])
+            saved = C.load_chats(C.CHATS)
+            self.assertEqual((saved[0]["title"], saved[0]["messages"][1]["content"]), ("What is this?", ANSWER))
+            shown = page.view.get("1.0", "end")
+            self.assertIn("print('hi')", shown)
+            self.assertNotIn("```", shown)
+            self.assertNotIn("**", shown)
+            self.assertEqual(page.attached, [])
+
+            page.model.set("coder")                      # can't see the picture that is in this chat
+            page.entry.insert("1.0", "And now?")
+            page.send()
+            self.assertIn("can't see pictures", self.said[-1])
+            self.assertEqual(len(Ollama.asked), 1)
+
+            page.new_chat()                              # keeps what was typed; then stop in the middle
+            Ollama.slow = True
+            page.send()
+            self.until(root, lambda: page.answer and "word" in page.answer)
+            page.send()
+            self.assertIsNone(page.answer)
+            self.assertIn("stopped", page.chat["messages"][-1]["note"])
+            self.assertEqual(len(C.load_chats(C.CHATS)), 2)
+            page.delete_chat()
+            self.assertEqual([c["title"] for c in C.load_chats(C.CHATS)], ["What is this?"])
+            self.assertEqual(page.list.size(), 1)
+            window.switch("build")
+            root.update()
+            self.assertTrue(window.tree.winfo_ismapped())
+            self.assertFalse(page.entry.winfo_ismapped())
+        finally:
+            root.destroy()
+
+    def test_long_chats_and_files(self):
+        old = [{"role": r, "content": f"{n} " + "x" * 9000} for n in range(20) for r in ("user", "assistant")]
+        kept, left_out = C.fit(old + [{"role": "user", "content": "new"}], 32768)
+        self.assertEqual((kept[0]["role"], kept[-1]["content"]), ("user", "new"))
+        self.assertEqual(len(kept) + left_out, 41)
+        self.assertLess(sum(C.size(m) for m in kept), 32768 - C.REPLY_ROOM)
+        self.assertRaises(C.Unusable, C.fit, [{"role": "user", "content": "x" * 200000}], 32768)
+        long = self.dir / "long.txt"
+        long.write_text("x" * (C.MOST_TEXT + 1))
+        self.assertRaisesRegex(C.Unusable, "too long", C.read_attachment, long)
+        (self.dir / "odd.txt").write_bytes("caf\u00e9".encode("cp1252"))
+        self.assertEqual(C.read_attachment(self.dir / "odd.txt")["text"], "caf\u00e9")
+
+    def test_code_blocks(self):
+        self.assertEqual(C.pieces("a\n```py\nx = 1\n```\nb"), [("text", "a"), ("code", "py", "x = 1"), ("text", "b")])
+        self.assertEqual(C.pieces("```\nnot finished"), [("code", "", "not finished")])
+        self.assertEqual(C.suggested_name("gdscript"), "program.gd")
+
+    def test_damaged_chat_is_skipped(self):
+        C.CHATS.mkdir()
+        (C.CHATS / "x.json").write_text("{half")
+        self.assertEqual(C.load_chats(C.CHATS), [])
+
+    def test_no_ollama(self):
+        said = []
+        C.talk("http://127.0.0.1:9", "m", set(), [{"role": "user", "content": "hi"}], 8192, lambda *a: said.append(a), threading.Event())
+        self.assertEqual(said[0][0], "error")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

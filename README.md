@@ -27,10 +27,17 @@ picture, the sounds (click to listen), the latest test screenshot, the play log 
 the summary. Buttons: New game, Continue, Report problem, Stop, Play, Accept lessons,
 and Folder. It runs the same commands as the terminal, so you can use either.
 
-A terminal (xterm) sits along the bottom, opened in this folder. Click it to type; drag the
+With `show_terminal: no` in `settings.txt` the window has no terminal. Otherwise a terminal (xterm) sits along the bottom, opened in this folder. Click it to type; drag the
 divider above it to resize; **Hide terminal** hides it without stopping what runs in it. Copy and
 paste with Ctrl+Shift+C / Ctrl+Shift+V. Closing the window closes the terminal too (it asks first
 if something is running there). Needs `sudo apt install xterm`.
+
+## Chat
+
+**Chat** at the top of the window switches to a chat with any AI that Ollama has; **Build** switches back. Add text files,
+programs and PNG or JPG pictures with **Add files**, or paste a screenshot with Ctrl+V. Code in an answer can be copied or
+saved. Chats are kept in `chats/`, with copies of what you attached. The AI can't open or change files itself.
+Tests: `tests/test_chat_tab.py`.
 
 ## How a job runs
 
@@ -75,6 +82,48 @@ and starts with `main.py`. Each specialist sees the files it works on in full an
 an automatic outline (classes, functions, settings) of the rest; it can ask for
 more with `NEED FILES: name.py`. The code check also catches one file using
 something another file doesn't have.
+
+## Godot games
+
+Specialists can also make 2D games with **Godot 4**, a free game engine: smoother movement and more effects than
+tkinter. In the window, press New game and choose **Godot game**. In a terminal:
+
+    python3 specialists.py new my_game request.txt --recipe godot_game
+
+Godot must be installed once: `winget install --id GodotEngine.GodotEngine --exact`. If it is somewhere unusual, add a
+line `godot_path: C:\path\to\Godot.exe` to `settings.txt`. For now Godot games can only be tested on Windows.
+
+- The specialists write only the game's scripts (`.gd` files). `tools/godot_kit.py` makes the rest of the project: the
+  window, the controls, and `sounds.gd`, which plays the sounds the artist chose.
+- The game lives in `jobs/NAME/game/`. Press **Play** in the window, or open `project.godot` in Godot to change it by
+  hand. (`project.godot`, `main.tscn` and `sounds.gd` are written again at every test.)
+- Each test reads the scripts first and refuses ones that try to run programs, use the network or reach other files.
+  Then the game is played on a hidden desktop, where it can't start other programs. This is meant for code your own AI
+  models write. When you press Play, the game runs normally, without that protection.
+- The Godot specialists (`planner_godot`, `builder_godot` ...) use the AI you chose for big games, unless you give them
+  their own in the Settings tab.
+- Tests of all this, without an AI: `tests/test_godot.py`, `tests/test_godot_job.py` and `tests/test_godot_window.py`.
+
+## Online help when stuck
+
+With `online_helper: claude` in `settings.txt`, a Godot game that still fails after all local tries is sent to Claude Code:
+the game's scripts, the plan and the error go over the internet and count towards your Claude plan. Claude Code runs with
+its tools off, so it can only send text back; the answer is tested like any other. `online_tries_per_stage` and
+`online_tries_per_game` limit how often. Write `online_helper: off` to turn it off. Tests: `tests/test_online_helper.py`.
+
+Without Claude Code, any AI chat in the browser can help: **Copy for online AI** copies the scripts, the plan and the problem;
+paste that into the chat, copy its whole answer, and press **Paste answer**. It is tested like any other, and then Continue
+carries on. In a terminal: `copy-request NAME` and `paste-answer NAME FILE`. What you paste goes to that company.
+
+## Lessons during a game
+
+With `lessons_after_each_stage: yes` in the recipe (on for Godot games), the lesson writer also works after every stage that
+needed fixing. Its rules go in the job's `lessons_so_far.md`, which you can edit, and are used for the rest of that game only.
+At the end they are considered for `lessons.md`; other games get them only after `accept-lessons`.
+
+With `check_lessons: yes` in `settings.txt`, a stronger online AI checks the final lessons before `accept-lessons` will add them:
+Claude Code does it when the game is finished (one request, apart from the limits above), or an AI chat with the Copy and Paste
+buttons. The first version is kept as `lessons_unchecked.md`, and `lessons_check.md` says what was changed.
 
 ## Folders
 

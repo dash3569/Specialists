@@ -19,6 +19,8 @@ import tkinter.font as tkfont
 from pathlib import Path
 from tkinter import messagebox, ttk
 
+import settings_tab
+from chat_tab import ChatPage
 from settings_tab import SettingsTab
 
 HOME = Path(__file__).resolve().parent
@@ -436,7 +438,8 @@ class Window:
         self.build()
         self.refresh()
         root.protocol("WM_DELETE_WINDOW", self.close)
-        root.after(300, self.terminal.start)
+        if self.terminal:
+            root.after(300, self.terminal.start)
 
     def style(self):
         s = ttk.Style()
@@ -461,19 +464,26 @@ class Window:
         top = tk.Frame(self.root, bg=BG)
         top.pack(fill="x", padx=12, pady=(10, 4))
         tk.Label(top, text="Specialists", font=(SANS, 16, "bold"), bg=BG, fg=TEXT).pack(side="left")
+        self.modes = {}
+        for mode, words in (("build", "Build"), ("chat", "Chat")):
+            self.modes[mode] = ttk.Button(top, text=words, command=lambda m=mode: self.switch(m))
+            self.modes[mode].pack(side="left", padx=(14 if mode == "build" else 4, 0))
         self.busy = tk.Label(top, text="", font=FONT, bg=BG, fg=DIM)
         self.busy.pack(side="left", padx=16)
         ttk.Button(top, text="New game…", style="Accent.TButton", command=self.new_job).pack(side="right")
         ttk.Button(top, text="New story…", style="Accent.TButton", command=self.new_story).pack(side="right", padx=(0, 8))
-        self.terminal_button = ttk.Button(top, text="Hide terminal", command=self.toggle_terminal)
-        self.terminal_button.pack(side="right", padx=8)
+        wanted = settings_tab.read_settings(settings_tab.SETTINGS).get("show_terminal", "yes").lower() in ("yes", "true", "on")
+        if wanted:
+            self.terminal_button = ttk.Button(top, text="Hide terminal", command=self.toggle_terminal)
+            self.terminal_button.pack(side="right", padx=8)
 
         self.rows = tk.PanedWindow(self.root, orient="vertical", bg=BG, sashwidth=8, bd=0)
         self.rows.pack(fill="both", expand=True, padx=12, pady=(4, 12))
         body = tk.PanedWindow(self.rows, orient="horizontal", bg=BG, sashwidth=6, bd=0)
         self.rows.add(body, minsize=260, stretch="always")
-        self.terminal = (WindowsTerminal if WINDOWS else Terminal)(self.rows)
-        self.rows.add(self.terminal, minsize=100, height=280, stretch="never")
+        self.terminal = (WindowsTerminal if WINDOWS else Terminal)(self.rows) if wanted else None
+        if self.terminal:
+            self.rows.add(self.terminal, minsize=100, height=280, stretch="never")
 
         left = tk.Frame(body, bg=BG)
         self.tree = ttk.Treeview(left, columns=("status", "time"), show="tree headings", selectmode="browse")
@@ -516,6 +526,14 @@ class Window:
             b.pack(side="left", padx=(0, 6))
             self.buttons[key] = b
 
+        online = tk.Frame(head, bg=BG)
+        online.pack(fill="x", pady=(0, 6))
+        tk.Label(online, text="Help from ChatGPT or another AI chat:", bg=BG, fg=DIM, font=FONT).pack(side="left", padx=(0, 8))
+        for key, text in (("copy", "Copy for online AI"), ("paste", "Paste answer…")):
+            b = ttk.Button(online, text=text, command=getattr(self, "do_" + key))
+            b.pack(side="left", padx=(0, 6))
+            self.buttons[key] = b
+
         self.tabs = ttk.Notebook(right)
         self.tabs.pack(fill="both", expand=True, padx=(10, 0))
         self.texts = {}
@@ -529,6 +547,20 @@ class Window:
         self.settings = SettingsTab(self.tabs, {"bg": BG, "panel": PANEL, "text": TEXT, "dim": DIM, "accent": ACCENT, "good": GOOD, "bad": BAD, "warn": WARN})
         self.tabs.bind("<<NotebookTabChanged>>", lambda e: self.show_job(force=True))
         self.enable(None, None)
+        self.chat = ChatPage(self.root, {"bg": BG, "panel": PANEL, "text": TEXT, "dim": DIM, "accent": ACCENT, "good": GOOD, "bad": BAD}, SANS, running_jobs)
+        self.switch("build")
+
+    def switch(self, mode):
+        """Show the jobs or the chat. Whatever is going on in the other one carries on."""
+        show, hide = (self.chat.frame, self.rows) if mode == "chat" else (self.rows, self.chat.frame)
+        if mode == "chat" and self.terminal:
+            self.terminal.lose_keyboard()
+        hide.pack_forget()
+        show.pack(fill="both", expand=True, padx=12, pady=(4, 12))
+        for name, button in self.modes.items():
+            button.configure(style="Accent.TButton" if name == mode else "TButton")
+        if mode == "chat":
+            self.chat.entry.focus_set()
 
     def text_tab(self, name):
         frame = tk.Frame(self.tabs, bg=BG)
@@ -567,13 +599,14 @@ class Window:
         self.terminal_button.config(text="Show terminal" if hide else "Hide terminal")
 
     def close(self):
-        program = self.terminal.busy_with()
+        program = self.terminal.busy_with() if self.terminal else None
         if program and not messagebox.askyesno(
                 "Something is running in the terminal",
                 f"Closing this window also closes the terminal, which is running: {program}\n\n"
                 "(Jobs started with the window's own buttons keep going.)\n\nClose anyway?"):
             return
-        self.terminal.stop()
+        if self.terminal:
+            self.terminal.stop()
         self.root.destroy()
 
     # ----- refreshing -----
@@ -643,7 +676,7 @@ class Window:
                      "you like, then press Continue to build the game."
         elif state.get("phase") == "stuck":
             detail = "The fixer couldn't make the tests pass. See Progress for the problem. Press Continue to try " \
-                     "again, or Report a problem to describe what to change."
+                     "again, Report a problem to describe what to change, or ask an online AI with the Copy and Paste buttons."
         elif state.get("phase") == "done":
             detail = "Finished. Press Play to try it. Found something wrong? Press Report a problem."
         else:
@@ -768,11 +801,21 @@ class Window:
             return
         subprocess.Popen([player, str(path)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
+    def lessons_wait(self, state):
+        """True when the selected job's lessons must still be checked by an online AI."""
+        lessons = read_text(JOBS / self.selected / "lessons.md").strip() if self.selected else ""
+        wanted = settings_tab.read_settings(settings_tab.SETTINGS).get("check_lessons", "no").lower() in ("yes", "true", "on")
+        return bool(wanted and state and state.get("phase") == "done" and lessons and "no new lessons" not in lessons.lower()
+                    and not state.get("lessons_checked"))
+
     def enable(self, state, running):
         phase = state.get("phase") if state else None
         story = bool(state) and state.get("recipe") == STORY
+        godot = bool(state) and state.get("recipe") == "godot_game"
         rules = {
-            "play": bool(state) and phase == "done" and not story,
+            "play": bool(state) and not story and (phase == "done" or bool(godot and (JOBS / self.selected / "game" / "main.gd").exists())),
+            "copy": bool(state) and not running and (godot and phase in ("stuck", "fix", "build") or self.lessons_wait(state)),
+            "paste": bool(state) and not running and (godot and phase in ("stuck", "fix", "build") or self.lessons_wait(state)),
             "continue": bool(state) and not running and phase not in ("done",),
             "fix": bool(state) and not running and phase in ("done", "stuck") and not story,
             "stop": bool(running),
@@ -817,9 +860,21 @@ class Window:
 
     def do_play(self):
         state = read_job(JOBS / self.selected) or {}
-        game = Path(state.get("play_file") or JOBS / self.selected / "game.py")
+        project = JOBS / self.selected / "game" / "project.godot"        # a Godot game can be tried before it is finished
+        game = Path(state.get("play_file") or (project if project.exists() else JOBS / self.selected / "game.py"))
         if not game.exists():
             messagebox.showinfo("Play", "This job has no game file yet.")
+            return
+        if game.suffix == ".godot":
+            sys.path.insert(0, str(HOME / "tools"))
+            import godot_kit
+            try:
+                godot = godot_kit.find_godot(settings_tab.read_settings(settings_tab.SETTINGS).get("godot_path", ""))
+            except godot_kit.GodotMissing as e:
+                messagebox.showinfo("Play", str(e))
+                return
+            subprocess.Popen([str(godot), "--path", str(game.parent)], cwd=str(game.parent), stdin=subprocess.DEVNULL,
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             return
         if WINDOWS:
             subprocess.Popen([sys.executable, "-X", "utf8", str(game)], cwd=str(game.parent),
@@ -830,6 +885,53 @@ class Window:
 
     def do_continue(self):
         self.launch(self.selected, "continue", self.selected)
+
+    def do_copy(self):
+        name = self.selected
+        result = subprocess.run([sys.executable, "-X", "utf8", str(PROGRAM), "--jobs", str(JOBS), "copy-request", name], cwd=str(HOME),
+                                capture_output=True, text=True, encoding="utf-8", stdin=subprocess.DEVNULL,
+                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        if result.returncode:
+            messagebox.showinfo("Copy for online AI", (result.stdout + result.stderr).strip()[-600:] or "That didn't work.")
+            return
+        self.root.clipboard_clear()
+        self.root.clipboard_append(read_text(JOBS / name / "ask_online.txt"))
+        messagebox.showinfo("Copy for online AI", ("Copied: the lessons to check, with the problems they came from.\n\n"
+                             if self.lessons_wait(read_job(JOBS / name)) else "Copied: the game's scripts, its plan and the problem.\n\n") +
+                            "1. Paste it into ChatGPT or another AI chat (Ctrl+V) and send it.\n"
+                            "2. Press the Copy button under its answer.\n"
+                            "3. Come back here and press Paste answer.\n\n"
+                            "What you paste goes to that company over the internet.")
+
+    def do_paste(self):
+        name = self.selected
+        needed = "## Checked lessons" if self.lessons_wait(read_job(JOBS / name)) else "### FILE:"
+        dialog = self.dialog(f"Paste an answer: {name}", "Paste the AI's whole answer here (Ctrl+V). Use the Copy button under its answer, so that "
+                             "nothing is lost. The game is kept as it was in the versions folder, and the answer is tested in Godot.")
+        text = dialog.add_text(16)
+        try:
+            copied = self.root.clipboard_get()
+        except tk.TclError:              # empty, or a picture
+            copied = ""
+        if needed in copied and "[Request from Specialists" not in copied:
+            text.insert("1.0", copied)
+
+        def use():
+            answer = text.get("1.0", "end").strip()
+            if "[Request from Specialists" in answer:
+                messagebox.showinfo("Paste answer", "This is the request, not the answer. Copy the AI's answer first.", parent=dialog)
+                return
+            if needed.strip("# ") not in answer:
+                messagebox.showinfo("Paste answer", f"There is no \"{needed}\" line in this. Use the Copy button under the AI's answer, "
+                                    "and paste all of it.", parent=dialog)
+                return
+            REQUESTS.mkdir(exist_ok=True)
+            path = REQUESTS / f"{name}_answer_{time.strftime('%Y%m%d_%H%M%S')}.txt"
+            path.write_text(answer + "\n")
+            if self.launch(name, "paste-answer", name, str(path)):
+                dialog.destroy()
+                self.tabs.select(0)
+        dialog.add_buttons("Use and test it", use)
 
     def do_stop(self):
         pid = self.running.get(self.selected)
@@ -855,8 +957,19 @@ class Window:
 
     def do_lessons(self):
         lessons = read_text(JOBS / self.selected / "lessons.md").strip()
+        if self.lessons_wait(read_job(JOBS / self.selected)):
+            if messagebox.askyesno("Accept lessons", "These lessons haven't been checked by an online AI yet, so they can't be added.\n\n"
+                                   "Ask Claude Code to check them now? The lessons, the rules and the problems go over the internet. "
+                                   "See the Progress tab, then press Accept lessons again.\n\n"
+                                   "(For ChatGPT, choose No and use Copy for online AI.)"):
+                self.launch(self.selected, "check-lessons", self.selected)
+                self.tabs.select(0)
+            return
+        check = read_text(JOBS / self.selected / "lessons_check.md").strip()
+        if check:
+            lessons = f"{lessons[:1500]}\n\n{check[:900]}"
         if not messagebox.askyesno("Accept lessons", "Add these lessons to the rules that future builders, "
-                                                     f"fixers and reviewers follow?\n\n{lessons[:1500]}"):
+                                                     f"fixers and reviewers follow?\n\n{lessons[:2500]}"):
             return
         result = subprocess.run([sys.executable, str(PROGRAM), "accept-lessons", self.selected], cwd=str(HOME),
                                 capture_output=True, text=True)
@@ -911,11 +1024,25 @@ class Window:
         name_entry.pack(side="left", padx=8, ipady=3)
         tk.Label(row, text="(letters, numbers, _ and -)", bg=BG, fg=DIM, font=FONT).pack(side="left")
         text = dialog.add_text(14)
-        text.insert("1.0", "Create a ... game in Python using tkinter (standard library only, one file).\n\n")
-        big = tk.BooleanVar(value=False)
-        tk.Checkbutton(dialog, text="Big game (several files: role-playing and adventure games, anything large)",
-                       variable=big, bg=BG, fg=TEXT, selectcolor=PANEL, activebackground=BG,
-                       activeforeground=TEXT, font=FONT).pack(anchor="w", padx=14)
+        dialog.geometry("680x600")
+        kinds = {"tkinter_game": ("Small Python game (one file)",
+                                  "Create a ... game in Python using tkinter (standard library only, one file).\n\n"),
+                 "tkinter_big_game": ("Big Python game (several files: role-playing and adventure games, anything large)",
+                                      "Create a ... game in Python using tkinter (standard library only, several files).\n\n"),
+                 "godot_game": ("Godot game (smoother movement and more effects; 2D)", "Create a 2D ... game in Godot 4.\n\n")}
+        kind = tk.StringVar(value="tkinter_game")
+        text.insert("1.0", kinds["tkinter_game"][1])
+
+        def change_kind():          # swap the opening line, unless it has been changed by hand
+            now = text.get("1.0", "end-1c")
+            for _, opening in kinds.values():
+                if now.startswith(opening.strip()):
+                    text.delete("1.0", f"1.0 + {len(opening.strip())} chars")
+                    text.insert("1.0", kinds[kind.get()][1].strip())
+                    break
+        for value, (words, _) in kinds.items():
+            tk.Radiobutton(dialog, text=words, variable=kind, value=value, command=change_kind, bg=BG, fg=TEXT,
+                           selectcolor=PANEL, activebackground=BG, activeforeground=TEXT, font=FONT).pack(anchor="w", padx=14)
         pause = tk.BooleanVar(value=True)
         tk.Checkbutton(dialog, text="Stop after the plan and look so I can check them first", variable=pause,
                        bg=BG, fg=TEXT, selectcolor=PANEL, activebackground=BG, activeforeground=TEXT,
@@ -937,7 +1064,7 @@ class Window:
             path = REQUESTS / f"{name}.txt"
             path.write_text(request + "\n")
             if self.launch(name, "new", name, str(path), "--pause", "after_plan" if pause.get() else "none",
-                           "--recipe", "tkinter_big_game" if big.get() else "tkinter_game"):
+                           "--recipe", kind.get()):
                 dialog.destroy()
                 self.selected = None
                 self.root.after(1500, lambda: self.tree.exists(name) and self.tree.selection_set(name))

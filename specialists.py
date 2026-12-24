@@ -41,12 +41,18 @@ SOUNDKIT = HOME / "tools" / "soundkit.py"
 sys.path.insert(0, str(HOME / "tools"))
 import codecheck  # noqa: E402  (reads code without running it)
 import soundkit   # noqa: E402  (to check the artist's sound list and make preview files)
+import godot_kit  # noqa: E402  (for games made with Godot: its project files, checks and test runs)
+import online_helper  # noqa: E402  (asks Claude Code when the local AI is stuck)
 PAUSES = ("after_plan", "every_step", "none")
 SETTINGS_FILE = HOME / "settings.txt"
 
 
 class Stop(Exception):
     """Something the user has to sort out: printed as a message, not a traceback."""
+
+
+class Unusable(Stop):
+    """The AI answered twice without usable code."""
 
 
 # ---------- settings, specialists and recipes ----------
@@ -69,7 +75,13 @@ def load_settings(path):
             "context": int(s.get("context_size", "32768")),
             "threads": int(s["cpu_threads"]) if s.get("cpu_threads", "").isdigit() else 0,       # 0: Ollama decides
             "models": {key[len("model_"):]: value for key, value in s.items() if key.startswith("model_") and value},
-            "think_level": s.get("think_level", "low").lower()}
+            "godot": s.get("godot_path", ""),          # only needed if Godot is somewhere unusual
+            "think_level": s.get("think_level", "low").lower(),
+            "online": s.get("online_helper", "off").lower(),          # claude: ask Claude Code when stuck (Godot games)
+            "online_model": s.get("online_model", "sonnet"),
+            "check_lessons": s.get("check_lessons", "no").lower() in ("yes", "true", "on"),   # by an online AI, before they can be added
+            "online_per_stage": int(s.get("online_tries_per_stage", "2")),
+            "online_per_game": int(s.get("online_tries_per_game", "10"))}
 
 
 # Models that always think before answering and take a level instead of on/off.
@@ -93,6 +105,7 @@ def load_specialist(name):
     return {"file": name,
             "name": header.get("name", name.replace("_", " ").title()),
             "model": header.get("model") or None,
+            "like": header.get("same_model_as") or None,     # use the AI chosen for this specialist, unless it has its own
             "temperature": float(header.get("temperature", "0.3")),
             "think": header.get("think", "no").lower() in ("yes", "true", "on"),
             "max_output": int(header.get("max_output", "8000")),
@@ -113,9 +126,10 @@ def load_recipe(name):
               "rules": r.get("rules", ""),
               "artist": r.get("artist", ""),
               "sound_kit": r.get("sound_kit", "no").lower() in ("yes", "true", "on"),
+              "stage_lessons": r.get("lessons_after_each_stage", "no").lower() in ("yes", "true", "on"),
               "layout": r.get("layout", "single").lower()}
-    if recipe["layout"] not in ("single", "multi", "story"):
-        raise Stop(f"Recipe {name}: layout must be single, multi or story.")
+    if recipe["layout"] not in ("single", "multi", "story", "godot"):
+        raise Stop(f"Recipe {name}: layout must be single, multi, story or godot.")
     for job in ("planner", "builder", "fixer", "reviewer", "lesson_writer", "story_planner", "story_checker", "quest_writer"):
         recipe[job] = r.get(job, job)
     if recipe["pause"] not in PAUSES:
@@ -158,7 +172,8 @@ def post(url, payload, timeout):
 
 def ask(settings, spec, system, user, label):
     """Send one request to the model, showing progress. Returns (answer, stats)."""
-    model = settings.get("models", {}).get(spec["file"]) or spec["model"] or settings["model"]
+    chosen = settings.get("models", {})
+    model = chosen.get(spec["file"]) or spec["model"] or chosen.get(spec.get("like")) or settings["model"]
     payload = {"model": model, "stream": True, "keep_alive": "20m",
                "messages": [{"role": "system", "content": system},
                             {"role": "user", "content": user}],
@@ -264,7 +279,7 @@ def receive(settings, payload, label):
 # ---------- reading code out of answers ----------
 
 EDIT_BLOCK = re.compile(r"<{5,9} ?SEARCH[^\n]*\n(.*?)\n?={5,9}[^\n]*\n(.*?)\n?>{5,9} ?REPLACE", re.S)
-CODE_BLOCK = re.compile(r"```(?:python|py)?[ \t]*\n(.*?)\n```", re.S)
+CODE_BLOCK = re.compile(r"```(?:python|py|gdscript|GDScript|gd)?[ \t]*\n(.*?)\n```", re.S)
 
 
 def explanation(answer):
@@ -289,7 +304,7 @@ def apply_answer(answer, code):
     if blocks:
         return max(blocks, key=len).rstrip() + "\n"
     stripped = answer.strip()
-    if stripped.startswith(("import ", "from ", "#!", '"""', "#")):
+    if stripped.startswith(("import ", "from ", "#!", '"""', "#", "extends ")):
         return stripped + "\n"
     raise ValueError("Your answer contained no code: no ```python block and no SEARCH/REPLACE blocks.")
 
@@ -589,6 +604,8 @@ def run_report(result, seconds):
         return ("The code was read by an automatic checker (it was not run, because these mistakes would "
                 f"crash it when the lines are reached).\nResult: {result['reason']}\n\n"
                 f"Mistakes found:\n{result['output']}")
+    if result.get("report"):             # Godot games: the report is already written
+        return result["report"]
     out = "\n".join(l for l in result["output"].splitlines() if not l.startswith("HARNESS: ")
                     or "callback error" in l)
     first = out.find("Traceback")
@@ -601,13 +618,18 @@ def run_report(result, seconds):
 
 # ---------- jobs ----------
 
+PROVIDED = ("soundkit.py", "sounds.gd")      # files the program gives every game: never written by a model
+
+
 class Job:
     def __init__(self, folder):
         self.dir = Path(folder)
         self.state_file = self.dir / "job.json"
         self.state = json.loads(self.state_file.read_text())
         self.recipe = load_recipe(self.state["recipe"])
-        self.multi = self.recipe["layout"] == "multi"
+        self.godot = self.recipe["layout"] == "godot"
+        self.multi = self.recipe["layout"] == "multi" or self.godot      # several files in the game folder
+        self.ending, self.language = (".gd", "gdscript") if self.godot else (".py", "python")
         self.code_dir = self.dir / "game" if self.multi else self.dir
         self.code_path = self.code_dir / self.recipe["output_file"]      # the file that starts the program
 
@@ -627,7 +649,7 @@ class Job:
             return {self.code_path.name: self.code()} if self.code_path.exists() else {}
         if not self.code_dir.exists():
             return {}
-        return {p.name: p.read_text() for p in sorted(self.code_dir.glob("*.py")) if p.name != "soundkit.py"}
+        return {p.name: p.read_text() for p in sorted(self.code_dir.glob("*" + self.ending)) if p.name not in PROVIDED}
 
     def note(self, message):
         line = f"{datetime.datetime.now():%H:%M:%S}  {message}"
@@ -662,11 +684,18 @@ def call(job, settings, role, user, label):
     rules = rules_text(job.recipe)
     if rules and role in ("builder", "fixer", "reviewer"):
         system += "\n\n# Rules for this kind of program\n\n" + rules
+    learned = job.text(LEARNED).strip()
+    if learned and role in ("builder", "fixer", "reviewer"):
+        system += "\n\n# Lessons from earlier stages of this game\n\n" + learned
     job.state["step"] += 1
     n = job.state["step"]
     live = job.dir / LIVE
     live.write_text(f"# {spec['name']}: {label}\n\n(reading what it was given...)\n")
-    answer, stats = ask({**settings, "live": live}, spec, system, user, f"{spec['name']} ({label})")
+    if settings.get("ask_online"):
+        answer, stats = call_online(job, settings, system, user)
+        label += ", online"
+    else:
+        answer, stats = ask({**settings, "live": live}, spec, system, user, f"{spec['name']} ({label})")
     (job.dir / "log").mkdir(exist_ok=True)
     (job.dir / "log" / f"{n:02d}_{spec['file']}.md").write_text(
         f"# Step {n}: {spec['name']}: {label}\n\n{json.dumps(stats)}\n\n## Instructions\n\n{system}\n\n"
@@ -675,6 +704,282 @@ def call(job, settings, role, user, label):
     if stats["cut_off"]:
         job.note(f"  Note: the answer hit the {spec['max_output']:,}-token limit and was cut off.")
     return answer
+
+
+# ---------- lessons ----------
+
+LEARNED = "lessons_so_far.md"            # in the job's folder: used for the rest of this game only
+LESSONS_A_STAGE, LESSONS_A_GAME = 3, 12  # few and short: they are sent with every step
+
+
+def problems_text(problems):
+    """The problems with the fixes that were tried, saying which fix ended each stage's trouble."""
+    last = {p["stage"]: i for i, p in enumerate(problems) if p.get("fixes")}
+    lines = []
+    for i, p in enumerate(problems):
+        lines.append(f"- Stage {p['stage']}, found by {p['found_by']}: {p['problem']}")
+        if p.get("error"):
+            lines.append(f"  Error: {p['error']}")
+        fixes = [f for f in p.get("fixes", []) if f]
+        for n, fix in enumerate(fixes):
+            worked = i == last.get(p["stage"]) and n == len(fixes) - 1
+            lines.append(f"  {'Last fix, after which it worked' if worked else 'Fix tried, but the test still failed'}: {fix}")
+    return "\n".join(lines)
+
+
+def learn_from_stage(job, settings, number):
+    """Write lessons from one stage's mistakes, for the rest of this game. Never stops the job."""
+    problems = [p for p in job.state["problems"] if p["stage"] == number]
+    known = [l for l in job.text(LEARNED).splitlines() if l.startswith("- ")]
+    job.note(f"Lesson writer: what stage {number} taught")
+    try:
+        answer = call(job, settings, "lesson_writer",
+                      f"# Problems found while building stage {number}\n\n{problems_text(problems)}\n\n"
+                      "Fixes that didn't work may have explained the problem wrongly: trust the error messages and the last fix.\n"
+                      f"Write at most {LESSONS_A_STAGE} rules.\n\n# Rules we already have\n\n"
+                      + "\n\n".join(x for x in (rules_text(job.recipe), "\n".join(known)) if x), f"lessons, stage {number}")
+    except Stop as e:
+        job.note(f"  No lessons this time: {e}")
+        return
+    new = []
+    for line in re.findall(r"^\s*\d+[.)]\s*(.+)$", answer, re.M):
+        rule = "- " + re.sub(r"\s*\(from:.*$", "", line).strip()[:300]
+        if len(rule) > 12 and "no new lessons" not in rule.lower() and rule not in known + new:
+            new.append(rule)
+    new = new[:LESSONS_A_STAGE]
+    if new:
+        (job.dir / LEARNED).write_text("\n".join((known + new)[-LESSONS_A_GAME:]) + "\n")
+        for rule in new:
+            job.note(f"  Learned: {rule[2:]}")
+    else:
+        job.note("  No new lessons.")
+
+
+# ---------- a stronger AI checks the lessons before they can become rules ----------
+
+CHECK_LESSONS = """You check lessons that a small AI wrote after building a game. If they are accepted, they become rules that other
+small AIs follow in every later game of this kind, so a wrong rule does lasting harm. You get the rules the team already has, the
+problems that were found with the fixes that were tried, and the lessons.
+
+For each lesson:
+- Is it true? For Godot games it must be right for Godot 4. Correct it, or drop it if it can't be made right.
+- Does it follow from the problems? Explanations of fixes that didn't work are often wrong: don't trust them.
+- Is it general and useful for other games? Drop what is only about this game.
+- Is it new? Drop what the existing rules already say, and anything that contradicts them unless the existing rule is wrong.
+Keep each rule to one or two short, plain sentences. Don't add rules about things that never went wrong. At most 6 rules.
+
+Answer in exactly this form:
+
+## Checked lessons
+1. The rule.
+(or only the words: No new lessons.)
+
+## What I changed
+One short line for each lesson you corrected or dropped, and why."""
+
+
+def lessons_need_check(job, settings):
+    lessons = job.text("lessons.md").strip()
+    return bool(settings["check_lessons"] and lessons and "no new lessons" not in lessons.lower() and not job.state.get("lessons_checked"))
+
+
+def lessons_message(job):
+    return (f"# Rules the team already has\n\n{rules_text(job.recipe) or 'None yet.'}\n\n# Problems found while building the game\n\n"
+            f"{problems_text(job.state['problems']) or 'None.'}\n\n# The lessons to check\n\n{job.text('lessons.md').strip()}")
+
+
+def keep_checked_lessons(job, answer, who):
+    """Put the checked lessons in place of the first ones, which are kept beside them. ValueError if unusable."""
+    checked = plan_section(answer, "Checked lessons")
+    rules = re.findall(r"^\s*\d+[.)]\s*(.+)$", checked, re.M)[:6]
+    if not rules and "no new lessons" not in checked.lower():
+        raise ValueError('there is no "## Checked lessons" part with a numbered list in it.')
+    shutil.copy(job.dir / "lessons.md", job.dir / "lessons_unchecked.md")
+    (job.dir / "lessons.md").write_text(("\n".join(f"{i}. {r.strip()}" for i, r in enumerate(rules, 1)) or "No new lessons.") + "\n")
+    changes = plan_section(answer, "What I changed") or "(nothing said)"
+    (job.dir / "lessons_check.md").write_text(f"Checked by {who}.\n\n{changes}\n")
+    job.state["lessons_checked"] = who
+    job.save()
+    job.note(f"  Lessons checked by {who}: {len(rules)} to keep." + (" Press Accept lessons to add them." if rules else ""))
+
+
+def check_lessons(job, settings):
+    """Ask Claude Code to check the lessons. True when they are checked. Never stops the job."""
+    if settings.get("online") != "claude":
+        job.note("  The lessons still need a check: use Copy for online AI and Paste answer.")
+        return False
+    job.note("Claude Code: checking the lessons online...")
+    try:
+        answer, _ = online_helper.ask(CHECK_LESSONS, lessons_message(job).replace(str(HOME), "Specialists"), settings["online_model"],
+                                      short="You check short programming rules. Follow the instructions in the message exactly. Answer with text only.")
+        keep_checked_lessons(job, answer, "Claude Code")
+        return True
+    except (online_helper.Unavailable, ValueError) as e:
+        job.note(f"  The lessons are not checked yet: {e}")
+        job.note("  Press Accept lessons to ask again, or use Copy for online AI and Paste answer.")
+        return False
+
+
+# ---------- help from an online AI ----------
+
+def online_on(job, settings):
+    return settings.get("online") == "claude" and job.godot
+
+
+def online_key(job):
+    return str(job.state["stage"] + 1) if job.state["fix_for"] == "stage" else "review"
+
+
+def online_left(job, settings):
+    """How many more times the online AI may be asked: for this stage and for the whole game."""
+    s = job.state
+    return min(settings["online_per_stage"] - s.get("online_by_stage", {}).get(online_key(job), 0),
+               settings["online_per_game"] - s.get("online_total", 0))
+
+
+def call_online(job, settings, system, user):
+    """One request to Claude Code. It is counted (and saved) before it is sent, so the limits always hold."""
+    if online_left(job, settings) <= 0:
+        raise online_helper.Unavailable("the limit for online help is used up.")
+    s, key = job.state, online_key(job)
+
+    def count(n):
+        s["online_total"] = s.get("online_total", 0) + n
+        s.setdefault("online_by_stage", {})[key] = s.get("online_by_stage", {}).get(key, 0) + n
+        job.save()
+    count(1)
+    job.note(f"  Asking Claude Code online for help (time {s['online_by_stage'][key]} of {settings['online_per_stage']} for this stage, "
+             f"{s['online_total']} of {settings['online_per_game']} for this game)...")
+    try:
+        return online_helper.ask(system, user.replace(str(HOME), "Specialists"), settings["online_model"])
+    except online_helper.Unavailable:
+        count(-1)
+        raise
+
+
+def online_help(job, settings, role, extra, label):
+    """Let the online AI do one step. Returns what it said, or None when there is no help to be had."""
+    if not online_on(job, settings):
+        return None
+    focus = list(job.files())
+    if role == "builder":
+        focus += [f for f in stage_files(job, job.state["stages"][job.state["stage"]]) if f not in focus]
+    job.online = True                    # it can read far more at once than a local AI
+    try:
+        return use_code(job, {**settings, "ask_online": True}, role, code_message(job, extra, focus, role), label, focus) or "done"
+    except (online_helper.Unavailable, Unusable) as e:
+        job.note(f"  No online help: {e}")
+        return None
+    finally:
+        job.online = False
+
+
+# ---------- help from an AI chat in the browser: the person copies and pastes ----------
+
+PASTE_MARK = "[Request from Specialists: paste all of this into an AI chat]"
+PASTE_FILE = "ask_online.txt"
+PASTE_HOW = """# How to answer this time
+
+This replaces what was said above about how to answer. Start with one or two sentences: the cause and what you changed.
+Then, for each file you change, a line
+
+### FILE: name.gd
+
+followed by the complete new file in one ```gdscript block. No SEARCH/REPLACE blocks, and leave nothing out of a file.
+Don't send files you didn't change. If you can't see everything you need, say so instead of guessing."""
+
+
+def paste_role(job):
+    """Which work an AI chat could do now: "fixer", "builder", or a Stop that says why none."""
+    phase = job.state["phase"]
+    if not job.godot:
+        raise Stop("Copy and paste help is only for Godot games.")
+    if phase == "build":
+        return "builder"
+    if phase not in ("stuck", "fix"):
+        raise Stop("There is nothing to ask right now: this job isn't stuck.")
+    if job.text("last_test.txt").startswith("PASSED"):
+        raise Stop("The last test passed, so there is nothing to fix. Press Continue.")
+    return "fixer"
+
+
+def write_paste_request(job):
+    """Everything an AI chat needs, as one text in the job's folder."""
+    path = job.dir / PASTE_FILE
+    if job.state["phase"] == "done" and lessons_need_check(job, load_settings(SETTINGS_FILE)):
+        path.write_text(f"{PASTE_MARK}\n\n{CHECK_LESSONS}\n\n{lessons_message(job)}\n".replace(str(HOME), "Specialists"))
+        return path
+    role, s = paste_role(job), job.state
+    if role == "fixer":
+        extra, focus = problem_message(job), list(job.files())
+    else:
+        st = s["stages"][s["stage"]]
+        extra = f"# Build now: stage {s['stage'] + 1} of {len(s['stages'])}: {st['title']}\n\n{st['text']}"
+        focus = list(job.files()) + [f for f in stage_files(job, st) if f not in job.files()]
+    job.online = True                    # every file in full
+    text = "\n\n".join(x for x in (PASTE_MARK, load_specialist(job.recipe[role])["instructions"],
+                                    "# Rules for this kind of program\n\n" + rules_text(job.recipe),
+                                    job.text(LEARNED).strip() and "# Lessons from earlier stages of this game\n\n" + job.text(LEARNED).strip(),
+                                    code_message(job, extra, focus, role), PASTE_HOW) if x)
+    path.write_text(text.replace(str(HOME), "Specialists") + "\n")
+    return path
+
+
+def use_pasted_answer(job, answer):
+    """Put an AI chat's answer into the game and test it. The local AI isn't used."""
+    if job.state["phase"] == "done" and lessons_need_check(job, load_settings(SETTINGS_FILE)):
+        try:
+            if PASTE_MARK in answer:
+                raise ValueError("this is the request, not the answer. Copy the AI's answer first.")
+            keep_checked_lessons(job, answer, "an online AI chat")
+        except ValueError as e:
+            job.note(f"  The checked lessons couldn't be used, and nothing was changed: {e}")
+            raise Stop("The pasted answer couldn't be used.")
+        return
+    role, s = paste_role(job), job.state
+    job.note("Answer pasted from an online AI")
+    try:
+        if PASTE_MARK in answer:
+            raise ValueError("this is the request, not the answer. Copy the AI's answer first.")
+        changed = apply_multi_answer(answer, job.files())
+        wrong = [n for n in changed if not n.endswith(job.ending)]
+        if wrong:
+            raise ValueError(f"{wrong[0]}: every file of this program must be a {job.ending} file.")
+    except ValueError as e:
+        job.note(f"  The answer couldn't be used, and nothing was changed: {e}")
+        job.note("  Tip: use the Copy button under the AI's answer, so the ### FILE lines and code blocks come along.")
+        raise Stop("The pasted answer couldn't be used.")
+    s["step"] += 1
+    said = explanation(answer) or "(no explanation given)"
+    save_changes(job, changed, "pasted")
+    (job.dir / "log").mkdir(exist_ok=True)
+    (job.dir / "log" / f"{s['step']:02d}_pasted.md").write_text(f"# Step {s['step']}: answer pasted from an online AI\n\n{answer}\n")
+    s["steps"].append({"step": s["step"], "who": "Online AI", "what": "pasted answer", "seconds": 0, "prompt_tokens": 0,
+                       "answer_tokens": 0, "cut_off": False})
+    job.note(f"  Online AI: {said}")
+    number = "review" if s["fix_for"] == "review" else s["stage"] + 1
+    if role == "fixer" and s["problems"] and s["problems"][-1]["stage"] == number:
+        s["problems"][-1].setdefault("fixes", []).append(said)
+    result = test(job)
+    if result["passed"]:
+        after_good_run(job)
+        job.note("  It works. Press Continue to carry on.")
+    else:
+        s["phase"] = "stuck"
+        s["problems"].append({"stage": number, "found_by": "test", "problem": result["reason"], "error": first_error(result["output"])})
+        (job.dir / "problem.txt").write_text(run_report(result, job.recipe["run_seconds"]))
+        job.note("  Still not right. Press Copy for online AI again to send the new problem, or Continue to let the local AI try.")
+    job.save()
+
+
+def problem_message(job):
+    """What the fixer is told: the problem, and what the stage should do."""
+    s = job.state
+    text = f"# Problems to fix\n\n{job.text('problem.txt')}"
+    if s["fix_for"] == "stage" and s["stage"] < len(s["stages"]):
+        st = s["stages"][s["stage"]]
+        text += f"\n\n# What this stage should do: {st['title']}\n\n{st['text']}"
+    return text
 
 
 SOUND_KIT_USE = """# Sound
@@ -699,6 +1004,23 @@ Only play names that are in SOUNDS. Add sound in the same stage as the thing it 
 (the jump sound when you build jumping), or in the last stage if the plan has no better place."""
 
 
+GODOT_SOUND_USE = """# Sound
+
+The sound helper `Sounds` is already in the project and ready in every script. The artist's sounds are already
+loaded into it. Do not copy the SOUNDS dict into the game, do not make a sounds file or any AudioStreamPlayer.
+Just call it:
+
+```gdscript
+Sounds.play("jump")        # at the moment the sound belongs to
+Sounds.start_music()       # only if the look reference has a sound called "music"; repeats until stop_music()
+Sounds.stop_music()
+Sounds.toggle_mute()       # call this when Input.is_action_just_pressed("mute")
+Sounds.is_muted()          # true while muted
+```
+
+Only play names that are in the look reference's SOUNDS. Add each sound in the same stage as the thing it belongs to."""
+
+
 def look_text(job):
     look = job.text("look.md").strip()
     if not look:
@@ -706,7 +1028,7 @@ def look_text(job):
     text = (f"# Look reference from the artist\n\nDraw everything exactly like this: same shapes, sizes and "
             f"colours. You may copy its drawing functions into the program.\n\n{look}\n\n")
     if uses_sound(job):
-        text += SOUND_KIT_USE + "\n\n"
+        text += (GODOT_SOUND_USE if job.godot else SOUND_KIT_USE) + "\n\n"
     return text
 
 
@@ -769,12 +1091,14 @@ def use_code(job, settings, role, user, label, focus=None):
 
 # ---------- programs made of several files ----------
 
-FILE_HEADER = re.compile(r"^#{2,4}\s*FILE:\s*`?([A-Za-z_][A-Za-z0-9_]*\.py)`?\s*$", re.M)
+FILE_HEADER = re.compile(r"^#{2,4}\s*FILE:\s*`?(?:res://)?([A-Za-z_][A-Za-z0-9_]*\.(?:py|gd))`?\s*$", re.M)
 NEED_FILES = re.compile(r"NEED FILES?:\s*(.+)", re.I)
 
 
 def outline(name, source):
     """A short map of one file: its classes, methods, functions and settings, made by reading the code."""
+    if name.endswith(".gd"):
+        return godot_kit.outline(name, source)
     try:
         tree = ast.parse(source)
     except SyntaxError as e:
@@ -879,8 +1203,8 @@ def cross_file_problems(files):
 def planned_files(job):
     """File names listed in the plan's Files section, in order."""
     found = []
-    for name in re.findall(r"\b([A-Za-z_][A-Za-z0-9_]*\.py)\b", plan_section(job.text("plan.md"), "Files")):
-        if name not in found and name != "soundkit.py":
+    for name in re.findall(r"\b([A-Za-z_][A-Za-z0-9_]*\.(?:py|gd))\b", plan_section(job.text("plan.md"), "Files")):
+        if name not in found and name not in PROVIDED and name.endswith(job.ending):
             found.append(name)
     return found
 
@@ -890,8 +1214,8 @@ def stage_files(job, stage):
     if not job.multi:
         return None
     m = re.search(r"^\s*\**Files?\**\s*:\s*(.+)$", stage["text"], re.M | re.I)
-    listed = re.findall(r"([A-Za-z_][A-Za-z0-9_]*\.py)", m.group(1)) if m else []
-    return [f for f in listed if f != "soundkit.py"] or planned_files(job) or [job.code_path.name]
+    listed = re.findall(r"([A-Za-z_][A-Za-z0-9_]*\.(?:py|gd))", m.group(1)) if m else []
+    return [f for f in listed if f not in PROVIDED and f.endswith(job.ending)] or planned_files(job) or [job.code_path.name]
 
 
 def problem_files(job, text):
@@ -910,11 +1234,13 @@ def problem_files(job, text):
 
 def code_budget(job, role):
     """Roughly how many characters of code fit next to the instructions, plan and answer."""
+    if getattr(job, "online", False):
+        return 300000
     settings_context = load_settings(SETTINGS_FILE)["context"] if SETTINGS_FILE.exists() else 32768
     spec = load_specialist(job.recipe[role])
     room_tokens = settings_context - spec["max_output"] - 2500 - (len(rules_text(job.recipe))
                                                                     + len(spec["instructions"])) // 3
-    return max(6000, room_tokens * 3 - len(job.text("plan.md")) - len(job.text("request.md"))
+    return max(6000, room_tokens * 3 - len(job.text(LEARNED)) - len(job.text("plan.md")) - len(job.text("request.md"))
                - len(job.text("look.md")) - 3000)
 
 
@@ -932,22 +1258,24 @@ def multi_code_message(job, extra, focus, role):
             used += size
     outlined = [n for n in files if n not in shown]
     missing = [f for f in (focus or []) if f not in files]
+    joined = ('Files use each other with preload (for example `const Enemy = preload("res://enemy.gd")`, then '
+              '`Enemy.new()`).' if job.godot else "Files import each other by name (for example `from board import Board`).")
     parts = [f"# The request\n\n{job.text('request.md')}\n\n# The plan\n\n{job.text('plan.md')}\n\n"
              f"{look_text(job)}{extra}\n\n# The program\n\nIt is made of several files in one folder and starts "
-             f"with {job.code_path.name}. Files import each other by name (for example `from board import Board`)."]
+             f"with {job.code_path.name}. {joined}"]
     if not files:
         parts.append("There is no code yet.")
     if outlined:
         parts.append("## Outline of the other files (shown in short: what each one has)\n\n"
                      + "\n\n".join(outline(n, files[n]) for n in outlined))
     for name in shown:
-        parts.append(f"### FILE: {name}\n```python\n{files[name].rstrip()}\n```")
+        parts.append(f"### FILE: {name}\n```{job.language}\n{files[name].rstrip()}\n```")
     if missing and role != "reviewer":
         parts.append("Files the plan lists for this work that don't exist yet (write them in full): "
                      + ", ".join(missing))
     if role != "reviewer" and outlined:
         parts.append("To change a file that is only outlined above, first ask for it: answer with only the line "
-                     "NEED FILES: name.py (one or more names) and you will be sent it in full.")
+                     f"NEED FILES: name{job.ending} (one or more names) and you will be sent it in full.")
     return "\n\n".join(parts)
 
 
@@ -956,20 +1284,24 @@ def apply_multi_answer(answer, files):
     heads = list(FILE_HEADER.finditer(answer))
     if not heads:
         if EDIT_BLOCK.search(answer) or CODE_BLOCK.search(answer):
-            raise ValueError("Put a line '### FILE: name.py' before the code or edit blocks of each file, "
+            raise ValueError("Put a line '### FILE: ' and the file's name before the code or edit blocks of each file, "
                              "so it's clear which file they belong to.")
-        raise ValueError("Your answer contained no code: no '### FILE: name.py' parts with a ```python block "
+        raise ValueError("Your answer contained no code: no '### FILE: ' parts with a ``` code block "
                          "or SEARCH/REPLACE blocks.")
     changed = {}
     for i, head in enumerate(heads):
         name = head.group(1)
         part = answer[head.end():heads[i + 1].start() if i + 1 < len(heads) else len(answer)]
         current = changed.get(name, files.get(name, ""))
+        if name in PROVIDED:
+            raise ValueError(f"{name} is provided by the team and already works: don't write or change it. Use other files.")
+        if name.endswith(".gd"):             # Godot indents with tabs; models often send spaces
+            part, current = godot_kit.tabs(part), godot_kit.tabs(current)
         try:
             changed[name] = apply_answer(part, current)
         except ValueError as e:
             if "SEARCH text was not found" in str(e) and name not in files:
-                raise ValueError(f"{name}: there is no such file yet, so write it in full in a ```python block.")
+                raise ValueError(f"{name}: there is no such file yet, so write it in full in a ``` code block.")
             raise ValueError(f"{name}: {e}") from None
     return changed
 
@@ -983,7 +1315,7 @@ def use_multi_code(job, settings, role, user, label, focus):
         answer = call(job, settings, role, user, label if attempt == 1 and not asked else label + ", again")
         wanted = NEED_FILES.search(answer)
         if wanted and not FILE_HEADER.search(answer) and asked < 2:
-            names = [n for n in re.findall(r"([A-Za-z_][A-Za-z0-9_]*\.py)", wanted.group(1))
+            names = [n for n in re.findall(r"([A-Za-z_][A-Za-z0-9_]*\.(?:py|gd))", wanted.group(1))
                      if n in job.files() and n not in focus]
             if names:
                 asked += 1
@@ -993,15 +1325,24 @@ def use_multi_code(job, settings, role, user, label, focus):
                 continue
         try:
             changed = apply_multi_answer(answer, job.files())
+            wrong = [n for n in changed if not n.endswith(job.ending)]
+            if wrong:
+                raise ValueError(f"{wrong[0]}: every file of this program must be a {job.ending} file.")
             break
         except ValueError as e:
             job.note(f"  The answer couldn't be used: {e}")
             if attempt == 2:
-                raise Stop(f"The {role} twice gave an answer that couldn't be used. See the log folder.")
+                raise Unusable(f"The {role} twice gave an answer that couldn't be used. See the log folder.")
             attempt += 1
             user += (f"\n\n# Your last answer could not be used\n\n{e}\n"
-                     "Answer again. Before each file's code write a line '### FILE: name.py', then either "
-                     "SEARCH/REPLACE edit blocks for that file or the complete file in one ```python block.")
+                     f"Answer again. Before each file's code write a line '### FILE: name{job.ending}', then either "
+                     f"SEARCH/REPLACE edit blocks for that file or the complete file in one ```{job.language} block.")
+    save_changes(job, changed, role)
+    return explanation(answer)
+
+
+def save_changes(job, changed, role):
+    """Keep a copy of the game as it was, then write the changed files."""
     if job.files():
         snapshot = job.dir / "versions" / f"{job.state['step']:02d}_before_{role}"
         snapshot.mkdir(parents=True, exist_ok=True)
@@ -1011,7 +1352,6 @@ def use_multi_code(job, settings, role, user, label, focus):
     for name, source in changed.items():
         (job.code_dir / name).write_text(source)
     job.note(f"  Changed: {', '.join(changed)}")
-    return explanation(answer)
 
 
 def _extra_of(user):
@@ -1050,8 +1390,21 @@ def check_project(job):
                       "when that code runs."}
 
 
+def godot_test(files, name, seconds, sounds=None, screenshot_to=None):
+    """Check and run a Godot game in a scratch copy."""
+    try:
+        return godot_kit.test_game(files, name, seconds, sounds, screenshot_to, load_settings(SETTINGS_FILE)["godot"])
+    except (godot_kit.GodotMissing, OSError) as e:
+        raise Stop(str(e))
+
+
 def test(job):
     seconds = job.recipe["run_seconds"]
+    if job.godot:
+        job.note(f"  Checking the scripts, then testing the game in Godot ({seconds:.0f} seconds of simulated play)...")
+        godot_kit.write_project(job.code_dir, job.dir.name, job.dir / "sounds")
+        result = godot_test(job.files(), job.dir.name, seconds, job.dir / "sounds", job.dir / "screenshot.png")
+        return record_test(job, result, result.get("kind") != "codecheck")
     result = check_project(job) if job.multi else check_code(job.code_path)
     if result:
         job.note("  Code check: " + result["reason"])
@@ -1060,6 +1413,15 @@ def test(job):
     job.note(f"  Testing the program ({seconds:.0f} seconds of simulated play, in the sandbox)...")
     result = run_program(job.code_path, seconds, screenshot_to=job.dir / "screenshot.png",
                          project_dir=job.code_dir if job.multi else None)
+    return record_test(job, result)
+
+
+def record_test(job, result, ran=True):
+    """Keep what a test found in the job's folder."""
+    if not ran:
+        job.note("  Code check: " + result["reason"])
+        (job.dir / "last_test.txt").write_text(f"FAILED: {result['reason']}\n\n{result['output']}")
+        return result
     log = play_log(result["output"])
     (job.dir / "play_log.txt").write_text(log + "\n" if log else "(nothing recorded)\n")
     job.state["runs"] = job.state.get("runs", 0) + 1
@@ -1075,6 +1437,8 @@ def after_good_run(job):
     if s["fix_for"] == "review":
         s["phase"] = "review"
     else:
+        if job.recipe["stage_lessons"] and any(p["stage"] == s["stage"] + 1 and p.get("fixes") for p in s["problems"]):
+            s["lessons_due"] = s["stage"] + 1
         s["stage"] += 1
         s["phase"] = "build" if s["stage"] < len(s["stages"]) else "review"
 
@@ -1086,7 +1450,16 @@ def advance(job, settings):
         import story_maker
         story_maker.advance(job, settings)
         return
+    if job.godot:                        # say so now, not after the AI has worked for an hour
+        try:
+            godot_kit.find_godot(settings.get("godot", ""))
+        except godot_kit.GodotMissing as e:
+            raise Stop(str(e))
     while True:
+        if s.get("lessons_due"):
+            learn_from_stage(job, settings, s["lessons_due"])
+            s["lessons_due"] = None
+            job.save()
         phase = s["phase"]
         made_call = True
         if phase == "plan":
@@ -1128,9 +1501,23 @@ def advance(job, settings):
             st = stages[i]
             job.note(f"Builder: stage {i + 1} of {len(stages)}: {st['title']}")
             focus = stage_files(job, st)
-            said = use_code(job, settings, "builder", code_message(
-                job, f"# Build now: stage {i + 1} of {len(stages)}: {st['title']}\n\n{st['text']}", focus),
-                f"stage {i + 1}", focus)
+            extra = f"# Build now: stage {i + 1} of {len(stages)}: {st['title']}\n\n{st['text']}"
+            try:
+                said = use_code(job, settings, "builder", code_message(job, extra, focus), f"stage {i + 1}", focus)
+            except Unusable:
+                if not online_on(job, settings):
+                    raise
+                s["build_tries"] = s.get("build_tries", 0) + 1
+                job.save()
+                if s["build_tries"] < 3:
+                    job.note("  Trying this stage again.")
+                    continue
+                s["build_tries"] = 0
+                said = online_help(job, settings, "builder", extra, f"stage {i + 1}")
+                if said is None:
+                    job.save()
+                    raise
+            s["build_tries"] = 0
             job.note(f"  Builder: {said}" if said else "  Builder: done")
             result = test(job)
             if result["passed"]:
@@ -1142,6 +1529,22 @@ def advance(job, settings):
                 (job.dir / "problem.txt").write_text(run_report(result, r["run_seconds"]))
         elif phase in ("fix", "review_fix"):
             if phase == "fix" and s["fixes"] >= r["max_fixes"]:
+                said = online_help(job, settings, "fixer", problem_message(job), "fix")
+                if said is not None:
+                    job.note(f"  Claude Code: {said}")
+                    if s["problems"]:
+                        s["problems"][-1].setdefault("fixes", []).append(said)
+                    result = test(job)
+                    if result["passed"]:
+                        job.note("  The online help worked. The local AI carries on.")
+                        after_good_run(job)
+                    else:
+                        s["problems"].append({"stage": "review" if s["fix_for"] == "review" else s["stage"] + 1,
+                                              "found_by": "test", "problem": result["reason"],
+                                              "error": first_error(result["output"])})
+                        (job.dir / "problem.txt").write_text(run_report(result, r["run_seconds"]))
+                    job.save()
+                    continue
                 s["phase"] = "stuck"
                 job.save()
                 job.note(f"Stuck: the program still fails after {r['max_fixes']} fixes. The problem is in "
@@ -1153,8 +1556,14 @@ def advance(job, settings):
             s["fixes"] += phase == "fix"
             job.note(f"Fixer: {where}" + (f", attempt {s['fixes']}" if phase == "fix" else ""))
             focus = problem_files(job, job.text("problem.txt"))
-            said = use_code(job, settings, "fixer", code_message(
-                job, f"# Problems to fix\n\n{job.text('problem.txt')}", focus, "fixer"), f"fix, {where}", focus)
+            try:
+                said = use_code(job, settings, "fixer", code_message(job, problem_message(job), focus, "fixer"), f"fix, {where}", focus)
+            except Unusable:
+                if phase == "review_fix" or not online_on(job, settings):
+                    raise
+                job.note("  That counts as a failed try.")
+                job.save()
+                continue
             job.note(f"  Fixer: {said}" if said else "  Fixer: done")
             if s["problems"]:
                 s["problems"][-1].setdefault("fixes", []).append(said)
@@ -1205,15 +1614,19 @@ def advance(job, settings):
                 s["phase"], s["fix_for"], s["fixes"] = "review_fix", "review", 0
         elif phase == "lessons":
             job.note("Lesson writer: turning the problems into rules")
-            found = "\n".join(
-                f"- Stage {p['stage']}, found by {p['found_by']}: {p['problem']}"
-                + (f"\n  Error: {p['error']}" if p.get("error") else "")
-                + "".join(f"\n  Fix: {f}" for f in p.get("fixes", []) if f) for p in s["problems"])
+            found, learned = problems_text(s["problems"]), job.text(LEARNED).strip()
             lessons = call(job, settings, "lesson_writer",
                            f"# The request\n\n{job.text('request.md')}\n\n# Problems found while building it\n\n"
-                           f"{found or 'None.'}\n\n# Rules we already have\n\n{rules_text(r) or 'None yet.'}",
+                           f"{found or 'None.'}\n\n"
+                           + (f"# Lessons used during this game\n\nWrite the good ones down again, in general words.\n\n{learned}\n\n"
+                              if learned else "") + f"# Rules we already have\n\n{rules_text(r) or 'None yet.'}",
                            "lessons")
             (job.dir / "lessons.md").write_text(lessons + "\n")
+            s["lessons_checked"] = None
+            for old in ("lessons_unchecked.md", "lessons_check.md"):
+                (job.dir / old).unlink(missing_ok=True)
+            if lessons_need_check(job, settings):
+                check_lessons(job, settings)
             play_file = make_standalone(job)
             if job.multi:
                 if any("soundkit" in source for source in job.files().values()):
@@ -1231,7 +1644,7 @@ def advance(job, settings):
             s["phase"] = "done"
             job.save()
             write_summary(job)
-            job.note(f"Done. Play it with: python3 {play_file}")
+            job.note(f"Done. {how_to_play(job, play_file)}")
             job.note(f"Summary: {job.dir / 'summary.md'}")
             return
         elif phase in ("done", "stuck"):
@@ -1241,6 +1654,7 @@ def advance(job, settings):
                 result = test(job)
                 if result["passed"]:
                     after_good_run(job)
+                    s["lessons_due"] = None      # repaired by hand: the AI's own explanations were wrong
                 else:
                     (job.dir / "problem.txt").write_text(run_report(result, r["run_seconds"]))
                 job.save()
@@ -1258,28 +1672,36 @@ def advance(job, settings):
 def needs_art(job):
     """An artist step, unless the recipe has none or the request already has drawing code."""
     request = job.text("request.md")
-    has_drawing_code = "```python" in request or ("import tkinter" in request and "create_" in request)
+    has_drawing_code = "```python" in request or "```gdscript" in request or ("import tkinter" in request and "create_" in request)
     return bool(job.recipe.get("artist")) and not has_drawing_code
 
 
 def make_look(job, settings):
     """The artist writes look.md; its sample is test-run in the sandbox and photographed as look.png."""
     user = (f"# The request\n\n{job.text('request.md')}\n\n# The plan\n\n{job.text('plan.md')}\n\n"
-            + (SOUND_ASK if job.recipe.get("sound_kit") else "") + "Write the look reference.")
+            + (SOUND_ASK if job.recipe.get("sound_kit") else "")
+            + ("Sound is turned on and off with the M key in this game.\n\n" if job.godot and job.recipe.get("sound_kit") else "")
+            + "Write the look reference.")
     job.note("Artist: deciding how everything looks")
-    sample_path = job.dir / "look_sample.py"
+    sample_path = job.dir / f"look_sample{job.ending}"
     for attempt in (1, 2):
         look = call(job, settings, "artist", user, "look" if attempt == 1 else "look, retry")
         (job.dir / "look.md").write_text(look.strip() + "\n")
-        blocks = re.findall(r"```python\n(.*?)```", plan_section(look, "Look sample") or look, re.S)
+        blocks = re.findall(rf"```{'(?:gdscript|gd)' if job.godot else 'python'}\n(.*?)```", plan_section(look, "Look sample") or look,
+                            re.S | re.I)
         sound_problem = check_sounds(job, look) if job.recipe.get("sound_kit") else None
         if sound_problem:
             problem = reason = sound_problem
         elif not blocks:
-            problem = reason = "The answer had no ```python block with the look sample."
+            problem = reason = f"The answer had no ```{job.language} block with the look sample."
         else:
             sample_path.write_text(max(blocks, key=len))
-            result = check_code(sample_path)
+            if job.godot:
+                job.note("  Trying the look sample (3 seconds, in Godot)...")
+                sample_path.write_text(godot_kit.tabs(sample_path.read_text()))
+                result = godot_test({"main.gd": sample_path.read_text()}, "look", 3, job.dir / "sounds", job.dir / "look.png")
+            else:
+                result = check_code(sample_path)
             if not result:
                 job.note("  Trying the look sample (3 seconds, in the sandbox)...")
                 result = run_program(sample_path, 3, screenshot_to=job.dir / "look.png")
@@ -1338,8 +1760,16 @@ def check_sounds(job, look):
     return None
 
 
+def how_to_play(job, play_file):
+    if job.godot:
+        return "Play it with the Play button in the Specialists window (or open project.godot in Godot)."
+    return f"Play it with: python3 {play_file}"
+
+
 def make_standalone(job):
     """One file to play: the game with the sound kit built in. Returns its path."""
+    if job.godot:
+        return job.code_dir / "project.godot"
     if job.multi:
         return job.code_path
     code = job.code()
@@ -1399,7 +1829,7 @@ def write_summary(job):
              + (", reviewer still had concerns" if s.get("unresolved") else ""),
              f"- Program: `{job.code_dir if job.multi else job.code_path}`"
              + (f" ({len(job.files())} files, starts with {job.code_path.name})" if job.multi else ""),
-             *([f"- Play it: `python3 {s['play_file']}`"] if s.get("play_file") else []),
+             *([f"- {how_to_play(job, s['play_file'])}"] if s.get("play_file") else []),
              *([f"- Look picture from the artist: `{job.dir / 'look.png'}`"] if (job.dir / "look.png").exists() else []),
              *([f"- Sounds from the artist, to listen to: `{job.dir / 'sounds'}`"] if (job.dir / "sounds").exists() else []), f"- Model time: {fmt_time(total)} over {len(s['steps'])} steps, "
              f"{s.get('runs', 0)} test runs", f"- Problems found and fixed along the way: {len(s['problems'])}", "",
@@ -1475,6 +1905,11 @@ def main(argv=None):
     sub.add_parser("status", help="show jobs").add_argument("name", nargs="?")
     sub.add_parser("test", help="test a job's current program again").add_argument("name")
     sub.add_parser("accept-lessons", help="add a job's lessons to the rules").add_argument("name")
+    sub.add_parser("copy-request", help="write a request that you can paste into an AI chat").add_argument("name")
+    sub.add_parser("check-lessons", help="let Claude Code check a job's lessons").add_argument("name")
+    u = sub.add_parser("paste-answer", help="use an answer from an AI chat, and test it")
+    u.add_argument("name")
+    u.add_argument("answer", help="a text file with the whole answer")
     f = sub.add_parser("fix", help="send problems you found while playing to the fixer")
     f.add_argument("name")
     f.add_argument("problems", help="a text file with the problems, or the problems themselves in quotes")
@@ -1516,6 +1951,18 @@ def run_command(a, jobs_dir):
                 print("\nPlay log (what the screen showed each second):\n" + (play_log(result["output"]) or "(none)"))
         elif a.command == "accept-lessons":
             accept_lessons(open_job(jobs_dir, a.name))
+        elif a.command == "copy-request":
+            print(f"Written: {write_paste_request(open_job(jobs_dir, a.name))}")
+        elif a.command == "check-lessons":
+            job, settings = open_job(jobs_dir, a.name), load_settings(a.settings)
+            if not lessons_need_check(job, settings):
+                raise Stop("There are no lessons waiting for a check.")
+            with Working(job):
+                return 0 if check_lessons(job, settings) else 1
+        elif a.command == "paste-answer":
+            job = open_job(jobs_dir, a.name)
+            with Working(job):
+                use_pasted_answer(job, Path(a.answer).read_text())
         elif a.command == "fix":
             job = open_job(jobs_dir, a.name)
             report_problems(job, a.problems)
@@ -1597,6 +2044,9 @@ def accept_lessons(job):
     lessons = job.text("lessons.md").strip()
     if not lessons or "no new lessons" in lessons.lower():
         raise Stop("This job has no lessons to add.")
+    if lessons_need_check(job, load_settings(SETTINGS_FILE)):
+        raise Stop("These lessons haven't been checked by an online AI yet, so they were not added.\n"
+                   f"Run: python3 specialists.py check-lessons {job.dir.name}")
     if not job.recipe["rules"]:
         raise Stop("This job's recipe has no rules file (add 'rules: NAME' to the recipe).")
     path = RULES / f"{job.recipe['rules']}.md"

@@ -15,6 +15,7 @@ HOME = Path(__file__).resolve().parent
 SETTINGS = HOME / "settings.txt"
 SPECIALISTS = HOME / "specialists"
 SAME = "Same as the main AI"
+LIKE_BIG = "Same as for big games"          # the Godot specialists, unless they get an AI of their own
 AUTO = "Automatic (normal)"
 MEMORY = {8192: "8k: small, saves memory", 16384: "16k: saves memory", 32768: "32k: normal", 65536: "64k: big, may not fit"}
 ADDRESS = "http://127.0.0.1:11434"
@@ -52,8 +53,15 @@ def roles():
     found = {}
     for path in sorted(SPECIALISTS.glob("*.md")):
         name = re.search(r"^name:\s*(.+)$", path.read_text(), re.M)
-        found[path.stem] = (name.group(1).strip() if name else path.stem) + (" (big games)" if path.stem.endswith("_multi") else "")
+        found[path.stem] = (name.group(1).strip() if name else path.stem) + (" (big games)" if path.stem.endswith("_multi") else
+                                                                                " (Godot)" if path.stem.endswith("_godot") else "")
     return found
+
+
+def same(role):
+    """What a specialist without an AI of its own uses."""
+    path = SPECIALISTS / f"{role}.md"
+    return LIKE_BIG if path.exists() and re.search(r"^same_model_as:", path.read_text(), re.M) else SAME
 
 
 def installed(url):
@@ -136,7 +144,7 @@ class SettingsTab:
         heading(7, "Who uses which AI", "For example, a different AI as the story checker may catch mistakes that the writer doesn't see.")
         self.roles = {}
         names = roles()
-        order = sorted(names, key=lambda one: (not one.startswith(("story", "quest")), one.endswith("_multi"), one))
+        order = sorted(names, key=lambda one: (not one.startswith(("story", "quest")), one.endswith("_godot"), one.endswith("_multi"), one))
         half = (len(order) + 1) // 2
         for i, role in enumerate(order):
             self.roles[role] = choice(9 + i % half, 2 * (i // half), names[role])
@@ -158,7 +166,7 @@ class SettingsTab:
         threads = s.get("cpu_threads", "auto")
         self.threads.set(threads if threads.isdigit() and threads != "0" else AUTO)
         for role, box in self.roles.items():
-            box.set(s.get(f"model_{role}", SAME))
+            box.set(s.get(f"model_{role}", same(role)))
         self.say("")
         self.look()
 
@@ -183,8 +191,8 @@ class SettingsTab:
             (_, self.sizes, trouble), self.answer = self.answer, None
             names = sorted(self.sizes)
             self.main["values"] = names
-            for box in self.roles.values():
-                box["values"] = [SAME] + names
+            for role, box in self.roles.items():
+                box["values"] = [same(role)] + names
             if trouble:
                 self.say("No AI answers at that address.", "bad")
 
@@ -196,7 +204,7 @@ class SettingsTab:
         if not main:
             messagebox.showinfo("Settings", "Choose a main AI first.")
             return
-        chosen = {main} | {box.get() for box in self.roles.values()} - {SAME}
+        chosen = {main} | {box.get() for box in self.roles.values()} - {SAME, LIKE_BIG}
         missing = sorted(chosen - set(self.sizes)) if self.sizes else []
         if missing and not messagebox.askyesno("Settings", f"Not installed at that address: {', '.join(missing)}.\n\nJobs that need it will stop. "
                                                            "Save anyway?"):
@@ -204,7 +212,7 @@ class SettingsTab:
         threads = self.threads.get()
         changes = {"model": main, "ollama_url": url, "cpu_threads": "auto" if threads == AUTO else threads,
                    "context_size": next(size for size, words in self.sizes_shown.items() if words == self.memory.get())}
-        changes.update({f"model_{role}": None if box.get() == SAME else box.get() for role, box in self.roles.items()})
+        changes.update({f"model_{role}": None if box.get() in (SAME, LIKE_BIG) else box.get() for role, box in self.roles.items()})
         try:
             save_settings(self.path, changes)
         except OSError as e:

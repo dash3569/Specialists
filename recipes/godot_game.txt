@@ -1,0 +1,25 @@
+# Recipe: a 2D game made with Godot 4 (needs Godot: winget install --id GodotEngine.GodotEngine --exact)
+# The specialists write only the game's scripts (.gd); Specialists makes the rest of the Godot project.
+
+layout: godot
+
+planner: planner_godot
+artist: artist_godot
+sound_kit: yes
+builder: builder_godot
+fixer: fixer_godot
+reviewer: reviewer_godot
+lesson_writer: lesson_writer
+
+rules: godot_games
+
+# The script that starts the game, inside the job's game folder
+output_file: main.gd
+
+run_seconds: 12
+max_fixes_per_stage: 6
+max_review_rounds: 2
+
+# Learn from each stage that needed fixing, for the rest of the same game (kept in lessons_so_far.md)
+lessons_after_each_stage: yes
+pause: after_plan

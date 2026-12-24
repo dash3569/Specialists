@@ -1,0 +1,590 @@
+"""Chat mode of the Specialists window: talk to an AI on this computer, with files and pictures.
+
+Every chat is one file in the chats folder, with copies of what was attached. The AI only gets what you send it: it can't
+open, change or run anything. Nothing goes to the internet (unless the address in the Settings tab is another computer).
+"""
+import base64
+import json
+import os
+import queue
+import re
+import subprocess
+import tempfile
+import threading
+import time
+import tkinter as tk
+import urllib.error
+import urllib.request
+from pathlib import Path
+from tkinter import filedialog, messagebox, ttk
+
+import settings_tab
+
+HOME = Path(__file__).resolve().parent
+CHATS = HOME / "chats"
+PICTURES = (".png", ".jpg", ".jpeg")
+MOST_TEXT = 60_000                  # characters of one attached file
+MOST_PICTURE = 15_000_000           # bytes
+REPLY_ROOM = 8000                   # tokens kept free for the answer
+PICTURE_TOKENS = 1200               # a guess at what one picture takes
+SYSTEM = ("You are a friendly, helpful assistant in a chat window on the user's own computer. Explain things in plain words. "
+          "You see only what the user writes and attaches: you can't open, change or run anything yourself, so never say that you did. "
+          "When you write a program, give each complete file in one fenced code block and say what to call it. "
+          "When you aren't sure, say so.")
+
+
+class Unusable(Exception):
+    """An attachment or message that can't be sent, with the reason in plain words."""
+
+
+# ---------- without a screen ----------
+
+def read_attachment(path):
+    """{"name", "text"} or {"name", "picture"} (base64) for a file the user picked."""
+    path = Path(path)
+    try:
+        if path.suffix.lower() in PICTURES:
+            if path.stat().st_size > MOST_PICTURE:
+                raise Unusable(f"{path.name} is too big for a picture (15 MB at most).")
+            return {"name": path.name, "picture": base64.b64encode(path.read_bytes()).decode()}
+        if path.stat().st_size > MOST_TEXT * 4:
+            raise Unusable(f"{path.name} is too big. The AI can read about {MOST_TEXT:,} characters of a file.")
+        data = path.read_bytes()
+    except OSError as e:
+        raise Unusable(f"{path.name} can't be opened ({e.strerror}).")
+    if b"\0" in data and not data.startswith((b"\xff\xfe", b"\xfe\xff")):
+        raise Unusable(f"{path.name} isn't a text file or a PNG or JPG picture, so the AI can't read it. "
+                       "For a PDF or Word file, copy the text and paste it, or save it as .txt first.")
+    for code in ("utf-16",) if data.startswith((b"\xff\xfe", b"\xfe\xff")) else ("utf-8-sig", "cp1252", "latin-1"):
+        try:
+            text = data.decode(code)
+            break
+        except UnicodeDecodeError:
+            continue
+    else:
+        raise Unusable(f"{path.name} can't be read as text.")
+    if len(text) > MOST_TEXT:
+        raise Unusable(f"{path.name} is too long: {len(text):,} characters, and {MOST_TEXT:,} is the most.")
+    return {"name": path.name, "text": text}
+
+
+def for_ollama(message):
+    """One saved message as Ollama wants it: attached text goes into the words, pictures beside them."""
+    words, pictures = message["content"], []
+    for one in message.get("attached", []):
+        if "picture" in one:
+            pictures.append(one["picture"])
+        else:
+            words += f"\n\n# Attached file: {one['name']}\n\n````\n{one['text']}\n````"
+    return {"role": message["role"], "content": words, **({"images": pictures} if pictures else {})}
+
+
+def size(message):
+    """Roughly how many tokens a message takes."""
+    return len(message["content"]) // 3 + PICTURE_TOKENS * len(message.get("images", [])) + 10
+
+
+def fit(messages, context):
+    """The newest messages that fit in the AI's memory. Returns (messages for Ollama, how many old ones were left out)."""
+    room = context - min(REPLY_ROOM, context // 2) - len(SYSTEM) // 3
+    kept = []
+    for message in reversed([for_ollama(m) for m in messages]):
+        room -= size(message)
+        if room < 0:
+            break
+        kept.insert(0, message)
+    if not kept:
+        raise Unusable("This is more than the AI can read at once. Attach fewer or shorter files, or raise Memory in the Settings tab.")
+    while kept[0]["role"] != "user":
+        kept.pop(0)
+    return kept, len(messages) - len(kept)
+
+
+def pieces(content):
+    """Split an answer into ("text", words) and ("code", language, code) parts."""
+    parts, at = [], 0
+    for m in re.finditer(r"^[ \t]*(`{3,})([^\n`]*)\n(.*?)(?:^[ \t]*\1[ \t]*$|\Z)", content, re.S | re.M):
+        if content[at:m.start()].strip():
+            parts.append(("text", content[at:m.start()].strip("\n")))
+        parts.append(("code", m.group(2).strip(), m.group(3).rstrip("\n")))
+        at = m.end()
+    if content[at:].strip():
+        parts.append(("text", content[at:].strip("\n")))
+    return parts
+
+
+def suggested_name(language):
+    ending = {"python": ".py", "py": ".py", "gdscript": ".gd", "gd": ".gd", "javascript": ".js", "js": ".js", "html": ".html", "css": ".css",
+              "json": ".json", "c": ".c", "cpp": ".cpp", "c++": ".cpp", "java": ".java", "powershell": ".ps1", "bash": ".sh",
+              "markdown": ".md"}.get(language.lower().split(" ")[0] if language else "", ".txt")
+    return "program" + ending
+
+
+def save_chat(folder, chat):
+    folder.mkdir(exist_ok=True)
+    path = folder / f"{chat['id']}.json"
+    new = path.with_suffix(".new")
+    new.write_text(json.dumps(chat, ensure_ascii=False), encoding="utf-8")
+    os.replace(new, path)
+
+
+def load_chats(folder):
+    """All saved chats, newest first. A damaged file is left alone and not shown."""
+    found = []
+    for path in folder.glob("*.json"):
+        try:
+            chat = json.loads(path.read_text(encoding="utf-8"))
+            if chat["id"] == path.stem and isinstance(chat["messages"], list) and chat["title"] is not None:
+                found.append((path.stat().st_mtime, chat))
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    return [chat for _, chat in sorted(found, key=lambda one: one[0], reverse=True)]
+
+
+def request(url, payload=None, timeout=1800):
+    data = json.dumps(payload).encode() if payload is not None else None
+    return urllib.request.urlopen(urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"}), timeout=timeout)
+
+
+def models(url):
+    """{"gemma4:e4b": {"vision", "thinking", ...}, ...}"""
+    with request(url + "/api/tags", timeout=5) as r:
+        names = [m["name"] for m in json.loads(r.read()).get("models", [])]
+    found = {}
+    for name in sorted(names):
+        with request(url + "/api/show", {"model": name}, timeout=20) as r:
+            abilities = set(json.loads(r.read()).get("capabilities") or [])
+        if not abilities or "completion" in abilities:
+            found[name] = abilities
+    return found
+
+
+def talk(url, model, abilities, messages, context, say, stopped):
+    """Send the chat and hand over the answer as it is written: say("words", text), then say("done" or "error", text)."""
+    payload = {"model": model, "stream": True, "keep_alive": "5m", "messages": [{"role": "system", "content": SYSTEM}] + messages,
+               "options": {"num_ctx": context, "num_predict": min(REPLY_ROOM, context // 2)}}
+    if "thinking" in abilities:
+        payload["think"] = False
+    try:
+        with request(url + "/api/chat", payload) as response:
+            for line in response:
+                if stopped.is_set():
+                    return                  # closing the connection makes Ollama stop writing
+                chunk = json.loads(line)
+                if "error" in chunk:
+                    return say("error", f"The AI reported: {chunk['error']}")
+                words = chunk.get("message", {}).get("content", "")
+                if words:
+                    say("words", words)
+                if chunk.get("done"):
+                    return say("done", "The answer reached its longest length. Write \"go on\" for the rest."
+                               if chunk.get("done_reason") == "length" else "")
+        say("error", "The answer ended early.")
+    except urllib.error.HTTPError as e:
+        say("error", f"The AI couldn't answer ({e.code}): {e.read().decode(errors='replace')[:300]}")
+    except (OSError, ValueError) as e:
+        say("error", f"No answer from Ollama ({e}). Is it running?")
+
+
+CLIPBOARD = r"""
+Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+if ([Windows.Forms.Clipboard]::ContainsFileDropList()) { [Windows.Forms.Clipboard]::GetFileDropList() }
+elseif ([Windows.Forms.Clipboard]::ContainsImage()) { [Windows.Forms.Clipboard]::GetImage().Save($env:CHAT_PICTURE, [Drawing.Imaging.ImageFormat]::Png); $env:CHAT_PICTURE }
+"""
+
+
+def copied_files(folder):
+    """Files or a picture (such as a screenshot) on the Windows clipboard, as paths."""
+    if os.name != "nt":
+        return []
+    picture = Path(folder) / f"pasted_{time.strftime('%H%M%S')}.png"
+    done = subprocess.run(["powershell", "-NoProfile", "-STA", "-Command", CLIPBOARD], capture_output=True, text=True, encoding="utf-8",
+                          env={**os.environ, "CHAT_PICTURE": str(picture)}, stdin=subprocess.DEVNULL, timeout=20,
+                          creationflags=subprocess.CREATE_NO_WINDOW)
+    return [Path(line.strip()) for line in done.stdout.splitlines() if line.strip()]
+
+
+# ---------- the page ----------
+
+class ChatPage:
+    def __init__(self, parent, colours, sans, busy_jobs, folder=None):
+        self.c, self.sans, self.busy_jobs, self.folder = colours, sans, busy_jobs, folder or CHATS
+        self.frame = tk.Frame(parent, bg=colours["bg"])
+        self.attached, self.pictures, self.abilities = [], [], {}
+        self.chat, self.answer, self.stopped, self.round = None, None, None, 0
+        self.inbox = queue.Queue()
+        self.asked_busy = False
+        self.build()
+        self.new_chat()
+        self.fill_list()
+        self.look_for_models()
+        self.frame.after(80, self.tick)
+
+    def build(self):
+        bg, panel, text, dim = (self.c[k] for k in ("bg", "panel", "text", "dim"))
+        left = tk.Frame(self.frame, bg=bg, width=230)
+        left.pack(side="left", fill="y", padx=(0, 10))
+        left.pack_propagate(False)
+        ttk.Button(left, text="New chat", style="Accent.TButton", command=self.new_chat).pack(fill="x", pady=(0, 6))
+        ttk.Button(left, text="Delete this chat", command=self.delete_chat).pack(side="bottom", fill="x", pady=(6, 0))
+        self.list = tk.Listbox(left, bg=panel, fg=text, bd=0, highlightthickness=0, selectbackground="#3a4150", selectforeground=text,
+                               activestyle="none", exportselection=False, font=(self.sans, 10))
+        self.list.pack(fill="both", expand=True)
+        self.list.bind("<<ListboxSelect>>", lambda e: self.pick())
+
+        right = tk.Frame(self.frame, bg=bg)
+        right.pack(side="left", fill="both", expand=True)
+        top = tk.Frame(right, bg=bg)
+        top.pack(fill="x", pady=(0, 6))
+        tk.Label(top, text="AI:", bg=bg, fg=dim).pack(side="left")
+        self.model = ttk.Combobox(top, state="readonly", width=24)
+        self.model.pack(side="left", padx=8)
+        self.model.bind("<<ComboboxSelected>>", lambda e: self.show_ability())
+        self.note = tk.Label(top, bg=bg, fg=dim, anchor="w")
+        self.note.pack(side="left", fill="x", expand=True)
+
+        # From the bottom up, so the chat bar stays in view in a small window
+        bar = tk.Frame(right, bg=panel, padx=8, pady=8)
+        bar.pack(side="bottom", fill="x")
+        self.send_button = ttk.Button(bar, text="Send", style="Accent.TButton", command=self.send)
+        self.send_button.pack(side="right", anchor="s", padx=(8, 0))
+        ttk.Button(bar, text="Add files…", command=self.add_files).pack(side="left", anchor="s", padx=(0, 8))
+        self.entry = tk.Text(bar, height=4, bg=bg, fg=text, insertbackground=text, font=(self.sans, 11), wrap="word", bd=0, padx=8, pady=6,
+                             highlightthickness=1, highlightbackground="#3a4150", highlightcolor=self.c["accent"], undo=True)
+        self.entry.pack(side="left", fill="x", expand=True)
+        self.entry.bind("<Return>", self.enter)
+        self.entry.bind("<<Paste>>", self.paste)
+        self.chips = tk.Frame(right, bg=bg)
+        self.chips.pack(side="bottom", fill="x")
+
+        middle = tk.Frame(right, bg=bg)
+        middle.pack(fill="both", expand=True, pady=(0, 6))
+        self.view = tk.Text(middle, bg=panel, fg=text, font=(self.sans, 11), wrap="word", bd=0, padx=16, pady=10, highlightthickness=0,
+                            spacing2=2, spacing3=4, state="disabled", cursor="arrow")
+        scroll = ttk.Scrollbar(middle, command=self.view.yview)
+        self.view.configure(yscrollcommand=scroll.set)
+        scroll.pack(side="right", fill="y")
+        self.view.pack(fill="both", expand=True)
+        mono = "Consolas" if os.name == "nt" else "DejaVu Sans Mono"
+        self.view.tag_configure("you", font=(self.sans, 10, "bold"), foreground=self.c["accent"], spacing1=14)
+        self.view.tag_configure("ai", font=(self.sans, 10, "bold"), foreground=self.c["good"], spacing1=14)
+        self.view.tag_configure("dim", foreground=dim, font=(self.sans, 10))
+        self.view.tag_configure("bad", foreground=self.c["bad"])
+        self.view.tag_configure("head", font=(self.sans, 12, "bold"), spacing1=6)
+        self.view.tag_configure("bold", font=(self.sans, 11, "bold"))
+        self.view.tag_configure("inline", font=(mono, 10), background="#1b1e24")
+        self.view.tag_configure("code", font=(mono, 10), background="#1b1e24", lmargin1=12, lmargin2=12, spacing2=0, spacing3=0, wrap="char")
+        self.view.tag_raise("sel")
+
+    # ----- which AI -----
+
+    def settings(self):
+        s = settings_tab.read_settings(settings_tab.SETTINGS)
+        context = s.get("context_size", "32768")
+        return s.get("ollama_url", settings_tab.ADDRESS).rstrip("/"), int(context) if context.isdigit() else 32768, s.get("model", "")
+
+    def look_for_models(self):
+        url = self.settings()[0]
+
+        def work():
+            try:
+                self.inbox.put((None, "models", models(url)))
+            except Exception as e:
+                self.inbox.put((None, "no models", str(e)))
+        threading.Thread(target=work, daemon=True).start()
+
+    def show_ability(self):
+        if not self.model.get():
+            return
+        self.note.configure(fg=self.c["dim"], text="Reads text files and pictures. Runs on your own AI." if "vision" in self.abilities.get(self.model.get(), ())
+                            else "Reads text files, but can't see pictures. Runs on your own AI.")
+
+    def say(self, words, colour="dim"):
+        self.note.configure(text=words, fg=self.c[colour])
+
+    # ----- the list of chats -----
+
+    def fill_list(self):
+        self.chats = load_chats(self.folder)
+        self.list.delete(0, "end")
+        for i, chat in enumerate(self.chats):
+            self.list.insert("end", " " + chat["title"])
+            if chat["id"] == self.chat["id"]:
+                self.list.selection_set(i)
+
+    def new_chat(self):
+        self.stop()
+        self.chat = {"id": f"{time.strftime('%Y%m%d_%H%M%S')}_{time.time_ns() % 1000000:06d}", "title": "", "messages": []}
+        self.list.selection_clear(0, "end")
+        self.show_chat()
+        self.entry.focus_set()
+
+    def pick(self):
+        chosen = self.list.curselection()
+        if chosen and self.chats[chosen[0]]["id"] != self.chat["id"]:
+            wanted = self.chats[chosen[0]]["id"]
+            self.stop()
+            self.chat = next(c for c in load_chats(self.folder) if c["id"] == wanted)
+            self.fill_list()
+            self.show_chat()
+
+    def delete_chat(self):
+        if not self.chat["messages"]:
+            return
+        if messagebox.askyesno("Delete this chat", f"Delete \"{self.chat['title']}\" for good?\n\nThe files you attached stay where they are; "
+                                                   "only the chat's own copies go."):
+            self.stop()
+            (self.folder / f"{self.chat['id']}.json").unlink(missing_ok=True)
+            self.new_chat()
+            self.fill_list()
+
+    # ----- showing the chat -----
+
+    def show_chat(self):
+        self.pictures = []
+        self.view.configure(state="normal")
+        self.view.delete("1.0", "end")
+        if not self.chat["messages"]:
+            self.view.insert("end", "What would you like to talk about?\n", "head")
+            self.view.insert("end", "Ask a question, or add a program or a picture and ask about it.\n"
+                                    "Enter sends. Shift+Enter starts a new line. Ctrl+V also pastes screenshots and copied files.\n", "dim")
+        for message in self.chat["messages"]:
+            self.show_message(message)
+        self.view.configure(state="disabled")
+        self.view.see("end")
+
+    def show_message(self, message):
+        yours = message["role"] == "user"
+        self.view.insert("end", "You\n" if yours else f"{message.get('model', 'AI')}\n", "you" if yours else "ai")
+        for one in message.get("attached", []):
+            picture = self.small_picture(one) if one["name"].lower().endswith(".png") else None
+            if picture:
+                self.view.image_create("end", image=picture, pady=4)
+                self.view.insert("end", "\n")
+            self.view.insert("end", f"📎 {one['name']}\n", "dim")
+        if yours:
+            self.view.insert("end", message["content"] + "\n")
+        else:
+            self.show_answer(message["content"])
+        if message.get("note"):
+            self.view.insert("end", message["note"] + "\n", "dim")
+
+    def small_picture(self, one):
+        try:
+            picture = tk.PhotoImage(data=one["picture"])
+        except (tk.TclError, KeyError):
+            return None
+        times = max(1, -(-picture.width() // 360), -(-picture.height() // 240))
+        picture = picture.subsample(times) if times > 1 else picture
+        self.pictures.append(picture)            # Tk forgets a picture that nobody holds on to
+        return picture
+
+    def show_answer(self, content):
+        for part in pieces(content):
+            if part[0] == "code":
+                _, language, code = part
+                row = tk.Frame(self.view, bg="#1b1e24")
+                tk.Label(row, text=language or "code", bg="#1b1e24", fg=self.c["dim"], font=(self.sans, 9)).pack(side="left", padx=(4, 10))
+                ttk.Button(row, text="Copy", command=lambda c=code: self.copy(c)).pack(side="left", padx=2, pady=2)
+                ttk.Button(row, text="Save as…", command=lambda c=code, l=language: self.save_code(c, l)).pack(side="left", padx=2, pady=2)
+                self.view.window_create("end", window=row, pady=4)
+                self.view.insert("end", "\n")
+                self.view.insert("end", code + "\n", "code")
+                continue
+            for line in part[1].split("\n"):
+                head = re.match(r"#{1,6}\s+(.*)", line)
+                if head:
+                    self.view.insert("end", head.group(1).replace("**", "") + "\n", "head")
+                    continue
+                line = re.sub(r"^(\s*)[*-]\s+", r"\1•  ", line)
+                for bit in re.split(r"(\*\*[^*\n]+\*\*|`[^`\n]+`)", line):
+                    if len(bit) > 4 and bit.startswith("**") and bit.endswith("**"):
+                        self.view.insert("end", bit[2:-2], "bold")
+                    elif len(bit) > 2 and bit.startswith("`") and bit.endswith("`"):
+                        self.view.insert("end", bit[1:-1], "inline")
+                    else:
+                        self.view.insert("end", bit)
+                self.view.insert("end", "\n")
+
+    def copy(self, words):
+        self.frame.clipboard_clear()
+        self.frame.clipboard_append(words)
+        self.say("Copied.", "good")
+
+    def save_code(self, code, language):
+        path = filedialog.asksaveasfilename(parent=self.frame, title="Save the code", initialfile=suggested_name(language))
+        if path:
+            try:
+                Path(path).write_text(code + "\n", encoding="utf-8")
+                self.say(f"Saved {Path(path).name}.", "good")
+            except OSError as e:
+                messagebox.showerror("Save the code", f"Couldn't save: {e}")
+
+    # ----- attachments -----
+
+    def add_files(self):
+        self.attach(filedialog.askopenfilenames(parent=self.frame, title="Add files or pictures", filetypes=[
+            ("All files", "*.*"), ("Pictures", "*.png *.jpg *.jpeg"), ("Programs and text", "*.py *.gd *.js *.html *.css *.json *.txt *.md *.c *.cpp *.java *.log")]))
+
+    def attach(self, paths):
+        trouble = []
+        for path in paths:
+            try:
+                self.attached.append(read_attachment(path))
+            except Unusable as e:
+                trouble.append(str(e))
+        self.show_chips()
+        if trouble:
+            messagebox.showinfo("Add files", "\n\n".join(trouble))
+
+    def show_chips(self):
+        for old in self.chips.winfo_children():
+            old.destroy()
+        for i, one in enumerate(self.attached):
+            name = one["name"] if len(one["name"]) < 28 else one["name"][:25] + "…"
+            ttk.Button(self.chips, text=f"📎 {name}  ✕", command=lambda i=i: (self.attached.pop(i), self.show_chips())).grid(
+                row=i // 4, column=i % 4, padx=(0, 6), pady=(0, 6), sticky="w")
+        if not self.attached:
+            self.chips.configure(height=1)
+
+    def paste(self, _event=None):
+        try:
+            self.frame.clipboard_get()
+            return None                          # words: the box pastes them itself
+        except tk.TclError:
+            pass
+
+        def work():
+            try:
+                with tempfile.TemporaryDirectory(prefix="specialists_paste_") as folder:
+                    found, trouble = [], []
+                    for path in copied_files(folder):
+                        try:
+                            found.append(read_attachment(path))
+                        except Unusable as e:
+                            trouble.append(str(e))
+                self.inbox.put((None, "pasted", (found, trouble)))
+            except (OSError, subprocess.SubprocessError) as e:
+                self.inbox.put((None, "pasted", ([], [f"Couldn't paste that ({e}).",])))
+        threading.Thread(target=work, daemon=True).start()
+        return "break"
+
+    # ----- talking -----
+
+    def enter(self, event):
+        if event.state & 1:                      # Shift: a new line
+            return None
+        self.send()
+        return "break"
+
+    def send(self):
+        if self.answer is not None:
+            self.stop()
+            return
+        words, model = self.entry.get("1.0", "end").strip(), self.model.get()
+        if not words and not self.attached:
+            return
+        if not model:
+            self.say("No AI found. Start Ollama; this looks again by itself.", "bad")
+            self.look_for_models()
+            return
+        message = {"role": "user", "content": words or "Please look at what I attached.", "attached": self.attached}
+        pictures = any("picture" in a for m in self.chat["messages"] + [message] for a in m.get("attached", []))
+        if pictures and self.abilities.get(model) and "vision" not in self.abilities[model]:
+            able = [n for n, a in self.abilities.items() if "vision" in a]
+            messagebox.showinfo("Pictures", f"{model} can't see pictures, and there is one in this chat."
+                                + (f"\n\nChoose one of these instead: {', '.join(able)}" if able else ""))
+            return
+        url, context, _ = self.settings()
+        try:
+            ready, left_out = fit(self.chat["messages"] + [message], context)
+        except Unusable as e:
+            messagebox.showinfo("Too much at once", str(e))
+            return
+        busy = self.busy_jobs()
+        if busy and not self.asked_busy:
+            if not messagebox.askyesno("The AI is busy building", f"The AI is working on {', '.join(busy)}.\n\nChatting now slows that down, and your answer "
+                                                                  "may be cut off when the next building step starts. Chat anyway?"):
+                return
+            self.asked_busy = True
+        self.chat["title"] = self.chat["title"] or " ".join(message["content"].split())[:40]
+        self.chat["messages"].append(message)
+        save_chat(self.folder, self.chat)
+        self.attached = []
+        self.show_chips()
+        self.entry.delete("1.0", "end")
+        self.fill_list()
+        self.show_chat()
+        self.answer, self.stopped, self.round = "", threading.Event(), self.round + 1
+        self.writing_model, number = model, self.round
+        self.view.configure(state="normal")
+        self.view.insert("end", f"{model}\n", "ai")
+        self.view.mark_set("answer", "end-1c")
+        self.view.mark_gravity("answer", "left")
+        self.view.configure(state="disabled")
+        self.view.see("end")
+        self.send_button.configure(text="Stop")
+        self.say("Thinking… The first answer takes longer while the AI loads."
+                 + (f" ({left_out} old messages no longer fit.)" if left_out else ""))
+        threading.Thread(target=talk, daemon=True, args=(url, model, self.abilities.get(model, set()), ready, context,
+                                                         lambda kind, text: self.inbox.put((number, kind, text)), self.stopped)).start()
+
+    def stop(self):
+        if self.answer is not None:
+            self.stopped.set()
+            self.finish("(You stopped this answer.)")
+
+    def finish(self, note="", trouble=False):
+        """Keep the answer, and show it again with its code blocks."""
+        content, self.answer = self.answer, None
+        self.round += 1                          # whatever still comes in belongs to the past
+        if content.strip():
+            self.chat["messages"].append({"role": "assistant", "content": content, "model": self.writing_model, **({"note": note} if note else {})})
+            save_chat(self.folder, self.chat)
+        self.send_button.configure(text="Send")
+        self.show_chat()
+        if trouble or (note and not content.strip()):
+            self.say(note, "bad" if trouble else "dim")
+        else:
+            self.show_ability()
+
+    def tick(self):
+        try:
+            words = ""
+            while True:
+                try:
+                    number, kind, more = self.inbox.get_nowait()
+                except queue.Empty:
+                    break
+                if kind == "models":
+                    self.abilities = more
+                    self.model["values"] = list(more)
+                    if self.model.get() not in more:
+                        main = self.settings()[2]
+                        self.model.set(main if main in more else next(iter(more), ""))
+                    self.show_ability()
+                elif kind == "no models":
+                    self.say("Ollama doesn't answer. Start it, then press Send to look again.", "bad")
+                elif kind == "pasted":
+                    self.attached += more[0]
+                    self.show_chips()
+                    if more[1]:
+                        messagebox.showinfo("Paste", "\n\n".join(more[1]))
+                elif number == self.round and self.answer is not None:
+                    if kind == "words":
+                        self.answer += more
+                        words += more
+                    else:
+                        words = ""
+                        self.finish(more, kind == "error")
+            if words and self.answer is not None:
+                at_end = self.view.yview()[1] > 0.98
+                self.view.configure(state="normal")
+                self.view.insert("end", words)
+                self.view.configure(state="disabled")
+                if at_end:
+                    self.view.see("end")
+                self.say("Writing…")
+        finally:
+            self.frame.after(80, self.tick)
