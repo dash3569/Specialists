@@ -18,6 +18,7 @@ import urllib.request
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
+import rulebook
 import settings_tab
 
 HOME = Path(__file__).resolve().parent
@@ -38,6 +39,13 @@ BUILD_ASK = ("Now write the request for the team that will build this game, from
              "how scoring and difficulty work, how it ends, and the look (colours, style). Use what I chose; where we didn't "
              "decide something, pick something simple and say it. Plain sentences, no code, no headings.\n\n"
              "Answer in exactly this form:\nNAME: a short job name with letters, numbers and _ only\nREQUEST:\nthe request")
+
+
+BOOK_ASK = ("# Pages from the {title} rule book\n\nThese pages were looked up in the book's index for my question. Answer from "
+            "them: say what the rules are, and name the page you found it on (\"page 129\"). If these pages don't answer it, "
+            "say so plainly and suggest other words I could ask with. Don't make up rules. When the answer needs numbers from a table, "
+            "first copy the table rows you use exactly as they are written below (each value is named by its column, for "
+            "example \"3: 4\" is the value in column 3), then give the value from the column that fits my question.\n\n{pages}\n\n# My question\n\n")
 
 
 class Unusable(Exception):
@@ -75,9 +83,15 @@ def read_attachment(path):
     return {"name": path.name, "text": text}
 
 
-def for_ollama(message):
-    """One saved message as Ollama wants it: attached text goes into the words, pictures beside them."""
+def for_ollama(message, newest=False):
+    """One saved message as Ollama wants it: attached text goes into the words, pictures beside them.
+    The rule book pages looked up for a question go only with the newest one, so old pages don't fill the AI's memory."""
     words, pictures = message["content"], []
+    looked_up = message.get("book")
+    if newest and looked_up and rulebook.book():
+        book = rulebook.book()
+        pages = [p for p in looked_up["pages"] if p in book.pages]
+        words = BOOK_ASK.format(title=book.title, pages=book.text_for(pages)) + words
     for one in message.get("attached", []):
         if "picture" in one:
             pictures.append(one["picture"])
@@ -95,7 +109,7 @@ def fit(messages, context):
     """The newest messages that fit in the AI's memory. Returns (messages for Ollama, how many old ones were left out)."""
     room = context - min(REPLY_ROOM, context // 2) - len(SYSTEM) // 3
     kept = []
-    for message in reversed([for_ollama(m) for m in messages]):
+    for message in reversed([for_ollama(m, i == len(messages) - 1) for i, m in enumerate(messages)]):
         room -= size(message)
         if room < 0:
             break
@@ -276,6 +290,10 @@ class ChatPage:
         self.model = ttk.Combobox(top, state="readonly", width=24)
         self.model.pack(side="left", padx=8)
         self.model.bind("<<ComboboxSelected>>", lambda e: self.show_ability())
+        self.use_book = tk.BooleanVar(value=False)
+        if rulebook.BOOK.exists():
+            tk.Checkbutton(top, text="Rule book: OSRIC", variable=self.use_book, bg=bg, fg=text, selectcolor=panel, activebackground=bg,
+                           activeforeground=text, command=self.book_switched).pack(side="right")
         self.note = tk.Label(top, bg=bg, fg=dim, anchor="w")
         self.note.pack(side="left", fill="x", expand=True)
 
@@ -337,6 +355,12 @@ class ChatPage:
             return
         self.note.configure(fg=self.c["dim"], text="Reads text files and pictures. Runs on your own AI." if "vision" in self.abilities.get(self.model.get(), ())
                             else "Reads text files, but can't see pictures. Runs on your own AI.")
+
+    def book_switched(self):
+        if self.use_book.get():
+            self.say("Questions now go with the pages the book's index points to. The answer names its pages.")
+        else:
+            self.show_ability()
 
     def say(self, words, colour="dim"):
         self.note.configure(text=words, fg=self.c[colour])
@@ -403,10 +427,30 @@ class ChatPage:
             self.view.insert("end", f"📎 {one['name']}\n", "dim")
         if yours:
             self.view.insert("end", message["content"] + "\n")
+            if message.get("book"):
+                self.show_book(message["book"])
         else:
             self.show_answer(message["content"])
         if message.get("note"):
             self.view.insert("end", message["note"] + "\n", "dim")
+
+    def show_book(self, looked_up):
+        found = f" ({looked_up['found']})" if looked_up.get("found") else " (by its words: the index had nothing)"
+        self.view.insert("end", f"📖 Looked up in OSRIC: page{'s' if len(looked_up['pages']) > 1 else ''} "
+                                f"{', '.join(map(str, looked_up['pages']))}{found}\n", "dim")
+        book = rulebook.book()
+        pdf = rulebook.BOOK.parent / book.pdf if book and book.pdf else None
+        if pdf and pdf.exists():
+            row = tk.Frame(self.view, bg=self.c["panel"])
+            for page in looked_up["pages"]:
+                ttk.Button(row, text=f"Open page {page}", command=lambda p=page: self.open_page(pdf, p + book.offset)).pack(side="left", padx=(0, 4))
+            self.view.window_create("end", window=row, pady=2)
+            self.view.insert("end", "\n")
+
+    def open_page(self, pdf, pdf_page):
+        """The PDF at that page, in the web browser (browsers jump to #page=N; most PDF programs ignore it)."""
+        import webbrowser
+        webbrowser.open(pdf.resolve().as_uri() + f"#page={pdf_page}")
 
     def small_picture(self, one):
         try:
@@ -529,6 +573,10 @@ class ChatPage:
             self.look_for_models()
             return
         message = {"role": "user", "content": words or "Please look at what I attached.", "attached": self.attached}
+        if self.use_book.get() and words and rulebook.book():
+            pages, found = rulebook.book().look_up(words)
+            if pages:
+                message["book"] = {"pages": pages, "found": found}
         pictures = any("picture" in a for m in self.chat["messages"] + [message] for a in m.get("attached", []))
         if pictures and self.abilities.get(model) and "vision" not in self.abilities[model]:
             able = [n for n, a in self.abilities.items() if "vision" in a]

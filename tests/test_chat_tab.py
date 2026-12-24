@@ -189,6 +189,34 @@ class Chat(unittest.TestCase):
         finally:
             root.destroy()
 
+    @unittest.skipUnless(C.rulebook.book(), "no book.json")
+    def test_rule_book(self):
+        root = tk.Tk()
+        try:
+            window = W.Window(root)
+            window.switch("chat")
+            page = window.chat
+            self.until(root, lambda: page.model.get() == "seer")
+            page.use_book.set(True)
+            page.entry.insert("1.0", "How much damage does fireball do?")
+            page.send()
+            self.until(root, lambda: page.answer is None)
+            sent = Ollama.asked[-1]["messages"][-1]["content"]
+            self.assertIn("Pages from the OSRIC rule book", sent)
+            self.assertIn("## Page 82", sent)
+            saved = C.load_chats(C.CHATS)[0]["messages"][0]
+            self.assertIn(82, saved["book"]["pages"])
+            self.assertNotIn("## Page", saved["content"])           # the chat keeps the question, not the pages
+            self.assertIn("Looked up in OSRIC", page.view.get("1.0", "end"))
+            page.use_book.set(False)
+            page.entry.insert("1.0", "Thanks!")
+            page.send()
+            self.until(root, lambda: page.answer is None)
+            messages = Ollama.asked[-1]["messages"]
+            self.assertNotIn("## Page", json.dumps(messages))        # old pages don't go again
+        finally:
+            root.destroy()
+
     def test_reading_the_request(self):
         self.assertEqual(C.build_request(REQUEST_ANSWER)[0], "lantern_run")
         self.assertTrue(C.build_request(REQUEST_ANSWER)[1].startswith("A small lantern"))

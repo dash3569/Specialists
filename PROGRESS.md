@@ -60,6 +60,14 @@ problem that wasn't there. `tools/harness.py` now counts only shapes that really
 request and a job name from the conversation (`BUILD_ASK`, `build_request`, one answer, not streamed), then opens the usual
 New game window filled in on the jobs side (`build_from_chat`; a taken name gets _2). Nothing starts until the owner presses
 Start, and the request isn't added to the chat. Tests: `test_build_this`, `test_reading_the_request` in `tests/test_chat_tab.py`.
+**OSRIC rule book in the chat (2026-12-24, owner asked, using the book's index):** `tools/make_rulebook.py` (needs pdftotext;
+run only if the PDF changes) writes `references/osric/book.json`: the text of each printed page (PDF page = printed + 12),
+tables row by row with each value named by its column ("3: 4"), and a lookup list from the book's index, index of tables
+and contents lists. `rulebook.py` finds up to 4 pages for a question (index entries, rare words count more; plain word search
+only when the index has nothing). The chat's "Rule book: OSRIC" switch sends those pages with the newest question only and
+shows "Looked up in OSRIC: pages ..." with Open page buttons (only where the PDF exists; it isn't in git). Tested with the 35b
+model: the rules were right; table numbers were wrong until the AI was told to copy the rows it uses first. An answer takes
+about 5-9 minutes (3 minutes before the first words). Tests: `tests/test_rulebook.py`, `test_rule_book` in test_chat_tab.
 **Practice runs with the 35b model (started 2026-12-24 noon, Claude, the owner asked):** model `hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-IQ4_NL` (18 GB, fits in memory; the owner chose it over qwen4:35b-a3b, 36 GB), settings in `~/specialists_model_test/settings_35b.txt`, until 07:30 on 2026-12-25. `tools/practice.py` now takes `--prefix`, so these jobs are `practice35_*` and never carry on the 4B model's `practice_*` jobs (test: `tests/test_practice.py`). Log: `~/specialists_model_test/practice35_2026-12-24.log`. Stop early by making a file `STOP_PRACTICE` in the Specialists folder.
 **Next step:** nothing is left to build: every milestone is done. The owner plays it, and we fix what they find. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
 first, so ask now and then how hard it feels, and fix what they find.

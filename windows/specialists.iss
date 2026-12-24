@@ -30,6 +30,8 @@ Source: "..\specialists.py"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\specialists_window.py"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\settings_tab.py"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\chat_tab.py"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\rulebook.py"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\references\osric\book.json"; DestDir: "{app}\references\osric"; Flags: ignoreversion
 Source: "..\story_maker.py"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\README.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\specialists_icon.png"; DestDir: "{app}"; Flags: ignoreversion
