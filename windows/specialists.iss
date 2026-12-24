@@ -40,6 +40,9 @@ Source: "..\tools\harness.py"; DestDir: "{app}\tools"; Flags: ignoreversion
 Source: "..\tools\codecheck.py"; DestDir: "{app}\tools"; Flags: ignoreversion
 Source: "..\tools\soundkit.py"; DestDir: "{app}\tools"; Flags: ignoreversion
 Source: "..\tools\check_game.py"; DestDir: "{app}\tools"; Flags: ignoreversion
+Source: "..\tools\checker.py"; DestDir: "{app}\tools"; Flags: ignoreversion
+Source: "..\tools\teaching.py"; DestDir: "{app}\tools"; Flags: ignoreversion
+Source: "..\examples\tkinter\*"; DestDir: "{app}\examples\tkinter"; Flags: ignoreversion
 Source: "..\jobs\trouble_at_millbrook\world.md"; DestDir: "{app}\jobs\trouble_at_millbrook"; Flags: ignoreversion
 Source: "setup.ps1"; DestDir: "{app}\windows"; Flags: ignoreversion
 Source: "specialists.ico"; DestDir: "{app}\windows"; Flags: ignoreversion
@@ -48,6 +51,7 @@ Source: "specialists.ico"; DestDir: "{app}\windows"; Flags: ignoreversion
 Name: "{app}\jobs"
 Name: "{app}\requests"
 Name: "{app}\logs"
+Name: "{app}\training"
 
 [Icons]
 Name: "{userprograms}\Specialists setup (Python, Ollama, models)"; Filename: "powershell.exe"; \
