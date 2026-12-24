@@ -21,6 +21,8 @@ import specialists_window as W  # noqa: E402
 
 PNG = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==")
 ANSWER = "Here **you** go:\n\n```python\nprint('hi')\n```\nDone."
+REQUEST_ANSWER = ("NAME: Lantern Run!\nREQUEST:\nA small lantern floats through a dark cave. The arrow keys move it. "
+                  "Collect sparks for 10 points each; the cave speeds up every 30 seconds. Touching a wall ends the game.")
 
 
 class Ollama(BaseHTTPRequestHandler):
@@ -44,6 +46,8 @@ class Ollama(BaseHTTPRequestHandler):
         if self.path == "/api/show":
             return self.reply({"capabilities": ["completion"] + (["vision", "thinking"] if body["model"] == "seer" else [])})
         Ollama.asked.append(body)
+        if body.get("stream") is False:
+            return self.reply({"message": {"role": "assistant", "content": REQUEST_ANSWER}, "done": True})
         if Ollama.slow:
             self.send_response(200)
             self.end_headers()
@@ -145,6 +149,51 @@ class Chat(unittest.TestCase):
             self.assertFalse(page.entry.winfo_ismapped())
         finally:
             root.destroy()
+
+    def test_build_this(self):
+        root = tk.Tk()
+        try:
+            window = W.Window(root)
+            started = []
+            window.launch = lambda name, *args: started.append(args) or True
+            (W.JOBS / "lantern_run").mkdir()                     # the name is taken: it gets a number
+            window.switch("chat")
+            page = window.chat
+            self.until(root, lambda: page.model.get() == "seer")
+            page.build_this()                                    # nothing talked about yet
+            self.assertIn("First talk", self.said[-1])
+            self.assertEqual(Ollama.asked, [])
+            page.entry.insert("1.0", "I want a cave game with a lantern.")
+            page.send()
+            self.until(root, lambda: page.answer is None)
+            page.build_this()
+            self.assertEqual(str(page.build_button.cget("state")), "disabled")
+            dialogs = lambda: [w for w in root.winfo_children() if isinstance(w, tk.Toplevel)]
+            self.until(root, lambda: dialogs())
+            asked = Ollama.asked[-1]
+            self.assertIn("I want a cave game", json.dumps(asked["messages"]))
+            self.assertIn("NAME:", asked["messages"][-1]["content"])
+            dialog = dialogs()[0]
+            text = [w for w in dialog.winfo_children() if isinstance(w, tk.Text)]
+            text = text[0] if text else next(w for f in dialog.winfo_children() for w in f.winfo_children() if isinstance(w, tk.Text))
+            written = text.get("1.0", "end")
+            self.assertTrue(written.startswith("Create a ... game in Python using tkinter"), written)
+            self.assertIn("A small lantern floats", written)
+            self.assertNotIn("NAME", written)
+            entry = next(w for f in dialog.winfo_children() for w in [f, *f.winfo_children()] if isinstance(w, tk.Entry))
+            self.assertEqual(entry.get(), "lantern_run_2")
+            self.assertTrue(window.tree.winfo_ismapped())
+            self.assertEqual(started, [])                         # nothing starts until Start is pressed
+            self.assertEqual(str(page.build_button.cget("state")), "normal")
+            self.assertEqual(len(C.load_chats(C.CHATS)[0]["messages"]), 2)   # the request isn't added to the chat
+        finally:
+            root.destroy()
+
+    def test_reading_the_request(self):
+        self.assertEqual(C.build_request(REQUEST_ANSWER)[0], "lantern_run")
+        self.assertTrue(C.build_request(REQUEST_ANSWER)[1].startswith("A small lantern"))
+        self.assertEqual(C.build_request("**NAME:** star-fall\n**REQUEST:** Stars fall."), ("star_fall", "Stars fall."))
+        self.assertEqual(C.build_request("Just a description."), ("", "Just a description."))
 
     def test_long_chats_and_files(self):
         old = [{"role": r, "content": f"{n} " + "x" * 9000} for n in range(20) for r in ("user", "assistant")]

@@ -33,6 +33,13 @@ SYSTEM = ("You are a friendly, helpful assistant in a chat window on the user's 
           "When you aren't sure, say so.")
 
 
+BUILD_ASK = ("Now write the request for the team that will build this game, from everything we said in this chat. "
+             "Describe it rather than naming an existing game. Say: what the player sees and does, the controls, the rules, "
+             "how scoring and difficulty work, how it ends, and the look (colours, style). Use what I chose; where we didn't "
+             "decide something, pick something simple and say it. Plain sentences, no code, no headings.\n\n"
+             "Answer in exactly this form:\nNAME: a short job name with letters, numbers and _ only\nREQUEST:\nthe request")
+
+
 class Unusable(Exception):
     """An attachment or message that can't be sent, with the reason in plain words."""
 
@@ -205,11 +212,38 @@ def copied_files(folder):
     return [Path(line.strip()) for line in done.stdout.splitlines() if line.strip()]
 
 
+def build_request(answer):
+    """The job name and request from the AI's answer to BUILD_ASK: (name, request). The name may be ""."""
+    name = re.search(r"^\W*NAME\W*:\W*(.+)$", answer, re.M | re.I)
+    body = re.split(r"^\W*REQUEST\W*:[\s*_]*", answer, maxsplit=1, flags=re.M | re.I)
+    request = (body[1] if len(body) > 1 else re.sub(r"^\W*NAME\W*:.*$", "", answer, flags=re.M | re.I)).strip()
+    clean = re.sub(r"[^A-Za-z0-9_]", "", re.sub(r"[\s-]+", "_", name.group(1).strip())).strip("_").lower()[:30] if name else ""
+    return clean, request
+
+
+def ask_once(url, model, abilities, messages, context, timeout=1800):
+    """One whole answer, not streamed. Raises OSError or ValueError with a reason when there is none."""
+    payload = {"model": model, "stream": False, "keep_alive": "5m", "messages": [{"role": "system", "content": SYSTEM}] + messages,
+               "options": {"num_ctx": context, "num_predict": min(REPLY_ROOM, context // 2)}}
+    if "thinking" in abilities:
+        payload["think"] = False
+    try:
+        with request(url + "/api/chat", payload, timeout) as response:
+            data = json.loads(response.read())
+    except urllib.error.HTTPError as e:
+        raise OSError(f"the AI couldn't answer ({e.code})") from e
+    if "error" in data:
+        raise ValueError(data["error"])
+    return data.get("message", {}).get("content", "")
+
+
 # ---------- the page ----------
 
 class ChatPage:
-    def __init__(self, parent, colours, sans, busy_jobs, folder=None):
+    def __init__(self, parent, colours, sans, busy_jobs, folder=None, on_build=None):
+        """on_build(name, request) opens the New game window with them filled in (the "Build this" button)."""
         self.c, self.sans, self.busy_jobs, self.folder = colours, sans, busy_jobs, folder or CHATS
+        self.on_build, self.building = on_build, False
         self.frame = tk.Frame(parent, bg=colours["bg"])
         self.attached, self.pictures, self.abilities = [], [], {}
         self.chat, self.answer, self.stopped, self.round = None, None, None, 0
@@ -250,6 +284,9 @@ class ChatPage:
         bar.pack(side="bottom", fill="x")
         self.send_button = ttk.Button(bar, text="Send", style="Accent.TButton", command=self.send)
         self.send_button.pack(side="right", anchor="s", padx=(8, 0))
+        if self.on_build:
+            self.build_button = ttk.Button(bar, text="Build this…", command=self.build_this)
+            self.build_button.pack(side="right", anchor="s", padx=(8, 0))
         ttk.Button(bar, text="Add files…", command=self.add_files).pack(side="left", anchor="s", padx=(0, 8))
         self.entry = tk.Text(bar, height=4, bg=bg, fg=text, insertbackground=text, font=(self.sans, 11), wrap="word", bd=0, padx=8, pady=6,
                              highlightthickness=1, highlightbackground="#3a4150", highlightcolor=self.c["accent"], undo=True)
@@ -533,6 +570,48 @@ class ChatPage:
         threading.Thread(target=talk, daemon=True, args=(url, model, self.abilities.get(model, set()), ready, context,
                                                          lambda kind, text: inbox.put((number, kind, text)), self.stopped)).start()
 
+    def build_this(self):
+        """Ask the AI to turn this chat into a build request, then open the New game window with it to check."""
+        if self.building:
+            return
+        if self.answer is not None:
+            self.say("Wait for the answer to finish, then press Build this.", "bad")
+            return
+        if not any(m["role"] == "assistant" for m in self.chat["messages"]):
+            messagebox.showinfo("Build this", "First talk with the AI about the game you want: how it plays, the controls, "
+                                              "the look. Then press Build this, and it writes the request for the builders.")
+            return
+        model = self.model.get()
+        if not model:
+            self.say("No AI found. Start Ollama; this looks again by itself.", "bad")
+            return
+        url, context, _ = self.settings()
+        try:
+            ready, _ = fit(self.chat["messages"] + [{"role": "user", "content": BUILD_ASK}], context)
+        except Unusable as e:
+            messagebox.showinfo("Too much at once", str(e))
+            return
+        self.building = True
+        self.build_button.configure(text="Writing the request…", state="disabled")
+        self.say("Writing a build request from this chat. You can check and change it before anything starts.")
+        inbox, abilities = self.inbox, self.abilities.get(model, set())
+
+        def work():
+            try:
+                inbox.put((None, "request", build_request(ask_once(url, model, abilities, ready, context))))
+            except (OSError, ValueError) as e:
+                inbox.put((None, "no request", str(e)))
+        threading.Thread(target=work, daemon=True).start()
+
+    def request_written(self, result, trouble=None):
+        self.building = False
+        self.build_button.configure(text="Build this…", state="normal")
+        if trouble or not result[1].strip():
+            self.say(f"No request came back ({trouble or 'the answer was empty'}). Try again.", "bad")
+            return
+        self.show_ability()
+        self.on_build(*result)
+
     def stop(self):
         if self.answer is not None:
             self.stopped.set()
@@ -574,6 +653,10 @@ class ChatPage:
                         main = self.settings()[2]
                         self.model.set(main if main in more else next(iter(more), ""))
                     self.show_ability()
+                elif kind == "request":
+                    self.request_written(more)
+                elif kind == "no request":
+                    self.request_written(("", ""), more)
                 elif kind == "no models":
                     self.say("Ollama doesn't answer. Start it, then press Send to look again.", "bad")
                 elif kind == "pasted":

@@ -549,7 +549,8 @@ class Window:
         self.settings = SettingsTab(self.tabs, {"bg": BG, "panel": PANEL, "text": TEXT, "dim": DIM, "accent": ACCENT, "good": GOOD, "bad": BAD, "warn": WARN})
         self.tabs.bind("<<NotebookTabChanged>>", lambda e: self.show_job(force=True))
         self.enable(None, None)
-        self.chat = ChatPage(self.root, {"bg": BG, "panel": PANEL, "text": TEXT, "dim": DIM, "accent": ACCENT, "good": GOOD, "bad": BAD}, SANS, running_jobs)
+        self.chat = ChatPage(self.root, {"bg": BG, "panel": PANEL, "text": TEXT, "dim": DIM, "accent": ACCENT, "good": GOOD, "bad": BAD}, SANS, running_jobs,
+                             on_build=self.build_from_chat)
         self.switch("build")
 
     def switch(self, mode):
@@ -1019,7 +1020,15 @@ class Window:
                 self.tabs.select(0)
         dialog.add_buttons("Send to the fixer", send)
 
-    def new_job(self):
+    def build_from_chat(self, name, request):
+        """The chat's "Build this": the New game window, filled in, on the jobs side. Nothing starts until Start is pressed."""
+        self.switch("build")
+        while name and (JOBS / name).exists():
+            stem, _, number = name.rpartition("_")
+            name = f"{stem}_{int(number) + 1}" if stem and number.isdigit() else f"{name}_2"
+        self.new_job(request, name)
+
+    def new_job(self, request="", name=""):
         dialog = self.dialog("New game", "Describe the game. Say how it's controlled, the rules, how scoring "
                                          "and difficulty work, and how it ends. Describe it rather than naming an "
                                          "existing game. Add a style if you like (\"neon arcade\", \"cosy cartoon\").")
@@ -1037,7 +1046,8 @@ class Window:
                                       "Create a ... game in Python using tkinter (standard library only, several files).\n\n"),
                  "godot_game": ("Godot game (smoother movement and more effects; 2D)", "Create a 2D ... game in Godot 4.\n\n")}
         kind = tk.StringVar(value="tkinter_game")
-        text.insert("1.0", kinds["tkinter_game"][1])
+        text.insert("1.0", kinds["tkinter_game"][1] + request)
+        name_entry.insert(0, name)
 
         def change_kind():          # swap the opening line, unless it has been changed by hand
             now = text.get("1.0", "end-1c")

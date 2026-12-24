@@ -56,6 +56,10 @@ tokens) before the fixer gets it (`shorten_problems`). Tests: `tests/test_short_
 (and counted a moved shape as gone). The 35b reviewer took that as "the dot disappears", and the fixer spent 20 minutes on a
 problem that wasn't there. `tools/harness.py` now counts only shapes that really went away (`vanished`). Test:
 `tests/test_play_log.py` (fails with the old code).
+**Chat "Build this" button (2026-12-24, owner asked):** in Chat mode, "Build this…" asks the chat's AI to write a build
+request and a job name from the conversation (`BUILD_ASK`, `build_request`, one answer, not streamed), then opens the usual
+New game window filled in on the jobs side (`build_from_chat`; a taken name gets _2). Nothing starts until the owner presses
+Start, and the request isn't added to the chat. Tests: `test_build_this`, `test_reading_the_request` in `tests/test_chat_tab.py`.
 **Practice runs with the 35b model (started 2026-12-24 noon, Claude, the owner asked):** model `hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-IQ4_NL` (18 GB, fits in memory; the owner chose it over qwen4:35b-a3b, 36 GB), settings in `~/specialists_model_test/settings_35b.txt`, until 07:30 on 2026-12-25. `tools/practice.py` now takes `--prefix`, so these jobs are `practice35_*` and never carry on the 4B model's `practice_*` jobs (test: `tests/test_practice.py`). Log: `~/specialists_model_test/practice35_2026-12-24.log`. Stop early by making a file `STOP_PRACTICE` in the Specialists folder.
 **Next step:** nothing is left to build: every milestone is done. The owner plays it, and we fix what they find. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
 first, so ask now and then how hard it feels, and fix what they find.
