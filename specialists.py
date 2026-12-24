@@ -368,7 +368,8 @@ def apply_edit(code, old, new, number):
 
 def parse_plan(plan):
     """Return the plan's stages as a list of {title, text}."""
-    parts = re.split(r"^#{1,3}\s*Stage\s*(\d+)\s*[:.\-–]?\s*(.*)$", plan, flags=re.M | re.I)
+    # Small models sometimes write "Stage -4" or "Stage #2": the stages are counted in order, so the slip doesn't matter
+    parts = re.split(r"^#{1,3}\s*\**\s*Stage\s*[-–#]?\s*(\d+)\**\s*[:.\-–]?\s*\**\s*(.*?)\**\s*$", plan, flags=re.M | re.I)
     stages = []
     for i in range(1, len(parts) - 2, 3):
         body = re.split(r"^#{1,3}\s", parts[i + 2], maxsplit=1, flags=re.M)[0]

@@ -1,0 +1,1 @@
+Star Catcher: yellow stars fall from the top at random places. The player moves a basket along the bottom with the arrow keys. Catching a star gives 10 points; a missed star costs one of 5 lives. Stars fall faster every 100 points. Show score and lives, GAME OVER at 0 lives, and space restarts.

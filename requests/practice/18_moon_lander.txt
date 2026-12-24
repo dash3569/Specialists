@@ -1,0 +1,1 @@
+Moon Lander: a lander falls toward the ground under gravity. The up arrow fires the engine (using fuel) to push it up, left and right arrows push it sideways. Show height, speed and fuel. Landing on the flat pad slower than a safe speed shows LANDED with points for fuel left; landing too fast or off the pad shows CRASHED. Space starts again.

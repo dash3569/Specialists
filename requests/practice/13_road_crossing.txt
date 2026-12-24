@@ -1,0 +1,1 @@
+Road Crossing: a frog starts at the bottom and hops one lane at a time with the arrow keys. Five lanes of cars move left or right at different speeds. Reaching the top gives 50 points and the frog starts again at the bottom. Being hit costs one of 3 lives. Show score and lives, GAME OVER at 0, space restarts.

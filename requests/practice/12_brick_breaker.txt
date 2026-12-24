@@ -1,0 +1,1 @@
+Brick Breaker: rows of coloured bricks at the top, a bouncing ball and a paddle moved with the mouse. A brick hit by the ball disappears and gives points: higher rows give more. The player has 3 lives. Clearing all bricks starts the next level with a faster ball. Show score, lives and level, GAME OVER at 0 lives, and click to restart.

@@ -1,0 +1,1 @@
+Maze Runner: a maze of square tiles with one-lane corridors and walls all round. The player is a blue circle moved with the arrow keys one cell at a time, never through walls. Reach the green exit to win the level; the next level has a different maze (make 3 mazes). Show the level number and a timer. After the third maze show YOU ESCAPED with the total time.

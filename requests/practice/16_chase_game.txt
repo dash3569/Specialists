@@ -1,0 +1,1 @@
+Chase: a grid of walls and corridors. The player moves with the arrow keys one cell at a time. Two red hunters move one cell every half second along the shortest path toward the player. Coins lie in the corridors; each gives 5 points. Being caught ends the game. Collecting every coin wins. Show score, YOU WIN or CAUGHT, and space restarts.
