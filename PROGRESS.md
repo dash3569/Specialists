@@ -23,6 +23,15 @@ Merge into `main` only when the owner has tried it on Windows and says so.
 drew it, gemma built a first stage 1, then the owner asked Claude to fix that and finish the game. The owner hasn't played it yet: ask how hard it
 feels (all numbers are in `game/world.py`). Tests: `python3 -m unittest discover -s tests` in that folder; `python3 tests/player.py watch` plays the
 whole game in the window, `python3 tests/player.py many 12 1` plays 12 quick games. Lessons are in `rules/tkinter_games.md`.
+**Teaching a small model (2026-12-23, Claude), built and tested, NOT committed:** the owner asked for a worked-examples library and
+step recording. `examples/tkinter/` holds 10 short working programs; `tools/teaching.py` sends the 2-3 that match a builder or
+fixer task (recipe line `examples: tkinter`) and saves every builder/fixer answer with its test result in `training/steps.jsonl`
+(gitignored). `python3 specialists.py training [--export FILE --max-chars N]` shows or exports the passed ones for fine-tuning.
+Tests: `tests/test_teaching.py`. The owner's Windows PC (their main PC) has an RTX 3050, probably 6 GB: enough for a 4B QLoRA
+only with short examples. This sits on top of the "tester / Must be true" work (tools/checker.py, specialists/tester.md) that
+another helper left uncommitted on the `windows` branch on 2026-12-23 afternoon; the owner closed that session. The owner said
+to move both to `main` and commit (2026-12-23): done, and `main` was then merged into `windows`. Note: The Bells of Kestrel Hollow
+(`jobs/kestrel_hollow/`) and the AGENTS.md lessons were committed on `windows` only; they reach `main` when `windows` is merged.
 **Next step:** nothing is left to build: every milestone is done. The owner plays it, and we fix what they find. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
 first, so ask now and then how hard it feels, and fix what they find.
 On 2026-12-17 the owner went to bed and asked Claude to complete the whole RPG without stopping between steps or milestones.

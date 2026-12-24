@@ -85,3 +85,18 @@ Lessons from building 'kestrel_hollow':
 7. Something that belongs to a later stage gets a button that says "not open yet". Never import a file that doesn't exist yet or open an empty screen with no way back. (from: places and shops that crashed or trapped the player)
 
 8. Answer with finished code only: one version of each function, and no comments arguing about what the plan means. (from: a function written twice, the first one wrong)
+
+<!-- lessons from job glow_maze_qwen -->
+Lessons from building 'glow_maze_qwen':
+
+1. Grid-based movement must be synchronized with cell centers: moving objects should only change direction or check for walls when they reach or pass the center of a grid square, and they must snap exactly to the center to avoid getting stuck in walls or turning off-center. (from: Glow flying through hedges and turning mid-square)
+
+2. Ensure all scheduled tasks are cancelled or guarded before destroying widgets: any `root.after` loop must check if the canvas or window still exists before calling methods on them, or the program will crash with a `TclError` upon closing. (from: program crashing with "invalid command name" after window closed)
+
+3. Avoid using non-standard tkinter arguments: never use keywords like `opacity` in canvas creation methods; instead, use standard drawing options or implement transparency through alternative methods. (from: crash caused by unknown option "-opacity")
+
+4. Validate sound engine inputs: ensure all duration or note-length parameters passed to sound functions are single numbers rather than lists, unless the specific engine documentation explicitly requires a list. (from: sound engine crash due to list passed as note length)
+
+5. Use fixed dimensions for layout calculations: when drawing UI elements like title screens or buttons, use known constant dimensions rather than `winfo_width()` or `winfo_height()`, which often return 1 before the window is fully realized. (from: empty title screen due to zero-width/height)
+
+6. Check for existence before accessing attributes: ensure that all objects required by a loop (like `self.creatures` or `self.maze.moonflowers`) are fully initialized and populated before the update or draw methods attempt to iterate over them. (from: creatures not spawning or crashing the update loop)
