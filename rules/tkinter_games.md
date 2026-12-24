@@ -66,3 +66,37 @@ Lessons from building 'missile_defense_2':
 Lessons from building 'missile_defense':
 
 1. **Declare `global` before any use.** In every function that modifies a module-level variable, place the `global` statement as the very first line of the function body, before any read or write of that name. Python raises a `SyntaxError` if the name appears in an expression earlier in the same function, even if the `global` line is syntactically present. (from: `SyntaxError: name 'high_score' is used prior to global declaration`)
+
+<!-- lessons from job kestrel_hollow, stage 1 (written by Claude) -->
+Lessons from building 'kestrel_hollow':
+
+1. A button must be drawn as well as stored: the function that registers a clickable area also draws it, or the player sees an empty screen that still passes the crash test. (from: every button was invisible)
+
+2. Turn data into objects before using it: a list of dicts from a data file is not a list of heroes. Build each object from its dict first. (from: the ready-made party crashed the town screen)
+
+3. Follow the plan's formulas exactly, and work one example through by hand. A score is not its bonus, a "2d6+2" has three numbers in it, and a table indexed by level needs `table[level + 1]` for the next level. (from: bonuses of +16 instead of +3, dice that always gave 0, levels gained one too early)
+
+4. Draw from back to front: background, picture, panels, text, and never a filled panel or background over a picture already drawn. (from: the town picture was hidden)
+
+5. While the player types a name, letters are only letters: switch off one-key shortcuts such as M for mute. Keep the letter as typed and accept "space". (from: typing M muted the game)
+
+6. JSON turns tuples and sets into lists. When loading, turn them back, for example `{tuple(p) for p in saved}`. (from: a saved game that could not be loaded)
+
+7. Something that belongs to a later stage gets a button that says "not open yet". Never import a file that doesn't exist yet or open an empty screen with no way back. (from: places and shops that crashed or trapped the player)
+
+8. Answer with finished code only: one version of each function, and no comments arguing about what the plan means. (from: a function written twice, the first one wrong)
+
+<!-- lessons from job glow_maze_qwen -->
+Lessons from building 'glow_maze_qwen':
+
+1. Grid-based movement must be synchronized with cell centers: moving objects should only change direction or check for walls when they reach or pass the center of a grid square, and they must snap exactly to the center to avoid getting stuck in walls or turning off-center. (from: Glow flying through hedges and turning mid-square)
+
+2. Ensure all scheduled tasks are cancelled or guarded before destroying widgets: any `root.after` loop must check if the canvas or window still exists before calling methods on them, or the program will crash with a `TclError` upon closing. (from: program crashing with "invalid command name" after window closed)
+
+3. Avoid using non-standard tkinter arguments: never use keywords like `opacity` in canvas creation methods; instead, use standard drawing options or implement transparency through alternative methods. (from: crash caused by unknown option "-opacity")
+
+4. Validate sound engine inputs: ensure all duration or note-length parameters passed to sound functions are single numbers rather than lists, unless the specific engine documentation explicitly requires a list. (from: sound engine crash due to list passed as note length)
+
+5. Use fixed dimensions for layout calculations: when drawing UI elements like title screens or buttons, use known constant dimensions rather than `winfo_width()` or `winfo_height()`, which often return 1 before the window is fully realized. (from: empty title screen due to zero-width/height)
+
+6. Check for existence before accessing attributes: ensure that all objects required by a loop (like `self.creatures` or `self.maze.moonflowers`) are fully initialized and populated before the update or draw methods attempt to iterate over them. (from: creatures not spawning or crashing the update loop)
