@@ -1,4 +1,4 @@
-"""STAR SWARM: a fixed-screen space shooter played with the mouse alone.
+"""STAR SWARM: a fixed-screen space shooter steered and fired with the mouse. P pauses.
 
 World holds the rules of play and knows nothing about the screen, so it can be tested on its own.
 App draws it with tkinter. Everything is laid out on a 360 x 270 grid of big "art pixels", which
@@ -327,6 +327,7 @@ import math
 import os
 import random
 import struct
+import sys
 import time
 import tkinter as tk
 import zlib
@@ -582,13 +583,19 @@ SOUNDS = {
     "wave_clear": [("volume", 0.4), ("notes", "G4 B4 D5 G5 - G5", 0.11, "triangle")],
     "game_over": [("volume", 0.4), ("notes", "E4 D4 C4 A3 - A3", 0.22, "triangle")],
     "click": [("volume", 0.3), ("tone", 660, 0.05, "triangle")],
+    "boss_warning": [("volume", 0.4), ("sweep", 220, 440, 0.35, "triangle"), ("rest", 0.1),
+                     ("sweep", 220, 440, 0.35, "triangle"), ("rest", 0.1), ("sweep", 220, 440, 0.35, "triangle")],
+    "boss_hit": [("volume", 0.22), ("sweep", 300, 180, 0.05, "triangle")],
+    "boss_angry": [("volume", 0.45), ("sweep", 500, 120, 0.6, "triangle")],
+    "boss_down": [("volume", 0.65), ("noise", 0.5, "mid"), ("noise", 1.3, "low")],
     "pulse": [("volume", 0.3), ("notes", "C3 - C3 - G2 - G2 - A2 - A2 - F2 - G2 -", 0.24, "sine")],
 }
 
 # ---------- the rules of play ----------
 
 # kind: points, half width and half height for hits
-KINDS = {"moth": (300, 18, 10), "hornet": (100, 10, 9), "dragonfly": (80, 11, 8), "beetle": (50, 8, 7)}
+KINDS = {"moth": (300, 18, 10), "hornet": (100, 10, 9), "dragonfly": (80, 11, 8), "beetle": (50, 8, 7),
+         "boss": (3000, 32, 18)}
 ROWS = [("moth", 2, 108, 36), ("hornet", 6, 38, 62), ("dragonfly", 8, 34, 84),
         ("beetle", 10, 29, 105), ("beetle", 10, 29, 124)]     # kind, how many, spacing, height
 FIRE_GAP = 0.2                  # seconds between shots while the button is held
@@ -605,6 +612,20 @@ def levels(wave):
             "sway": min(1.5, 0.75 + 0.06 * wave)}
 
 
+BOSS_EVERY = 10                 # the Hive Queen comes after every so many waves
+BOSS_Y = 70
+
+
+def boss_levels(number):
+    """How strong the first, second, third... Queen is. This has limits too."""
+    return {"health": min(150, 40 + 20 * number),            # hits she can take
+            "points": min(9000, 3000 * number),
+            "fan": min(7, 1 + 2 * number),                   # shots in one fan (3, 5, 7)
+            "gap": max(1.1, 2.1 - 0.2 * number),             # seconds between attacks
+            "shot_speed": min(160, 105 + 10 * number),
+            "brood": min(4, 1 + number)}                     # beetles with her at once
+
+
 class Enemy:
     def __init__(self, kind, slot_x, slot_y):
         self.kind, self.slot_x, self.slot_y = kind, slot_x, slot_y
@@ -613,6 +634,7 @@ class Enemy:
         self.state = "formation"        # formation, dive, escort or return
         self.side, self.angle, self.time, self.reload, self.tilt = 1, 0.0, 0.0, 0.0, 0
         self.leader, self.offset = None, 0
+        self.health, self.flash, self.attack, self.angry = 1, 0.0, 0, False      # only the Queen uses these
 
 
 class World:
@@ -627,6 +649,8 @@ class World:
         self.dead = 0.0                 # seconds until the next ship appears
         self.safe = 0.0                 # seconds of protection left
         self.over = False
+        self.bosses = 0                 # how many Queens are beaten
+        self.new_ship = False           # True once the ship after a lost one is ready
         self.firing = self.fire_now = False
         self.reload = 0.0
         self.clock = 0.0
@@ -644,6 +668,89 @@ class World:
         self.banner = 2.2
         self.cleared = 0.0
         self.dive_wait = 1.5
+
+    # --- the Hive Queen ---
+    @property
+    def boss(self):
+        return next((e for e in self.enemies if e.kind == "boss"), None)
+
+    def start_boss(self):
+        self.boss_level = boss_levels(self.bosses + 1)
+        queen = Enemy("boss", W / 2, BOSS_Y)
+        queen.state, queen.y, queen.reload = "boss", -40, 0.6
+        queen.health = queen.full = self.boss_level["health"]
+        self.enemies, self.enemy_shots = [queen], []
+        self.arrive, self.banner, self.cleared, self.dive_wait = 0.0, 2.6, 0.0, 2.0
+        self.events.append("boss_warning")
+
+    def move_boss(self, e, dt):
+        e.time += dt
+        e.flash = max(0.0, e.flash - dt)
+        coming = min(1.0, e.time / 2.6)
+        e.angle += (1.25 if e.angry else 0.85) * dt * (coming == 1.0)
+        e.x = W / 2 + 118 * math.sin(e.angle)
+        e.y = -40 + (BOSS_Y + 40) * math.sin(coming * math.pi / 2) + 7 * math.sin(e.angle * 2.3)
+        if coming < 1.0 or not self.ship_here:
+            return
+        e.reload -= dt
+        if e.reload <= 0:
+            [self.boss_fan, self.boss_curtain, self.boss_brood][e.attack % 3](e)
+            e.attack += 1
+            e.reload = self.boss_level["gap"] * (0.7 if e.angry else 1.0)
+
+    def boss_shot(self, x, y, angle):
+        speed = self.boss_level["shot_speed"]
+        self.enemy_shots.append([x, y, math.sin(angle) * speed, math.cos(angle) * speed])
+
+    def boss_fan(self, e):
+        """Shots spreading out, the middle one towards the ship."""
+        aim = max(-0.7, min(0.7, math.atan2(self.ship_x - e.x, SHIP_Y - e.y)))
+        count = self.boss_level["fan"]
+        for i in range(count):
+            self.boss_shot(e.x, e.y + 20, aim + (i - (count - 1) / 2) * 0.24)
+        self.events.append("enemy_fire")
+
+    def boss_curtain(self, e):
+        """A row of shots straight down, wide enough apart for the ship, with one more left out."""
+        hole = self.rng.randrange(6)
+        for i in range(6):
+            if i != hole:
+                self.boss_shot(e.x + (i - 2.5) * 36, e.y + 8, 0.0)
+        self.events.append("enemy_fire")
+
+    def boss_brood(self, e):
+        """Beetles that dive, and then stay near her and dive again."""
+        homes = [x for x in (60, 140, 220, 300) if all(o.slot_x != x for o in self.enemies if o is not e)]
+        self.rng.shuffle(homes)
+        for x in homes[:max(0, min(2, self.boss_level["brood"] - (len(self.enemies) - 1)))]:
+            beetle = Enemy("beetle", x, 116)
+            beetle.x, beetle.y = e.x + (12 if x > e.x else -12), e.y + 14
+            self.enemies.append(beetle)
+            self.start_dive(beetle)
+
+    def hurt_boss(self, e):
+        e.health -= 1
+        e.flash = 0.07
+        if e.health <= 0:
+            self.beat_boss(e)
+            return
+        self.events.append("boss_hit")
+        if not e.angry and e.health <= e.full / 2:
+            e.angry = True
+            self.events.append("boss_angry")
+
+    def beat_boss(self, e):
+        self.bosses += 1
+        for o in self.enemies:
+            if o is not e:
+                self.bang(o.x, o.y, 8)
+        self.enemies, self.enemy_shots = [], []
+        self.bang(e.x, e.y, 60)
+        for i in range(9):              # a string of explosions all over her
+            self.bangs.append([e.x + self.rng.uniform(-38, 38), e.y + self.rng.uniform(-18, 18), -0.12 * (i + 1)])
+        self.labels.append([e.x, e.y - 6, 1.8, str(self.boss_level["points"])])
+        self.events.append("boss_down")
+        self.earn(self.boss_level["points"])
 
     # --- the player ---
     def steer(self, x):
@@ -671,6 +778,7 @@ class World:
             self.dead -= dt
             if self.dead <= 0:
                 self.safe = 2.0
+                self.new_ship = True
         elif self.lives <= 0 and not self.over:
             self.dead -= dt
             if self.dead <= 0:
@@ -689,8 +797,11 @@ class World:
                 self.enemy_shots = []
             self.cleared += dt
             if self.cleared > 1.6 and self.dead <= 0:
-                self.wave += 1
-                self.start_wave()
+                if self.wave // BOSS_EVERY > self.bosses:
+                    self.start_boss()
+                else:
+                    self.wave += 1
+                    self.start_wave()
 
     def shoot(self, dt):
         self.reload = max(0.0, self.reload - dt)
@@ -709,7 +820,7 @@ class World:
         return e.slot_x + sway, e.slot_y - drop + 1.5 * math.sin(self.clock * 2 + e.slot_x * 0.05)
 
     def move_swarm(self, dt):
-        for e in self.enemies:
+        for e in list(self.enemies):
             if e.state == "formation":
                 e.x, e.y = self.slot(e)
                 e.tilt = 0
@@ -717,6 +828,8 @@ class World:
                 self.dive(e, dt)
             elif e.state == "escort":
                 self.escort(e, dt)
+            elif e.state == "boss":
+                self.move_boss(e, dt)
             else:
                 self.fly_back(e, dt)
         self.dive_wait -= dt
@@ -810,7 +923,10 @@ class World:
             for e in self.enemies:
                 if abs(s[0] - e.x) <= e.hw + 1 and abs(s[1] - e.y) <= e.hh + 3:
                     self.shots.remove(s)
-                    self.destroy(e)
+                    if e.kind == "boss":
+                        self.hurt_boss(e)
+                    else:
+                        self.destroy(e)
                     break
         if not self.ship_here or self.safe > 0:
             return
@@ -829,6 +945,12 @@ class World:
     def destroy(self, e):
         self.enemies.remove(e)
         points = e.points * (1 if e.state == "formation" else 2)      # double while flying
+        self.earn(points)
+        self.labels.append([e.x, e.y - 14, 0.8, str(points)])
+        self.bang(e.x, e.y, 22 if e.kind == "moth" else 12)
+        self.events.append("explosion_big" if e.kind == "moth" else "explosion")
+
+    def earn(self, points):
         self.score += points
         self.high_score = max(self.high_score, self.score)
         while self.score >= self.next_bonus:
@@ -836,9 +958,6 @@ class World:
             self.next_bonus += BONUS_EVERY
             self.events.append("bonus_life")
             self.labels.append([W / 2, 165, 1.6, "BONUS SHIP!"])
-        self.labels.append([e.x, e.y - 14, 0.8, str(points)])
-        self.bang(e.x, e.y, 22 if e.kind == "moth" else 12)
-        self.events.append("explosion_big" if e.kind == "moth" else "explosion")
 
     def bang(self, x, y, sparks):
         self.bangs.append([x, y, 0.0])
@@ -866,6 +985,43 @@ class World:
         self.bangs = [b for b in self.bangs if b[2] < 0.36]
         self.sparks = [s for s in self.sparks if s[4] > 0]
         self.labels = [t for t in self.labels if t[2] > 0]
+
+
+class Match:
+    """One or two players taking turns, each with a World of their own: score, ships, wave and swarm."""
+
+    def __init__(self, players=1, high_score=0, rng=None):
+        self.worlds = [World(high_score, rng) for _ in range(players)]
+        self.turn = 0
+
+    @property
+    def world(self):
+        return self.worlds[self.turn]
+
+    @property
+    def two(self):
+        return len(self.worlds) == 2
+
+    @property
+    def over(self):
+        return all(w.over for w in self.worlds)
+
+    def step(self):
+        """One step of the game. True when the other player's turn begins now."""
+        world = self.world
+        world.step()
+        lost, world.new_ship = world.new_ship or world.over, False
+        if not (lost and self.two) or self.worlds[1 - self.turn].over:
+            return False
+        world.stop_firing()
+        self.turn = 1 - self.turn
+        self.world.high_score = max(w.high_score for w in self.worlds)
+        return True
+
+    def result(self):
+        """The line that says who won."""
+        a, b = (w.score for w in self.worlds)
+        return "A DRAW!" if a == b else f"PLAYER {1 if a > b else 2} WINS!"
 
 
 # ---------- the high score ----------
@@ -951,6 +1107,61 @@ def png(rows, colours, scale):
                             + chunk(b"IDAT", zlib.compress(data, 1)) + chunk(b"IEND", b""))
 
 
+def draw_queen():
+    """The Hive Queen, painted from simple shapes: (rows, colours, colours when angry, colours when hit)."""
+    wide, high, mid = 101, 56, 50
+    grid = [["."] * wide for _ in range(high)]
+
+    def oval(cx, cy, rx, ry, paint, tilt=0.0):
+        """An oval on both sides. paint(r, x, y) gives the letter; r is 0 in the middle and 1 at the edge."""
+        c, s = math.cos(tilt), math.sin(tilt)
+        for y in range(high):
+            for x in range(mid + 1):
+                dx, dy = x - cx, y - cy
+                r = math.hypot((dx * c + dy * s) / rx, (dy * c - dx * s) / ry)
+                if r <= 1 and (letter := paint(r, x, y)):
+                    grid[y][mid + x] = grid[y][mid - x] = letter
+
+    def wing(r, x, y):
+        if r > 0.9:
+            return "k"
+        if r > 0.76:
+            return "g"
+        if abs((y - 24) * 1.0 + (x - 6) * 0.34) % 7 < 1:       # veins
+            return "d"
+        return "v" if r > 0.42 else "p"
+
+    def spot(r, x, y):
+        return "k" if r > 0.84 else "y" if r > 0.56 else "r" if r > 0.26 else "w"
+
+    oval(20, 40, 16, 9, wing, 0.55)                            # lower wings, then the upper ones over them
+    oval(28, 20, 23, 12, wing, -0.42)
+    oval(33, 18, 6, 5, spot)
+    oval(23, 42, 4, 3.4, spot)
+    for y in range(28, 54):                                    # striped tail, down to the sting
+        half = round(8.5 * math.sqrt(max(0.0, 1 - ((y - 33) / 19) ** 2))) if y < 51 else 0
+        for x in range(half + 1):
+            letter = "k" if x == half and half else "o" if (y - 28) % 5 < 2 else "y" if x < half * 0.5 else "g"
+            grid[y][mid + x] = grid[y][mid - x] = "r" if y >= 50 else letter
+    oval(0, 23, 9.5, 9, lambda r, x, y: "k" if r > 0.88 else "g" if r > 0.6 or y > 26 else "y" if r > 0.3 else "w")
+    oval(0, 12, 8, 6.5, lambda r, x, y: "k" if r > 0.86 else "g" if y > 13 else "y")
+    oval(5, 12, 3, 3.2, lambda r, x, y: "w" if (x, y) == (4, 11) else "r")
+    for x, top in ((0, 0), (4, 2), (8, 1)):                    # crown
+        for y in range(top, 8):
+            for side in (-1, 1):
+                grid[y][mid + side * x] = "r" if y == top else "y"
+                if y > top + 2:
+                    grid[y][mid + side * (x + 1)] = "g"
+    for i in range(4):                                         # jaws
+        for side in (-1, 1):
+            grid[17 + i][mid + side * (5 - i // 2)] = "w" if i == 3 else "o"
+    calm = {"k": "#2A0A3A", "g": "#C98A10", "d": "#5A1E8C", "v": "#8A35D0", "p": "#D25AF0", "y": "#FFD23C",
+            "r": "#F01830", "w": "#FFF6D8", "o": "#6E3A08"}
+    angry = {**calm, "d": "#7A0A14", "v": "#D02828", "p": "#FF7830", "k": "#3A0508"}
+    hit = {**dict.fromkeys(calm, "#FFFFFF"), "k": "#FFB0B0"}
+    return ["".join(row) for row in grid], calm, angry, hit
+
+
 def make_pictures():
     """Every picture in the game: name -> (rows, colours)."""
     pictures = {}
@@ -961,6 +1172,10 @@ def make_pictures():
         for frame, shape in enumerate((rows, flap(rows, body))):
             for tilt in (-1, 0, 1):
                 pictures[f"{name}{frame}{tilt}"] = (lean(shape, -18 * tilt) if tilt else shape, colours)
+    rows, *looks = draw_queen()
+    for frame, shape in enumerate((rows, flap(rows, 10))):
+        for look, colours in zip(("boss", "boss_angry", "boss_hit"), looks):
+            pictures[f"{look}{frame}"] = (shape, colours)
     colours, rows = ART["boom"]
     pictures["boom0"] = (["".join(ch if math.hypot(x - 4.5, y - 4.5) < 4.2 + (x * y) % 3 * 0.5 else "."
                                   for x, ch in enumerate(r[8:18])) for y, r in enumerate(rows[5:15])], colours)
@@ -977,6 +1192,50 @@ def make_pictures():
 # ---------- the window ----------
 
 LAYERS = ["stars", "shots", "swarm", "ship", "bangs", "hud", "panel", "button", "words", "edge"]
+
+
+class Fence:
+    """Four invisible lines the mouse can't cross, held by the screen itself (Linux with X11). Without them the game
+    can only fetch the mouse back afterwards, and a click in that moment lands on another window. They disappear by
+    themselves when the game closes, however it closes."""
+    def __init__(self, size):
+        self.x11, self.lines, self.where, self.size = None, [], None, size
+        if not sys.platform.startswith("linux") or not os.environ.get("DISPLAY"):
+            return
+        try:
+            import ctypes
+            x11, fixes = ctypes.CDLL("libX11.so.6"), ctypes.CDLL("libXfixes.so.3")
+            x11.XOpenDisplay.restype = ctypes.c_void_p
+            x11.XDefaultRootWindow.restype = fixes.XFixesCreatePointerBarrier.restype = ctypes.c_ulong
+            x11.XDefaultRootWindow.argtypes = x11.XCloseDisplay.argtypes = [ctypes.c_void_p]
+            x11.XSync.argtypes = [ctypes.c_void_p, ctypes.c_int]
+            fixes.XFixesCreatePointerBarrier.argtypes = ([ctypes.c_void_p, ctypes.c_ulong] + [ctypes.c_int] * 6
+                                                         + [ctypes.c_void_p])
+            fixes.XFixesDestroyPointerBarrier.argtypes = [ctypes.c_void_p, ctypes.c_ulong]
+            fixes.XFixesQueryVersion.argtypes = [ctypes.c_void_p] + [ctypes.POINTER(ctypes.c_int)] * 2
+            screen = x11.XOpenDisplay(None)
+            if not screen:
+                return
+            major, minor = ctypes.c_int(0), ctypes.c_int(0)
+            if fixes.XFixesQueryVersion(screen, ctypes.byref(major), ctypes.byref(minor)) and major.value >= 5:
+                self.x11, self.fixes, self.screen = x11, fixes, screen
+        except (OSError, AttributeError):
+            pass                                    # no fence: keep_mouse_in still fetches the mouse back
+
+    def put(self, where):
+        """Fence in (left, top, right, bottom) on the screen, or None to take the fence away."""
+        if where == self.where or not self.x11:
+            return
+        for line in self.lines:
+            self.fixes.XFixesDestroyPointerBarrier(self.screen, line)
+        self.lines, self.where = [], where
+        if where:
+            x1, y1, x2, y2 = where
+            root = self.x11.XDefaultRootWindow(self.screen)
+            wide, high = self.size          # lines right across the screen: shorter ones leak at the corners
+            for line in ((x1, 0, x1, high), (x2, 0, x2, high), (0, y1, wide, y1), (0, y2, wide, y2)):
+                self.lines.append(self.fixes.XFixesCreatePointerBarrier(self.screen, root, *line, 0, 0, None))
+        self.x11.XSync(self.screen, 0)
 
 
 class App:
@@ -997,11 +1256,15 @@ class App:
         self.pools = {}                 # (layer, type) -> [item, what it shows now] to use again each frame
         self.used = {}
         self.state = "title"
-        self.world = World(load_high_score())
+        self.match = Match(1, load_high_score())
         self.saved = self.world.high_score
         self.mouse = (W / 2, H / 2)
         self.buttons = []
-        self.fullscreen = False
+        self.fence = Fence((self.root.winfo_screenwidth(), self.root.winfo_screenheight()))
+        self.held = set()               # the mouse buttons held down to fire
+        self.key_up = 0.0               # when the pause key was last let go
+        self.ready_at = 0.0             # when the next player's turn screen came up
+        self.fullscreen = True
         self.sure = False
         self.clock = 0.0
         self.owed = 0.0
@@ -1012,14 +1275,25 @@ class App:
         c = self.canvas
         c.bind("<Motion>", self.on_move)
         c.bind("<ButtonPress-1>", self.on_press)
-        c.bind("<ButtonRelease-1>", lambda e: self.world.release())
-        c.bind("<ButtonPress-3>", self.on_right)
+        c.bind("<ButtonRelease-1>", self.on_release)
+        c.bind("<ButtonPress-3>", self.on_press)
+        c.bind("<ButtonRelease-3>", self.on_release)
+        c.bind("<Leave>", lambda e: self.keep_mouse_in())
+        for key in ("p", "P"):
+            self.root.bind(f"<KeyPress-{key}>", self.on_pause_key)
+            self.root.bind(f"<KeyRelease-{key}>", self.on_pause_key_up)
         c.bind("<Configure>", lambda e: self.fit())
-        self.root.bind("<FocusOut>", lambda e: self.pause())
+        self.root.bind("<FocusOut>", lambda e: self.root.after(250, self.pause_if_away))
         self.root.protocol("WM_DELETE_WINDOW", self.quit)
         self.root.update_idletasks()
+        self.root.attributes("-fullscreen", True)
         self.fit()
         self.tick()
+
+    @property
+    def world(self):
+        """The game of the player whose turn it is."""
+        return self.match.world
 
     # --- size ---
     def fit(self):
@@ -1042,7 +1316,15 @@ class App:
         self.mouse = self.to_field(event)
         if self.state == "playing":
             self.world.steer(self.mouse[0])
-            self.world.press()
+            if not self.held:
+                self.world.press()
+            self.held.add(event.num)
+            return
+        if self.state == "ready":       # not at once: the last player may still be clicking away
+            if self.clock - self.ready_at > 0.7:
+                self.enter("playing")
+            return
+        if event.num != 1:
             return
         x, y = self.mouse
         for bx, by, bw, bh, action in self.buttons:
@@ -1051,18 +1333,54 @@ class App:
                 action()
                 return
 
-    def on_right(self, event):
-        self.mouse = self.to_field(event)
+    def on_release(self, event):
+        self.held.discard(event.num)
+        if not self.held:
+            self.world.release()
+
+    def keep_mouse_in(self):
+        """While playing, bring the mouse back if it leaves the playfield. Every menu lets it go, and so does
+        another window taking over (that pauses the game)."""
+        if self.state != "playing" or self.root.focus_displayof() is None:
+            self.fence.put(None)
+            return
+        c = self.canvas
+        left, top = c.winfo_rootx() + self.left, c.winfo_rooty() + self.top
+        self.fence.put((max(0, int(left)), max(0, int(top)),
+                        min(c.winfo_screenwidth(), int(left + W * self.scale)),
+                        min(c.winfo_screenheight(), int(top + H * self.scale))))
+        x, y = c.winfo_pointerx() - c.winfo_rootx(), c.winfo_pointery() - c.winfo_rooty()
+        inside_x = int(min(max(x, self.left + 2), self.left + W * self.scale - 3))
+        inside_y = int(min(max(y, self.top + 2), self.top + H * self.scale - 3))
+        if abs(inside_x - x) >= 1 or abs(inside_y - y) >= 1:
+            c.event_generate("<Motion>", warp=True, x=inside_x, y=inside_y)
+
+    def pause_if_away(self):
+        """Another window took over: pause, but not for a moment's interruption."""
+        if self.root.focus_displayof() is None:
+            self.pause()
+
+    # --- the pause key ---
+    def on_pause_key(self, event):
+        # A key held down repeats as quick "up, down" pairs: those must not switch pause on and off.
+        if time.monotonic() - self.key_up < 0.06:
+            return
         if self.state == "playing":
             self.pause()
         elif self.state == "paused":
             self.resume()
+
+    def on_pause_key_up(self, event):
+        self.key_up = time.monotonic()
 
     # --- what the buttons do ---
     def enter(self, state):
         self.state = state
         self.sure = False
         self.buttons = []
+        self.held.clear()
+        if state != "playing":
+            self.fence.put(None)
         self.world.stop_firing()
         self.canvas.configure(cursor="none" if state == "playing" else "")
         if state == "playing":
@@ -1070,9 +1388,15 @@ class App:
         else:
             self.sounds.stop_music()
 
-    def start(self):
-        self.world = World(self.world.high_score)
+    def start(self, players=1):
+        self.match = Match(players, self.world.high_score)
         self.enter("playing")
+
+    def start_two(self):
+        self.start(2)
+
+    def again(self):
+        self.start(len(self.match.worlds))
 
     def pause(self):
         if self.state == "playing":
@@ -1114,6 +1438,7 @@ class App:
     def tick(self):
         began = time.monotonic()
         passed, self.last = min(0.1, began - self.last), began
+        self.keep_mouse_in()
         self.advance(passed)
         self.draw()
         spent = time.monotonic() - began
@@ -1132,11 +1457,16 @@ class App:
         self.owed += seconds
         while self.owed >= STEP:
             self.owed -= STEP
-            world.step()
+            if self.match.step():
+                self.owed = 0.0
+                self.ready_at = self.clock
+                self.enter("ready")
+                break
         for name in dict.fromkeys(world.events):
             self.sounds.play(name)
         world.events.clear()
-        if world.over:
+        if self.match.over:
+            self.world.high_score = max(w.high_score for w in self.match.worlds)
             self.save()
             self.enter("over")
 
@@ -1207,6 +1537,8 @@ class App:
             self.draw_world()
             if self.state == "paused":
                 self.draw_paused()
+            elif self.state == "ready":
+                self.draw_ready()
             elif self.state == "over":
                 self.draw_over()
         # black edges hide anything that flies outside the playfield
@@ -1228,8 +1560,12 @@ class App:
             self.text("hud", ch, x + (i - 2.5) * 8, y)
 
     def draw_hud(self):
-        self.text("hud", "SCORE", 40, 7, RED)
+        match = self.match
+        self.text("hud", f"PLAYER {match.turn + 1}" if match.two and self.state != "title" else "SCORE", 40, 7, RED)
         self.number(self.world.score, 40, 17)
+        if match.two and self.state != "title":
+            other = match.worlds[1 - match.turn]
+            self.text("hud", f"P{2 - match.turn} {other.score:06d}", 40, 28, GREY, 1, False)
         self.text("hud", "HIGH SCORE", 318, 7, RED)
         self.number(self.world.high_score, 318, 17)
 
@@ -1244,6 +1580,13 @@ class App:
         self.picture("hud", "logo", W / 2, 9)
         beat = int(self.clock * 5) % 2
         for e in world.enemies:
+            if e.kind == "boss":
+                look = "boss_hit" if e.flash > 0 else "boss_angry" if e.angry else "boss"
+                self.picture("swarm", f"{look}{int(self.clock * (9 if e.angry else 6)) % 2}", e.x, e.y)
+                self.box("hud", 119, 22, 122, 6, GREY)
+                self.box("hud", 120, 23, 120, 4, "#300010")
+                self.box("hud", 120, 23, max(1, round(120 * e.health / e.full)), 4, RED if e.angry else GOLD)
+                continue
             name = "moth_dive" if e.kind == "moth" and e.state == "dive" else e.kind
             frame = int(self.clock * 12) % 2 if e.state != "formation" else (beat + int(e.slot_x)) % 2
             self.picture("swarm", f"{name}{frame}{e.tilt}", e.x, e.y)
@@ -1260,8 +1603,9 @@ class App:
             self.picture("hud", "spare", 15 + i * 18, 258)
         self.text("hud", f"WAVE {world.wave:02d}", 328, 260, GOLD)
         for x, y, age in world.bangs:
-            self.picture("bangs", f"boom{min(2, int(age / 0.12))}", x, y)
-        for words in ([f"WAVE {world.wave:02d}"] if world.banner > 0 and world.enemies else []):
+            if age >= 0:                # some of the Queen's explosions come a little later
+                self.picture("bangs", f"boom{min(2, int(age / 0.12))}", x, y)
+        for words in (["THE HIVE QUEEN!" if world.boss else f"WAVE {world.wave:02d}"] if world.banner > 0 and world.enemies and self.state == "playing" else []):
             self.text("words", words, W / 2, 165, GOLD, 2)
         for x, y, _, words in world.labels:
             self.text("bangs", words, max(14, min(W - 14, x)), y, WHITE, 1, False)
@@ -1275,10 +1619,11 @@ class App:
             self.text("hud", label, x, 114, colour)
             self.text("hud", f"{KINDS[kind][0]} PTS", x, 125, WHITE, 1, False)
         self.text("hud", "DOUBLE POINTS WHILE THEY DIVE", W / 2, 139, GREY, 1, False)
-        self.button("START", W / 2, 161, 130, 24, GOLD, self.start)
+        self.button("START 1 PLAYER", 110, 161, 134, 24, GOLD, self.start)
+        self.button("START 2 PLAYERS", 250, 161, 134, 24, GOLD, self.start_two)
         self.choices(188, 100, (90, 180, 270))
-        self.text("hud", "MOVE THE MOUSE TO STEER - HOLD LEFT BUTTON TO FIRE", W / 2, 211, WHITE, 1, False)
-        self.text("hud", "RIGHT BUTTON TO PAUSE", W / 2, 222, WHITE, 1, False)
+        self.text("hud", "MOVE THE MOUSE TO STEER - HOLD A MOUSE BUTTON TO FIRE", W / 2, 211, WHITE, 1, False)
+        self.text("hud", "PRESS P TO PAUSE", W / 2, 222, WHITE, 1, False)
         self.draw_ship(W / 2 + 130 * math.sin(self.clock * 0.7), 245)
 
     def choices(self, y, w, xs):
@@ -1297,17 +1642,34 @@ class App:
         self.button("RESUME", 110, 118, 126, 24, GOLD, self.resume)
         self.button("MAIN MENU", 250, 118, 126, 24, CYAN, self.menu)
         self.choices(150, 94, (86, 180, 274))
-        self.text("words", "RIGHT CLICK ALSO RESUMES", W / 2, 178, GREY, 1, False)
+        self.text("words", "P ALSO RESUMES", W / 2, 178, GREY, 1, False)
+
+    def draw_ready(self):
+        """Between two turns: time to hand over the mouse."""
+        turn = self.match.turn
+        self.panel(78, 104, GOLD)
+        if self.match.worlds[1 - turn].over:
+            self.text("words", f"GAME OVER FOR PLAYER {2 - turn}", W / 2, 94, RED)
+        self.text("words", f"PLAYER {turn + 1}", W / 2, 118, GOLD, 2)
+        self.text("words", "IT IS YOUR TURN", W / 2, 140)
+        if self.clock - self.ready_at > 0.7 and int(self.clock * 2.5) % 3:
+            self.text("words", "CLICK WHEN YOU ARE READY", W / 2, 162, CYAN)
 
     def draw_over(self):
         world = self.world
         self.panel(52, 166, RED)
         self.text("words", "GAME OVER", W / 2, 72, RED, 2)
-        best = world.score > 0 and world.score == world.high_score
-        self.text("words", f"SCORE {world.score:06d}", W / 2, 94)
-        self.text("words", "NEW HIGH SCORE!" if best else f"YOU REACHED WAVE {world.wave:02d}", W / 2, 107,
-                  GOLD if best else GREY)
-        self.button("RESTART", 110, 132, 126, 24, GOLD, self.start)
+        top = max(w.score for w in self.match.worlds)
+        best = top > 0 and top == world.high_score
+        if self.match.two:
+            for i, w in enumerate(self.match.worlds):
+                self.text("words", f"PLAYER {i + 1}  {w.score:06d}", 110 + 140 * i, 94, GOLD if w.score == top else WHITE)
+            self.text("words", self.match.result() + (" NEW HIGH SCORE!" if best else ""), W / 2, 107, GOLD)
+        else:
+            self.text("words", f"SCORE {world.score:06d}", W / 2, 94)
+            self.text("words", "NEW HIGH SCORE!" if best else f"YOU REACHED WAVE {world.wave:02d}", W / 2, 107,
+                      GOLD if best else GREY)
+        self.button("RESTART", 110, 132, 126, 24, GOLD, self.again)
         self.button("MAIN MENU", 250, 132, 126, 24, CYAN, self.menu)
         self.choices(162, 94, (86, 180, 274))
         self.button("SURE? CLICK AGAIN" if self.sure else "RESET HIGH SCORE", W / 2, 194, 150, 16, GREY,
