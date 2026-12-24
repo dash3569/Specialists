@@ -1,0 +1,1 @@
+Tank Duel: two tanks on one keyboard. Player 1 drives with W A S D and fires with F; player 2 drives with the arrow keys and fires with Enter. Tanks turn and move forward and back; shots fly straight and vanish at the walls. Three blocks in the middle stop shots and tanks. A hit gives the other player a point. First to 5 points wins; space starts again.

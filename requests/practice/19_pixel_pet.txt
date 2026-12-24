@@ -1,0 +1,1 @@
+Pixel Pet: a small pet drawn in pixel art blinks and bobs up and down in the middle of the window. Three bars show Hunger, Fun and Energy, which slowly go down. Buttons FEED, PLAY and SLEEP raise one bar each. The pet's face changes when any bar is low. If any bar reaches zero the pet runs away and a NEW PET button starts again.

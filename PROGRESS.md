@@ -32,6 +32,14 @@ only with short examples. This sits on top of the "tester / Must be true" work (
 another helper left uncommitted on the `windows` branch on 2026-12-23 afternoon; the owner closed that session. The owner said
 to move both to `main` and commit (2026-12-23): done, and `main` was then merged into `windows`. Note: The Bells of Kestrel Hollow
 (`jobs/kestrel_hollow/`) and the AGENTS.md lessons were committed on `windows` only; they reach `main` when `windows` is merged.
+**Practice runs for a 4B model (2026-12-23 night, Claude, the owner asked for them):** `tools/practice.py` builds the 20 small
+requests in `requests/practice/` one after another (jobs `practice_*`, recipe `practice`: no artist, tester or sound) so the
+model's passed steps are recorded in `training/`. It stops at `--until`, gives up on a job after `--job-minutes`, waits when the
+processor is over 85 C, and stops if a file `STOP_PRACTICE` exists; run it again to carry on. Model: `qwen3:4b-instruct`, settings
+in `~/specialists_model_test/settings_4b.txt`. Don't use plain `qwen3:4b`: it thinks out loud inside its answers and ignores
+"think: false" (its plan was mostly talk and got cut off). The small test job `jobs/dot_maze_test` (recipe
+`test_examples_small`, both uncommitted and temporary) passed stage 1 in 9 minutes with the maze example. Also fixed: a plan
+heading like "Stage -4" was not counted as a stage.
 **Next step:** nothing is left to build: every milestone is done. The owner plays it, and we fix what they find. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
 first, so ask now and then how hard it feels, and fix what they find.
 On 2026-12-17 the owner went to bed and asked Claude to complete the whole RPG without stopping between steps or milestones.

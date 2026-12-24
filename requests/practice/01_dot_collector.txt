@@ -1,0 +1,1 @@
+Dot Collector: a small window with a grey background. The player is a green square moved smoothly with the arrow keys and kept inside the window. One red dot appears at a random place; touching it gives 1 point and moves the dot somewhere new. Show the score at the top. After 30 seconds show TIME UP with the score, and space starts again.

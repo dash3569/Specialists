@@ -1,0 +1,1 @@
+Click Targets: round targets appear one at a time at random places and shrink. Clicking a target before it vanishes gives points: more for clicking it while it is still big. A target that vanishes unclicked counts as a miss; 5 misses ends the game. Show score and misses, then GAME OVER and a PLAY AGAIN button.

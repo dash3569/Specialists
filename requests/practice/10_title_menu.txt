@@ -1,0 +1,1 @@
+Menu Demo: a title screen with the name SKY HOP and three buttons drawn on the canvas: START, HOW TO PLAY and QUIT. Buttons light up when the mouse is over them. START shows a simple game screen where a square jumps when space is pressed and lands on the ground; ESC goes back to the title. HOW TO PLAY shows the controls and a BACK button. QUIT closes the window.

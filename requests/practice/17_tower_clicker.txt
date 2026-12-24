@@ -1,0 +1,1 @@
+Tower Clicker: click a big button to earn 1 coin per click. A shop on the right sells helpers: a Miner costs 10 coins and earns 1 coin each second, a Drill costs 50 coins and earns 5 coins each second. Each purchase makes the next one of that kind cost 20 percent more. Show coins, coins per second and how many of each helper are owned.
