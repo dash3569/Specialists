@@ -100,6 +100,7 @@ class Jobs(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory(prefix="test_godot_job_")
         cls.jobs = Path(cls.tmp.name)
+        cls.training, S.teaching.TRAINING = S.teaching.TRAINING, cls.jobs / "training"      # keep pretend steps out of the real record
 
         def run(item):
             job = S.new_job(item[0], "Make a game where you catch a ball.", item[1], "none", cls.jobs)
@@ -110,6 +111,7 @@ class Jobs(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
+        S.teaching.TRAINING = cls.training
         cls.tmp.cleanup()
 
     def test_godot_job(self):

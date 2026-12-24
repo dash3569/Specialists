@@ -1,0 +1,1 @@
+Memory Cards: 16 face-down cards in a 4 by 4 grid hide 8 pairs of coloured shapes. Click a card to turn it over; after two cards are turned, a matching pair stays face up and a wrong pair turns back after one second. Count the turns. When all pairs are found show YOU WIN with the number of turns and a PLAY AGAIN button.

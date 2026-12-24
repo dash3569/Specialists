@@ -1,0 +1,21 @@
+# Recipe: practice runs for a small model (tools/practice.py). A tkinter game in one file, built quickly:
+# no artist, no tester and no sound, so that the model spends its time on code. Used to record good steps.
+
+planner: planner
+builder: builder
+fixer: fixer
+reviewer: reviewer
+lesson_writer: lesson_writer
+
+rules: tkinter_games
+
+# Worked examples shown to the builder and fixer when their task matches (a folder in examples/).
+examples: tkinter
+
+output_file: game.py
+
+run_seconds: 10
+max_fixes_per_stage: 3
+max_review_rounds: 1
+
+pause: none

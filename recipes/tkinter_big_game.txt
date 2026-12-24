@@ -13,6 +13,10 @@ lesson_writer: lesson_writer
 
 rules: tkinter_games
 
+# Worked examples shown to the builder and fixer when their task matches (a folder in examples/).
+# Delete this line to turn them off.
+examples: tkinter
+
 # The file that starts the program, inside the job's game folder
 output_file: main.py
 

@@ -13,12 +13,36 @@ step. Leave it alone and keep it out of commits.
 **Trouble at Millbrook (a separate game), paused 2026-12-18:** the owner read both sample stories and likes Claude's (`jobs/millbrook_story_2`)
 better than gemma's (`jobs/millbrook_story_1`). Ask: should Claude write all the stories from now on? The design still says the Specialists do.
 Step 2, the town, waits for the owner's go. The owner is getting the other PC (the 7060) online.
-**Windows version, on the `windows` branch (2026-12-22, Claude), in progress:** the owner wants Specialists on a Windows 11
-PC (under 32 GB of memory, NVIDIA card) and chose a real Windows version (not WSL), the Python safety guard instead of a
-sandbox, GitHub building the installer, and the program and rules only (no jobs). See "Windows" in README.md. Nobody has
-run it on the owner's Windows PC yet; GitHub's Windows computer runs `tests/test_windows.py` and tries the installer on
-every push (`.github/workflows/windows.yml`). Linux behaviour is unchanged: every Windows part checks `os.name == "nt"`.
-Merge into `main` only when the owner has tried it on Windows and says so.
+**Windows version, merged into `main` 2026-12-24:** the owner uses it on their Windows 11 PC and said to merge and update both
+versions. Every Windows part checks `os.name == "nt"`. The installer holds the program and rules only (no jobs but Trouble at Millbrook's
+files). `.github/workflows/windows.yml` now also runs `tests/` on Linux, and the installer is only published if both pass.
+**Godot, online help and chat (2026-12-24, Claude), made on the owner's Windows PC and merged here:** Godot 4 games
+(`tools/godot_kit.py`, Windows only for now), online help when a Godot game is stuck (`tools/online_helper.py`; off unless
+`online_helper: claude`), Copy for online AI / Paste answer, lessons after each stage, an online check of the lessons
+(`check_lessons`), Chat mode (`chat_tab.py`, local AI only: the owner said no to Claude Code in it) and `show_terminal: no`. See README.md.
+When a review problem or a stage has used up its tries, online help is asked first; only then is it skipped or stuck.
+Online answers are left out of `training/`. The tester's "Must be true" checks don't run for Godot games or on Windows.
+**The Bells of Kestrel Hollow (a separate, original party RPG), finished 2026-12-23:** `jobs/kestrel_hollow/`. Claude planned and
+drew it, gemma built a first stage 1, then the owner asked Claude to fix that and finish the game. The owner hasn't played it yet: ask how hard it
+feels (all numbers are in `game/world.py`). Tests: `python3 -m unittest discover -s tests` in that folder; `python3 tests/player.py watch` plays the
+whole game in the window, `python3 tests/player.py many 12 1` plays 12 quick games. Lessons are in `rules/tkinter_games.md`.
+**Teaching a small model (2026-12-23, Claude), built and tested, NOT committed:** the owner asked for a worked-examples library and
+step recording. `examples/tkinter/` holds 10 short working programs; `tools/teaching.py` sends the 2-3 that match a builder or
+fixer task (recipe line `examples: tkinter`) and saves every builder/fixer answer with its test result in `training/steps.jsonl`
+(gitignored). `python3 specialists.py training [--export FILE --max-chars N]` shows or exports the passed ones for fine-tuning.
+Tests: `tests/test_teaching.py`. The owner's Windows PC (their main PC) has an RTX 3050, probably 6 GB: enough for a 4B QLoRA
+only with short examples. This sits on top of the "tester / Must be true" work (tools/checker.py, specialists/tester.md) that
+another helper left uncommitted on the `windows` branch on 2026-12-23 afternoon; the owner closed that session. The owner said
+to move both to `main` and commit (2026-12-23): done, and `main` was then merged into `windows`. Note: The Bells of Kestrel Hollow
+(`jobs/kestrel_hollow/`) and the AGENTS.md lessons were committed on `windows` only; they reach `main` when `windows` is merged.
+**Practice runs for a 4B model (2026-12-23 night, Claude, the owner asked for them):** `tools/practice.py` builds the 20 small
+requests in `requests/practice/` one after another (jobs `practice_*`, recipe `practice`: no artist, tester or sound) so the
+model's passed steps are recorded in `training/`. It stops at `--until`, gives up on a job after `--job-minutes`, waits when the
+processor is over 85 C, and stops if a file `STOP_PRACTICE` exists; run it again to carry on. Model: `qwen3:4b-instruct`, settings
+in `~/specialists_model_test/settings_4b.txt`. Don't use plain `qwen3:4b`: it thinks out loud inside its answers and ignores
+"think: false" (its plan was mostly talk and got cut off). The small test job `jobs/dot_maze_test` (recipe
+`test_examples_small`, both uncommitted and temporary) passed stage 1 in 9 minutes with the maze example. Also fixed: a plan
+heading like "Stage -4" was not counted as a stage.
 **Next step:** nothing is left to build: every milestone is done. The owner plays it, and we fix what they find. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
 first, so ask now and then how hard it feels, and fix what they find.
 On 2026-12-17 the owner went to bed and asked Claude to complete the whole RPG without stopping between steps or milestones.

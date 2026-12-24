@@ -25,7 +25,11 @@ class Finished(Exception):
 class Online(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(prefix="test_online_")
-        self.kept = S.ask, S.test, S.online_helper.ask
+        self.kept = S.ask, S.test, S.online_helper.ask, S.online_helper.find_claude, S.godot_kit.find_godot
+        training, S.teaching.TRAINING = S.teaching.TRAINING, Path(self.tmp.name) / "training"     # keep pretend steps out of the real record
+        self.addCleanup(setattr, S.teaching, "TRAINING", training)
+        S.online_helper.find_claude = lambda: "claude"
+        S.godot_kit.find_godot = lambda setting="": Path("godot")
         self.local, self.online, self.lessons, self.lesson = [], [], [], "No new lessons."
         self.local_answer, self.online_answer = CODE.format("local"), CODE.format("online")
         self.passes = lambda job: False
@@ -35,7 +39,7 @@ class Online(unittest.TestCase):
         self.settings = {**S.load_settings(S.SETTINGS_FILE), "online": "claude", "online_per_stage": 2, "online_per_game": 10}
 
     def tearDown(self):
-        S.ask, S.test, S.online_helper.ask = self.kept
+        S.ask, S.test, S.online_helper.ask, S.online_helper.find_claude, S.godot_kit.find_godot = self.kept
         self.tmp.cleanup()
 
     def pretend_local(self, settings, spec, system, user, label):
@@ -83,6 +87,36 @@ class Online(unittest.TestCase):
         self.assertRaises(Finished, S.advance, job, self.settings)
         self.assertEqual(len(self.online), 1)
         self.assertEqual((job.state["phase"], job.state["stage"]), ("build", 2))
+
+    def test_a_review_problem_asks_online_before_it_is_skipped(self):
+        reviewing = {"fix_for": "review", "review_round": 1, "todo": ["The cow never moves."], "todo_from": "The reviewer:",
+                     "todo_kind": "review", "todo_total": 1}
+        for online, helped in ((CODE.format("online"), True), (S.online_helper.Unavailable("no internet"), False)):
+            with self.subTest(helped=helped):
+                self.online.clear()
+                self.online_answer = online
+                self.passes = lambda job: "# online" in job.code()
+                job = self.job(**reviewing, fixes=6)
+                (job.dir / S.BEFORE_FIX).write_text(json.dumps(job.files()))
+                real, S.next_problem = S.next_problem, self.stop_here
+                try:
+                    self.assertRaises(Finished, S.advance, job, self.settings)
+                finally:
+                    S.next_problem = real
+                self.assertEqual(len(self.online), 1)
+                self.assertEqual("# online" in job.code(), helped)
+                self.assertEqual("The cow never moves." in job.state.get("unresolved", ""), not helped)
+                self.tmp.cleanup()
+
+    def stop_here(self, job):
+        raise Finished
+
+    def test_online_steps_are_not_training_material(self):
+        self.passes = lambda job: "# online" in job.code()
+        self.assertRaises(Finished, S.advance, self.job(), self.settings)
+        kept = S.teaching.read_steps()
+        self.assertEqual(len(kept), 6)
+        self.assertFalse([k for k in kept if "# online" in k["answer"]])
 
     def test_online_fixes_reach_the_lesson_writer(self):
         self.online_answer = CODE.format("online").replace("Changed.", "ONLINE-REASON.")

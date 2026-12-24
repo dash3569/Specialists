@@ -9,11 +9,18 @@ artist: artist
 sound_kit: yes
 builder: builder
 fixer: fixer
+# After each stage the tester writes small checks for the plan's "Must be true" list, and the game is played with them.
+# Delete this line to turn the tester off.
+tester: tester
 reviewer: reviewer
 lesson_writer: lesson_writer
 
 # Rules added to the builder, fixer and reviewer instructions (file in the rules folder)
 rules: tkinter_games
+
+# Worked examples shown to the builder and fixer when their task matches (a folder in examples/).
+# Delete this line to turn them off.
+examples: tkinter
 
 # The program's file name inside the job folder
 output_file: game.py

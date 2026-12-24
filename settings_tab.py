@@ -85,7 +85,7 @@ def temperature(root="/sys/class/hwmon"):
 
 class SettingsTab:
     def __init__(self, tabs, colours, path=SETTINGS):
-        self.path, self.colours, self.sizes, self.answer = path, colours, {}, None
+        self.path, self.colours, self.sizes, self.answers = path, colours, {}, []
         bg, panel, text, dim = (colours[name] for name in ("bg", "panel", "text", "dim"))
         style = ttk.Style()
         style.configure("TCombobox", fieldbackground=panel, background="#343a46", foreground=text, arrowcolor=text, borderwidth=0)
@@ -172,13 +172,13 @@ class SettingsTab:
 
     def look(self):
         """Ask which AIs are installed, without holding up the window."""
-        url = self.address.get().strip()
+        url, answers = self.address.get().strip(), self.answers      # a thread must not hold the window: only Tk's own thread may clean it up
 
         def work():
             try:
-                self.answer = (url, installed(url), "")
+                answers.append((url, installed(url), ""))
             except Exception as e:
-                self.answer = (url, {}, str(e))
+                answers.append((url, {}, str(e)))
         threading.Thread(target=work, daemon=True).start()
 
     def tick(self):
@@ -187,8 +187,9 @@ class SettingsTab:
         if degrees is not None:
             colour = "bad" if degrees >= 90 else "warn" if degrees >= 80 else "good"
             self.heat.configure(text=f"Processor: {degrees}°C", fg=self.colours[colour])
-        if self.answer:
-            (_, self.sizes, trouble), self.answer = self.answer, None
+        if self.answers:
+            _, self.sizes, trouble = self.answers[-1]
+            self.answers.clear()
             names = sorted(self.sizes)
             self.main["values"] = names
             for role, box in self.roles.items():

@@ -28,8 +28,21 @@ jobs:
           if ($errors.Count) { $errors | ForEach-Object { Write-Error $_.ToString() }; exit 1 }
           Write-Host "setup.ps1 reads fine"
 
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install what the Linux version needs
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy python3-tk xvfb bubblewrap xterm
+          # Ubuntu's test computers don't let bubblewrap make its sandbox unless this is off
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Unit tests on Linux
+        run: xvfb-run -a -s "-screen 0 1280x900x24" /usr/bin/python3 -m unittest discover -s tests -v
+
   build:
-    needs: test
+    needs: [test, linux]
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -49,10 +62,12 @@ jobs:
         run: |
           $dir = "$env:RUNNER_TEMP\SpecialistsTry"
           Start-Process Output\Specialists-Setup.exe -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/DIR=$dir" -Wait
-          foreach ($f in "specialists.py", "specialists_window.py", "tools\harness.py", "tools\soundkit.py", "specialists\builder.md", "rules\tkinter_games.md", "windows\setup.ps1", "jobs\trouble_at_millbrook\world.md") {
+          foreach ($f in "specialists.py", "specialists_window.py", "chat_tab.py", "tools\godot_kit.py", "tools\godot\tester.gd", "tools\online_helper.py", "rules\godot_games.md", "recipes\godot_game.txt", "tools\harness.py", "tools\soundkit.py", "specialists\builder.md", "rules\tkinter_games.md", "windows\setup.ps1", "jobs\trouble_at_millbrook\world.md") {
             if (-not (Test-Path "$dir\$f")) { Write-Error "missing after install: $f"; exit 1 }
           }
           python -X utf8 "$dir\specialists.py" status
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -X utf8 -c "import sys; sys.path.insert(0, sys.argv[1]); import specialists_window" "$dir"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           Write-Host "Installed and starts."
       - uses: actions/upload-artifact@v4

@@ -153,7 +153,12 @@ try {
             "model_builder: $code",
             "model_builder_multi: $code",
             "model_fixer: $code",
-            "model_fixer_multi: $code"
+            "model_fixer_multi: $code",
+            "# In a small test of Godot code the planning model did better than the small coding models",
+            "model_builder_godot: $plan",
+            "model_fixer_godot: $plan",
+            "# claude: when a Godot game is stuck, ask Claude Code online (uses your own Claude plan; see README)",
+            "online_helper: off"
         ) -join "`r`n"
         [IO.File]::WriteAllText($settings, $text + "`r`n", (New-Object Text.UTF8Encoding $false))
         Done "Wrote settings.txt"

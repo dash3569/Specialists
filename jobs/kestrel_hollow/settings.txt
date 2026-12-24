@@ -1,0 +1,6 @@
+# Who does what in this job: gemma builds, qwen fixes. Claude did the plan, the maps and the art, and reviews.
+model: gemma4:26b
+ollama_url: http://127.0.0.1:11434
+context_size: 32768
+model_builder_multi: gemma4:26b
+model_fixer_multi: qwen3-coder:30b

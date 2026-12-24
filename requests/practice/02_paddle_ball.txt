@@ -1,0 +1,1 @@
+Paddle Ball: a ball bounces off the top and side walls. The player moves a paddle at the bottom with the left and right arrow keys. Each bounce off the paddle gives 1 point and makes the ball a little faster. If the ball falls past the paddle the player loses one of 3 lives. Show score and lives. At 0 lives show GAME OVER; space starts again.

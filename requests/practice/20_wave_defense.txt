@@ -1,0 +1,1 @@
+Wave Defense: enemies walk from the right edge toward a wall on the left. The player clicks on enemies to hit them; each needs 2 clicks. Each wave has more enemies than the last, and a wave ends when all its enemies are gone. Enemies that reach the wall damage it; the wall has 10 health. Show wave number, wall health and score. At 0 health show GAME OVER and a RESTART button.

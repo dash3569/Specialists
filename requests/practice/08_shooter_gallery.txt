@@ -1,0 +1,1 @@
+Shooting Gallery: rows of ducks move across the screen from left to right and come back on the next row. The player aims with the mouse and clicks to shoot. A hit duck falls and gives 10 points. Each round has 10 bullets; show bullets left. When the bullets run out show the score and a NEXT ROUND button that brings faster ducks.

@@ -3,6 +3,7 @@
     python -X utf8 tests/test_chat_tab.py          (a window shows for a moment; no AI model is used)
 """
 import base64
+import gc
 import json
 import sys
 import tempfile
@@ -59,6 +60,10 @@ class Ollama(BaseHTTPRequestHandler):
 
 class Chat(unittest.TestCase):
     def setUp(self):
+        # A closed window must be cleaned up by the thread that made it, or Tk ends the whole program
+        gc.disable()
+        self.addCleanup(gc.enable)
+        self.addCleanup(gc.collect)
         self.tmp = tempfile.TemporaryDirectory(prefix="test_chat_")
         self.dir = Path(self.tmp.name)
         self.server = ThreadingHTTPServer(("127.0.0.1", 0), Ollama)

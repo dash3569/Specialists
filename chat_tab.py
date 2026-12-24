@@ -219,7 +219,8 @@ class ChatPage:
         self.new_chat()
         self.fill_list()
         self.look_for_models()
-        self.frame.after(80, self.tick)
+        self.timer = self.frame.after(80, self.tick)
+        self.frame.bind("<Destroy>", self.closed)
 
     def build(self):
         bg, panel, text, dim = (self.c[k] for k in ("bg", "panel", "text", "dim"))
@@ -285,13 +286,13 @@ class ChatPage:
         return s.get("ollama_url", settings_tab.ADDRESS).rstrip("/"), int(context) if context.isdigit() else 32768, s.get("model", "")
 
     def look_for_models(self):
-        url = self.settings()[0]
+        url, inbox = self.settings()[0], self.inbox      # a thread must not hold the window: only Tk's own thread may clean it up
 
         def work():
             try:
-                self.inbox.put((None, "models", models(url)))
+                inbox.put((None, "models", models(url)))
             except Exception as e:
-                self.inbox.put((None, "no models", str(e)))
+                inbox.put((None, "no models", str(e)))
         threading.Thread(target=work, daemon=True).start()
 
     def show_ability(self):
@@ -454,6 +455,7 @@ class ChatPage:
             return None                          # words: the box pastes them itself
         except tk.TclError:
             pass
+        inbox = self.inbox
 
         def work():
             try:
@@ -464,9 +466,9 @@ class ChatPage:
                             found.append(read_attachment(path))
                         except Unusable as e:
                             trouble.append(str(e))
-                self.inbox.put((None, "pasted", (found, trouble)))
+                inbox.put((None, "pasted", (found, trouble)))
             except (OSError, subprocess.SubprocessError) as e:
-                self.inbox.put((None, "pasted", ([], [f"Couldn't paste that ({e}).",])))
+                inbox.put((None, "pasted", ([], [f"Couldn't paste that ({e}).",])))
         threading.Thread(target=work, daemon=True).start()
         return "break"
 
@@ -527,8 +529,9 @@ class ChatPage:
         self.send_button.configure(text="Stop")
         self.say("Thinking… The first answer takes longer while the AI loads."
                  + (f" ({left_out} old messages no longer fit.)" if left_out else ""))
+        inbox = self.inbox
         threading.Thread(target=talk, daemon=True, args=(url, model, self.abilities.get(model, set()), ready, context,
-                                                         lambda kind, text: self.inbox.put((number, kind, text)), self.stopped)).start()
+                                                         lambda kind, text: inbox.put((number, kind, text)), self.stopped)).start()
 
     def stop(self):
         if self.answer is not None:
@@ -548,6 +551,13 @@ class ChatPage:
             self.say(note, "bad" if trouble else "dim")
         else:
             self.show_ability()
+
+    def closed(self, event):
+        """The window is closing: no more looking for news, and the AI may stop writing."""
+        if event.widget is self.frame:
+            self.frame.after_cancel(self.timer)
+            if self.stopped:
+                self.stopped.set()
 
     def tick(self):
         try:
@@ -587,4 +597,4 @@ class ChatPage:
                     self.view.see("end")
                 self.say("Writing…")
         finally:
-            self.frame.after(80, self.tick)
+            self.timer = self.frame.after(80, self.tick)

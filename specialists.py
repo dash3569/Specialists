@@ -12,12 +12,14 @@ folder, so you can read or edit anything between steps.
     python3 specialists.py test NAME            (run the job's current program again)
     python3 specialists.py fix NAME PROBLEMS    (problems you found while playing: text or a file)
     python3 specialists.py accept-lessons NAME  (add the job's lessons to the recipe's rules)
+    python3 specialists.py training [--export FILE] [--max-chars N]  (the steps recorded for training a model)
 
 REQUEST is a text file, or the request itself in quotes.
 """
 import argparse
 import ast
 import datetime
+import difflib
 import http.client
 import json
 import os
@@ -37,9 +39,11 @@ SPECIALISTS = HOME / "specialists"
 RECIPES = HOME / "recipes"
 RULES = HOME / "rules"
 HARNESS = HOME / "tools" / "harness.py"
+CHECKER = HOME / "tools" / "checker.py"
 SOUNDKIT = HOME / "tools" / "soundkit.py"
 sys.path.insert(0, str(HOME / "tools"))
 import codecheck  # noqa: E402  (reads code without running it)
+import teaching  # noqa: E402  (worked examples, and the record of every step for training)
 import soundkit   # noqa: E402  (to check the artist's sound list and make preview files)
 import godot_kit  # noqa: E402  (for games made with Godot: its project files, checks and test runs)
 import online_helper  # noqa: E402  (asks Claude Code when the local AI is stuck)
@@ -52,7 +56,7 @@ class Stop(Exception):
 
 
 class Unusable(Stop):
-    """The AI answered twice without usable code."""
+    """A specialist gave two answers in a row that couldn't be used."""
 
 
 # ---------- settings, specialists and recipes ----------
@@ -125,6 +129,8 @@ def load_recipe(name):
               "pause": r.get("pause", "after_plan"),
               "rules": r.get("rules", ""),
               "artist": r.get("artist", ""),
+              "tester": r.get("tester", ""),
+              "examples": r.get("examples", ""),
               "sound_kit": r.get("sound_kit", "no").lower() in ("yes", "true", "on"),
               "stage_lessons": r.get("lessons_after_each_stage", "no").lower() in ("yes", "true", "on"),
               "layout": r.get("layout", "single").lower()}
@@ -293,12 +299,12 @@ def explanation(answer):
 
 def apply_answer(answer, code):
     """Turn a builder or fixer answer into the new program. Raises ValueError if unusable."""
-    edits = EDIT_BLOCK.findall(answer)
-    if edits:
+    if EDIT_BLOCK.search(answer):
         if not code:
             raise ValueError("You sent SEARCH/REPLACE edit blocks, but there is no code yet.")
-        for i, (old, new) in enumerate(edits, 1):
-            code = apply_edit(code, old, new, i)
+        code, failed = apply_edits(answer, code)
+        if failed:
+            raise BadEdits(code, failed)
         return code
     blocks = CODE_BLOCK.findall(answer)
     if blocks:
@@ -307,6 +313,52 @@ def apply_answer(answer, code):
     if stripped.startswith(("import ", "from ", "#!", '"""', "#", "extends ")):
         return stripped + "\n"
     raise ValueError("Your answer contained no code: no ```python block and no SEARCH/REPLACE blocks.")
+
+
+class BadEdits(ValueError):
+    """Some edit blocks didn't fit the code. Keeps the program with all the others in place."""
+    def __init__(self, code, failed, name=""):
+        super().__init__("; ".join(f["why"] for f in failed))
+        self.code, self.failed, self.name = code, failed, name
+
+
+def apply_edits(answer, code):
+    """Apply every edit block that fits. Returns the new program and the blocks that didn't fit."""
+    failed, done = [], set()
+    for i, (old, new) in enumerate(EDIT_BLOCK.findall(answer), 1):
+        try:
+            code = apply_edit(code, old, new, i)
+            done.add((old.strip(), new.strip()))
+        except ValueError as e:
+            if (old.strip(), new.strip()) not in done:      # models sometimes write the same edit twice
+                failed.append({"old": old, "new": new, "why": str(e)})
+    return code, failed
+
+
+def nearest_code(code, old, around=15):
+    """The parts of the program an edit block most likely meant, each with some lines around it."""
+    lines, want = code.split("\n"), [l.strip() for l in old.strip("\n").split("\n")]
+    have = [l.strip() for l in lines]
+    weight = {l: len(l) for l in want if l}
+    size, scores = len(want), []
+    for i in range(max(1, len(have) - size + 1)):
+        window = have[i:i + size]
+        exact = sum(weight[l] for l in set(window) & set(weight))
+        scores.append((exact, -i))
+    best = max(scores)[0]
+    if best < max(12, sum(weight.values()) * 0.25):         # no line is the same: compare letter by letter
+        text = "\n".join(want)
+        scores = [(difflib.SequenceMatcher(None, text, "\n".join(have[i:i + size]), autojunk=False).ratio(), -i)
+                  for i in range(max(1, len(have) - size + 1))]
+        best = max(scores)[0]
+    parts = []
+    for score, i in sorted(scores, reverse=True):
+        i = -i
+        if score < best * 0.95 or len(parts) == 3:
+            break
+        if all(abs(i - j) > size for j in parts):
+            parts.append(i)
+    return [(max(0, i - around) + 1, "\n".join(lines[max(0, i - around):i + size + around])) for i in sorted(parts)]
 
 
 def apply_edit(code, old, new, number):
@@ -327,7 +379,8 @@ def apply_edit(code, old, new, number):
 
 def parse_plan(plan):
     """Return the plan's stages as a list of {title, text}."""
-    parts = re.split(r"^#{1,3}\s*Stage\s*(\d+)\s*[:.\-–]?\s*(.*)$", plan, flags=re.M | re.I)
+    # Small models sometimes write "Stage -4" or "Stage #2": the stages are counted in order, so the slip doesn't matter
+    parts = re.split(r"^#{1,3}\s*\**\s*Stage\s*[-–#]?\s*(\d+)\**\s*[:.\-–]?\s*\**\s*(.*?)\**\s*$", plan, flags=re.M | re.I)
     stages = []
     for i in range(1, len(parts) - 2, 3):
         body = re.split(r"^#{1,3}\s", parts[i + 2], maxsplit=1, flags=re.M)[0]
@@ -409,6 +462,52 @@ def start_xvfb(xvfb):
     raise Stop("Couldn't start the invisible test screen (Xvfb).")
 
 
+def sandbox_command(bwrap, display, work, tool, args):
+    """Run one of our tools on a scratch copy of the program: no network, and none of your files."""
+    socket = f"/tmp/.X11-unix/X{display}"
+    return [bwrap, "--unshare-all", "--unshare-user", "--disable-userns", "--die-with-parent",
+            "--new-session", "--clearenv", "--setenv", "PATH", "/usr/bin:/bin",
+            "--setenv", "HOME", "/tmp", "--setenv", "DISPLAY", f":{display}",
+            "--ro-bind", "/usr", "/usr", "--symlink", "usr/bin", "/bin", "--symlink", "usr/lib", "/lib",
+            "--symlink", "usr/lib64", "/lib64", "--ro-bind-try", "/etc/fonts", "/etc/fonts",
+            "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp", "--dir", "/tmp/.X11-unix",
+            "--bind", socket, socket, "--bind", str(work), "/workspace",
+            "--ro-bind", str(tool), f"/{Path(tool).name}", "--chdir", "/workspace",
+            "--", "/usr/bin/python3", "-I", "-B", f"/{Path(tool).name}", *args]
+
+
+def run_checks(code_path, checks):
+    """Play the program in the sandbox and see whether what must be true is true (tools/checker.py).
+    checks is {name: source of a check}. Returns {name: (PASS, FAIL or BROKEN, what happened)}."""
+    bwrap, xvfb = shutil.which("bwrap"), find_xvfb()
+    if not checks or not bwrap or not xvfb:
+        return {}
+    with tempfile.TemporaryDirectory(prefix="specialists_check_") as tmp:
+        work = Path(tmp) / "workspace"
+        work.mkdir()
+        shutil.copy(code_path, work / Path(code_path).name)
+        if "soundkit" in Path(code_path).read_text():
+            shutil.copy(SOUNDKIT, work / "soundkit.py")
+        for name, source in checks.items():
+            (work / f"{name}.py").write_text(source)
+        display, xproc = start_xvfb(xvfb)
+        try:
+            output = subprocess.run(
+                sandbox_command(bwrap, display, work, CHECKER, [f"/workspace/{Path(code_path).name}",
+                                                               *(f"/workspace/{name}.py" for name in checks)]),
+                stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                timeout=60 + 50 * len(checks)).stdout.decode("utf-8", "replace")
+        except subprocess.TimeoutExpired:
+            output = ""
+        finally:
+            stop_xvfb(display, xproc)
+    if "CHECKER: not isolated" in output:
+        raise Stop("The sandbox isn't isolating the program from your files, so testing was stopped.")
+    found = {m[0]: (m[1], m[2].strip()) for m in
+             re.findall(r"^CHECKER: (\w+) (PASS|FAIL|BROKEN)\n(.*?)^CHECKER: end$", output, re.M | re.S)}
+    return {name: found.get(name, ("BROKEN", "The check gave no result. " + output[-500:])) for name in checks}
+
+
 def run_program(code_path, seconds, screenshot_to=None, project_dir=None):
     """Start the program in a sandbox on an invisible screen and poke at it.
 
@@ -432,16 +531,7 @@ def run_program(code_path, seconds, screenshot_to=None, project_dir=None):
         if any("soundkit" in source.read_text() for source in sources):
             shutil.copy(SOUNDKIT, work / "soundkit.py")
         display, xproc = start_xvfb(xvfb)
-        socket = f"/tmp/.X11-unix/X{display}"
-        cmd = [bwrap, "--unshare-all", "--unshare-user", "--disable-userns", "--die-with-parent",
-               "--new-session", "--clearenv", "--setenv", "PATH", "/usr/bin:/bin",
-               "--setenv", "HOME", "/tmp", "--setenv", "DISPLAY", f":{display}",
-               "--ro-bind", "/usr", "/usr", "--symlink", "usr/bin", "/bin", "--symlink", "usr/lib", "/lib",
-               "--symlink", "usr/lib64", "/lib64", "--ro-bind-try", "/etc/fonts", "/etc/fonts",
-               "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp", "--dir", "/tmp/.X11-unix",
-               "--bind", socket, socket, "--bind", str(work), "/workspace",
-               "--ro-bind", str(HARNESS), "/harness.py", "--chdir", "/workspace",
-               "--", "/usr/bin/python3", "-I", "-B", "/harness.py", f"/workspace/{name}", str(seconds), "focus"]
+        cmd = sandbox_command(bwrap, display, work, HARNESS, [f"/workspace/{name}", str(seconds), "focus"])
         timed_out = False
         try:
             proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
@@ -600,6 +690,9 @@ def play_log(output):
 
 def run_report(result, seconds):
     """What the fixer is told about a failed run: the reason and the first error in full."""
+    if result.get("kind") == "checks":
+        return (f"The program was started and played by automatic checks.\nResult: {result['reason']}\n\n"
+                + result["output"].split("\n\nHARNESS: ")[0])
     if result.get("kind") == "codecheck":
         return ("The code was read by an automatic checker (it was not run, because these mistakes would "
                 f"crash it when the lines are reached).\nResult: {result['reason']}\n\n"
@@ -632,6 +725,7 @@ class Job:
         self.ending, self.language = (".gd", "gdscript") if self.godot else (".py", "python")
         self.code_dir = self.dir / "game" if self.multi else self.dir
         self.code_path = self.code_dir / self.recipe["output_file"]      # the file that starts the program
+        self.pending = []          # builder and fixer steps waiting for the test result (for the training record)
 
     def save(self):
         self.state_file.write_text(json.dumps(self.state, indent=2))
@@ -701,6 +795,13 @@ def call(job, settings, role, user, label):
         f"# Step {n}: {spec['name']}: {label}\n\n{json.dumps(stats)}\n\n## Instructions\n\n{system}\n\n"
         f"## Sent\n\n{user}\n\n## Answer\n\n{answer}\n")
     job.state["steps"].append({"step": n, "who": spec["name"], "what": label, **stats})
+    if role in teaching.RECORDED_ROLES and not settings.get("ask_online"):      # only the local AI's own steps are for training
+        model = settings.get("models", {}).get(spec["file"]) or spec["model"] or settings["model"]
+        stage = job.state.get("stage")
+        job.pending.append(teaching.record(job.dir.name, role, label, model, system, user, answer,
+                                           stage + 1 if isinstance(stage, int) else None))
+        if stats["cut_off"]:
+            job.pending[-1]["result"] = "unusable"
     if stats["cut_off"]:
         job.note(f"  Note: the answer hit the {spec['max_output']:,}-token limit and was cut off.")
     return answer
@@ -1055,31 +1156,105 @@ def sound_list(look):
     return None
 
 
+def worked_examples(job, task, role):
+    """Matching worked examples for the builder and fixer (the recipe's 'examples' line names the set)."""
+    if role not in ("builder", "fixer") or not job.recipe.get("examples"):
+        return ""
+    text = teaching.examples_text(job.recipe["examples"], task)
+    if text:
+        names = re.findall(r"^## .+ \((\w+\.py)\)$", text, re.M)
+        job.note(f"  Worked examples sent: {', '.join(names)}")
+    return text
+
+
 def code_message(job, extra, focus=None, role="builder"):
     if job.multi:
         return multi_code_message(job, extra, focus, role)
     code = job.code()
     return (f"# The request\n\n{job.text('request.md')}\n\n# The plan\n\n{job.text('plan.md')}\n\n"
-            f"{look_text(job)}{extra}\n\n"
+            f"{look_text(job)}{worked_examples(job, extra, role)}{extra}\n\n"
             + (f"# Current code ({job.recipe['output_file']})\n\n```python\n{code}```" if code
                else "# Current code\n\nThere is no code yet. Write the complete file."))
 
 
+MAX_REPAIRS = 4        # with more edits than this that don't fit, the whole answer is asked for again
+
+
+def repair_edits(job, settings, role, bad, label):
+    """Ask again for only the edits that didn't fit the code, one at a time. The model gets the edit and the code
+    near it, not the whole program: reading the whole program takes most of the time. Returns the new program."""
+    code = bad.code
+    if len(bad.failed) > MAX_REPAIRS:
+        raise bad
+    task = job.text("problem.txt").split("# Play log of the last automatic test")[0].strip() if role == "fixer" else ""
+    for k, edit in enumerate(bad.failed, 1):
+        old, new, why = edit["old"], edit["new"], edit["why"]
+        for attempt in (1, 2):
+            job.note(f"  Asking again for only that edit ({k} of {len(bad.failed)})"
+                     + (", second try" if attempt == 2 else ""))
+            places = "\n\n".join(f"From line {n}:\n```{job.language}\n{part}\n```" for n, part in nearest_code(code, old))
+            answer = call(job, settings, role, (
+                (f"# The problem you were fixing\n\n{task}\n\n" if task else "")
+                + f"# One edit to correct{' in ' + bad.name if bad.name else ''}\n\nYour other edits are in the program. "
+                f"This one could not be used. {why}\n\n<<<<<<< SEARCH\n{old}\n=======\n{new}\n>>>>>>> REPLACE\n\n"
+                f"# The program now, near that place (not the whole program)\n\n{places}\n\n"
+                "# What to answer\n\nOnly this edit again, as one SEARCH/REPLACE block whose SEARCH lines are copied exactly "
+                "from the code above and fit only one place. Never write out the whole program. "
+                "If the program already has this change, answer only: ALREADY DONE"), f"{label}, one edit again")
+            if not EDIT_BLOCK.search(answer):
+                if not re.search(r"^\W*ALREADY DONE\W*$", answer, re.M):
+                    mark_unusable(job)
+                if re.search(r"^\W*ALREADY DONE\W*$", answer, re.M):
+                    job.note(f"  The {role} says that change is already in the program.")
+                    break
+                why = "Your last answer had no SEARCH/REPLACE block."
+                continue
+            code, failed = apply_edits(answer, code)
+            if not failed:
+                break
+            mark_unusable(job)
+            old, new, why = failed[0]["old"], failed[0]["new"], failed[0]["why"]
+        else:
+            raise Unusable(f"The {role} could not correct an edit that doesn't fit the code. See the log folder.")
+    return code
+
+
+def mark_unusable(job, which=-1):
+    """The last recorded answer couldn't be used: keep it out of the good training examples."""
+    if job.pending:
+        job.pending[which]["result"] = "unusable"
+
+
+def answer_again(has_code):
+    return ("Answer again with SEARCH/REPLACE edit blocks. Only if most of the program changes, send the complete file in "
+            "one ```python block." if has_code else "Answer again with the complete file in one ```python block.")
+
+
 def use_code(job, settings, role, user, label, focus=None):
     """Ask the builder or fixer for code and apply it; one retry if the answer is unusable."""
+    teaching.settle(job.pending, "not tested")        # steps from before that never reached a test
     if job.multi:
         return use_multi_code(job, settings, role, user, label, focus)
     for attempt in (1, 2):
         answer = call(job, settings, role, user, label if attempt == 1 else label + ", retry")
+        wrong = CHECK_WRONG.search(answer)
+        if wrong and job.state.get("fix_for") == "checks" and not EDIT_BLOCK.search(answer) and not CODE_BLOCK.search(answer):
+            raise CheckWrong(wrong.group(1).strip()[:300])
         try:
-            new_code = apply_answer(answer, job.code())
+            try:
+                new_code = apply_answer(answer, job.code())
+            except BadEdits as bad:
+                job.note(f"  {bad}")
+                mark_unusable(job)
+                new_code = repair_edits(job, settings, role, bad, label)
             break
         except ValueError as e:
             job.note(f"  The answer couldn't be used: {e}")
+            mark_unusable(job)
             if attempt == 2:
-                raise Stop(f"The {role} twice gave an answer that couldn't be used. See the log folder.")
+                raise Unusable(f"The {role} twice gave an answer that couldn't be used. See the log folder.")
             user += (f"\n\n# Your last answer could not be used\n\n{e}\n"
-                     "Answer again with the complete file in one ```python block.")
+                     + answer_again(bool(job.code())))
     old = job.code()
     if old:
         versions = job.dir / "versions"
@@ -1261,7 +1436,7 @@ def multi_code_message(job, extra, focus, role):
     joined = ('Files use each other with preload (for example `const Enemy = preload("res://enemy.gd")`, then '
               '`Enemy.new()`).' if job.godot else "Files import each other by name (for example `from board import Board`).")
     parts = [f"# The request\n\n{job.text('request.md')}\n\n# The plan\n\n{job.text('plan.md')}\n\n"
-             f"{look_text(job)}{extra}\n\n# The program\n\nIt is made of several files in one folder and starts "
+             f"{look_text(job)}{worked_examples(job, extra, role)}{extra}\n\n# The program\n\nIt is made of several files in one folder and starts "
              f"with {job.code_path.name}. {joined}"]
     if not files:
         parts.append("There is no code yet.")
@@ -1279,8 +1454,9 @@ def multi_code_message(job, extra, focus, role):
     return "\n\n".join(parts)
 
 
-def apply_multi_answer(answer, files):
-    """Split an answer into '### FILE: name.py' parts and apply each. Returns {name: new source}."""
+def apply_multi_answer(answer, files, repair=None):
+    """Split an answer into '### FILE: name.py' parts and apply each. Returns {name: new source}.
+    repair is called with the edits of an existing file that didn't fit, and returns that file's new source."""
     heads = list(FILE_HEADER.finditer(answer))
     if not heads:
         if EDIT_BLOCK.search(answer) or CODE_BLOCK.search(answer):
@@ -1299,6 +1475,11 @@ def apply_multi_answer(answer, files):
             part, current = godot_kit.tabs(part), godot_kit.tabs(current)
         try:
             changed[name] = apply_answer(part, current)
+        except BadEdits as bad:
+            bad.name = name
+            if not repair:
+                raise ValueError(f"{name}: {bad}") from None
+            changed[name] = repair(bad)
         except ValueError as e:
             if "SEARCH text was not found" in str(e) and name not in files:
                 raise ValueError(f"{name}: there is no such file yet, so write it in full in a ``` code block.")
@@ -1313,24 +1494,32 @@ def use_multi_code(job, settings, role, user, label, focus):
     attempt = 1
     while True:
         answer = call(job, settings, role, user, label if attempt == 1 and not asked else label + ", again")
+        first_answer = len(job.pending) - 1
         wanted = NEED_FILES.search(answer)
         if wanted and not FILE_HEADER.search(answer) and asked < 2:
             names = [n for n in re.findall(r"([A-Za-z_][A-Za-z0-9_]*\.(?:py|gd))", wanted.group(1))
                      if n in job.files() and n not in focus]
             if names:
+                if job.pending:
+                    job.pending[-1]["result"] = "asked for files"
                 asked += 1
                 focus += names
                 job.note(f"  The {role} asked to see {', '.join(names)} in full.")
                 user = code_message(job, _extra_of(user), focus, role)
                 continue
         try:
-            changed = apply_multi_answer(answer, job.files())
+            def repair(bad):
+                job.note(f"  {bad.name}: {bad}")
+                mark_unusable(job, first_answer)
+                return repair_edits(job, settings, role, bad, label)
+            changed = apply_multi_answer(answer, job.files(), repair)
             wrong = [n for n in changed if not n.endswith(job.ending)]
             if wrong:
                 raise ValueError(f"{wrong[0]}: every file of this program must be a {job.ending} file.")
             break
         except ValueError as e:
             job.note(f"  The answer couldn't be used: {e}")
+            mark_unusable(job)
             if attempt == 2:
                 raise Unusable(f"The {role} twice gave an answer that couldn't be used. See the log folder.")
             attempt += 1
@@ -1408,6 +1597,7 @@ def test(job):
     result = check_project(job) if job.multi else check_code(job.code_path)
     if result:
         job.note("  Code check: " + result["reason"])
+        teaching.settle(job.pending, "failed", result["reason"])
         (job.dir / "last_test.txt").write_text(f"FAILED: {result['reason']}\n\n{result['output']}")
         return result
     job.note(f"  Testing the program ({seconds:.0f} seconds of simulated play, in the sandbox)...")
@@ -1420,11 +1610,15 @@ def record_test(job, result, ran=True):
     """Keep what a test found in the job's folder."""
     if not ran:
         job.note("  Code check: " + result["reason"])
+        teaching.settle(job.pending, "failed", result["reason"])
         (job.dir / "last_test.txt").write_text(f"FAILED: {result['reason']}\n\n{result['output']}")
         return result
     log = play_log(result["output"])
     (job.dir / "play_log.txt").write_text(log + "\n" if log else "(nothing recorded)\n")
+    if result["passed"]:
+        result = still_true(job, result)
     job.state["runs"] = job.state.get("runs", 0) + 1
+    teaching.settle(job.pending, "passed" if result["passed"] else "failed", result["reason"])
     (job.dir / "last_test.txt").write_text(f"{'PASSED' if result['passed'] else 'FAILED'}: "
                                            f"{result['reason']}\n\n{result['output']}")
     job.note(f"  {'Passed' if result['passed'] else 'Failed'}: {result['reason']}")
@@ -1434,13 +1628,217 @@ def record_test(job, result, ran=True):
 def after_good_run(job):
     s = job.state
     s["fixes"] = 0
-    if s["fix_for"] == "review":
-        s["phase"] = "review"
+    if s["fix_for"] in ("review", "checks"):
+        next_problem(job)
+    elif checks_to_write(job):
+        s["phase"] = "checks"
     else:
-        if job.recipe["stage_lessons"] and any(p["stage"] == s["stage"] + 1 and p.get("fixes") for p in s["problems"]):
-            s["lessons_due"] = s["stage"] + 1
-        s["stage"] += 1
-        s["phase"] = "build" if s["stage"] < len(s["stages"]) else "review"
+        next_stage(job)
+
+
+def next_stage(job):
+    s = job.state
+    if job.recipe["stage_lessons"] and any(p["stage"] == s["stage"] + 1 and p.get("fixes") for p in s["problems"]):
+        s["lessons_due"] = s["stage"] + 1
+    s["stage"] += 1
+    s["phase"], s["fix_for"], s["fixes"] = "build" if s["stage"] < len(s["stages"]) else "review", "stage", 0
+
+
+# ---------- what must be true: checks that play the game ----------
+#
+# The planner lists what must be true, and in which stage. After each stage the tester writes one small check for
+# each of them, and tools/checker.py plays the game with it. job.state["checks"] has one entry for each:
+# {"stage", "text", "code", "status"}. Status: "new" (not run yet), "true", "false" (waiting for the fixer),
+# "broken" (the check itself fails: write it again), "dropped" (no usable check) or "unfixed".
+
+MUST_BE_TRUE = re.compile(r"^\s*\d+[.)]\s*\W*Stage\s*(\d+)\W+(.+)$", re.M | re.I)
+
+
+def must_be_true(plan):
+    """The plan's "Must be true" list as [(stage number, statement)]."""
+    return [(int(n), text.strip().strip("*").strip()) for n, text in MUST_BE_TRUE.findall(plan_section(plan, "Must be true"))]
+
+
+def checks_to_write(job):
+    """The checks the tester still has to write for the stages built so far. Returns their numbers."""
+    s = job.state
+    if not job.recipe.get("tester") or job.multi or os.name == "nt" or not s["stages"]:
+        return []
+    checks, last = s.setdefault("checks", {}), len(s["stages"])
+    if not checks:
+        for i, (stage, text) in enumerate(must_be_true(job.text("plan.md")), 1):
+            checks[str(i)] = {"stage": min(max(stage, 1), last), "text": text, "code": "", "status": "new"}
+    return [i for i, c in checks.items() if c["stage"] <= s["stage"] + 1
+            and (c["status"] == "broken" or (c["status"] == "new" and not c["code"]))]
+
+
+def play_checks(job, names):
+    checks = job.state["checks"]
+    found = run_checks(job.code_path, {f"check_{i}": checks[i]["code"] for i in names if checks[i]["code"]})
+    return {name[6:]: result for name, result in found.items()}
+
+
+def still_true(job, result):
+    """Play the checks after a good test run. What was true must still be true, and so must what is being fixed now."""
+    s = job.state
+    checks = s.get("checks", {})
+    known = [i for i, c in checks.items() if c["status"] in ("true", "false")]
+    if not known or not job.recipe.get("tester"):
+        return result
+    now = s["todo_checks"][0] if s["fix_for"] == "checks" and s.get("todo_checks") else None
+    job.note(f"  Playing the game to check {len(known)} thing(s) that must be true...")
+    wrong = []
+    for i, (verdict, detail) in play_checks(job, known).items():
+        c = checks[i]
+        c["seen"] = detail
+        if verdict == "PASS":
+            c["status"] = "true"
+        elif verdict == "BROKEN" and i != now:
+            c["status"] = "broken"               # the program changed under it: written again after the next stage
+        elif c["status"] == "true" or i == now:
+            wrong.append((i, detail))
+    if not wrong:
+        return result
+    return {**result, "passed": False, "kind": "checks",
+            "reason": f"{len(wrong)} thing(s) that must be true are not: " + "; ".join(checks[i]["text"] for i, _ in wrong),
+            "output": "\n\n".join(check_report(checks[i], detail) for i, detail in wrong) + "\n\n" + result["output"]}
+
+
+def check_report(check, detail):
+    return (f"This must be true: {check['text']}\nBut when the game was played: {detail}\n\n"
+            f"The check that played it:\n\n```python\n{check['code'].strip()}\n```")
+
+
+CHECK_PART = re.compile(r"^#+\s*CHECK\s*(\d+)[^\n]*\n(.*?)(?=^#+\s*CHECK\s*\d+|\Z)", re.M | re.S | re.I)
+
+
+def write_checks(job, settings):
+    """The tester writes the checks for this stage, and they are played. Whatever isn't true goes to the fixer."""
+    s = job.state
+    wanted, notes = checks_to_write(job), {}          # also makes the list the first time
+    checks = s.setdefault("checks", {})
+    for attempt in (1, 2):
+        if not wanted:
+            break
+        job.note(f"Tester: stage {s['stage'] + 1}: {'writing' if attempt == 1 else 'correcting'} {len(wanted)} check(s)")
+        ask_for = "\n\n".join(f"CHECK {i}: {checks[i]['text']}" + notes.get(i, "") for i in wanted)
+        answer = call(job, settings, "tester",
+                      f"# The plan\n\n{job.text('plan.md')}\n\n# The game so far (stage {s['stage'] + 1} of "
+                      f"{len(s['stages'])} is built)\n\n```python\n{job.code()}```\n\n"
+                      f"# Write these checks\n\n{ask_for}", f"checks, stage {s['stage'] + 1}")
+        for i, part in CHECK_PART.findall(answer):
+            block = CODE_BLOCK.search(part)
+            if i in wanted and block and "def check(" in block.group(1):
+                checks[i].update(code=block.group(1) + "\n", status="new")
+        for i in wanted:
+            if checks[i]["status"] != "new":
+                checks[i]["code"] = ""
+        for i, (verdict, detail) in play_checks(job, wanted).items():
+            checks[i]["status"] = {"PASS": "true", "FAIL": "false"}.get(verdict, "broken")
+            checks[i]["seen"] = detail
+            notes[i] = (f"\nYour last check for this one has a mistake of its own:\n```python\n{checks[i]['code']}```\n{detail}"
+                        if verdict == "BROKEN" else f"\n{detail}")
+        wanted = [i for i in wanted if not checks[i]["code"] or checks[i]["status"] == "broken"]
+    for i in wanted:
+        checks[i].update(status="dropped")
+        job.note(f"  No usable check for: {checks[i]['text']}")
+    (job.dir / "checks").mkdir(exist_ok=True)
+    for i, c in checks.items():
+        if c["code"]:
+            (job.dir / "checks" / f"check_{i}.py").write_text(f"# Must be true: {c['text']}\n{c['code']}")
+    here = [i for i, c in checks.items() if c["stage"] <= s["stage"] + 1]
+    false = [i for i in here if checks[i]["status"] == "false"]
+    job.note(f"  Must be true: {sum(checks[i]['status'] == 'true' for i in here)} of {len(here)} are"
+             + "".join(f"\n    NOT TRUE: {checks[i]['text']}" for i in false))
+    if not false:
+        next_stage(job)
+        return
+    for i in false:
+        s["problems"].append({"stage": s["stage"] + 1, "found_by": "tester", "problem": checks[i]["text"]})
+    s["todo_checks"] = list(false)
+    set_problems(job, [check_report(checks[i], checks[i]["seen"]) for i in false],
+                 "The game was played by an automatic check, and this was not true. Find the cause in the game's code and "
+                 "fix it. You can't change the check. Only if the game is right and the check itself is wrong, answer "
+                 "with one line and no code: CHECK WRONG: the reason", "checks")
+
+
+class CheckWrong(Stop):
+    """The fixer says the check is mistaken, not the game."""
+
+
+CHECK_WRONG = re.compile(r"^\W*CHECK WRONG\W+(.+)", re.M)
+
+
+# ---------- one problem at a time ----------
+
+BEFORE_FIX = "before_fix.json"     # the program as it was before the problem being fixed now
+
+
+def split_problems(text):
+    """A numbered list as separate problems, each with the lines that belong to it. Anything else is one problem."""
+    parts = re.split(r"^(?=\d{1,2}[.)]\s)", text.strip(), flags=re.M)
+    items = [re.sub(r"^\d{1,2}[.)]\s+", "", part).strip() for part in parts[1:]]
+    items = [item for item in items if item]
+    if not items:
+        return [text.strip()]
+    intro = parts[0].strip()
+    return [f"{intro}\n\n{item}" if intro else item for item in items]
+
+
+def start_problem(job):
+    """Write problem.txt for the first problem still on the list, and remember the program as it is now."""
+    s = job.state
+    (job.dir / "problem.txt").write_text(
+        f"{s['todo_from']}\n\n{s['todo'][0]}\n\nFix only this one problem. Any others are handled separately."
+        "\n\n# Play log of the last automatic test\n\n" + (job.text("play_log.txt").strip() or "(nothing recorded)"))
+    (job.dir / BEFORE_FIX).write_text(json.dumps(job.files()))
+    s["phase"], s["fix_for"], s["fixes"] = "review_fix", s.get("todo_kind", "review"), 0
+
+
+def set_problems(job, problems, said_by, kind="review"):
+    """Put problems (a list, or a text with a numbered list) in line for the fixer, which gets them one by one."""
+    job.state["todo"] = split_problems(problems) if isinstance(problems, str) else list(problems)
+    job.state["todo_from"], job.state["todo_kind"] = said_by, kind
+    job.state["todo_total"] = len(job.state["todo"])
+    start_problem(job)
+
+
+def next_problem(job):
+    """The first problem on the list is dealt with: go on with the next one, or to the review after the last.
+    After what wasn't true in a stage comes the next stage."""
+    s = job.state
+    s["todo"] = s.get("todo", [])[1:]
+    if s["fix_for"] == "checks":                    # one fix often makes several things true
+        checks = s["checks"]
+        s["todo_checks"] = [i for i in s["todo_checks"][1:] if checks[i]["status"] == "false"]
+        s["todo"] = [check_report(checks[i], checks[i]["seen"]) for i in s["todo_checks"]]
+    if s["todo"]:
+        start_problem(job)
+    elif s["fix_for"] == "checks":
+        (job.dir / BEFORE_FIX).unlink(missing_ok=True)
+        next_stage(job)
+    else:
+        s["phase"], s["fixes"] = "review", 0
+        (job.dir / BEFORE_FIX).unlink(missing_ok=True)
+
+
+def skip_problem(job, why):
+    """Put the program back as it was before this problem, note the problem as not fixed, and go on."""
+    s = job.state
+    before = json.loads(job.text(BEFORE_FIX) or "{}")
+    if before:
+        for name in job.files():
+            if name not in before:
+                (job.code_dir / name).unlink()
+        for name, source in before.items():
+            (job.code_dir / name).write_text(source)
+    job.note(f"  Not fixed: {why} The program is back as it was before this problem; going on without it.")
+    what = s["todo"][0]
+    if s["fix_for"] == "checks":
+        check = s["checks"][s["todo_checks"][0]]
+        check["status"], what = "unfixed", check["text"]
+    s["unresolved"] = (s.get("unresolved", "") + f"\n\n- Not fixed: {what}").strip()
+    next_problem(job)
 
 
 def advance(job, settings):
@@ -1527,7 +1925,10 @@ def advance(job, settings):
                 s["problems"].append({"stage": i + 1, "found_by": "test", "problem": result["reason"],
                                       "error": first_error(result["output"])})
                 (job.dir / "problem.txt").write_text(run_report(result, r["run_seconds"]))
+        elif phase == "checks":
+            write_checks(job, settings)
         elif phase in ("fix", "review_fix"):
+            one_by_one = s["fix_for"] in ("review", "checks") and bool(s.get("todo"))
             if phase == "fix" and s["fixes"] >= r["max_fixes"]:
                 said = online_help(job, settings, "fixer", problem_message(job), "fix")
                 if said is not None:
@@ -1545,6 +1946,10 @@ def advance(job, settings):
                         (job.dir / "problem.txt").write_text(run_report(result, r["run_seconds"]))
                     job.save()
                     continue
+                if one_by_one:
+                    skip_problem(job, f"the program still fails after {r['max_fixes']} more fixes.")
+                    job.save()
+                    continue
                 s["phase"] = "stuck"
                 job.save()
                 job.note(f"Stuck: the program still fails after {r['max_fixes']} fixes. The problem is in "
@@ -1552,17 +1957,40 @@ def advance(job, settings):
                          f"python3 specialists.py continue {job.dir.name}")
                 return
             where = (f"stage {s['stage'] + 1}" if s["fix_for"] == "stage" and phase == "fix"
+                     else f"stage {s['stage'] + 1}, what must be true" if s["fix_for"] == "checks"
                      else f"review round {s['review_round']}" if s["review_round"] else "problems from the player")
             s["fixes"] += phase == "fix"
-            job.note(f"Fixer: {where}" + (f", attempt {s['fixes']}" if phase == "fix" else ""))
+            if one_by_one:
+                where += f", problem {s['todo_total'] - len(s['todo']) + 1} of {s['todo_total']}"
+            job.note(f"Fixer: {where}" + (f", attempt {s['fixes']}" if phase == "fix" else "")
+                     + (f": {' '.join(s['todo'][0].split())[:120]}" if one_by_one and phase == "review_fix" else ""))
             focus = problem_files(job, job.text("problem.txt"))
             try:
                 said = use_code(job, settings, "fixer", code_message(job, problem_message(job), focus, "fixer"), f"fix, {where}", focus)
-            except Unusable:
-                if phase == "review_fix" or not online_on(job, settings):
-                    raise
-                job.note("  That counts as a failed try.")
+            except CheckWrong as e:
+                check = s["checks"][s["todo_checks"][0]]
+                check["status"] = "dropped"
+                job.note(f"  Fixer: the check is wrong, not the game: {e}")
+                s["unresolved"] = (s.get("unresolved", "") + f"\n\n- Please look at this while playing: {check['text']} "
+                                   f"The automatic check said no, the fixer said the check is wrong: {e}").strip()
+                next_problem(job)
                 job.save()
+                if s["pause"] == "every_step":
+                    job.note(f"Paused after this step. Continue with: python3 specialists.py continue {job.dir.name}")
+                    return
+                continue
+            except Unusable:
+                if phase == "fix" and online_on(job, settings):
+                    job.note("  That counts as a failed try.")
+                    job.save()
+                    continue
+                if not one_by_one:
+                    raise
+                skip_problem(job, "the fixer twice gave an answer that couldn't be used.")
+                job.save()
+                if s["pause"] == "every_step":
+                    job.note(f"Paused after this step. Continue with: python3 specialists.py continue {job.dir.name}")
+                    return
                 continue
             job.note(f"  Fixer: {said}" if said else "  Fixer: done")
             if s["problems"]:
@@ -1573,11 +2001,13 @@ def advance(job, settings):
             else:
                 if phase == "review_fix":
                     s["fixes"] = 0
-                s["phase"], s["fix_for"] = "fix", s["fix_for"] if phase == "fix" else "review"
+                s["phase"], s["fix_for"] = "fix", s["fix_for"] if phase == "fix" or one_by_one else "review"
                 s["problems"].append({"stage": "review" if s["fix_for"] == "review" else s["stage"] + 1,
                                       "found_by": "test", "problem": result["reason"],
                                       "error": first_error(result["output"])})
-                (job.dir / "problem.txt").write_text(run_report(result, r["run_seconds"]))
+                (job.dir / "problem.txt").write_text(
+                    run_report(result, r["run_seconds"])
+                    + (f"\n\n# What was being fixed when this went wrong\n\n{s['todo'][0]}" if one_by_one else ""))
         elif phase == "review":
             s["review_round"] += 1
             n = s["review_round"]
@@ -1601,17 +2031,15 @@ def advance(job, settings):
                 s["phase"] = "lessons"
             elif n > r["max_review_rounds"]:
                 job.note("  Reviewer still found problems, but the review rounds are used up.")
-                s["unresolved"] = problems or review[-1500:]
+                s["unresolved"] = (s.get("unresolved", "") + "\n\n" + (problems or review[-1500:])).strip()
                 s["phase"] = "lessons"
             else:
                 job.note("  Reviewer: problems found, sending them to the fixer")
                 for line in re.findall(r"^\s*\d+[.)]\s*(.+)$", problems, re.M)[:8]:
                     s["problems"].append({"stage": "review", "found_by": "reviewer", "problem": line[:400]})
-                (job.dir / "problem.txt").write_text(
-                    "The reviewer read the code and the play log and found these problems:\n\n"
-                    + (problems or review) + "\n\n# Play log of the last automatic test\n\n"
-                    + (job.text("play_log.txt").strip() or "(nothing recorded)"))
-                s["phase"], s["fix_for"], s["fixes"] = "review_fix", "review", 0
+                set_problems(job, problems or review,
+                             "The reviewer read the code and the play log and found this problem. If the code shows that "
+                             "the reviewer is mistaken, make the smallest harmless edit (a comment) and say so.")
         elif phase == "lessons":
             job.note("Lesson writer: turning the problems into rules")
             found, learned = problems_text(s["problems"]), job.text(LEARNED).strip()
@@ -1910,6 +2338,10 @@ def main(argv=None):
     u = sub.add_parser("paste-answer", help="use an answer from an AI chat, and test it")
     u.add_argument("name")
     u.add_argument("answer", help="a text file with the whole answer")
+    t = sub.add_parser("training", help="show the recorded steps, or export the good ones for training a model")
+    t.add_argument("--export", metavar="FILE", help="write the passed steps to FILE as chat examples (.jsonl)")
+    t.add_argument("--max-chars", type=int, default=0,
+                   help="leave out steps longer than this many characters (a small graphics card needs short ones)")
     f = sub.add_parser("fix", help="send problems you found while playing to the fixer")
     f.add_argument("name")
     f.add_argument("problems", help="a text file with the problems, or the problems themselves in quotes")
@@ -1963,6 +2395,12 @@ def run_command(a, jobs_dir):
             job = open_job(jobs_dir, a.name)
             with Working(job):
                 use_pasted_answer(job, Path(a.answer).read_text())
+        elif a.command == "training":
+            print(teaching.summary())
+            if a.export:
+                written, skipped = teaching.export(a.export, a.max_chars)
+                print(f"Wrote {written} good step(s) to {a.export}"
+                      + (f"; left out {skipped} longer than {a.max_chars:,} characters." if skipped else "."))
         elif a.command == "fix":
             job = open_job(jobs_dir, a.name)
             report_problems(job, a.problems)
@@ -2009,14 +2447,12 @@ def report_problems(job, problems):
     text = (path.read_text() if path.is_file() else problems).strip()
     if len(text) < 5:
         raise Stop("Describe the problems you found.")
-    (job.dir / "problem.txt").write_text(
-        "The person who played the game found these problems. They are certain: they saw them happen. "
-        "Find the cause of each one in the code and fix it.\n\n" + text
-        + "\n\n# Play log of the last automatic test\n\n" + (job.text("play_log.txt").strip() or "(nothing recorded)"))
     for line in [l.strip(" -*\t") for l in text.splitlines() if l.strip()][:8]:
         s["problems"].append({"stage": "review", "found_by": "player", "problem": line[:400]})
-    s["phase"], s["fix_for"], s["fixes"], s["review_round"] = "review_fix", "review", 0, 0
+    s["review_round"] = 0
     s.pop("unresolved", None)
+    set_problems(job, text, "The person who played the game found this problem. They are certain: they saw it happen. "
+                            "Find its cause in the code and fix it.")
     job.save()
     job.note(f"Problems from the player sent to the fixer: {text[:200]}")
 

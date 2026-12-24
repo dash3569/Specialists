@@ -30,6 +30,8 @@ class GodotMissing(Exception):
 
 def find_godot(setting=""):
     """The Godot 4 program: from settings.txt (godot_path), or wherever it is normally installed."""
+    if os.name != "nt":                   # say so before the AI has worked for an hour
+        raise GodotMissing("Godot games can only be built and tested on Windows for now.")
     if setting:
         if Path(setting).is_file():
             return Path(setting)

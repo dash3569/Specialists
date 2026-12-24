@@ -1,0 +1,1 @@
+Snake: a snake moves on a 20 by 20 grid, one cell at a time, steered with the arrow keys; it cannot reverse straight back on itself. Eating an apple makes it one cell longer and gives 1 point, and a new apple appears on a free cell. Hitting a wall or itself ends the game. Show the score, GAME OVER, and space restarts.

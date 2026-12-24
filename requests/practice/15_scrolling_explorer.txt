@@ -1,0 +1,1 @@
+Cave Explorer: a cave map much bigger than the window, made of rock tiles and open floor. The player moves with the arrow keys and the view scrolls to keep them in the middle, never showing past the edge of the map. Ten gems are hidden in the cave; collecting all of them shows YOU WIN. Show the gems collected and a small map in the corner with the player's position.

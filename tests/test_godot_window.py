@@ -2,6 +2,7 @@
 
     python -X utf8 tests/test_godot_window.py      (a window shows for a few seconds; no AI model is used)
 """
+import gc
 import json
 import sys
 import tempfile
@@ -14,12 +15,27 @@ sys.path.insert(0, str(HOME))
 import settings_tab as T  # noqa: E402
 import specialists_window as W  # noqa: E402
 
+sys.path.insert(0, str(HOME / "tools"))
+import godot_kit  # noqa: E402
+
+try:
+    GODOT = bool(godot_kit.find_godot())
+except godot_kit.GodotMissing:
+    GODOT = False
+
 
 def inside(widget, kind):
     return [w for c in widget.winfo_children() for w in ([c] if isinstance(c, kind) else []) + inside(c, kind)]
 
 
 class Window(unittest.TestCase):
+    def setUp(self):
+        # A closed window must be cleaned up by the thread that made it, or Tk ends the whole program
+        gc.disable()
+        self.addCleanup(gc.enable)
+        self.addCleanup(gc.collect)
+
+    @unittest.skipUnless(GODOT, "needs Godot")
     def test_new_game_and_play(self):
         with tempfile.TemporaryDirectory() as tmp:
             W.JOBS = Path(tmp) / "jobs"

@@ -42,7 +42,7 @@ MONO = ("Consolas" if WINDOWS else "DejaVu Sans Mono", 10)
 
 PHASES = {"plan": "planning", "plan_ready": "plan ready", "art": "designing the look",
           "build": "building", "fix": "fixing a test failure", "review_fix": "fixing review problems",
-          "review": "reviewing", "lessons": "writing lessons", "story_check": "checking the story",
+          "review": "reviewing", "checks": "checking what must be true", "lessons": "writing lessons", "story_check": "checking the story",
           "story_repair": "improving the story", "story_words": "writing the words", "done": "done", "stuck": "stuck"}
 
 
@@ -436,7 +436,9 @@ class Window:
         root.configure(bg=BG)
         self.style()
         self.build()
+        self.timer = None
         self.refresh()
+        root.bind("<Destroy>", self.closed)
         root.protocol("WM_DELETE_WINDOW", self.close)
         if self.terminal:
             root.after(300, self.terminal.start)
@@ -617,7 +619,11 @@ class Window:
             self.show_job()
             self.settings.tick()
         finally:
-            self.root.after(REFRESH_MS, self.refresh)
+            self.timer = self.root.after(REFRESH_MS, self.refresh)
+
+    def closed(self, event):
+        if event.widget is self.root and self.timer:
+            self.root.after_cancel(self.timer)
 
     def update_list(self):
         self.running = running_jobs()

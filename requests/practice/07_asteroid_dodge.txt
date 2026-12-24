@@ -1,0 +1,1 @@
+Asteroid Dodge: the player's ship sits at the bottom and moves left and right with the arrow keys. Grey rocks of different sizes fall from the top. Survive as long as possible: the score goes up by 1 every second. Rocks get more frequent over time. One hit ends the game with GAME OVER and the score; space restarts.

@@ -66,6 +66,13 @@ Don't skip them or weaken the checks. Quick tests that need no approval:
 
     PYTHONPATH=jobs/sundered_gorge/game PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s jobs/sundered_gorge/tests
 
+## Running the Specialists (local models)
+Learned while building `jobs/kestrel_hollow/` (2026-12-23):
+- **Send the fixer a few problems at a time:** two or three, in one file if possible, and say that it already has the files.
+  qwen3-coder:30b fixed a single error correctly, but given 16 problems in four files it wrote no code.
+- **A passed test only means the game didn't crash.** Always look at `screenshot.png` and read the new code before going on
+  to the next stage. A game whose buttons were all invisible passed the test.
+
 ## Leave these alone unless the owner asks
 - `settings.txt`, the finished games in `jobs/`, and anything outside this folder.
 - Don't start local model jobs (`specialists.py new` or `continue`) on your own. They run the computer

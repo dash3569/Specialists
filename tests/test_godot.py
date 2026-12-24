@@ -16,6 +16,11 @@ sys.path[:0] = [str(HOME), str(HOME / "tools")]
 import godot_kit as kit  # noqa: E402
 import soundkit  # noqa: E402
 
+try:
+    kit.find_godot()
+except kit.GodotMissing as missing:          # such as GitHub's test computer
+    raise unittest.SkipTest(str(missing))
+
 BALL = '''extends Node2D
 
 var speed := 220.0
@@ -265,7 +270,11 @@ class Games(unittest.TestCase):
         log = RESULTS["rules_examples"]["output"]
         shots = [int(n) for n in re.findall(r"shots (\d+)", log)]
         self.assertTrue(shots and 1 <= shots[-1] <= 24, log)
-        self.assertIn("removed: explosion", log)
+        self.assertIn("explosion", log)
+        # They end: at some moment fewer are on the screen than were made (one shot makes one)
+        seconds = [(int(m.group(1)), int(n.group(1)) if (n := re.search(r"on screen[^;]*explosion x(\d+)", line)) else 0)
+                   for line in log.splitlines() if (m := re.search(r"shots (\d+)", line))]
+        self.assertTrue(any(there < made for made, there in seconds), log)
 
     def test_cannot_start_programs(self):
         """Even a script that slips past the reading check can't start another program or write to the real folders."""
