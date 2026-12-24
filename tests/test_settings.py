@@ -45,6 +45,37 @@ class Settings(unittest.TestCase):
         settings_tab.save_settings(self.path, {"cpu_threads": "auto"})
         self.assertNotIn("num_thread", self.sent("story_planner")["options"])
 
+    def test_chat_ai_is_only_for_the_chat(self):
+        import chat_tab
+        with mock.patch.object(settings_tab, "SETTINGS", self.path):
+            self.assertEqual(chat_tab.ChatPage.settings(None)[2], "big")
+            settings_tab.save_settings(self.path, {"chat_model": "gemma4:e4b"})
+            self.assertEqual(chat_tab.ChatPage.settings(None)[2], "gemma4:e4b")
+        for role in ("builder", "fixer", "reviewer", "planner"):
+            self.assertEqual(self.sent(role)["model"], "big")
+
+    def test_chat_ai_in_the_tab(self):
+        import os
+        import tkinter as tk
+        if not (os.environ.get("DISPLAY") or os.name == "nt"):
+            self.skipTest("needs a screen")
+        root = tk.Tk()
+        try:
+            tabs = settings_tab.ttk.Notebook(root)
+            colours = {"bg": "#000", "panel": "#111", "text": "#fff", "dim": "#888", "accent": "#08f", "good": "#0f0", "bad": "#f00", "warn": "#ff0"}
+            tab = settings_tab.SettingsTab(tabs, colours, self.path)
+            self.assertEqual(tab.chat.get(), settings_tab.SAME)
+            tab.sizes = {"big": 18.0, "gemma4:e4b": 6.6}
+            tab.chat.set("gemma4:e4b")
+            tab.save()
+            self.assertIn("chat_model: gemma4:e4b", self.path.read_text())
+            self.assertIn("model: big", self.path.read_text())
+            tab.chat.set(settings_tab.SAME)
+            tab.save()
+            self.assertNotIn("chat_model", self.path.read_text())
+        finally:
+            root.destroy()
+
     def test_every_role_is_listed(self):
         found = settings_tab.roles()
         self.assertEqual(found["story_checker"], "Story checker")

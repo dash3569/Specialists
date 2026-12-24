@@ -338,7 +338,8 @@ class ChatPage:
     def settings(self):
         s = settings_tab.read_settings(settings_tab.SETTINGS)
         context = s.get("context_size", "32768")
-        return s.get("ollama_url", settings_tab.ADDRESS).rstrip("/"), int(context) if context.isdigit() else 32768, s.get("model", "")
+        return (s.get("ollama_url", settings_tab.ADDRESS).rstrip("/"), int(context) if context.isdigit() else 32768,
+                s.get("chat_model") or s.get("model", ""))          # the Settings tab's Chat AI, else the main AI
 
     def look_for_models(self):
         url, inbox = self.settings()[0], self.inbox      # a thread must not hold the window: only Tk's own thread may clean it up

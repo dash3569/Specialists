@@ -68,6 +68,10 @@ only when the index has nothing). The chat's "Rule book: OSRIC" switch sends tho
 shows "Looked up in OSRIC: pages ..." with Open page buttons (only where the PDF exists; it isn't in git). Tested with the 35b
 model: the rules were right; table numbers were wrong until the AI was told to copy the rows it uses first. An answer takes
 about 5-9 minutes (3 minutes before the first words). Tests: `tests/test_rulebook.py`, `test_rule_book` in test_chat_tab.
+**Chat AI (2026-12-24, owner asked):** Settings tab "The chat" / "Chat AI" saves `chat_model` in settings.txt; Chat mode
+starts with it (else the main AI); building is unchanged. The owner chose gemma4:e4b (rule book turning question: 2 min 40 s,
+table right, shorter answer) and raised Ollama's memory limit from 24 to 28 GB so the 35b (19 GB) and it fit together
+(measured peak 26.2 GB). Tests: `test_chat_ai_is_only_for_the_chat`, `test_chat_ai_in_the_tab` in tests/test_settings.py.
 **Practice runs with the 35b model (started 2026-12-24 noon, Claude, the owner asked):** model `hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-IQ4_NL` (18 GB, fits in memory; the owner chose it over qwen4:35b-a3b, 36 GB), settings in `~/specialists_model_test/settings_35b.txt`, until 07:30 on 2026-12-25. `tools/practice.py` now takes `--prefix`, so these jobs are `practice35_*` and never carry on the 4B model's `practice_*` jobs (test: `tests/test_practice.py`). Log: `~/specialists_model_test/practice35_2026-12-24.log`. Stop early by making a file `STOP_PRACTICE` in the Specialists folder.
 **Next step:** nothing is left to build: every milestone is done. The owner plays it, and we fix what they find. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
 first, so ask now and then how hard it feels, and fix what they find.

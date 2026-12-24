@@ -141,13 +141,16 @@ class SettingsTab:
         self.threads = choice(6, 0, "Threads")
         self.threads["values"] = [AUTO] + [str(n) for n in range(1, (os.cpu_count() or 4) + 1)]
 
-        heading(7, "Who uses which AI", "For example, a different AI as the story checker may catch mistakes that the writer doesn't see.")
+        heading(7, "The chat", "The AI that Chat mode starts with. A small one answers sooner; you can still pick another in the chat.")
+        self.chat = choice(9, 0, "Chat AI")
+
+        heading(10, "Who uses which AI", "For example, a different AI as the story checker may catch mistakes that the writer doesn't see.")
         self.roles = {}
         names = roles()
         order = sorted(names, key=lambda one: (not one.startswith(("story", "quest")), one.endswith("_godot"), one.endswith("_multi"), one))
         half = (len(order) + 1) // 2
         for i, role in enumerate(order):
-            self.roles[role] = choice(9 + i % half, 2 * (i // half), names[role])
+            self.roles[role] = choice(12 + i % half, 2 * (i // half), names[role])
         self.load()
 
     def say(self, words, colour="dim"):
@@ -167,6 +170,7 @@ class SettingsTab:
         self.threads.set(threads if threads.isdigit() and threads != "0" else AUTO)
         for role, box in self.roles.items():
             box.set(s.get(f"model_{role}", same(role)))
+        self.chat.set(s.get("chat_model", SAME))
         self.say("")
         self.look()
 
@@ -194,6 +198,7 @@ class SettingsTab:
             self.main["values"] = names
             for role, box in self.roles.items():
                 box["values"] = [same(role)] + names
+            self.chat["values"] = [SAME] + names
             if trouble:
                 self.say("No AI answers at that address.", "bad")
 
@@ -205,7 +210,7 @@ class SettingsTab:
         if not main:
             messagebox.showinfo("Settings", "Choose a main AI first.")
             return
-        chosen = {main} | {box.get() for box in self.roles.values()} - {SAME, LIKE_BIG}
+        chosen = ({main, self.chat.get()} | {box.get() for box in self.roles.values()}) - {SAME, LIKE_BIG}
         missing = sorted(chosen - set(self.sizes)) if self.sizes else []
         if missing and not messagebox.askyesno("Settings", f"Not installed at that address: {', '.join(missing)}.\n\nJobs that need it will stop. "
                                                            "Save anyway?"):
@@ -214,6 +219,7 @@ class SettingsTab:
         changes = {"model": main, "ollama_url": url, "cpu_threads": "auto" if threads == AUTO else threads,
                    "context_size": next(size for size, words in self.sizes_shown.items() if words == self.memory.get())}
         changes.update({f"model_{role}": None if box.get() in (SAME, LIKE_BIG) else box.get() for role, box in self.roles.items()})
+        changes["chat_model"] = None if self.chat.get() == SAME else self.chat.get()
         try:
             save_settings(self.path, changes)
         except OSError as e:
