@@ -25,7 +25,8 @@ on screen):** `rpg_tab.py`, a third button beside Build and Chat. The AI is the 
 for every turn (the AI must use them in order) and keeps the record; the AI ends an answer with RECORD lines (HP, GOLD, XP, GAIN, LOSE, NPC,
 QUEST, DONE) that the program applies; levels go up by XP on their own. The record goes only with the newest turn and older turns fold into
 "the story so far" (STORY_AT, KEEP), so Ollama can keep what it already read and long adventures stay quick. Saved in `games/` (not in git).
-Not yet tried with a real model: the owner plays it first.
+Settings (the owner asked for more than fantasy): Fantasy, Sci-fi, Modern, Post-apocalyptic (`GENRES`: world, money, six classes, a ready
+party, special rules); old saves count as Fantasy. Not yet tried with a real model: the owner plays it first.
 When a review problem or a stage has used up its tries, online help is asked first; only then is it skipped or stuck.
 Online answers are left out of `training/`. The tester's "Must be true" checks don't run for Godot games or on Windows.
 **The Bells of Kestrel Hollow (a separate, original party RPG), finished 2026-12-23:** `jobs/kestrel_hollow/`. Claude planned and

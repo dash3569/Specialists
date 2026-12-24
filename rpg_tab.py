@@ -1,7 +1,7 @@
 """RPG mode of the Specialists window: the AI is the game master, you play a whole party.
 
 The program does what a small AI gets wrong: it rolls the dice (the AI is given them and must use them in order) and keeps the
-record (character sheets, gold, XP, people met, quests). The AI ends an answer with RECORD lines when something changed, and the
+record (character sheets, money, XP, people met, quests). Settings: fantasy, sci-fi, modern, post-apocalyptic. The AI ends an answer with RECORD lines when something changed, and the
 program applies them. A long adventure stays quick: older turns are folded into "the story so far", and only the newest turns
 are sent whole. Every adventure is one file in the games folder.
 """
@@ -22,24 +22,84 @@ MOST_PARTY = 6
 DICE = ((20, 8), (12, 2), (10, 2), (8, 4), (6, 6), (4, 3), (100, 1))     # (sides, how many) rolled for every turn
 ATTRIBUTES = ("might", "agility", "wits", "spirit")
 
-CLASSES = {
-    "Fighter": {"hp": 12, "die": 10, "armor": 15, "might": 3, "agility": 1, "wits": 0, "spirit": 0, "good": "fighting, strength, endurance",
-                "gear": ["Longsword (d8)", "Shield", "Chain shirt", "Rope"]},
-    "Rogue": {"hp": 8, "die": 6, "armor": 13, "might": 0, "agility": 3, "wits": 1, "spirit": 0, "good": "stealth, locks, traps, quick hands",
-              "gear": ["Dagger (d4)", "Shortbow (d6)", "Leather armour", "Lockpicks"]},
-    "Cleric": {"hp": 10, "die": 8, "armor": 14, "might": 1, "agility": 0, "wits": 0, "spirit": 3, "good": "healing, faith, the undead, insight",
-               "gear": ["Mace (d6)", "Holy symbol", "Scale armour", "Bandages"]},
-    "Wizard": {"hp": 6, "die": 4, "armor": 11, "might": -1, "agility": 1, "wits": 3, "spirit": 1, "good": "spells, lore, magic writing",
-               "gear": ["Staff (d6)", "Spellbook", "Ink and quill"]},
-    "Ranger": {"hp": 10, "die": 8, "armor": 13, "might": 1, "agility": 3, "wits": 1, "spirit": 0, "good": "tracking, archery, the wild, animals",
-               "gear": ["Longbow (d8)", "Short sword (d6)", "Leather armour", "Trail rations"]},
-    "Bard": {"hp": 8, "die": 6, "armor": 12, "might": 0, "agility": 1, "wits": 1, "spirit": 3, "good": "talking, music, charm, stories",
-             "gear": ["Rapier (d6)", "Lute", "Fine clothes"]},
+def kind(hp, die, armor, might, agility, wits, spirit, good, gear):
+    return {"hp": hp, "die": die, "armor": armor, "might": might, "agility": agility, "wits": wits, "spirit": spirit, "good": good, "gear": gear}
+
+
+# Each setting: its world, its classes (hp, hit die, armor, Might, Agility, Wits, Spirit, good at, gear), a ready party, its money
+# and its special rules. The rules above them are the same everywhere.
+GENRES = {
+    "Fantasy": {
+        "world": "a fantasy world of swords, magic, monsters and old ruins",
+        "money": "gold",
+        "classes": {
+            "Fighter": kind(12, 10, 15, 3, 1, 0, 0, "fighting, strength, endurance", ["Longsword (d8)", "Shield", "Chain shirt", "Rope"]),
+            "Rogue": kind(8, 6, 13, 0, 3, 1, 0, "stealth, locks, traps, quick hands", ["Dagger (d4)", "Shortbow (d6)", "Leather armour", "Lockpicks"]),
+            "Cleric": kind(10, 8, 14, 1, 0, 0, 3, "healing, faith, the undead, insight", ["Mace (d6)", "Holy symbol", "Scale armour", "Bandages"]),
+            "Wizard": kind(6, 4, 11, -1, 1, 3, 1, "spells, lore, magic writing", ["Staff (d6)", "Spellbook", "Ink and quill"]),
+            "Ranger": kind(10, 8, 13, 1, 3, 1, 0, "tracking, archery, the wild, animals", ["Longbow (d8)", "Short sword (d6)", "Leather armour", "Trail rations"]),
+            "Bard": kind(8, 6, 12, 0, 1, 1, 3, "talking, music, charm, stories", ["Rapier (d6)", "Lute", "Fine clothes"]),
+        },
+        "party": (("Brakka", "Fighter"), ("Nim", "Rogue"), ("Sister Ama", "Cleric"), ("Orrin", "Wizard")),
+        "special": "- Spells: a Wizard (Wits) or Cleric (Spirit) can cast level + 2 spells, then needs a night's rest. An attack spell is "
+                   "d20 + that attribute against Armor and does 2d6. A Cleric's healing gives d8 + Spirit HP.",
+    },
+    "Sci-fi": {
+        "world": "a science-fiction future of starships, space stations, alien worlds, robots and laser weapons",
+        "money": "credits",
+        "classes": {
+            "Soldier": kind(12, 10, 15, 3, 1, 0, 0, "fighting, heavy weapons, tactics, endurance", ["Laser rifle (d8)", "Combat armour", "Grenade (2d6)", "Ration packs"]),
+            "Pilot": kind(8, 6, 12, 0, 3, 1, 0, "flying, driving, quick reflexes, shooting", ["Blaster pistol (d6)", "Flight suit", "Navigation tablet"]),
+            "Engineer": kind(8, 6, 12, 1, 0, 3, 0, "repairs, hacking, machines, explosives", ["Blaster pistol (d6)", "Toolkit", "Repair drone", "Work vest"]),
+            "Medic": kind(10, 8, 13, 0, 1, 3, 0, "medicine, biology, aliens, staying calm", ["Stun pistol (d4)", "Medkit", "Padded suit"]),
+            "Psion": kind(6, 4, 11, -1, 1, 1, 3, "psychic powers, sensing minds, willpower", ["Vibroknife (d4)", "Psi amplifier", "Robes"]),
+            "Smuggler": kind(8, 6, 13, 0, 2, 0, 2, "talking, sneaking, lying, trading", ["Blaster pistol (d6)", "Hidden knife (d4)", "Armoured jacket", "Fake ID"]),
+        },
+        "party": (("Rook", "Soldier"), ("Vex", "Pilot"), ("Dr. Osei", "Medic"), ("Kael", "Psion")),
+        "special": "- Psychic powers: a Psion can use level + 2 powers, then needs a long rest. An attack power is d20 + Spirit against "
+                   "Armor and does 2d6. A Medic with a medkit heals d8 + Wits HP, level + 2 times, then the medkit needs restocking.\n"
+                   "- Ships and machines: repairs, hacking and flying are checks (Engineer with Wits, Pilot with Agility). "
+                   "Starship fights work like attacks, with the ship's Armor and weapons.",
+    },
+    "Modern": {
+        "world": "the modern world of today: cities, phones, cars, crime and guns. Nothing supernatural unless the players ask for it",
+        "money": "dollars",
+        "classes": {
+            "Soldier": kind(12, 10, 14, 3, 1, 0, 0, "fighting, guns, tactics, endurance", ["Assault rifle (d8)", "Pistol (d6)", "Kevlar vest", "First aid kit"]),
+            "Detective": kind(10, 8, 12, 1, 1, 2, 1, "investigating, noticing, questioning people", ["Pistol (d6)", "Badge", "Flashlight", "Notebook"]),
+            "Doctor": kind(8, 6, 11, 0, 0, 3, 1, "medicine, science, staying calm", ["Medical bag", "Scalpel (d4)", "Phone"]),
+            "Hacker": kind(6, 6, 11, -1, 1, 3, 1, "computers, hacking, electronics, cameras", ["Laptop", "Taser (d4)", "Phone", "Hoodie"]),
+            "Driver": kind(8, 6, 12, 0, 3, 1, 0, "driving, chases, quick reflexes", ["Pistol (d6)", "Car keys", "Leather jacket"]),
+            "Con artist": kind(8, 6, 11, 0, 1, 1, 3, "talking, lying, charm, disguises", ["Pocket pistol (d4)", "Smart suit", "Fake IDs"]),
+        },
+        "party": (("Jack Reyes", "Soldier"), ("Dana Cole", "Detective"), ("Priya", "Hacker"), ("Marco", "Driver")),
+        "special": "- No magic. Guns are deadly: shooting uses Agility, and cover adds 2 to 4 to Armor. A Doctor with a medical bag heals "
+                   "d8 + Wits HP; a first aid kit heals d4. Hacking, picking locks and driving are checks.\n"
+                   "- The police and the law react to what the party does in public.",
+    },
+    "Post-apocalyptic": {
+        "world": "a ruined world after the collapse: wastelands, broken cities, scavengers, raiders, mutants and scarce bullets",
+        "money": "scrap",
+        "classes": {
+            "Soldier": kind(12, 10, 14, 3, 1, 0, 0, "fighting, guns, endurance", ["Hunting rifle (d8)", "Machete (d6)", "Scrap armour", "Canteen"]),
+            "Scavenger": kind(8, 6, 12, 0, 2, 2, 0, "searching, sneaking, finding loot", ["Pipe pistol (d6)", "Crowbar (d6)", "Backpack", "Gas mask"]),
+            "Mechanic": kind(10, 8, 13, 1, 0, 3, 0, "fixing things, vehicles, building traps", ["Wrench (d6)", "Toolbox", "Welding goggles"]),
+            "Medic": kind(8, 6, 11, 0, 1, 3, 0, "medicine, herbs, chemistry", ["Knife (d4)", "Bandages", "Antiseptic", "Rad pills"]),
+            "Scout": kind(10, 8, 13, 1, 3, 1, 0, "tracking, archery, surviving the wastes", ["Crossbow (d8)", "Knife (d4)", "Binoculars", "Leather coat"]),
+            "Trader": kind(8, 6, 11, 0, 1, 1, 3, "bargaining, talking, knowing people", ["Revolver (d6)", "Trade goods", "Pack mule"]),
+        },
+        "party": (("Hatch", "Soldier"), ("Wren", "Scavenger"), ("Gears", "Mechanic"), ("Doc Ruth", "Medic")),
+        "special": "- No magic. Bullets, food, clean water and fuel are scarce: keep them as gear (\"Bullets x12\") and use them up. "
+                   "A Medic heals d8 + Wits HP with supplies.\n"
+                   "- Radiation, hunger and thirst are real dangers. Vehicles can be found, fixed (Mechanic, Wits) and fuelled.",
+    },
 }
-PARTY = (("Brakka", "Fighter"), ("Nim", "Rogue"), ("Sister Ama", "Cleric"), ("Orrin", "Wizard"))
+GENRE = "Fantasy"
+CLASSES = GENRES[GENRE]["classes"]
+PARTY = GENRES[GENRE]["party"]
 
 GM = """You are the game master of a tabletop role-playing game on the user's own computer. The user plays a whole party of adventurers; \
-you play everything else: the world, its people and its monsters.
+you play everything else: the world, its people and its monsters. The setting is {world}.
 
 # How to run the game
 - Describe each scene vividly but briefly (one to three short paragraphs), then stop and ask what the party does.
@@ -50,12 +110,11 @@ you play everything else: the world, its people and its monsters.
 - A check: d20 + the character's attribute (Might, Agility, Wits or Spirit), +2 if it is something their class is good at. \
 Meet or beat the difficulty: easy 8, normal 12, hard 16, very hard 20.
 - An attack: d20 + Might (melee) or Agility (ranged) against the target's Armor. A hit does the weapon's die, plus Might in melee.
-- Monsters: choose their HP, Armor (10 to 17) and attack bonus (+0 to +6) to fit them. They attack d20 + bonus against a \
+- Enemies and monsters: choose their HP, Armor (10 to 17) and attack bonus (+0 to +6) to fit them. They attack d20 + bonus against a \
 character's Armor and do a weapon's die of damage.
-- Spells: a Wizard (Wits) or Cleric (Spirit) can cast level + 2 spells, then needs a night's rest. An attack spell is d20 + \
-that attribute against Armor and does 2d6. A Cleric's healing gives d8 + Spirit HP.
+{special}
 - At 0 HP a character falls and is dying: healing, or a normal Wits check by a friend, saves them. A night's rest restores all HP.
-- Give gold for treasure, and 10 to 50 XP to the party for each danger overcome. The program raises levels by itself.
+- Give {money} for treasure and rewards, and 10 to 50 XP to the party for each danger overcome. The program raises levels by itself.
 
 # The dice
 The program rolls real dice for every turn and gives them to you under "Dice for this turn". Use them in order, first to last, \
@@ -63,11 +122,11 @@ for every roll this turn (the party's and the monsters'). Never make up a roll. 
 against Armor 13: a hit). For 2d6 use the next two d6. If a kind of die runs out, stop there and continue next turn.
 
 # The record
-The program keeps the party's sheets, gold, XP, the people they met and the quests, and shows them to you as "The game \
+The program keeps the party's sheets, money ({money}), XP, the people they met and the quests, and shows them to you as "The game \
 record". When something changes, end your answer with a line that says RECORD, then one change per line in only these forms:
 HP <name> -<number>
 HP <name> +<number>
-GOLD +<number>   or   GOLD -<number>
+GOLD +<number>   or   GOLD -<number>   (money, in {money})
 XP +<number>
 GAIN <name>: <item>
 LOSE <name>: <item>
@@ -83,7 +142,7 @@ STORY_ASK = ("Here is the story of a role-playing game so far, and what happened
 SUMMARIZER = "You write short, exact summaries of role-playing game sessions."
 BEGIN = "Begin the adventure. Introduce my party in a sentence or two, then describe the opening scene."
 
-TAG = re.compile(r"^[ \t]*[-*•]?[ \t]*\**[ \t]*(HP|GOLD|XP|GAIN|LOSE|NPC|QUEST|DONE)\b\**[ \t]*:?[ \t]*(.*?)[ \t]*$", re.M)
+TAG = re.compile(r"^[ \t]*[-*•]?[ \t]*\**[ \t]*(HP|GOLD|MONEY|CREDITS|DOLLARS|SCRAP|XP|GAIN|LOSE|NPC|QUEST|DONE)\b\**[ \t]*:?[ \t]*(.*?)[ \t]*$", re.M)
 RECORD = re.compile(r"^\W*RECORD\W*$", re.M)
 
 
@@ -101,19 +160,23 @@ def dice_text(dice):
     return " · ".join(f"{kind}: {', '.join(map(str, rolls))}" for kind, rolls in dice.items())
 
 
-def new_character(name, cls, roller=roll):
+def genre_of(game):
+    return GENRES.get(game.get("genre"), GENRES[GENRE])
+
+
+def new_character(name, cls, roller=roll, genre=GENRE):
     """A level 1 character of a class, with a few rolled extra HP."""
-    t = CLASSES[cls]
+    t = GENRES[genre]["classes"][cls]
     hp = t["hp"] + roller(4)
     return {"name": name.strip(), "cls": cls, "level": 1, "hp": hp, "max_hp": hp, "armor": t["armor"],
             **{a: t[a] for a in ATTRIBUTES}, "gear": list(t["gear"])}
 
 
-def new_game(title, members, idea="", rules="", roller=roll):
-    """members: [(name, class), ...]."""
+def new_game(title, members, idea="", rules="", roller=roll, genre=GENRE):
+    """members: [(name, class), ...] with classes of the genre (setting)."""
     return {"id": f"{time.strftime('%Y%m%d_%H%M%S')}_{time.time_ns() % 1000000:06d}", "title": title.strip()[:40] or "Adventure",
-            "rpg": True, "messages": [], "idea": idea.strip(), "rules": rules.strip(),
-            "party": [new_character(n, c, roller) for n, c in members if n.strip()][:MOST_PARTY],
+            "rpg": True, "genre": genre, "messages": [], "idea": idea.strip(), "rules": rules.strip(),
+            "party": [new_character(n, c, roller, genre) for n, c in members if n.strip()][:MOST_PARTY],
             "gold": sum(roller(6) for _ in range(3)) * 5, "xp": 0, "npcs": [], "quests": [], "story": "", "upto": 0}
 
 
@@ -130,9 +193,9 @@ def sign(n):
 
 
 def record_text(game):
-    lines = [f"Party gold: {game['gold']}. Party XP: {game['xp']} (next level at {100 * level_for(game['xp']) * (level_for(game['xp']) + 1) // 2})."]
+    lines = [f"Party money: {game['gold']} {genre_of(game)['money']}. Party XP: {game['xp']} (next level at {100 * level_for(game['xp']) * (level_for(game['xp']) + 1) // 2})."]
     for c in game["party"]:
-        good = CLASSES.get(c["cls"], {}).get("good", "")
+        good = genre_of(game)["classes"].get(c["cls"], {}).get("good", "")
         state = " DOWN (dying)" if c["hp"] <= 0 else ""
         lines.append(f"- {c['name']} ({c['cls']}, level {c['level']}{'; good at ' + good if good else ''}): HP {c['hp']}/{c['max_hp']}{state}, "
                      f"Armor {c['armor']}. " + ", ".join(f"{a.title()} {sign(c[a])}" for a in ATTRIBUTES)
@@ -191,14 +254,15 @@ def apply_record(game, reply, roller=roll):
             before = c["hp"]
             c["hp"] = max(0, min(c["max_hp"], before + amount if signed else amount))
             changes.append(f"{c['name']} HP {before} → {c['hp']}" + (" — down!" if c["hp"] == 0 < before else ""))
-        elif kind in ("GOLD", "XP"):
+        elif kind in ("GOLD", "MONEY", "CREDITS", "DOLLARS", "SCRAP", "XP"):
             amount, _ = number(rest)
             if amount is None:
                 continue
+            kind = "XP" if kind == "XP" else "GOLD"
             key = kind.lower()
             before = game[key]
             game[key] = max(0, before + amount)
-            changes.append(f"{kind.title() if kind == 'GOLD' else 'XP'} {before} → {game[key]}")
+            changes.append(f"{genre_of(game)['money'].title() if kind == 'GOLD' else 'XP'} {before} → {game[key]}")
             if kind == "XP":
                 changes += level_up(game, roller)
         elif kind in ("GAIN", "LOSE"):
@@ -256,7 +320,7 @@ def level_up(game, roller=roll):
         gained = 0
         while c["level"] < target:
             c["level"] += 1
-            gained += roller(CLASSES.get(c["cls"], {}).get("die", 6))
+            gained += roller(genre_of(game)["classes"].get(c["cls"], {}).get("die", 6))
         if gained:
             c["max_hp"] += gained
             c["hp"] += gained
@@ -290,7 +354,8 @@ def text_lines(text, quests=False):
 
 def system_for(game):
     """The game master's instructions. They change only when the story so far does, so Ollama can keep what it already read."""
-    words = GM
+    genre = genre_of(game)
+    words = GM.replace("{world}", genre["world"]).replace("{special}", genre["special"]).replace("{money}", genre["money"])
     if game.get("idea"):
         words += f"\n\n# The adventure the players asked for\n{game['idea']}"
     if game.get("rules"):
@@ -391,7 +456,7 @@ class RpgPage(ChatPage):
         v.configure(state="normal")
         v.delete("1.0", "end")
         if self.is_game():
-            v.insert("end", f"Gold {game['gold']}   ·   XP {game['xp']} (level {level_for(game['xp'])})\n", "dim")
+            v.insert("end", f"{genre_of(game)['money'].title()} {game['gold']}   ·   XP {game['xp']} (level {level_for(game['xp'])})\n", "dim")
         for c in game["party"]:
             v.insert("end", f"{c['name']}\n", "name")
             v.insert("end", f"{c['cls']}, level {c['level']}   ")
@@ -433,8 +498,9 @@ class RpgPage(ChatPage):
             self.view.insert("end", "The game master is setting the scene…\n", "dim")
             return
         self.view.insert("end", "Play a role-playing game with the AI as your game master\n", "head")
+        self.view.insert("end", "Fantasy, sci-fi, modern or post-apocalyptic: you choose the setting for each adventure.\n", "dim")
         self.view.insert("end", "Press New adventure… to make your party. You play every character in it; the AI plays the world.\n"
-                                "The program rolls the dice and keeps your character sheets, gold, people and quests on the right.\n"
+                                "The program rolls the dice and keeps your character sheets, money, people and quests on the right.\n"
                                 "Say what each character does, then press Enter. 🎲 Roll gives you a die roll of your own.\n", "dim")
 
     def show_message(self, message):
@@ -467,11 +533,11 @@ class RpgPage(ChatPage):
         self.pull()
         super().pick()
 
-    def start_game(self, title, members, idea="", rules=""):
+    def start_game(self, title, members, idea="", rules="", genre=GENRE):
         """Make the adventure and ask the game master for the opening scene."""
         self.stop()
         self.pull()
-        self.chat = new_game(title, members, idea, rules)
+        self.chat = new_game(title, members, idea, rules, genre=genre)
         save_chat(self.folder, self.chat)
         self.fill_list()
         self.show_chat()
@@ -569,23 +635,27 @@ class NewAdventure:
 
         def label(words, **more):
             tk.Label(w, text=words, bg=c["bg"], fg=more.pop("fg", c["text"]), anchor="w", justify="left", **more).pack(fill="x", pady=(8, 2))
+        label("Setting")
+        self.genre = ttk.Combobox(w, values=list(GENRES), state="readonly", width=20)
+        self.genre.set(GENRE)
+        self.genre.pack(anchor="w")
+        self.genre.bind("<<ComboboxSelected>>", lambda e: self.genre_picked())
         label("Name of the adventure")
         self.title = tk.Entry(w, bg=c["panel"], fg=c["text"], insertbackground=c["text"], bd=0, font=(page.sans, 11))
         self.title.pack(fill="x", ipady=4)
         self.title.insert(0, "The first adventure")
-        label("What kind of adventure? (or leave it empty and the game master chooses)")
+        label("What kind of adventure? (or leave it empty and the game master chooses). Mixes work too, like: a haunted space station")
         self.idea = tk.Text(w, height=3, bg=c["panel"], fg=c["text"], insertbackground=c["text"], bd=0, wrap="word", font=(page.sans, 10))
         self.idea.pack(fill="x")
         label("Your rules for the game master (optional), like: keep answers short")
         self.rules = tk.Text(w, height=2, bg=c["panel"], fg=c["text"], insertbackground=c["text"], bd=0, wrap="word", font=(page.sans, 10))
         self.rules.pack(fill="x")
-        label("Your party (up to 6). Classes: " + ", ".join(f"{k} ({v['good'].split(',')[0]})" for k, v in CLASSES.items()),
-              fg=c["dim"], wraplength=560)
+        self.classes_note = tk.Label(w, bg=c["bg"], fg=c["dim"], anchor="w", justify="left", wraplength=560)
+        self.classes_note.pack(fill="x", pady=(8, 2))
         self.rows = tk.Frame(w, bg=c["bg"])
         self.rows.pack(fill="x")
         self.members = []
-        for name, cls in PARTY:
-            self.add(name, cls)
+        self.genre_picked()
         buttons = tk.Frame(w, bg=c["bg"])
         buttons.pack(fill="x", pady=(14, 0))
         ttk.Button(buttons, text="Start the adventure", style="Accent.TButton", command=self.start).pack(side="right")
@@ -594,17 +664,29 @@ class NewAdventure:
         self.title.focus_set()
         self.title.select_range(0, "end")
 
-    def add(self, name="", cls="Fighter"):
+    def genre_picked(self):
+        """A new setting: its classes, and a ready party to start from."""
+        genre = GENRES[self.genre.get()]
+        self.classes_note.configure(text="Your party (up to 6). Classes: " + ", ".join(
+            f"{k} ({v['good'].split(',')[0]})" for k, v in genre["classes"].items()))
+        for row, _, _ in self.members:
+            row.destroy()
+        self.members = []
+        for name, cls in genre["party"]:
+            self.add(name, cls)
+
+    def add(self, name="", cls=None):
         if len(self.members) >= MOST_PARTY:
             return
+        classes = list(GENRES[self.genre.get()]["classes"])
         c = self.page.c
         row = tk.Frame(self.rows, bg=c["bg"])
         row.pack(fill="x", pady=2)
         entry = tk.Entry(row, bg=c["panel"], fg=c["text"], insertbackground=c["text"], bd=0, width=24, font=(self.page.sans, 10))
         entry.insert(0, name)
         entry.pack(side="left", ipady=3)
-        choice = ttk.Combobox(row, values=list(CLASSES), state="readonly", width=12)
-        choice.set(cls)
+        choice = ttk.Combobox(row, values=classes, state="readonly", width=14)
+        choice.set(cls or classes[0])
         choice.pack(side="left", padx=8)
         one = (row, entry, choice)
         ttk.Button(row, text="Remove", command=lambda: (row.destroy(), self.members.remove(one))).pack(side="left")
@@ -616,8 +698,9 @@ class NewAdventure:
             messagebox.showinfo("New adventure", "Give at least one character a name.", parent=self.window)
             return
         title, idea, rules = self.title.get(), self.idea.get("1.0", "end"), self.rules.get("1.0", "end")
+        genre = self.genre.get()
         self.window.destroy()
-        self.page.start_game(title, members, idea, rules)
+        self.page.start_game(title, members, idea, rules, genre)
 
 
 class EditParty:
@@ -646,7 +729,7 @@ class EditParty:
         money = tk.Frame(w, bg=c["bg"])
         money.pack(fill="x", pady=(10, 0))
         self.money = {}
-        for key, words in (("gold", "Party gold"), ("xp", "Party XP")):
+        for key, words in (("gold", f"Party {genre_of(game)['money']}"), ("xp", "Party XP")):
             tk.Label(money, text=words, bg=c["bg"], fg=c["dim"]).pack(side="left", padx=(0, 4))
             e = tk.Entry(money, bg=c["panel"], fg=c["text"], insertbackground=c["text"], bd=0, width=8)
             e.insert(0, str(game[key]))

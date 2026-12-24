@@ -79,6 +79,25 @@ class Record(unittest.TestCase):
         self.assertNotIn("GOLD", shown)
         self.assertEqual(R.without_record("Quiet night.\nXP +10"), "Quiet night.")
 
+    def test_settings(self):
+        for genre, info in R.GENRES.items():
+            self.assertEqual(len(info["classes"]), 6, genre)
+            self.assertTrue(all(cls in info["classes"] for _, cls in info["party"]), genre)
+            game = R.new_game("T", info["party"], genre=genre, roller=fixed(1))
+            system = R.system_for(game)
+            self.assertIn(info["world"], system)
+            self.assertNotIn("{", system.split("# The dice")[0])
+            self.assertIn(info["money"], R.record_text(game))
+        game = R.new_game("T", [("Rook", "Soldier"), ("Kael", "Psion")], genre="Sci-fi", roller=fixed(2))
+        self.assertIn("Psion", R.system_for(game))
+        self.assertNotIn("Wizard", R.system_for(game))
+        changes = R.apply_record(game, "RECORD\nCREDITS +50\nXP +100", roller=fixed(3))
+        self.assertIn("Credits 30 → 80", changes)
+        self.assertEqual(game["party"][1]["max_hp"], 6 + 2 + 3)          # a Psion's hit die, from the sci-fi classes
+        old = R.new_game("T", R.PARTY)
+        del old["genre"]                                                 # adventures saved before there were settings
+        self.assertIn("Spells", R.system_for(old))
+
     def test_levels(self):
         self.assertEqual([R.level_for(x) for x in (0, 99, 100, 299, 300, 600, 1000)], [1, 1, 2, 2, 3, 4, 5])
 
@@ -185,6 +204,14 @@ class Window(unittest.TestCase):
             page.new_pressed()                                     # the New adventure window, with a party ready
             dialogs = [w for w in page.frame.winfo_children() if isinstance(w, tk.Toplevel)]
             self.assertEqual(len(dialogs), 1)
+            new = dialogs[0]
+            boxes = [w for w in new.winfo_children() if isinstance(w, R.ttk.Combobox)]
+            boxes[0].set("Modern")
+            boxes[0].event_generate("<<ComboboxSelected>>")
+            root.update()
+            classes = [w.get() for f in new.winfo_children() if isinstance(f, tk.Frame)
+                       for row in f.winfo_children() if isinstance(row, tk.Frame) for w in row.winfo_children() if isinstance(w, R.ttk.Combobox)]
+            self.assertEqual(classes, ["Soldier", "Detective", "Hacker", "Driver"])
             dialogs[0].destroy()
 
             page.start_game("Caravan", [("Brakka", "Fighter"), ("Nim", "Rogue")], "A lost caravan.", "Keep answers short.")
