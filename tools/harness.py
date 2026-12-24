@@ -293,6 +293,19 @@ def counted(keys):
     return ", ".join(f"{c} x{n}" for c, n in top) + (" ..." if len(tally) > 6 else "")
 
 
+def vanished(before, now):
+    """How many shapes went away since the last second. Text that changed is not a shape going away, and neither is
+    a shape that moved: it is counted per kind and colour, as what was there before minus what is there now."""
+    was, is_now = Counter(), Counter()
+    for (kind, colour, _), n in before.items():
+        if kind != "text":
+            was[(kind, colour)] += n
+    for (kind, colour, _), n in now.items():
+        if kind != "text":
+            is_now[(kind, colour)] += n
+    return sum((was - is_now).values())
+
+
 def watch(root):
     """Print one line of the play log: what the screen shows this second."""
     if finished:
@@ -307,7 +320,7 @@ def watch(root):
                 before = watch_seen.get(w, Counter())
                 watch_seen[w] = now
                 changed = list((now - before).elements())
-                gone = sum((before - now).values())
+                gone = vanished(before, now)
                 shapes = sum(n for k, n in now.items() if k[0] != "text")
                 stacked = sum(n - 1 for k, n in now.items() if k[0] != "text" and n > 1)
                 parts.append(f"{shapes} shapes on screen ({stacked} stacked exactly on top of an identical one); "

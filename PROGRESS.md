@@ -52,6 +52,10 @@ left with only `pass` (`codecheck.empty_functions`), from the last stage on (ear
 looking at the log..."). `specialists/reviewer.md` now asks for at most three sentences per problem, and any problem still
 longer than 600 characters is asked again by the new `specialists/problem_shortener.md` (same model as the reviewer, 300
 tokens) before the fixer gets it (`shorten_problems`). Tests: `tests/test_short_problems.py`.
+**Play log fix (2026-12-24):** the play log said "disappeared: 1" every second whenever the score or timer text changed
+(and counted a moved shape as gone). The 35b reviewer took that as "the dot disappears", and the fixer spent 20 minutes on a
+problem that wasn't there. `tools/harness.py` now counts only shapes that really went away (`vanished`). Test:
+`tests/test_play_log.py` (fails with the old code).
 **Practice runs with the 35b model (started 2026-12-24 noon, Claude, the owner asked):** model `hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-IQ4_NL` (18 GB, fits in memory; the owner chose it over qwen4:35b-a3b, 36 GB), settings in `~/specialists_model_test/settings_35b.txt`, until 07:30 on 2026-12-25. `tools/practice.py` now takes `--prefix`, so these jobs are `practice35_*` and never carry on the 4B model's `practice_*` jobs (test: `tests/test_practice.py`). Log: `~/specialists_model_test/practice35_2026-12-24.log`. Stop early by making a file `STOP_PRACTICE` in the Specialists folder.
 **Next step:** nothing is left to build: every milestone is done. The owner plays it, and we fix what they find. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
 first, so ask now and then how hard it feels, and fix what they find.
