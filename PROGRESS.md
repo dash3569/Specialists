@@ -48,6 +48,7 @@ slowed to about 2 tokens a second once code and examples were in the prompt, and
 keep the current model in `settings.txt`; the 4B experiment is over. Learned from it: the code check now also finds functions
 left with only `pass` (`codecheck.empty_functions`), from the last stage on (earlier stages may leave things for later), and
 `rules/tkinter_games.md` has a rule against them. Tests: `tests/test_empty_functions.py`.
+**Practice runs with the 35b model (started 2026-12-24 noon, Claude, the owner asked):** model `hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-IQ4_NL` (18 GB, fits in memory; the owner chose it over qwen4:35b-a3b, 36 GB), settings in `~/specialists_model_test/settings_35b.txt`, until 07:30 on 2026-12-25. `tools/practice.py` now takes `--prefix`, so these jobs are `practice35_*` and never carry on the 4B model's `practice_*` jobs (test: `tests/test_practice.py`). Log: `~/specialists_model_test/practice35_2026-12-24.log`. Stop early by making a file `STOP_PRACTICE` in the Specialists folder.
 **Next step:** nothing is left to build: every milestone is done. The owner plays it, and we fix what they find. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
 first, so ask now and then how hard it feels, and fix what they find.
 On 2026-12-17 the owner went to bed and asked Claude to complete the whole RPG without stopping between steps or milestones.

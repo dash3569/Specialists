@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Practice runs: build many small games in a row with one model, so that its good steps are recorded for training.
 
-    python3 tools/practice.py --settings FILE [--until 07:30] [--job-minutes 90] [--wait-for LOGFILE TEXT]
+    python3 tools/practice.py --settings FILE [--prefix practice] [--until 07:30] [--job-minutes 90] [--wait-for LOGFILE TEXT]
 
-Each request in requests/practice/ becomes a job called practice_<name>, built with the 'practice' recipe and no
+Each request in requests/practice/ becomes a job called <prefix>_<name> (practice_<name> unless --prefix is given;
+use another prefix for each model, so one model never carries on another model's jobs), built with the 'practice' recipe and no
 pauses. Jobs that are already done are skipped, so running it again carries on where it stopped. Every builder and
 fixer answer goes into training/steps.jsonl (see tools/teaching.py).
 
@@ -66,6 +67,10 @@ def deadline_from(text):
     return when if when > now else when + datetime.timedelta(days=1)
 
 
+def job_name(prefix, request):
+    return f"{prefix}_{Path(request).stem}"
+
+
 def job_phase(name):
     state = HOME / "jobs" / name / "job.json"
     try:
@@ -78,6 +83,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--settings", required=True, help="settings file naming the model to practise with")
     p.add_argument("--recipe", default="practice")
+    p.add_argument("--prefix", default="practice", help="start of the job names, e.g. practice35 for another model")
     p.add_argument("--until", help="stop starting jobs at this time, HH:MM (a running job is stopped too)")
     p.add_argument("--job-minutes", type=int, default=90, help="give up on one job after this many minutes")
     p.add_argument("--wait-for", nargs=2, metavar=("LOGFILE", "TEXT"), help="first wait until LOGFILE contains TEXT")
@@ -91,7 +97,7 @@ def main():
     requests = sorted(REQUESTS.glob("*.txt"))
     say(f"Practice: {len(requests)} requests" + (f", stopping at {deadline:%H:%M}" if deadline else "") + ".")
     for req in requests:
-        name = "practice_" + req.stem
+        name = job_name(a.prefix, req)
         if STOP_FILE.exists():
             say(f"Found {STOP_FILE.name}: stopping. Delete it to allow practice again.")
             break
