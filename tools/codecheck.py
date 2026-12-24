@@ -10,6 +10,9 @@ Finds:
     UnboundLocalError only when that code runs, which a short test may miss.
   - names that are used but never defined anywhere (NameError when reached)
 
+empty_functions(code) finds functions left with nothing in them (`pass` only): they don't crash, they just
+never do anything.
+
 check(code) returns a list of problem strings (empty when nothing was found).
 """
 import ast
@@ -184,3 +187,46 @@ if __name__ == "__main__":
     found = check(open(sys.argv[1]).read(), sys.argv[1])
     print("\n".join(found) or "No problems found.")
     sys.exit(1 if found else 0)
+
+
+def base_class_names(code):
+    """Names of classes that other classes in this code are built on."""
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        return set()
+    return {b.id if isinstance(b, ast.Name) else b.attr for n in ast.walk(tree) if isinstance(n, ast.ClassDef)
+            for b in n.bases if isinstance(b, (ast.Name, ast.Attribute))}
+
+
+def empty_functions(code, bases=None):
+    """Functions and methods with nothing in them but `pass`, `...` or a docstring.
+
+    The game runs without crashing, so the test passes, but whatever that function should do never happens
+    (a basket that never moves, clicks that score nothing). Methods of a class that other classes are built on
+    are left out: those may be empty on purpose. Returns problem strings like check().
+    """
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        return []
+    bases = (bases or set()) | base_class_names(code)
+
+    def is_empty(func):
+        return all(isinstance(s, ast.Pass) or (isinstance(s, ast.Expr) and isinstance(s.value, ast.Constant))
+                   for s in func.body)
+
+    problems = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ClassDef) and node.name in bases:
+            continue
+        owner = node.name if isinstance(node, ast.ClassDef) else None
+        items = node.body if isinstance(node, (ast.ClassDef, ast.Module)) else []
+        for item in items:
+            if (isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)) and is_empty(item)
+                    and not (item.name.startswith("__") and item.name.endswith("__"))):
+                where = f"`{owner}.{item.name}`" if owner else f"`{item.name}`"
+                problems.append(f"Line {item.lineno}: {where} has no code in it (only `pass` or a comment), so "
+                                f"whatever it should do never happens. Write the code it needs, or remove it and "
+                                f"every place that uses it.")
+    return sorted(set(problems), key=line_number)

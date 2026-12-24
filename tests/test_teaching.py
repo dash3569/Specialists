@@ -81,7 +81,7 @@ class Recording(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.tmp = Path(tmp.name)
         patches = [mock.patch.object(teaching, "TRAINING", self.tmp / "training"), mock.patch("builtins.print"),
-                   mock.patch.object(sp, "check_code", lambda path: None),
+                   mock.patch.object(sp, "check_code", lambda path, empty_too=False: None),
                    mock.patch.object(sp, "still_true", lambda job, result: result)]
         for p in patches:
             p.start()

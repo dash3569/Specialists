@@ -43,6 +43,11 @@ in `~/specialists_model_test/settings_4b.txt`. Don't use plain `qwen3:4b`: it th
 "think: false" (its plan was mostly talk and got cut off). The small test job `jobs/dot_maze_test` (recipe
 `test_examples_small`, both uncommitted and temporary) passed stage 1 in 9 minutes with the maze example. Also fixed: a plan
 heading like "Stage -4" was not counted as a stage.
+**Practice results (2026-12-24):** in 8 hours the 4B model started 6 of the 20 games and finished none (23 good steps); it
+slowed to about 2 tokens a second once code and examples were in the prompt, and left functions empty. The owner decided to
+keep the current model in `settings.txt`; the 4B experiment is over. Learned from it: the code check now also finds functions
+left with only `pass` (`codecheck.empty_functions`), from the last stage on (earlier stages may leave things for later), and
+`rules/tkinter_games.md` has a rule against them. Tests: `tests/test_empty_functions.py`.
 **Next step:** nothing is left to build: every milestone is done. The owner plays it, and we fix what they find. The owner said to go on with milestone 4 (2026-12-16) without playing the easier warrens
 first, so ask now and then how hard it feels, and fix what they find.
 On 2026-12-17 the owner went to bed and asked Claude to complete the whole RPG without stopping between steps or milestones.

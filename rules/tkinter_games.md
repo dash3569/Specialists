@@ -86,6 +86,8 @@ Lessons from building 'kestrel_hollow':
 
 8. Answer with finished code only: one version of each function, and no comments arguing about what the plan means. (from: a function written twice, the first one wrong)
 
+9. No empty functions: every function you write has the code that does its job, and every one that handles a key, a click or a tick is bound or called. A function with only `pass` runs without crashing and does nothing. (from: a basket that never moved and clicks that never scored, in games that passed the crash test)
+
 <!-- lessons from job glow_maze_qwen -->
 Lessons from building 'glow_maze_qwen':
 

@@ -694,8 +694,8 @@ def run_report(result, seconds):
         return (f"The program was started and played by automatic checks.\nResult: {result['reason']}\n\n"
                 + result["output"].split("\n\nHARNESS: ")[0])
     if result.get("kind") == "codecheck":
-        return ("The code was read by an automatic checker (it was not run, because these mistakes would "
-                f"crash it when the lines are reached).\nResult: {result['reason']}\n\n"
+        return ("The code was read by an automatic checker (it was not run, because of these mistakes)."
+                f"\nResult: {result['reason']}\n\n"
                 f"Mistakes found:\n{result['output']}")
     if result.get("report"):             # Godot games: the report is already written
         return result["report"]
@@ -1552,17 +1552,29 @@ def _extra_of(user):
     return user[start:end] if start >= 0 and end > start else ""
 
 
-def check_code(code_path):
-    """Read the code for mistakes that crash only when a line is reached (no running)."""
-    problems = codecheck.check(Path(code_path).read_text(), Path(code_path).name)
+def code_result(problems):
     if not problems:
         return None
-    return {"passed": False, "kind": "codecheck", "output": "\n".join(f"- {p}" for p in problems),
-            "reason": f"Reading the code found {len(problems)} mistake(s) that will crash the program "
-                      "when that code runs."}
+    crashes = [p for p in problems if "has no code in it" not in p]
+    if crashes:
+        reason = f"Reading the code found {len(problems)} mistake(s) that will crash the program when that code runs."
+    else:
+        reason = (f"Reading the code found {len(problems)} function(s) left empty: the game runs, but what they "
+                  "should do never happens.")
+    return {"passed": False, "kind": "codecheck", "output": "\n".join(f"- {p}" for p in problems), "reason": reason}
 
 
-def check_project(job):
+def check_code(code_path, empty_too=False):
+    """Read the code for mistakes that crash only when a line is reached (no running).
+    With empty_too, functions left empty count as mistakes too (from the last stage on, when nothing is left for later)."""
+    code = Path(code_path).read_text()
+    problems = codecheck.check(code, Path(code_path).name)
+    if empty_too and not problems:
+        problems = codecheck.empty_functions(code)
+    return code_result(problems)
+
+
+def check_project(job, empty_too=False):
     """The code check for every file of a multi-file program, plus checks across files."""
     files = job.files()
     if job.code_path.name not in files:
@@ -1572,11 +1584,16 @@ def check_project(job):
     for name, source in files.items():
         problems += [f"{name}: {p}" for p in codecheck.check(source, name)]
     problems += cross_file_problems(files)
-    if not problems:
-        return None
-    return {"passed": False, "kind": "codecheck", "output": "\n".join(f"- {p}" for p in problems),
-            "reason": f"Reading the code found {len(problems)} mistake(s) that will crash the program "
-                      "when that code runs."}
+    if empty_too and not problems:
+        bases = set().union(*(codecheck.base_class_names(src) for src in files.values()))
+        for name, source in files.items():
+            problems += [f"{name}: {p}" for p in codecheck.empty_functions(source, bases)]
+    return code_result(problems)
+
+
+def last_stage_or_later(job):
+    s = job.state
+    return bool(s.get("stages")) and s.get("stage", 0) >= len(s["stages"]) - 1
 
 
 def godot_test(files, name, seconds, sounds=None, screenshot_to=None):
@@ -1594,7 +1611,8 @@ def test(job):
         godot_kit.write_project(job.code_dir, job.dir.name, job.dir / "sounds")
         result = godot_test(job.files(), job.dir.name, seconds, job.dir / "sounds", job.dir / "screenshot.png")
         return record_test(job, result, result.get("kind") != "codecheck")
-    result = check_project(job) if job.multi else check_code(job.code_path)
+    finished = last_stage_or_later(job)
+    result = check_project(job, finished) if job.multi else check_code(job.code_path, finished)
     if result:
         job.note("  Code check: " + result["reason"])
         teaching.settle(job.pending, "failed", result["reason"])
