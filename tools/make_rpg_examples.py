@@ -49,8 +49,11 @@ DANGER = re.compile(r"\b(defeat(?:s|ed)?|kill(?:s|ed)?|slain|slay|escap(?:e|es|e
 GREY, CYAN, GREEN, RED, YELLOW, BOLD, END = "\033[90m", "\033[96m", "\033[92m", "\033[91m", "\033[93m", "\033[1m", "\033[0m"
 
 
-def check(game, answer):
-    """(ok, why not). The program's own checks of one game-master answer."""
+SPEAKS = re.compile(r"\byou (say|said|reply|replied|mutter|shout|growl|whisper|snap|ask|answer|tell)\b", re.I)
+
+
+def check(game, answer, move=""):
+    """(ok, why not). The program's own checks of one game-master answer; move is what the player typed."""
     if not R.RECORD.search(answer):
         return False, "no RECORD"
     record = R.RECORD.split(answer)[-1]
@@ -61,7 +64,15 @@ def check(game, answer):
     stray = [line for line in lines if not R.TAG.match(line)]
     if stray:
         return False, f"something else in the record: {stray[0][:60]}"
+    if any(not rest.strip() for _, rest in tags):
+        return False, "an empty record line"
+    party = {c["name"].lower() for c in game["party"]}
+    if any(kind == "NPC" and R.named(rest)[0].lower() in party for kind, rest in tags):
+        return False, "a companion written down as a stranger (NPC)"
     story = R.for_players(answer)
+    said = {m.group(1).lower()[:4] for m in SPEAKS.finditer(story)}
+    if said and '"' not in move and not any(stem in move.lower() for stem in said):
+        return False, "it decided what the player's hero says"
     if len(story) < 200:
         return False, "too short"
     if len(story) > 3500:
@@ -169,7 +180,7 @@ def main():
                     print(f"\n{RED}{e} Waiting a minute, then trying again.{END}\n")
                     time.sleep(60)
                     continue
-                ok, why = check(game, answer) if finished else (False, "cut off")
+                ok, why = check(game, answer, game['messages'][-1]['content']) if finished else (False, "cut off")
                 took = time.time() - started
                 if ok:
                     good = answer
