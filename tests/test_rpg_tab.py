@@ -105,6 +105,9 @@ class Record(unittest.TestCase):
         self.assertEqual(R.for_players("Brakka swings [d20: 1", writing=True), "Brakka swings")
         self.assertEqual(R.for_players("The door creaks.\nREC", writing=True), "The door creaks.")
         self.assertEqual(R.for_players("A plain [note] stays."), "A plain [note] stays.")
+        self.assertEqual(R.for_players("It pulses. [d20: 7 + 1 = 8 against Difficulty 12: easy]. Vex wins.\n"
+                                       "[d20: 3 + 0 = 3: miss]. Kael looks... closer [d6: 4]."),
+                         "It pulses. Vex wins.\nKael looks... closer.")     # no stray dots where a roll was
 
     def test_the_ai_plays_the_companions(self):
         game = party_game()
@@ -137,6 +140,8 @@ class Record(unittest.TestCase):
         self.assertTrue(newest.rstrip().endswith("last seen at the docks"))       # the reminder is the last thing it reads
         self.assertIn("in credits", newest)
         self.assertIn("always one EVENT line", newest)
+        self.assertIn("XP +20", newest)                                       # it is asked for XP every turn
+        self.assertIn("pay the reward that was promised", newest)
         self.assertNotIn("# Your answer", convert(turn, False)["content"])
 
     def test_levels(self):

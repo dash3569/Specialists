@@ -343,7 +343,10 @@ OPEN_ROLL = re.compile(r"[ \t]*\[[^\]\n]*$")
 def for_players(reply, writing=False):
     """What the players see: no RECORD lines and no dice rolls. While it is still being written, a roll that is
     only half there is hidden too."""
-    text = ROLL.sub("", without_record(reply))
+    text = without_record(reply)
+    text = re.sub(r"^" + ROLL.pattern + r"[ \t]*\.[ \t]*", "", text, flags=re.M)     # "[d20: ...]. Kael" at a line's start
+    text = re.sub(r"(?<=[.!?])" + ROLL.pattern + r"[ \t]*\.", "", text)             # "door. [d20: ...]. Vex"
+    text = ROLL.sub("", text)
     if writing:
         text = OPEN_ROLL.sub("", text)
         text = re.sub(r"\n[ \t]*[-*•]?[ \t]*\**[ \t]*(R|RE|REC|RECO|RECOR)?[ \t]*$", "", text)
@@ -420,9 +423,12 @@ def record_reminder(game):
     money = genre_of(game)["money"]
     hero = find(game, game.get("you") or "") or (game["party"][0] if game["party"] else {"name": "Rook"})
     return ("# Your answer\nWrite what happens next and stop when it is the players' turn. Then end with a line that says RECORD "
-            f"and one line for each change: money (GOLD +10 or GOLD -10, in {money}), HP, items (GAIN or LOSE), people met (NPC), "
-            "quests (QUEST, DONE), and always one EVENT line. Only what really changed this turn. The form, with made-up changes:\n"
-            f"RECORD\nEVENT {hero['name']} paid a guard to open the gate.\nGOLD -20\n"
+            f"and one line for each change: money (GOLD +10 or GOLD -10, in {money}), XP, HP, items (GAIN or LOSE), people met (NPC), "
+            "quests (QUEST, DONE), and always one EVENT line. Only what really changed this turn. Give XP +10 to +50 whenever the party "
+            "gets past a danger (a fight won, an escape, a lock or a guard got past, a hard deal made), and XP +50 to +100 when a quest is "
+            "done. When a quest is done, write DONE with its name and pay the reward that was promised, all of it. "
+            "The form, with made-up changes:\n"
+            f"RECORD\nEVENT {hero['name']} paid a guard to open the gate.\nGOLD -20\nXP +20\n"
             "NPC Mara: the gate guard, greedy but honest\nQUEST Find the missing courier: last seen at the docks")
 
 
