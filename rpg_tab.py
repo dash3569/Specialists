@@ -630,7 +630,7 @@ class RpgPage(ChatPage):
         if self.busy_jobs():
             self.ask_to_pause()
         else:
-            self.start_loading()
+            self.auto_load()
 
     def start_loading(self, model=None, unload_first=None):
         if self.busy_jobs():
@@ -665,7 +665,7 @@ class RpgPage(ChatPage):
             self.say("The build didn't stop. Stop it in the Build tab.", "bad")
         elif self.visible:
             self.show_ability()
-            self.start_loading()
+            self.auto_load()
 
     def free_memory(self):
         """A build is starting: take the game master's AI out of memory (the next turn loads it again)."""

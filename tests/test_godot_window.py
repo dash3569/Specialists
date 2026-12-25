@@ -135,7 +135,7 @@ class Window(unittest.TestCase):
             state = {"recipe": "godot_game", "phase": "done", "steps": [], "stages": []}
             (W.JOBS / "g" / "job.json").write_text(json.dumps(state))
             settings, W.settings_tab.SETTINGS = W.settings_tab.SETTINGS, Path(tmp) / "settings.txt"
-            W.settings_tab.SETTINGS.write_text("model: x\ncheck_lessons: yes\n")
+            W.settings_tab.SETTINGS.write_text("model: x\ncheck_lessons: yes\nollama_url: http://127.0.0.1:9\n")
             root = tk.Tk()
             window, started, asked = W.Window(root), [], []
             window.launch = lambda name, *args: started.append(args) or True
@@ -162,7 +162,7 @@ class Window(unittest.TestCase):
             W.JOBS, W.settings_tab.SETTINGS = Path(tmp), Path(tmp) / "settings.txt"
             try:
                 for choice, panes in (("yes", 2), ("no", 1)):
-                    W.settings_tab.SETTINGS.write_text(f"model: x\nshow_terminal: {choice}\n")
+                    W.settings_tab.SETTINGS.write_text(f"model: x\nshow_terminal: {choice}\nollama_url: http://127.0.0.1:9\n")
                     root = tk.Tk()
                     window = W.Window(root)
                     root.update()

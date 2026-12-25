@@ -260,6 +260,21 @@ class Chat(unittest.TestCase):
         finally:
             root.destroy()
 
+    def test_a_missing_ai_isnt_swapped_for_another_unasked(self):
+        C.settings_tab.SETTINGS.write_text(C.settings_tab.SETTINGS.read_text() + "chat_model: not_installed\n")
+        root = tk.Tk()
+        try:
+            window = W.Window(root)
+            page = window.chat
+            window.switch("chat")
+            self.until(root, lambda: page.model.get() == "coder")    # the first in the list is shown, but not loaded
+            time.sleep(0.3)
+            root.update()
+            self.assertEqual(Ollama.loads, [])
+            self.assertIn("isn't installed", page.note.cget("text"))
+        finally:
+            root.destroy()
+
     def test_another_ai_takes_the_old_ones_place(self):
         root = tk.Tk()
         try:

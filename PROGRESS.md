@@ -32,7 +32,9 @@ user picks one hero ("you" in the game, the first one in old saves), the game ma
 next to the 35B; Ollama doesn't know the 28 GB limit, so it never makes room): the owner chose no building while the RPG is open
 (New game/New story greyed, `launch` refuses); starting a build first unloads the RPG's AI (`free_memory`); opening the RPG or sending
 while a build runs offers to pause the build and loads only when it stopped; picking another chat/RPG AI unloads the old one first.
-The Chat tab doesn't block builds (the owner chose RPG only). Not yet tried with a real model: the owner plays it first.
+The Chat tab doesn't block builds (the owner chose RPG only). The real cause of those kills: two tests in test_godot_window.py had no ollama_url, so
+their window reached the real Ollama, fell back to the first installed AI (gemma4:26b) and loaded it beside the 35B. They now use a
+dead address, and the chat/RPG load an AI by themselves only when it is the one the settings name (`auto_load`). Not yet tried with a real model: the owner plays it first.
 When a review problem or a stage has used up its tries, online help is asked first; only then is it skipped or stuck.
 Online answers are left out of `training/`. The tester's "Must be true" checks don't run for Godot games or on Windows.
 **The Bells of Kestrel Hollow (a separate, original party RPG), finished 2026-12-23:** `jobs/kestrel_hollow/`. Claude planned and

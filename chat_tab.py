@@ -419,7 +419,16 @@ class ChatPage:
     def shown(self):
         """Chat mode was opened: load its AI now, while you type."""
         self.visible = True
-        self.start_loading()
+        self.auto_load()
+
+    def auto_load(self):
+        """Load the AI by itself only when it is the one the settings name. When that one isn't installed, the list shows
+        another, and loading that unasked could fill the memory (a big AI next to the 35B got Ollama killed)."""
+        model, wanted = self.model.get(), self.settings()[2]
+        if model and model == wanted:
+            self.start_loading()
+        elif model:
+            self.say(f"{wanted or 'The chosen AI'} isn't installed. Pick an AI above, and it loads.", "bad")
 
     def hidden(self):
         self.visible = False
@@ -872,7 +881,7 @@ class ChatPage:
                     self.previous = self.model.get()
                     self.show_ability()
                     if self.visible:
-                        self.start_loading()
+                        self.auto_load()
                 elif kind == "memory":
                     self.loaded = more
                     self.show_memory()
