@@ -27,7 +27,7 @@ PICTURES = (".png", ".jpg", ".jpeg")
 MOST_TEXT = 60_000                  # characters of one attached file
 MOST_PICTURE = 15_000_000           # bytes
 REPLY_ROOM = 8000                   # tokens kept free for the answer
-STAY = "30m"                        # how long the chat's AI stays in memory after its last use
+STAY = "2h"                         # how long the chat's (and the RPG's) AI stays in memory after its last use (the owner chose 2 hours)
 PICTURE_TOKENS = 1200               # a guess at what one picture takes
 SYSTEM = ("You are a friendly, helpful assistant in a chat window on the user's own computer. Explain things in plain words. "
           "You see only what the user writes and attaches: you can't open, change or run anything yourself, so never say that you did. "

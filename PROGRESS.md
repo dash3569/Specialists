@@ -83,7 +83,7 @@ table right, shorter answer) and raised Ollama's memory limit from 24 to 28 GB s
 (measured peak 26.2 GB). Tests: `test_chat_ai_is_only_for_the_chat`, `test_chat_ai_in_the_tab` in tests/test_settings.py.
 **Chat AI in memory (2026-12-24, owner asked):** opening Chat mode loads the chat's AI at once (an empty /api/generate),
 so the first answer doesn't wait for loading; the top bar shows "In memory (x GB)" / "Not in memory" (checked through
-/api/ps every few seconds) with a Load/Unload button. The chat's AI stays loaded 30 minutes after its last use. It won't
+/api/ps every few seconds) with a Load/Unload button. The chat's AI stays loaded 2 hours after its last use (was 30 minutes; the owner asked for 2 hours). It won't
 unload an AI that a running job is building with. Picking an AI in the chat saves it as the Chat AI (settings.txt
 chat_model) and updates the Settings tab. Test: `test_loading_and_unloading` in tests/test_chat_tab.py.
 **Practice runs with the 35b model (started 2026-12-24 noon, Claude, the owner asked):** model `hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-IQ4_NL` (18 GB, fits in memory; the owner chose it over qwen4:35b-a3b, 36 GB), settings in `~/specialists_model_test/settings_35b.txt`, until 07:30 on 2026-12-25. `tools/practice.py` now takes `--prefix`, so these jobs are `practice35_*` and never carry on the 4B model's `practice_*` jobs (test: `tests/test_practice.py`). Log: `~/specialists_model_test/practice35_2026-12-24.log`. Stop early by making a file `STOP_PRACTICE` in the Specialists folder.
