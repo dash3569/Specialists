@@ -19,13 +19,31 @@ GOOD = "Here:\n```python\nbox()\n```"
 class PretendAI:
     """Gives the answers in turn and remembers what it was asked."""
 
-    def __init__(self, answers, wait=0):
+    def __init__(self, answers, wait=0, memory=None):
         self.asked = asked = []
+        self.unloaded = unloaded = []
         left = list(answers)
 
         class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):                       # /api/ps: the AIs in memory
+                if memory is None:
+                    self.send_response(404)
+                    self.end_headers()
+                    return
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(json.dumps({"models": [{"name": n} for n in memory]}).encode())
+
             def do_POST(self):
-                asked.append(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
+                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                if self.path == "/api/generate":     # keep_alive 0: unloading an AI
+                    unloaded.append(body["model"])
+                    memory.remove(body["model"])
+                    self.send_response(200)
+                    self.end_headers()
+                    self.wfile.write(b'{"done": true}')
+                    return
+                asked.append(body)
                 self.send_response(200)
                 self.end_headers()
                 answer = left.pop(0)
@@ -70,6 +88,13 @@ class Making(unittest.TestCase):
             return result
         maker.run = run
         return maker
+
+    def test_other_ais_leave_memory_first(self):
+        maker = self.maker([GOOD], [(True, "1 part")], memory=["chat-ai", engine.load_settings()["model"]])
+        engine.building, old = (lambda: False), engine.building
+        self.addCleanup(setattr, engine, "building", old)
+        maker.make("a box")
+        self.assertEqual(self.ai.unloaded, ["chat-ai"])          # its own AI stays; the other one went first
 
     def test_first_time_right(self):
         made = self.maker([GOOD], [(True, "1 part")]).make("a Big, red box!")

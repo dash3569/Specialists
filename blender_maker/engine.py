@@ -24,6 +24,17 @@ BLENDER = "org.blender.Blender"
 BLENDER_SECONDS = 180
 
 
+def building():
+    """Is a Specialists build (specialists.py) running? Looked up in /proc; on Windows there is none to see."""
+    for proc in Path("/proc").glob("[0-9]*"):
+        try:
+            if any(a.endswith("specialists.py") for a in (proc / "cmdline").read_bytes().decode(errors="replace").split("\0")):
+                return True
+        except OSError:
+            continue
+    return False
+
+
 class Stop(Exception):
     """Ends the work, with words for the user."""
 
@@ -104,8 +115,33 @@ class Maker:
             raise Stop("Stopped.")
 
     # ----- the AI -----
+    def make_room(self):
+        """Unload every other AI before this one answers: two big ones don't fit in memory, and Ollama gets killed.
+        Not while a Specialists build is running: its AIs are busy, and taking them away would break the build."""
+        s = self.settings
+        try:
+            with urllib.request.urlopen(s["url"] + "/api/ps", timeout=5) as r:
+                others = [m["name"] for m in json.loads(r.read()).get("models", []) if m["name"] != s["model"]]
+        except (OSError, ValueError, KeyError):
+            return
+        if not others:
+            return
+        if building():
+            self.say(f"A Specialists game is being built, so {', '.join(others)} stays in memory. If it runs out, wait for the build.")
+            return
+        for name in others:
+            self.say(f"Taking {name} out of memory first, to make room...")
+            try:
+                body = json.dumps({"model": name, "keep_alive": 0}).encode()
+                with urllib.request.urlopen(urllib.request.Request(s["url"] + "/api/generate", body,
+                                                                   {"Content-Type": "application/json"}), timeout=60) as r:
+                    r.read()
+            except (OSError, ValueError):
+                pass
+
     def ask(self, messages, label, format=None, **options):
         self.check()
+        self.make_room()
         s = self.settings
         body = {"model": s["model"], "messages": messages, "stream": True, "think": s["think"], "keep_alive": "10m",
                 "options": {"num_ctx": s["context"], "temperature": 0.4, "num_predict": 7000 + 4000 * s["think"], **options}}
