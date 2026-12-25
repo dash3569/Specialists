@@ -19,6 +19,8 @@ GAMES = chat_tab.HOME / "games"
 STORY_AT = 5000          # tokens of whole turns before the older ones are folded into the story so far
 KEEP = 8                 # the newest turns that are always sent whole
 MOST_PARTY = 6
+RECENT = 10              # EVENT lines kept in the record (older ones are in the story so far)
+LATELY = "What happened lately:"
 DICE = ((20, 8), (12, 2), (10, 2), (8, 4), (6, 6), (4, 3), (100, 1))     # (sides, how many) rolled for every turn
 ATTRIBUTES = ("might", "agility", "wits", "spirit")
 
@@ -132,7 +134,8 @@ LOSE <name>: <item>
 NPC <name>: <who they are, where, how they feel about the party>
 QUEST <name>: <what to do, and the newest clue>
 DONE <quest name>
-Leave the record out when nothing changed. Write nothing after it."""
+EVENT <one sentence: what happened this turn>
+Always end with the record, and it always has one EVENT line. Write nothing after it."""
 
 STORY_ASK = ("Here is the story of a role-playing game so far, and what happened next. Write the new \"story so far\": everything a "
              "game master must remember: where the party is, what they did, who they met, what they found, threats, promises and "
@@ -141,7 +144,7 @@ STORY_ASK = ("Here is the story of a role-playing game so far, and what happened
 SUMMARIZER = "You write short, exact summaries of role-playing game sessions."
 BEGIN = "Begin the adventure. Introduce my hero and the companions in a sentence or two, then describe the opening scene."
 
-TAG = re.compile(r"^[ \t]*[-*•]?[ \t]*\**[ \t]*(HP|GOLD|MONEY|CREDITS|DOLLARS|SCRAP|XP|GAIN|LOSE|NPC|QUEST|DONE)\b\**[ \t]*:?[ \t]*(.*?)[ \t]*$", re.M)
+TAG = re.compile(r"^[ \t]*[-*•]?[ \t]*\**[ \t]*(HP|GOLD|MONEY|CREDITS|DOLLARS|SCRAP|XP|GAIN|LOSE|NPC|QUEST|DONE|EVENT)\b\**[ \t]*:?[ \t]*(.*?)[ \t]*$", re.M)
 RECORD = re.compile(r"^\W*RECORD\W*$", re.M)
 
 
@@ -209,6 +212,9 @@ def record_text(game):
     done = [q[0] for q in game["quests"] if q[2]]
     if done:
         lines.append("Finished quests: " + ", ".join(done) + ".")
+    if game.get("events"):
+        lines.append("What happened lately:")
+        lines += [f"- {e}" for e in game["events"][-RECENT:]]
     return "\n".join(lines)
 
 
@@ -303,6 +309,9 @@ def apply_record(game, reply, roller=roll):
             else:
                 game["quests"].append([name, note, False])
                 changes.append(f"New quest: {name}")
+        elif kind == "EVENT":
+            if rest.strip():
+                game.setdefault("events", []).append(rest.strip())
         elif kind == "DONE":
             name = rest.strip().strip("*.")
             q = next((q for q in game["quests"] if q[0].lower() == name.lower()), None) or next(
@@ -380,6 +389,19 @@ def text_lines(text, quests=False):
     return rows
 
 
+def story_text(game):
+    """The Story so far box: the story the AI wrote, then what happened in the turns since."""
+    events = game.get("events", [])
+    lately = (LATELY + "\n" + "\n".join(f"- {e}" for e in events)) if events else ""
+    return "\n\n".join(part for part in (game.get("story", "").strip(), lately) if part)
+
+
+def text_story(typed):
+    """(story, events) from the Story so far box."""
+    story, _, lately = typed.partition(LATELY)
+    return story.strip(), [line.strip().lstrip("-•* ").strip() for line in lately.splitlines() if line.strip().lstrip("-•* ").strip()]
+
+
 def system_for(game):
     """The game master's instructions. They change only when the story so far does, so Ollama can keep what it already read."""
     genre = genre_of(game)
@@ -393,6 +415,17 @@ def system_for(game):
     return words
 
 
+def record_reminder(game):
+    """Said at the end of every turn: an AI forgets the record when it is only in its long instructions."""
+    money = genre_of(game)["money"]
+    hero = find(game, game.get("you") or "") or (game["party"][0] if game["party"] else {"name": "Rook"})
+    return ("# Your answer\nWrite what happens next and stop when it is the players' turn. Then end with a line that says RECORD "
+            f"and one line for each change: money (GOLD +10 or GOLD -10, in {money}), HP, items (GAIN or LOSE), people met (NPC), "
+            "quests (QUEST, DONE), and always one EVENT line. Only what really changed this turn. The form, with made-up changes:\n"
+            f"RECORD\nEVENT {hero['name']} paid a guard to open the gate.\nGOLD -20\n"
+            "NPC Mara: the gate guard, greedy but honest\nQUEST Find the missing courier: last seen at the docks")
+
+
 def for_gm(game):
     """convert(message, newest) for chat_tab.fit: the dice go with every turn, the game record only with the newest."""
     def convert(message, newest=False):
@@ -402,7 +435,7 @@ def for_gm(game):
         if message.get("dice"):
             words += f"\n\n# Dice for this turn\n{dice_text(message['dice'])}"
         if newest:
-            words = f"# The game record\n{record_text(game)}\n\n" + words
+            words = f"# The game record\n{record_text(game)}\n\n" + words + "\n\n" + record_reminder(game)
         return {"role": "user", "content": words}
     return convert
 
@@ -464,7 +497,7 @@ class RpgPage(ChatPage):
         self.party_view.tag_configure("dim", foreground=dim)
         for key, title, hint in (("npcs", "People", "One per line, like:  Old Mira: innkeeper in Ravenford, friendly"),
                                  ("quests", "Quests", "One per line, like:  Find the caravan: last seen on the north road\nPut ✓ in front of a finished one."),
-                                 ("story", "Story so far", "Written by the AI as the adventure grows, so long games stay quick. You can change it."),
+                                 ("story", "Story so far", "What happened, one line a turn. When the adventure grows long, the AI sums it up here, so long games stay quick. You can change it."),
                                  ("rules", "Your rules", "Rules the game master always follows, like: keep answers short; no talking animals.")):
             frame = tk.Frame(self.sheets, bg=bg)
             self.sheets.add(frame, text=title)
@@ -496,7 +529,7 @@ class RpgPage(ChatPage):
             v.insert("end", "Press New adventure to make your party.", "dim")
         v.configure(state="disabled")
         self.shown_text = {"npcs": lines_text(game["npcs"]), "quests": lines_text(game["quests"], True),
-                           "story": game.get("story", ""), "rules": game.get("rules", "")}
+                           "story": story_text(game), "rules": game.get("rules", "")}
         for key, box in self.boxes.items():
             box.delete("1.0", "end")
             box.insert("1.0", self.shown_text[key])
@@ -512,7 +545,10 @@ class RpgPage(ChatPage):
             if typed == self.shown_text.get(key, "").strip():
                 continue
             changed = True
-            self.chat[key] = text_lines(typed, key == "quests") if key in ("npcs", "quests") else typed
+            if key == "story":
+                self.chat["story"], self.chat["events"] = text_story(typed)
+            else:
+                self.chat[key] = text_lines(typed, key == "quests") if key in ("npcs", "quests") else typed
             self.shown_text[key] = typed
         if changed:
             save_chat(self.folder, self.chat)
@@ -714,6 +750,7 @@ class RpgPage(ChatPage):
         if not game or game.get("upto", 0) >= cut:
             return
         game["story"], game["upto"] = story, cut
+        game["events"] = game.get("events", [])[-3:]          # the older ones are in the story now
         save_chat(self.folder, game)
         if game is self.chat:
             self.push()

@@ -21,7 +21,8 @@ import specialists_window as W  # noqa: E402
 
 TURN = ("The goblin lunges at Brakka (d20: 14 + 2 = 16 against Armor 15: a hit) and cuts him.\n\n"
         "What does the party do?\n\nRECORD\nHP Brakka -4\nGOLD +15\nXP +120\nGAIN Nim: Silver key\n"
-        "NPC Old Mira: innkeeper in Ravenford, friendly\nQUEST Find the caravan: last seen on the north road\n")
+        "NPC Old Mira: innkeeper in Ravenford, friendly\nQUEST Find the caravan: last seen on the north road\n"
+        "EVENT A goblin ambushed the party on the road.\n")
 STORY = "The party met Old Mira in Ravenford and set out along the north road to find the lost caravan."
 
 
@@ -115,6 +116,28 @@ class Record(unittest.TestCase):
         self.assertIn("companions in the party: Brakka", R.system_for(game))
         alone = R.new_game("T", [("Brakka", "Fighter")])
         self.assertNotIn("companions", R.system_for(alone))
+
+    def test_events_and_the_story_box(self):
+        game = party_game()
+        R.apply_record(game, TURN)
+        self.assertEqual(game["events"], ["A goblin ambushed the party on the road."])
+        self.assertIn("What happened lately:\n- A goblin ambushed", R.record_text(game))
+        game["story"] = STORY
+        box = R.story_text(game)
+        self.assertTrue(box.startswith(STORY))
+        self.assertEqual(R.text_story(box + "\n- They camped by the river."),
+                         (STORY, ["A goblin ambushed the party on the road.", "They camped by the river."]))
+        self.assertEqual(R.text_story("Just a story."), ("Just a story.", []))
+
+    def test_every_turn_asks_for_the_record(self):
+        game = R.new_game("T", R.GENRES["Sci-fi"]["party"], genre="Sci-fi")
+        convert = R.for_gm(game)
+        turn = {"role": "user", "content": "We leave.", "dice": {"d20": [3]}}
+        newest = convert(turn, True)["content"]
+        self.assertTrue(newest.rstrip().endswith("last seen at the docks"))       # the reminder is the last thing it reads
+        self.assertIn("in credits", newest)
+        self.assertIn("always one EVENT line", newest)
+        self.assertNotIn("# Your answer", convert(turn, False)["content"])
 
     def test_levels(self):
         self.assertEqual([R.level_for(x) for x in (0, 99, 100, 299, 300, 600, 1000)], [1, 1, 2, 2, 3, 4, 5])
@@ -261,6 +284,7 @@ class Window(Pretend):
             self.assertIn("You (Nim)", shown)
             self.assertIn("The goblin lunges at Brakka and cuts him.", shown)
             self.assertIn("Old Mira", page.boxes["npcs"].get("1.0", "end"))
+            self.assertIn("A goblin ambushed the party", page.boxes["story"].get("1.0", "end"))
             self.assertIn("Silver key", page.party_view.get("1.0", "end"))
 
             page.boxes["rules"].delete("1.0", "end")               # what is typed in the side panel is kept
@@ -276,7 +300,8 @@ class Window(Pretend):
             self.until(root, lambda: page.chat.get("story"))
             self.assertEqual(page.chat["story"], STORY)
             self.assertGreater(page.chat["upto"], 0)
-            self.assertIn(STORY, page.boxes["story"].get("1.0", "end"))
+            self.assertTrue(page.boxes["story"].get("1.0", "end").startswith(STORY))
+            self.assertLessEqual(len(page.chat["events"]), 4)
             page.entry.insert("1.0", "Onward.")
             page.send()
             self.until(root, lambda: page.answer is None)
