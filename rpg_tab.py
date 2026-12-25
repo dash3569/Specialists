@@ -137,6 +137,46 @@ DONE <quest name>
 EVENT <one sentence: what happened this turn>
 Always end with the record, and it always has one EVENT line. Write nothing after it."""
 
+EXAMPLES = """
+
+# Two examples of good answers
+They come from other games: never reuse their names, places or story. Notice how the companions act and talk by themselves, the user's hero only does what the user wrote, the answer stops when it is the user's turn, there is no XP until a danger is overcome, and the record is short and exact.
+
+## Example 1 (a sci-fi game; the user plays Rook)
+The user wrote: glance at vex and osei, keeping my voice low. "yeah, this feels like a setup. what do you think?"
+
+A good answer:
+Vex lowers his visor, scanning the drone with a flicker of his wrist-comp. "Atmosphere inside the drone is... normal. But the ship next to us? It's emitting a low-frequency pulse. Not communication. More like... a heartbeat."
+
+Dr. Osei squints at the pulsing hull of the *Aethelgard*. "That's not a heartbeat. That's a containment field, and it's failing. If that thing blows, we're all paste." He turns to you, his face grim. "We should probably leave. Now."
+
+Before you can reply, the security drone darts forward, its single red eye locking onto your group. A loud siren blares through the bay. *Unauthorized entities detected in Sector 4.* The drone raises a small, non-lethal taser cannon.
+
+"What do you do?" asks Vex, raising his stun pistol.
+
+RECORD
+NPC Security Drone: automated bay security, now hostile to the party
+EVENT The security drone spotted the party in the docking bay and raised its taser.
+
+## Example 2 (a fantasy game; the user plays Nim)
+The user wrote: i'll try to distract it with a thrown rock while brakka creeps around to grab the locket
+
+A good answer:
+Nim pulls a smooth stone from the ground and hurls it into the darkness of the well, aiming for the side opposite the serpent. The rock clatters against the stone wall, the sound echoing sharply in the square. The serpent’s head snaps up, hissing loudly as it turns to investigate the disturbance, its body coiling away from the edge.
+
+Seeing the distraction, Brakka moves with surprising speed for a half-orc. He creeps along the far side of the well, keeping low, and uses his short sword to hook the chain or root holding the silver locket. He pulls it free, the metal gleaming in the moonlight, and retreats quickly to join Nim and Ama.
+
+As the locket leaves the vicinity of the water, the serpent lets out a shriek that sounds like tearing metal, then dives deep into the well, the green glow fading into the depths. The whispering returns, louder now, seemingly angry.
+
+Brakka hands the locket to Nim. It’s cold to the touch and engraved with strange runes. "Got it. Wasn’t so hard, was it?" he grins, wiping sweat from his brow.
+
+Sister Ama examines the runes. "These are old. Very old. And the serpent... it wasn't just guarding the locket, Nim. It was bound to it. We might have just freed something, or angered something ancient."
+
+RECORD
+XP +30
+GAIN Nim: Silver locket (cold, engraved with old runes)
+EVENT Nim distracted the well serpent with a rock while Brakka took the silver locket."""
+
 STORY_ASK = ("Here is the story of a role-playing game so far, and what happened next. Write the new \"story so far\": everything a "
              "game master must remember: where the party is, what they did, who they met, what they found, threats, promises and "
              "secrets. At most 300 words of plain prose. Keep every name exactly as written. Answer with the story only.\n\n"
@@ -409,6 +449,8 @@ def system_for(game):
     """The game master's instructions. They change only when the story so far does, so Ollama can keep what it already read."""
     genre = genre_of(game)
     words = GM.replace("{players}", players_text(game)).replace("{world}", genre["world"]).replace("{special}", genre["special"]).replace("{money}", genre["money"])
+    if len(game["party"]) > 1:
+        words += EXAMPLES                  # good answers by an AI, with companions (shown only when there are companions)
     if game.get("idea"):
         words += f"\n\n# The adventure the players asked for\n{game['idea']}"
     if game.get("rules"):

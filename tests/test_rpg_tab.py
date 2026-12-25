@@ -113,6 +113,8 @@ class Record(unittest.TestCase):
         game = party_game()
         system = R.system_for(game)
         self.assertIn("The user plays Brakka (Fighter). Never decide what Brakka does", system)
+        self.assertIn("# Two examples of good answers", system)                # it is shown what a good answer looks like
+        self.assertLess(system.index("# Two examples"), system.index("# The adventure") if "# The adventure" in system else len(system))
         self.assertIn("companions in the party: Nim", system)
         game["you"] = "Nim"
         self.assertIn("The user plays Nim (Rogue)", R.system_for(game))

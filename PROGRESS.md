@@ -509,3 +509,7 @@ Not needed for step 1. Ask before the step that needs them:
 - 2026-12-15 (Claude): drew a mock-up of the warrens screen; the owner likes it. It is the look to match.
 - 2026-12-15 (Claude): design decisions recorded, this file and AGENTS.md written,
   `tools/check_game.py` added.
+
+- 2026-12-25 RPG: the game master's instructions now hold two good example answers (EXAMPLES in rpg_tab.py, shown only when
+  the hero has companions). Their stories are verbatim from the 35B's practice games (tools/make_rpg_examples.py); only wrong
+  record lines were trimmed. Practice examples for fine-tuning: training/rpg_examples/examples.jsonl (55 so far, gitignored).
