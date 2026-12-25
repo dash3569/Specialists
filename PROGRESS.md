@@ -37,7 +37,9 @@ their window reached the real Ollama, fell back to the first installed AI (gemma
 dead address, and the chat/RPG load an AI by themselves only when it is the one the settings name (`auto_load`). The owner's first real adventure (15 answers, the 35B
 and gemma4:e4b) had no RECORD lines at all: the instructions were only at the top. Now every turn ends with `record_reminder` (the
 form and a made-up example) and every record has an EVENT line, shown in the Story so far box under the story (`story_text`). A replay
-of that adventure to gemma4:e4b then wrote RECORD with EVENT and QUEST. Not yet tried with a real model: the owner plays it first.
+of that adventure to gemma4:e4b then wrote RECORD with EVENT and QUEST. Memory… button (Chat and RPG top bars, the owner asked): every AI in
+memory with its real use (`memory_use`: on Linux the runner's memory, as Ollama said 2.2 GB for gemma4:e4b using 8.0) and Unload buttons;
+an AI a running build uses can't be unloaded there. Not yet tried with a real model: the owner plays it first.
 When a review problem or a stage has used up its tries, online help is asked first; only then is it skipped or stuck.
 Online answers are left out of `training/`. The tester's "Must be true" checks don't run for Godot games or on Windows.
 **The Bells of Kestrel Hollow (a separate, original party RPG), finished 2026-12-23:** `jobs/kestrel_hollow/`. Claude planned and

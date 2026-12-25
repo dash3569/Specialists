@@ -188,6 +188,36 @@ def in_memory(url):
         return {m["name"]: m.get("size", 0) / 1e9 for m in json.loads(r.read()).get("models", [])}
 
 
+def memory_use(url):
+    """Every AI in memory: {"name": GB}. Ollama's own figure can be far too low (it said 2.2 GB for an AI using 7.4), so on
+    Linux the real use of each AI's runner program is read instead, found by the model file it was started with."""
+    with request(url + "/api/ps", timeout=5) as r:
+        found = {m["name"]: m.get("size", 0) / 1e9 for m in json.loads(r.read()).get("models", [])}
+    if os.name == "nt" or not Path("/proc").exists() or not url.startswith(("http://127.0.0.1", "http://localhost")):
+        return found
+    used = {}                                          # model file -> GB, from the runners' command lines
+    for proc in Path("/proc").iterdir():
+        if not proc.name.isdigit():
+            continue
+        try:
+            args = (proc / "cmdline").read_bytes().decode(errors="replace").split("\0")
+            if "--model" in args:
+                pages = int((proc / "statm").read_text().split()[1])
+                used[args[args.index("--model") + 1]] = used.get(args[args.index("--model") + 1], 0) + pages * os.sysconf("SC_PAGE_SIZE") / 1e9
+        except (OSError, ValueError, IndexError):
+            continue
+    for name in found:
+        try:
+            with request(url + "/api/show", {"model": name}, timeout=10) as r:
+                files = re.findall(r"^FROM\s+(\S+)", json.loads(r.read()).get("modelfile", ""), re.M)
+            real = sum(used.get(f, 0) for f in files)
+            if real:
+                found[name] = real
+        except (OSError, ValueError):
+            continue
+    return found
+
+
 def load(url, model, context):
     """Put the AI in memory now, so the first answer doesn't wait for it (an empty request only loads it)."""
     with request(url + "/api/generate", {"model": model, "keep_alive": STAY, "options": {"num_ctx": context}}, timeout=600) as r:
@@ -317,6 +347,7 @@ class ChatPage:
         self.memory_note.pack(side="left", padx=(0, 6))
         self.load_button = ttk.Button(top, text="Load", width=8, command=self.load_or_unload)
         self.load_button.pack(side="left", padx=(0, 8))
+        ttk.Button(top, text="Memory…", command=lambda: MemoryWindow(self)).pack(side="left", padx=(0, 8))
         self.use_book = tk.BooleanVar(value=False)
         if self.BOOK and rulebook.BOOK.exists():
             tk.Checkbutton(top, text="Rule book: OSRIC", variable=self.use_book, bg=bg, fg=text, selectcolor=panel, activebackground=bg,
@@ -923,3 +954,103 @@ class ChatPage:
                 self.look_at_memory()
         finally:
             self.timer = self.frame.after(80, self.tick)
+
+
+class MemoryWindow:
+    """Every AI in memory, how much each really uses, and an Unload button for each (the main window's Memory… button)."""
+    def __init__(self, page):
+        self.page, c = page, page.c
+        w = self.window = tk.Toplevel(page.frame, bg=c["bg"], padx=16, pady=14)
+        w.title("AIs in memory")
+        w.transient(page.frame.winfo_toplevel())
+        tk.Label(w, text="The AIs in memory now. Unloading one frees its memory; it loads again by itself the next time it is needed.",
+                 bg=c["bg"], fg=c["dim"], wraplength=520, justify="left", anchor="w").pack(fill="x", pady=(0, 10))
+        self.rows = tk.Frame(w, bg=c["bg"])
+        self.rows.pack(fill="x")
+        bottom = tk.Frame(w, bg=c["bg"])
+        bottom.pack(fill="x", pady=(12, 0))
+        self.total = tk.Label(bottom, bg=c["bg"], fg=c["text"], anchor="w")
+        self.total.pack(side="left")
+        ttk.Button(bottom, text="Close", command=w.destroy).pack(side="right")
+        self.all_button = ttk.Button(bottom, text="Unload all", command=self.unload_all)
+        self.all_button.pack(side="right", padx=8)
+        self.inbox, self.shown, self.busy, self.last = queue.Queue(), None, set(), {}
+        self.look()
+        self.timer = w.after(100, self.tick)
+        w.bind("<Destroy>", lambda e: e.widget is w and w.after_cancel(self.timer))
+
+    def look(self):
+        url, inbox = self.page.settings()[0], self.inbox
+
+        def work():
+            try:
+                inbox.put(("memory", memory_use(url)))
+            except (OSError, ValueError) as e:
+                inbox.put(("trouble", str(e)))
+        threading.Thread(target=work, daemon=True).start()
+
+    def building_with(self, name):
+        return bool(self.page.busy_jobs()) and name in self.page.busy_models()
+
+    def show(self, found):
+        c = self.page.c
+        if found == self.shown:
+            return
+        self.shown = found
+        for old in self.rows.winfo_children():
+            old.destroy()
+        if not found:
+            tk.Label(self.rows, text="No AI is in memory.", bg=c["bg"], fg=c["dim"]).pack(anchor="w")
+        for name, size in sorted(found.items(), key=lambda one: -one[1]):
+            row = tk.Frame(self.rows, bg=c["bg"])
+            row.pack(fill="x", pady=2)
+            tk.Label(row, text=name, bg=c["bg"], fg=c["text"], anchor="w", width=46).pack(side="left")
+            tk.Label(row, text=f"{size:.1f} GB", bg=c["bg"], fg=c["text"], width=8, anchor="e").pack(side="left", padx=8)
+            if name in self.busy:
+                tk.Label(row, text="Unloading…", bg=c["bg"], fg=c["dim"]).pack(side="left")
+            elif self.building_with(name):
+                tk.Label(row, text="A game is being built with it", bg=c["bg"], fg=c["dim"]).pack(side="left")
+            else:
+                ttk.Button(row, text="Unload", command=lambda n=name: self.unload(n)).pack(side="left")
+        self.total.configure(text=f"In all: {sum(found.values()):.1f} GB")
+        self.all_button.configure(state="normal" if any(not self.building_with(n) for n in found) else "disabled")
+
+    def unload(self, name):
+        self.busy.add(name)
+        self.shown = None
+        self.show(self.last)
+        url, inbox = self.page.settings()[0], self.inbox
+
+        def work():
+            try:
+                unload(url, name)
+            except (OSError, ValueError):
+                pass
+            inbox.put(("unloaded", name))
+        threading.Thread(target=work, daemon=True).start()
+
+    def unload_all(self):
+        for name in list(self.last):
+            if not self.building_with(name) and name not in self.busy:
+                self.unload(name)
+
+    def tick(self):
+        try:
+            while True:
+                kind, more = self.inbox.get_nowait()
+                if kind == "memory":
+                    self.last = more
+                    self.show(more)
+                elif kind == "trouble":
+                    self.last = {}
+                    self.total.configure(text=f"Ollama doesn't answer ({more}).")
+                else:
+                    self.busy.discard(more)
+                    self.page.look_at_memory()
+                    self.look()
+        except queue.Empty:
+            pass
+        self.ticks = getattr(self, "ticks", 0) + 1
+        if self.ticks % 30 == 0:                       # every 3 seconds
+            self.look()
+        self.timer = self.window.after(100, self.tick)

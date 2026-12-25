@@ -275,6 +275,31 @@ class Chat(unittest.TestCase):
         finally:
             root.destroy()
 
+    def test_the_memory_window(self):
+        root = tk.Tk()
+        try:
+            window = W.Window(root)
+            page = window.rpg
+            Ollama.memory.update({"seer": True, "coder": True})
+            memory = C.MemoryWindow(page)
+            buttons = lambda: [b for row in memory.rows.winfo_children() for b in row.winfo_children()
+                               if isinstance(b, C.ttk.Button) and b.cget("text") == "Unload"]
+            self.until(root, lambda: len(buttons()) == 2)
+            self.assertIn("In all: 4.4 GB", memory.total.cget("text"))
+            names = [row.winfo_children()[0].cget("text") for row in memory.rows.winfo_children()]
+            buttons()[names.index("coder")].invoke()                  # the AI the page doesn't use can be unloaded too
+            self.until(root, lambda: "coder" not in Ollama.memory)
+            self.assertIn(("coder", 0), Ollama.loads)
+            self.until(root, lambda: list(memory.last) == ["seer"] and len(buttons()) == 1)
+            page.busy_jobs = lambda: ["game"]                         # the AI a build uses can't be unloaded here
+            memory.shown = None
+            memory.show(memory.last)
+            self.assertEqual(buttons(), [])
+            self.assertIn("being built", " ".join(w.cget("text") for row in memory.rows.winfo_children()
+                                                  for w in row.winfo_children() if isinstance(w, tk.Label)))
+        finally:
+            root.destroy()
+
     def test_another_ai_takes_the_old_ones_place(self):
         root = tk.Tk()
         try:
