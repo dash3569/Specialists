@@ -305,8 +305,11 @@ class Chat(unittest.TestCase):
         try:
             window = W.Window(root)
             page = window.chat
+            Ollama.memory["left-over"] = True                        # another AI is still in memory (left by a practice run)
             window.switch("chat")
             self.until(root, lambda: "seer" in page.loaded)
+            self.assertNotIn("left-over", Ollama.memory)             # it went first, so the two don't fill the memory
+            self.assertIn(("left-over", 0), Ollama.loads)
             page.model.set("coder")                                  # two big AIs don't fit: the old one goes first
             page.picked()
             self.until(root, lambda: "coder" in page.loaded and "seer" not in page.loaded)

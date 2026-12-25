@@ -470,6 +470,7 @@ class ChatPage:
             return
         url, context, _ = self.settings()
         self.loading, inbox = model, self.inbox
+        keep = self.busy_models() if self.busy_jobs() else set()       # a running build's AIs stay
         self.show_memory()
 
         def work():
@@ -479,6 +480,12 @@ class ChatPage:
                         unload(url, unload_first)
                     except (OSError, ValueError):
                         pass
+                try:        # only one AI at a time for chatting: two big ones don't fit, and Ollama gets killed
+                    for other in in_memory(url):
+                        if other != model and other not in keep:
+                            unload(url, other)
+                except (OSError, ValueError):
+                    pass
                 load(url, model, context)
                 inbox.put((None, "loaded", model))
             except (OSError, ValueError) as e:
