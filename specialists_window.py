@@ -473,8 +473,10 @@ class Window:
             self.modes[mode].pack(side="left", padx=(14 if mode == "build" else 4, 0))
         self.busy = tk.Label(top, text="", font=FONT, bg=BG, fg=DIM)
         self.busy.pack(side="left", padx=16)
-        ttk.Button(top, text="New game…", style="Accent.TButton", command=self.new_job).pack(side="right")
-        ttk.Button(top, text="New story…", style="Accent.TButton", command=self.new_story).pack(side="right", padx=(0, 8))
+        self.new_game_button = ttk.Button(top, text="New game…", style="Accent.TButton", command=self.new_job)
+        self.new_game_button.pack(side="right")
+        self.new_story_button = ttk.Button(top, text="New story…", style="Accent.TButton", command=self.new_story)
+        self.new_story_button.pack(side="right", padx=(0, 8))
         wanted = settings_tab.read_settings(settings_tab.SETTINGS).get("show_terminal", "yes").lower() in ("yes", "true", "on")
         if wanted:
             self.terminal_button = ttk.Button(top, text="Hide terminal", command=self.toggle_terminal)
@@ -552,7 +554,7 @@ class Window:
         self.enable(None, None)
         colours = {"bg": BG, "panel": PANEL, "text": TEXT, "dim": DIM, "accent": ACCENT, "good": GOOD, "bad": BAD}
         self.chat = ChatPage(self.root, colours, SANS, running_jobs, on_build=self.build_from_chat, on_pick=self.chat_ai_picked)
-        self.rpg = RpgPage(self.root, colours, SANS, running_jobs, on_pick=self.chat_ai_picked)
+        self.rpg = RpgPage(self.root, colours, SANS, running_jobs, on_pick=self.chat_ai_picked, on_pause=self.pause_builds)
         self.switch("build")
 
     def chat_ai_picked(self, model):
@@ -561,11 +563,28 @@ class Window:
         for page in (self.chat, self.rpg):
             if page.model.get() != model and model in page.model["values"]:
                 page.model.set(model)
+                page.previous = model
                 page.show_ability()
+
+    def pause_builds(self):
+        """Pause every build, for the RPG (its AI and the builders' don't fit in memory together). Continue carries on later."""
+        for name, pid in running_jobs().items():
+            if WINDOWS:
+                (JOBS / name / "stop.txt").write_text("stop\n")
+                self.root.after(10000, self.make_sure_stopped, name, pid)
+                continue
+            try:
+                os.kill(pid, signal.SIGINT)
+            except OSError:
+                pass
+        self.root.after(1500, self.refresh_once)
 
     def switch(self, mode):
         """Show the jobs, the chat or the RPG. Whatever is going on in the others carries on."""
         pages = {"build": self.rows, "chat": self.chat.frame, "rpg": self.rpg.frame}
+        self.mode = mode
+        for button in (self.new_game_button, self.new_story_button):     # no building while the RPG is open (the owner's choice)
+            button.configure(state="disabled" if mode == "rpg" else "normal")
         if mode != "build" and self.terminal:
             self.terminal.lose_keyboard()
         for name, frame in pages.items():
@@ -856,12 +875,16 @@ class Window:
 
     def launch(self, name, *args):
         """Run a specialists.py command in the background; its output goes to logs/NAME.log."""
+        if getattr(self, "mode", "build") == "rpg":
+            messagebox.showinfo("The RPG is open", "Building is off while the RPG is open. Switch to Build first.")
+            return False
         if self.running and name not in self.running:
             if not messagebox.askyesno(
                     "The AI is busy",
                     f"The AI is already working on {', '.join(self.running)}.\n\nIf you start this too, both "
                     "will run at about half speed. Start anyway?"):
                 return False
+        self.rpg.free_memory()                 # the RPG's AI stays loaded for hours: make room for the builders' AIs
         LOGS.mkdir(exist_ok=True)
         log = open(LOGS / f"{name}.log", "a")
         log.write(f"\n===== {time.strftime('%Y-%m-%d %H:%M')}: {' '.join(args)} =====\n")

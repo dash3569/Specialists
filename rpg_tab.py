@@ -430,8 +430,9 @@ def story_request(game, cut):
 class RpgPage(ChatPage):
     NEW, DELETE, BOOK = "New adventure…", "Delete this adventure", False
 
-    def __init__(self, parent, colours, sans, busy_jobs, folder=None, on_pick=None):
-        self.boxes, self.folding = {}, None
+    def __init__(self, parent, colours, sans, busy_jobs, folder=None, on_pick=None, on_pause=None):
+        """on_pause() pauses every build, so the game master's AI fits in memory."""
+        self.boxes, self.folding, self.on_pause, self.pausing = {}, None, on_pause, 0
         super().__init__(parent, colours, sans, busy_jobs, folder or GAMES, on_build=None, on_pick=on_pick)
 
     def is_game(self):
@@ -617,7 +618,64 @@ class RpgPage(ChatPage):
         if self.answer is None and not self.is_game():
             self.new_pressed()
             return
+        if self.answer is None and self.busy_jobs():
+            self.ask_to_pause()
+            return
         super().send(words)
+
+    # ----- memory: the game master's AI and a build's AIs don't fit together -----
+
+    def shown(self):
+        self.visible = True
+        if self.busy_jobs():
+            self.ask_to_pause()
+        else:
+            self.start_loading()
+
+    def start_loading(self, model=None, unload_first=None):
+        if self.busy_jobs():
+            if unload_first:
+                self.unload_quietly(unload_first)
+            self.say(f"A game is being built ({', '.join(self.busy_jobs())}), so the game master's AI waits.", "bad")
+            return
+        super().start_loading(model, unload_first)
+
+    def ask_to_pause(self):
+        busy = ", ".join(self.busy_jobs())
+        if self.pausing:
+            self.say(f"Pausing {busy}… the game master's AI loads when it has stopped.")
+            return
+        if self.on_pause and messagebox.askyesno(
+                "A game is being built", f"{busy} is being built right now. The game master's AI and the builders' AIs "
+                                         "don't fit in memory together.\n\nPause the build? Nothing is lost: press Continue "
+                                         "on it in the Build tab later."):
+            self.on_pause()
+            self.pausing = time.monotonic()
+            self.say(f"Pausing {busy}… the game master's AI loads when it has stopped.")
+            self.frame.after(1000, self.wait_for_pause)
+        else:
+            self.say(f"{busy} is being built, so the game master waits. Pause it, or come back when it is done.", "bad")
+
+    def wait_for_pause(self):
+        if self.busy_jobs() and time.monotonic() - self.pausing < 120:
+            self.frame.after(1000, self.wait_for_pause)
+            return
+        self.pausing = 0
+        if self.busy_jobs():
+            self.say("The build didn't stop. Stop it in the Build tab.", "bad")
+        elif self.visible:
+            self.show_ability()
+            self.start_loading()
+
+    def free_memory(self):
+        """A build is starting: take the game master's AI out of memory (the next turn loads it again)."""
+        model, url = self.model.get(), self.settings()[0]
+        try:
+            if model and model in chat_tab.in_memory(url):      # asked now: what the page last saw may be old
+                chat_tab.unload(url, model)
+        except (OSError, ValueError):
+            pass
+        self.loaded.pop(model, None)
 
     def answered(self, message):
         if not self.is_game():

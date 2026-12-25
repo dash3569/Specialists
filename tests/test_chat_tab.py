@@ -260,6 +260,21 @@ class Chat(unittest.TestCase):
         finally:
             root.destroy()
 
+    def test_another_ai_takes_the_old_ones_place(self):
+        root = tk.Tk()
+        try:
+            window = W.Window(root)
+            page = window.chat
+            window.switch("chat")
+            self.until(root, lambda: "seer" in page.loaded)
+            page.model.set("coder")                                  # two big AIs don't fit: the old one goes first
+            page.picked()
+            self.until(root, lambda: "coder" in page.loaded and "seer" not in page.loaded)
+            self.assertEqual(Ollama.loads[-2:], [("seer", 0), ("coder", C.STAY)])
+            self.assertEqual(window.rpg.model.get(), "coder")        # the RPG uses the same AI
+        finally:
+            root.destroy()
+
     def test_reading_the_request(self):
         self.assertEqual(C.build_request(REQUEST_ANSWER)[0], "lantern_run")
         self.assertTrue(C.build_request(REQUEST_ANSWER)[1].startswith("A small lantern"))

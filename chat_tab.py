@@ -280,7 +280,7 @@ class ChatPage:
         on_pick(name) tells the window that a new chat AI was chosen (saved as the Chat AI in settings.txt)."""
         self.c, self.sans, self.busy_jobs, self.folder = colours, sans, busy_jobs, folder or CHATS
         self.on_build, self.on_pick, self.building = on_build, on_pick, False
-        self.loaded, self.loading, self.visible, self.next_look = {}, None, False, 0
+        self.loaded, self.loading, self.visible, self.next_look, self.previous = {}, None, False, 0, None
         self.frame = tk.Frame(parent, bg=colours["bg"])
         self.attached, self.pictures, self.abilities = [], [], {}
         self.chat, self.answer, self.stopped, self.round = None, None, None, 0
@@ -387,8 +387,12 @@ class ChatPage:
     # ----- the AI in memory -----
 
     def picked(self):
-        """A new chat AI: remember it as the Chat AI, and put it in memory if the chat is open."""
-        model = self.model.get()
+        """A new chat AI: remember it as the Chat AI, and put it in memory if the chat is open. The AI picked before is
+        taken out of memory first (unless a build is using it), because two big AIs don't fit in memory together."""
+        model, old = self.model.get(), self.previous
+        self.previous = model
+        if old == model or old not in self.loaded or (old in self.busy_models() and self.busy_jobs()):
+            old = None
         try:
             settings_tab.save_settings(settings_tab.SETTINGS, {"chat_model": model})
         except OSError:
@@ -397,7 +401,20 @@ class ChatPage:
             self.on_pick(model)
         self.show_ability()
         if self.visible:
-            self.start_loading()
+            self.start_loading(unload_first=old)
+        elif old:
+            self.unload_quietly(old)
+
+    def unload_quietly(self, model):
+        url, inbox = self.settings()[0], self.inbox
+
+        def work():
+            try:
+                unload(url, model)
+            except (OSError, ValueError):
+                pass
+            inbox.put((None, "unloaded", model))
+        threading.Thread(target=work, daemon=True).start()
 
     def shown(self):
         """Chat mode was opened: load its AI now, while you type."""
@@ -407,9 +424,9 @@ class ChatPage:
     def hidden(self):
         self.visible = False
 
-    def start_loading(self, model=None):
+    def start_loading(self, model=None, unload_first=None):
         model = model or self.model.get()
-        if not model or self.loading or model in self.loaded:
+        if not model or self.loading or (model in self.loaded and not unload_first):
             return
         url, context, _ = self.settings()
         self.loading, inbox = model, self.inbox
@@ -417,6 +434,11 @@ class ChatPage:
 
         def work():
             try:
+                if unload_first:
+                    try:
+                        unload(url, unload_first)
+                    except (OSError, ValueError):
+                        pass
                 load(url, model, context)
                 inbox.put((None, "loaded", model))
             except (OSError, ValueError) as e:
@@ -847,6 +869,7 @@ class ChatPage:
                     if self.model.get() not in more:
                         main = self.settings()[2]
                         self.model.set(main if main in more else next(iter(more), ""))
+                    self.previous = self.model.get()
                     self.show_ability()
                     if self.visible:
                         self.start_loading()

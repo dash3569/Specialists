@@ -152,7 +152,7 @@ class Record(unittest.TestCase):
 
 
 class Ollama(BaseHTTPRequestHandler):
-    asked = []
+    asked, memory, loads = [], {}, []
 
     def log_message(self, *a):
         pass
@@ -165,7 +165,7 @@ class Ollama(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/api/ps":
-            return self.reply({"models": []})
+            return self.reply({"models": [{"name": n, "size": 2_000_000_000} for n in Ollama.memory]})
         self.reply({"models": [{"name": "seer"}]})
 
     def do_POST(self):
@@ -173,6 +173,11 @@ class Ollama(BaseHTTPRequestHandler):
         if self.path == "/api/show":
             return self.reply({"capabilities": ["completion"]})
         if self.path == "/api/generate":
+            Ollama.loads.append((body["model"], body.get("keep_alive")))
+            if body.get("keep_alive") == 0:
+                Ollama.memory.pop(body["model"], None)
+            else:
+                Ollama.memory[body["model"]] = True
             return self.reply({"done": True})
         Ollama.asked.append(body)
         if body.get("stream") is False:
@@ -180,7 +185,8 @@ class Ollama(BaseHTTPRequestHandler):
         self.reply(*({"message": {"content": TURN[i:i + 20]}} for i in range(0, len(TURN), 20)), {"done": True, "done_reason": "stop"})
 
 
-class Window(unittest.TestCase):
+class Pretend(unittest.TestCase):
+    """A window with a pretend Ollama and scratch folders."""
     def setUp(self):
         gc.disable()
         self.addCleanup(gc.enable)
@@ -189,7 +195,7 @@ class Window(unittest.TestCase):
         self.dir = Path(self.tmp.name)
         self.server = ThreadingHTTPServer(("127.0.0.1", 0), Ollama)
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
-        Ollama.asked = []
+        Ollama.asked, Ollama.memory, Ollama.loads = [], {}, []
         self.kept = W.JOBS, C.CHATS, R.GAMES, C.settings_tab.SETTINGS, R.STORY_AT
         W.JOBS, C.CHATS, R.GAMES, C.settings_tab.SETTINGS = self.dir / "jobs", self.dir / "chats", self.dir / "games", self.dir / "settings.txt"
         W.JOBS.mkdir()
@@ -208,6 +214,9 @@ class Window(unittest.TestCase):
             root.update()
             time.sleep(0.01)
 
+
+
+class Window(Pretend):
     def test_an_adventure(self):
         root = tk.Tk()
         try:
@@ -276,6 +285,64 @@ class Window(unittest.TestCase):
             self.assertNotIn("Begin the adventure", json.dumps(last))   # the oldest turns went into the story
             self.assertEqual(C.load_chats(window.chat.folder), [])     # adventures aren't chats
         finally:
+            root.destroy()
+
+
+class Memory(Pretend):
+    def test_no_building_while_the_rpg_is_open(self):
+        root = tk.Tk()
+        said, kept = [], R.messagebox.showinfo
+        R.messagebox.showinfo = lambda title, words, **more: said.append(words)
+        try:
+            window = W.Window(root)
+            window.switch("rpg")
+            root.update()
+            self.assertEqual(str(window.new_game_button.cget("state")), "disabled")
+            self.assertFalse(window.launch("game", "continue", "game"))
+            self.assertIn("Building is off while the RPG is open", said[-1])
+            window.switch("build")
+            self.assertEqual(str(window.new_game_button.cget("state")), "normal")
+        finally:
+            R.messagebox.showinfo = kept
+            root.destroy()
+
+    def test_a_build_takes_the_game_masters_memory(self):
+        root = tk.Tk()
+        try:
+            window = W.Window(root)
+            page = window.rpg
+            window.switch("rpg")
+            self.until(root, lambda: "seer" in Ollama.memory)
+            window.switch("build")
+            page.free_memory()                                     # what starting a build does first
+            self.assertEqual(Ollama.loads[-1], ("seer", 0))
+            self.assertNotIn("seer", Ollama.memory)
+        finally:
+            root.destroy()
+
+    def test_pausing_a_build_for_the_rpg(self):
+        root = tk.Tk()
+        asked, kept = [], R.messagebox.askyesno
+        R.messagebox.askyesno = lambda title, words, **more: asked.append(words) or True
+        try:
+            window = W.Window(root)
+            page = window.rpg
+            building = {"lantern_run": 99}
+            page.busy_jobs = lambda: building
+            paused = []
+            page.on_pause = lambda: paused.append(1)
+            self.until(root, lambda: page.model.get() == "seer")
+            window.switch("rpg")
+            root.update()
+            self.assertIn("lantern_run is being built", asked[-1])
+            self.assertEqual(paused, [1])
+            time.sleep(0.3)
+            root.update()
+            self.assertEqual(Ollama.loads, [])                     # nothing loads while the build is still going
+            building.clear()                                       # the build stopped: the game master's AI loads
+            self.until(root, lambda: "seer" in Ollama.memory)
+        finally:
+            R.messagebox.askyesno = kept
             root.destroy()
 
 
