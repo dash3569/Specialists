@@ -26,7 +26,9 @@ for every turn (the AI must use them in order) and keeps the record; the AI ends
 QUEST, DONE) that the program applies; levels go up by XP on their own. The record goes only with the newest turn and older turns fold into
 "the story so far" (STORY_AT, KEEP), so Ollama can keep what it already read and long adventures stay quick. Saved in `games/` (not in git).
 Settings (the owner asked for more than fantasy): Fantasy, Sci-fi, Modern, Post-apocalyptic (`GENRES`: world, money, six classes, a ready
-party, special rules); old saves count as Fantasy. Not yet tried with a real model: the owner plays it first.
+party, special rules); old saves count as Fantasy. The owner asked (2026-12-24) for the AI to play the other party members and for no dice on screen: the
+user picks one hero ("you" in the game, the first one in old saves), the game master plays the companions; the AI writes rolls in
+[brackets] and `for_players` hides them (also while writing). The dice are still rolled by the program and sent. Not yet tried with a real model: the owner plays it first.
 When a review problem or a stage has used up its tries, online help is asked first; only then is it skipped or stuck.
 Online answers are left out of `training/`. The tester's "Must be true" checks don't run for Godot games or on Windows.
 **The Bells of Kestrel Hollow (a separate, original party RPG), finished 2026-12-23:** `jobs/kestrel_hollow/`. Claude planned and

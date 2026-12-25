@@ -98,6 +98,24 @@ class Record(unittest.TestCase):
         del old["genre"]                                                 # adventures saved before there were settings
         self.assertIn("Spells", R.system_for(old))
 
+    def test_no_dice_on_screen(self):
+        reply = "Nim fires [d20: 14 + 3 = 17 against Armor 13: hit] and the goblin drops (d6: 5).\nRECORD\nXP +10"
+        self.assertEqual(R.for_players(reply), "Nim fires and the goblin drops.")
+        self.assertEqual(R.for_players("Brakka swings [d20: 1", writing=True), "Brakka swings")
+        self.assertEqual(R.for_players("The door creaks.\nREC", writing=True), "The door creaks.")
+        self.assertEqual(R.for_players("A plain [note] stays."), "A plain [note] stays.")
+
+    def test_the_ai_plays_the_companions(self):
+        game = party_game()
+        system = R.system_for(game)
+        self.assertIn("The user plays Brakka (Fighter). Never decide what Brakka does", system)
+        self.assertIn("companions in the party: Nim", system)
+        game["you"] = "Nim"
+        self.assertIn("The user plays Nim (Rogue)", R.system_for(game))
+        self.assertIn("companions in the party: Brakka", R.system_for(game))
+        alone = R.new_game("T", [("Brakka", "Fighter")])
+        self.assertNotIn("companions", R.system_for(alone))
+
     def test_levels(self):
         self.assertEqual([R.level_for(x) for x in (0, 99, 100, 299, 300, 600, 1000)], [1, 1, 2, 2, 3, 4, 5])
 
@@ -214,11 +232,12 @@ class Window(unittest.TestCase):
             self.assertEqual(classes, ["Soldier", "Detective", "Hacker", "Driver"])
             dialogs[0].destroy()
 
-            page.start_game("Caravan", [("Brakka", "Fighter"), ("Nim", "Rogue")], "A lost caravan.", "Keep answers short.")
+            page.start_game("Caravan", [("Brakka", "Fighter"), ("Nim", "Rogue")], "A lost caravan.", "Keep answers short.", you="Nim")
             self.until(root, lambda: page.answer is None and page.chat["messages"])
             first = Ollama.asked[0]
             self.assertIn("game master", first["messages"][0]["content"])
             self.assertIn("Keep answers short.", first["messages"][0]["content"])
+            self.assertIn("The user plays Nim", first["messages"][0]["content"])
             self.assertIn("# The game record", first["messages"][-1]["content"])
             self.assertIn("# Dice for this turn", first["messages"][-1]["content"])
             game = C.load_chats(R.GAMES)[0]
@@ -228,6 +247,10 @@ class Window(unittest.TestCase):
             self.assertIn("Game master", shown)
             self.assertIn("📜 Brakka HP", shown)
             self.assertNotIn("RECORD", shown)
+            self.assertNotIn("d20", shown)                         # the dice are rolled, but not shown
+            self.assertNotIn("Dice for this turn", shown)
+            self.assertIn("You (Nim)", shown)
+            self.assertIn("The goblin lunges at Brakka and cuts him.", shown)
             self.assertIn("Old Mira", page.boxes["npcs"].get("1.0", "end"))
             self.assertIn("Silver key", page.party_view.get("1.0", "end"))
 

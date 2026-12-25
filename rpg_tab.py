@@ -1,4 +1,4 @@
-"""RPG mode of the Specialists window: the AI is the game master, you play a whole party.
+"""RPG mode of the Specialists window: the AI is the game master and plays your companions; you play one hero.
 
 The program does what a small AI gets wrong: it rolls the dice (the AI is given them and must use them in order) and keeps the
 record (character sheets, money, XP, people met, quests). Settings: fantasy, sci-fi, modern, post-apocalyptic. The AI ends an answer with RECORD lines when something changed, and the
@@ -98,12 +98,11 @@ GENRE = "Fantasy"
 CLASSES = GENRES[GENRE]["classes"]
 PARTY = GENRES[GENRE]["party"]
 
-GM = """You are the game master of a tabletop role-playing game on the user's own computer. The user plays a whole party of adventurers; \
-you play everything else: the world, its people and its monsters. The setting is {world}.
+GM = """You are the game master of a tabletop role-playing game on the user's own computer. The setting is {world}.
+{players}
 
 # How to run the game
 - Describe each scene vividly but briefly (one to three short paragraphs), then stop and ask what the party does.
-- Never decide what the party's characters do, say or think. Several characters may act in one turn.
 - Keep to the game record and the story so far. Give real choices with real consequences. Danger is real, but be fair.
 
 # The rules
@@ -118,8 +117,8 @@ character's Armor and do a weapon's die of damage.
 
 # The dice
 The program rolls real dice for every turn and gives them to you under "Dice for this turn". Use them in order, first to last, \
-for every roll this turn (the party's and the monsters'). Never make up a roll. Show each roll, like: (d20: 14 + 3 = 17 \
-against Armor 13: a hit). For 2d6 use the next two d6. If a kind of die runs out, stop there and continue next turn.
+for every roll this turn (the party's and the monsters'). Never make up a roll. Write each roll in square brackets, like: [d20: 14 + 3 = 17 \
+against Armor 13: hit]. The program hides the brackets from the players, so also tell what happens in the story. For 2d6 use the next two d6. If a kind of die runs out, stop there and continue next turn.
 
 # The record
 The program keeps the party's sheets, money ({money}), XP, the people they met and the quests, and shows them to you as "The game \
@@ -140,7 +139,7 @@ STORY_ASK = ("Here is the story of a role-playing game so far, and what happened
              "secrets. At most 300 words of plain prose. Keep every name exactly as written. Answer with the story only.\n\n"
              "# The story so far\n\n{story}\n\n# What happened next\n\n{happened}")
 SUMMARIZER = "You write short, exact summaries of role-playing game sessions."
-BEGIN = "Begin the adventure. Introduce my party in a sentence or two, then describe the opening scene."
+BEGIN = "Begin the adventure. Introduce my hero and the companions in a sentence or two, then describe the opening scene."
 
 TAG = re.compile(r"^[ \t]*[-*•]?[ \t]*\**[ \t]*(HP|GOLD|MONEY|CREDITS|DOLLARS|SCRAP|XP|GAIN|LOSE|NPC|QUEST|DONE)\b\**[ \t]*:?[ \t]*(.*?)[ \t]*$", re.M)
 RECORD = re.compile(r"^\W*RECORD\W*$", re.M)
@@ -328,6 +327,35 @@ def level_up(game, roller=roll):
     return changes
 
 
+ROLL = re.compile(r"[ \t]*[\[(][^\[\]()\n]*\bd(?:4|6|8|10|12|20|100)\b[^\[\]()\n]*[\])]")
+OPEN_ROLL = re.compile(r"[ \t]*\[[^\]\n]*$")
+
+
+def for_players(reply, writing=False):
+    """What the players see: no RECORD lines and no dice rolls. While it is still being written, a roll that is
+    only half there is hidden too."""
+    text = ROLL.sub("", without_record(reply))
+    if writing:
+        text = OPEN_ROLL.sub("", text)
+        text = re.sub(r"\n[ \t]*[-*•]?[ \t]*\**[ \t]*(R|RE|REC|RECO|RECOR)?[ \t]*$", "", text)
+    return re.sub(r"[ \t]+([.,;:!?])", r"\1", text)
+
+
+def players_text(game):
+    """Who plays whom: the user plays one hero; the game master plays everyone else, the companions too."""
+    you = find(game, game.get("you") or "") or (game["party"][0] if game["party"] else None)
+    others = [c["name"] for c in game["party"] if c is not you]
+    if not you:
+        return "You play everything: the world, its people and its monsters."
+    words = (f"The user plays {you['name']} ({you['cls']}). Never decide what {you['name']} does, says or thinks. "
+             "You play everything else: the world, its people and its monsters")
+    if others:
+        words += (f", and also {you['name']}'s companions in the party: {', '.join(others)}. Give each companion a personality of their own. "
+                  "In every turn, have them act, talk and roll by themselves in a way that fits them; they help and advise, "
+                  f"and they follow {you['name']}'s lead in big decisions")
+    return words + "."
+
+
 def without_record(reply):
     """The answer as the players see it: the RECORD lines are shown as changes instead."""
     text = TAG.sub("", RECORD.split(reply)[0] if RECORD.search(reply) else reply)
@@ -355,7 +383,7 @@ def text_lines(text, quests=False):
 def system_for(game):
     """The game master's instructions. They change only when the story so far does, so Ollama can keep what it already read."""
     genre = genre_of(game)
-    words = GM.replace("{world}", genre["world"]).replace("{special}", genre["special"]).replace("{money}", genre["money"])
+    words = GM.replace("{players}", players_text(game)).replace("{world}", genre["world"]).replace("{special}", genre["special"]).replace("{money}", genre["money"])
     if game.get("idea"):
         words += f"\n\n# The adventure the players asked for\n{game['idea']}"
     if game.get("rules"):
@@ -392,7 +420,7 @@ def story_cut(game):
 
 
 def story_request(game, cut):
-    happened = "\n\n".join(("The party: " + m["content"]) if m["role"] == "user" else ("Game master: " + without_record(m["content"]))
+    happened = "\n\n".join(("The party: " + m["content"]) if m["role"] == "user" else ("Game master: " + for_players(m["content"]))
                            for m in game["messages"][game.get("upto", 0):cut])
     return [{"role": "user", "content": STORY_ASK.format(story=game.get("story") or "(The adventure has just begun.)", happened=happened)}]
 
@@ -499,23 +527,36 @@ class RpgPage(ChatPage):
             return
         self.view.insert("end", "Play a role-playing game with the AI as your game master\n", "head")
         self.view.insert("end", "Fantasy, sci-fi, modern or post-apocalyptic: you choose the setting for each adventure.\n", "dim")
-        self.view.insert("end", "Press New adventure… to make your party. You play every character in it; the AI plays the world.\n"
+        self.view.insert("end", "Press New adventure… to make your party. You play one hero; the AI plays your companions and the world.\n"
                                 "The program rolls the dice and keeps your character sheets, money, people and quests on the right.\n"
-                                "Say what each character does, then press Enter. 🎲 Roll gives you a die roll of your own.\n", "dim")
+                                "Say what your hero does, then press Enter. The dice are rolled fairly behind the scenes.\n", "dim")
 
     def show_message(self, message):
         if message["role"] == "user":
-            self.view.insert("end", "Your party\n", "you")
+            self.view.insert("end", self.hero() + "\n", "you")
             self.view.insert("end", message["content"] + "\n")
-            if message.get("dice"):
-                self.view.insert("end", "🎲 Dice for this turn: " + dice_text(message["dice"]) + "\n", "dim")
             return
         self.view.insert("end", "Game master\n", "ai")
-        self.show_answer(without_record(message["content"]))
+        self.show_answer(for_players(message["content"]))
         for change in message.get("changes", []):
             self.view.insert("end", "📜 " + change + "\n", "record")
         if message.get("note"):
             self.view.insert("end", message["note"] + "\n", "dim")
+
+    def hero(self):
+        if not self.is_game():
+            return "You"
+        you = find(self.chat, self.chat.get("you") or "") or (self.chat["party"][0] if self.chat["party"] else None)
+        return f"You ({you['name']})" if you else "You"
+
+    def speaker(self, model):
+        return "Game master" if self.is_game() else model
+
+    def show_writing(self, words):
+        if not self.is_game():
+            return super().show_writing(words)
+        self.view.delete("answer", "end")
+        self.view.insert("end", for_players(self.answer, writing=True))
 
     # ----- adventures -----
 
@@ -533,11 +574,15 @@ class RpgPage(ChatPage):
         self.pull()
         super().pick()
 
-    def start_game(self, title, members, idea="", rules="", genre=GENRE):
-        """Make the adventure and ask the game master for the opening scene."""
+    def start_game(self, title, members, idea="", rules="", genre=GENRE, you=None):
+        """Make the adventure and ask the game master for the opening scene. you: the name of the user's hero (else the first)."""
         self.stop()
         self.pull()
         self.chat = new_game(title, members, idea, rules, genre=genre)
+        if you and find(self.chat, you):
+            self.chat["you"] = find(self.chat, you)["name"]
+        elif self.chat["party"]:
+            self.chat["you"] = self.chat["party"][0]["name"]
         save_chat(self.folder, self.chat)
         self.fill_list()
         self.show_chat()
@@ -667,13 +712,14 @@ class NewAdventure:
     def genre_picked(self):
         """A new setting: its classes, and a ready party to start from."""
         genre = GENRES[self.genre.get()]
-        self.classes_note.configure(text="Your party (up to 6). Classes: " + ", ".join(
+        self.classes_note.configure(text="Your party (up to 6). Pick the hero you play; the AI plays the others. Classes: " + ", ".join(
             f"{k} ({v['good'].split(',')[0]})" for k, v in genre["classes"].items()))
         for row, _, _ in self.members:
             row.destroy()
         self.members = []
         for name, cls in genre["party"]:
             self.add(name, cls)
+        self.you.set(str(self.members[0][0]))
 
     def add(self, name="", cls=None):
         if len(self.members) >= MOST_PARTY:
@@ -682,6 +728,10 @@ class NewAdventure:
         c = self.page.c
         row = tk.Frame(self.rows, bg=c["bg"])
         row.pack(fill="x", pady=2)
+        if not hasattr(self, "you"):
+            self.you = tk.StringVar(self.window)
+        tk.Radiobutton(row, text="You", variable=self.you, value=str(row), bg=c["bg"], fg=c["text"], selectcolor=c["panel"],
+                       activebackground=c["bg"], activeforeground=c["text"]).pack(side="left", padx=(0, 6))
         entry = tk.Entry(row, bg=c["panel"], fg=c["text"], insertbackground=c["text"], bd=0, width=24, font=(self.page.sans, 10))
         entry.insert(0, name)
         entry.pack(side="left", ipady=3)
@@ -694,13 +744,14 @@ class NewAdventure:
 
     def start(self):
         members = [(e.get(), ch.get()) for _, e, ch in self.members if e.get().strip()]
+        you = next((e.get() for row, e, _ in self.members if str(row) == self.you.get() and e.get().strip()), None)
         if not members:
             messagebox.showinfo("New adventure", "Give at least one character a name.", parent=self.window)
             return
         title, idea, rules = self.title.get(), self.idea.get("1.0", "end"), self.rules.get("1.0", "end")
         genre = self.genre.get()
         self.window.destroy()
-        self.page.start_game(title, members, idea, rules, genre)
+        self.page.start_game(title, members, idea, rules, genre, you)
 
 
 class EditParty:
@@ -735,6 +786,11 @@ class EditParty:
             e.insert(0, str(game[key]))
             e.pack(side="left", padx=(0, 14), ipady=3)
             self.money[key] = e
+        tk.Label(money, text="You play", bg=c["bg"], fg=c["dim"]).pack(side="left", padx=(0, 4))
+        self.you = ttk.Combobox(money, values=[m["name"] for m in game["party"]], state="readonly", width=16)
+        hero = find(game, game.get("you") or "") or (game["party"][0] if game["party"] else None)
+        self.you.set(hero["name"] if hero else "")
+        self.you.pack(side="left")
         buttons = tk.Frame(w, bg=c["bg"])
         buttons.pack(fill="x", pady=(14, 0))
         ttk.Button(buttons, text="Save", style="Accent.TButton", command=self.save).pack(side="right")
@@ -753,6 +809,10 @@ class EditParty:
                         member[key] = int(e.get().strip().lstrip("+"))
             for key, e in self.money.items():
                 game[key] = max(0, int(e.get().strip()))
+            names = [m["name"] for m in game["party"]]
+            picked = self.you.current()
+            if 0 <= picked < len(names):
+                game["you"] = names[picked]          # by place in the list, so a hero renamed here stays yours
         except ValueError:
             messagebox.showinfo("Edit party", "Numbers only in the number boxes (like 12 or -1).", parent=self.window)
             return

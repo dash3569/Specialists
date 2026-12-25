@@ -742,7 +742,7 @@ class ChatPage:
         self.answer, self.stopped, self.round = "", threading.Event(), self.round + 1
         self.writing_model, number = model, self.round
         self.view.configure(state="normal")
-        self.view.insert("end", f"{model}\n", "ai")
+        self.view.insert("end", self.speaker(model) + "\n", "ai")
         self.view.mark_set("answer", "end-1c")
         self.view.mark_gravity("answer", "left")
         self.view.configure(state="disabled")
@@ -795,6 +795,13 @@ class ChatPage:
             return
         self.show_ability()
         self.on_build(*result)
+
+    def speaker(self, model):
+        return model
+
+    def show_writing(self, words):
+        """More of the answer has come: add it to what is shown (the RPG page shows it its own way)."""
+        self.view.insert("end", words)
 
     def news(self, kind, more):
         """Other news from a helper thread (the RPG page has its own)."""
@@ -874,7 +881,7 @@ class ChatPage:
             if words and self.answer is not None:
                 at_end = self.view.yview()[1] > 0.98
                 self.view.configure(state="normal")
-                self.view.insert("end", words)
+                self.show_writing(words)
                 self.view.configure(state="disabled")
                 if at_end:
                     self.view.see("end")
