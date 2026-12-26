@@ -226,6 +226,39 @@ class Chat(unittest.TestCase):
         finally:
             root.destroy()
 
+    def test_songwriter(self):
+        root = tk.Tk()
+        try:
+            window = W.Window(root)
+            window.switch("chat")
+            page = window.chat
+            self.until(root, lambda: page.model.get() == "seer")
+            page.songwriter.set(True)
+            page.songs_switched()
+            page.entry.insert("1.0", "A song about my old truck")
+            page.send()
+            self.until(root, lambda: page.answer is None)
+            system = Ollama.asked[-1]["messages"][0]["content"]
+            self.assertIn("You write songs for Suno", system)
+            self.assertIn("# Two examples of good answers", system)
+            self.assertTrue(C.load_chats(C.CHATS)[0].get("songwriter"))       # the chat remembers it is a song chat
+            page.new_chat()
+            self.assertTrue(page.chat.get("songwriter"))                     # a new chat keeps the choice
+            page.songwriter.set(False)
+            page.songs_switched()
+            page.entry.insert("1.0", "Hello")
+            page.send()
+            self.until(root, lambda: page.answer is None)
+            self.assertEqual(Ollama.asked[-1]["messages"][0]["content"], C.SYSTEM)
+            page.list.selection_clear(0, "end")
+            song_chat = next(i for i, c in enumerate(page.chats) if c.get("songwriter"))
+            page.list.selection_set(song_chat)
+            page.pick()
+            self.assertTrue(page.songwriter.get())                           # picking the song chat turns it back on
+            self.assertFalse(window.rpg.SONGS if getattr(window, "rpg", None) else C.ChatPage.SONGS is False)
+        finally:
+            root.destroy()
+
     def test_loading_and_unloading(self):
         root = tk.Tk()
         try:

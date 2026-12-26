@@ -17,24 +17,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import chat_tab                                    # noqa: E402
 import settings_tab                                # noqa: E402
+import songwriter                                  # noqa: E402
 from make_rpg_examples import stream, wait_for_room, GREY, CYAN, GREEN, RED, YELLOW, BOLD, END   # noqa: E402
 
 OUT = chat_tab.HOME / "training" / "song_examples"
 TRIES = 3
 
-SYSTEM = """You write songs for Suno, the AI music maker. Answer every request with exactly these three parts and nothing else:
-
-TITLE: the song's title
-STYLE: what goes in Suno's "Style of Music" box: genre, mood, tempo, vocals and the main instruments, as short comma-separated tags, under 200 characters. Never name a real artist or band; Suno refuses them.
-LYRICS:
-the lyrics, with every part in square brackets on its own line: [Intro], [Verse 1], [Pre-Chorus], [Chorus], [Verse 2], [Bridge], [Outro], and so on. An instrumental part can be a tag alone, like [Guitar Solo] or [Instrumental Break].
-
-Rules for the lyrics:
-- Short lines that can be sung, most of them rhyming. Write the chorus out in full every time it comes back.
-- Concrete pictures and real feelings, not greeting-card words. A chorus that is easy to remember.
-- Backing vocals go in (parentheses). No chords, no notes for the singer, no markdown, no explanations.
-- Usually two or three verses, a chorus and a bridge, under 3000 characters in all, unless the person asks for something else.
-- If the person asks for a change, write the whole song again with the change made."""
+SYSTEM = songwriter.SYSTEM
 
 ASKER = ("You are a person asking an AI songwriter (a chat helper, not Suno itself) to write a song you will make with Suno. Type one request to it the way a real person "
          "types, often casual, sometimes in lower case, one to three sentences. {how} Write only the request.")

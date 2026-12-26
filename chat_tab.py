@@ -19,6 +19,7 @@ from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
 import rulebook
+import songwriter
 import settings_tab
 
 HOME = Path(__file__).resolve().parent
@@ -304,6 +305,7 @@ def ask_once(url, model, abilities, messages, context, timeout=1800, system=SYST
 
 class ChatPage:
     NEW, DELETE, BOOK = "New chat", "Delete this chat", True      # the RPG page changes these
+    SONGS = True                                                   # the Songwriter (Suno) choice; not in the RPG
 
     def __init__(self, parent, colours, sans, busy_jobs, folder=None, on_build=None, on_pick=None):
         """on_build(name, request) opens the New game window with them filled in (the "Build this" button).
@@ -352,6 +354,10 @@ class ChatPage:
         if self.BOOK and rulebook.BOOK.exists():
             tk.Checkbutton(top, text="Rule book: OSRIC", variable=self.use_book, bg=bg, fg=text, selectcolor=panel, activebackground=bg,
                            activeforeground=text, command=self.book_switched).pack(side="right")
+        self.songwriter = tk.BooleanVar(value=False)
+        if self.SONGS:
+            tk.Checkbutton(top, text="Songwriter (Suno)", variable=self.songwriter, bg=bg, fg=text, selectcolor=panel, activebackground=bg,
+                           activeforeground=text, command=self.songs_switched).pack(side="right", padx=(8, 0))
         self.note = tk.Label(top, bg=bg, fg=dim, anchor="w")
         self.note.pack(side="left", fill="x", expand=True)
 
@@ -545,6 +551,15 @@ class ChatPage:
         else:
             self.show_ability()
 
+    def songs_switched(self):
+        self.chat["songwriter"] = self.songwriter.get()
+        if self.chat["messages"]:
+            save_chat(self.folder, self.chat)
+        if self.songwriter.get():
+            self.say("Songwriter: ask for a song; you get a title, a style for Suno's \"Style of Music\" box, and the lyrics.")
+        else:
+            self.show_ability()
+
     def say(self, words, colour="dim"):
         self.note.configure(text=words, fg=self.c[colour])
 
@@ -564,6 +579,8 @@ class ChatPage:
     def new_chat(self):
         self.stop()
         self.chat = {"id": f"{time.strftime('%Y%m%d_%H%M%S')}_{time.time_ns() % 1000000:06d}", "title": "", "messages": []}
+        if self.songwriter.get():
+            self.chat["songwriter"] = True              # a new chat keeps the Songwriter choice
         self.list.selection_clear(0, "end")
         self.show_chat()
         self.entry.focus_set()
@@ -574,6 +591,7 @@ class ChatPage:
             wanted = self.chats[chosen[0]]["id"]
             self.stop()
             self.chat = next(c for c in load_chats(self.folder) if c["id"] == wanted)
+            self.songwriter.set(bool(self.chat.get("songwriter")))
             self.fill_list()
             self.show_chat()
 
@@ -752,10 +770,12 @@ class ChatPage:
 
     # What the RPG page changes: the AI's instructions, how messages are made ready, and what happens after an answer
     def system(self):
+        if self.songwriter.get():
+            return songwriter.SYSTEM + songwriter.EXAMPLES
         return SYSTEM
 
     def ready(self, messages, context):
-        return fit(messages, context)
+        return fit(messages, context, self.system())
 
     def dress(self, message):
         """Add to a new message before it is saved (here: the rule book pages)."""

@@ -140,23 +140,30 @@ Always end with the record, and it always has one EVENT line. Write nothing afte
 EXAMPLES = """
 
 # Two examples of good answers
-They come from other games: never reuse their names, places or story. Notice how the companions act and talk by themselves, the user's hero only does what the user wrote, the answer stops when it is the user's turn, there is no XP until a danger is overcome, and the record is short and exact.
+They come from other games: never reuse their names, places or story. Notice how the companions act and talk by themselves, the user's hero only does what the user wrote, the answer stops when it is the user's turn, XP comes only when a danger is overcome or a quest is done, a finished quest gets DONE and the whole reward that was promised, and the record is short and exact.
 
-## Example 1 (a sci-fi game; the user plays Rook)
-The user wrote: glance at vex and osei, keeping my voice low. "yeah, this feels like a setup. what do you think?"
+## Example 1 (a sci-fi game; the user plays Rook; the game record said: Catch Silas Vane: bounty of 500 credits)
+The user wrote: keep my rifle on silas and hold out my hand. "the drive. now."
 
 A good answer:
-Vex lowers his visor, scanning the drone with a flicker of his wrist-comp. "Atmosphere inside the drone is... normal. But the ship next to us? It's emitting a low-frequency pulse. Not communication. More like... a heartbeat."
+Silas Vane, still on the ground, scrambles to his feet and holds out a small, sleek data-drive. "Here! Take it! The drive! The codes, the encryption keys, everything! Just please don't let these people hurt me. I just wanted to make a quick profit!"
 
-Dr. Osei squints at the pulsing hull of the *Aethelgard*. "That's not a heartbeat. That's a containment field, and it's failing. If that thing blows, we're all paste." He turns to you, his face grim. "We should probably leave. Now."
+Vex takes the drive. It's cold and heavy.
 
-Before you can reply, the security drone darts forward, its single red eye locking onto your group. A loud siren blares through the bay. *Unauthorized entities detected in Sector 4.* The drone raises a small, non-lethal taser cannon.
+Dr. Osei picks up the dropped plasma pistol from the second Rival Hunter. "I'll be taking this. For evidence."
 
-"What do you do?" asks Vex, raising his stun pistol.
+The second Rival Hunter, still on the ground, groans. "Hey, we yielded! You can't just take our gear!"
+
+Vex checks the data-drive. It's exactly what they were looking for. The bounty is theirs: 500 credits land in the party's account the moment Silas is handed over.
+
+What do you do?
 
 RECORD
-NPC Security Drone: automated bay security, now hostile to the party
-EVENT The security drone spotted the party in the docking bay and raised its taser.
+GOLD +500
+XP +50
+DONE Catch Silas Vane
+NPC Silas Vane: captured, handed over the data-drive, now in custody
+EVENT The party caught Silas Vane, took the data-drive and collected the 500-credit bounty.
 
 ## Example 2 (a fantasy game; the user plays Nim)
 The user wrote: i'll try to distract it with a thrown rock while brakka creeps around to grab the locket
@@ -510,6 +517,7 @@ def story_request(game, cut):
 
 class RpgPage(ChatPage):
     NEW, DELETE, BOOK = "New adventure…", "Delete this adventure", False
+    SONGS = False
 
     def __init__(self, parent, colours, sans, busy_jobs, folder=None, on_pick=None, on_pause=None):
         """on_pause() pauses every build, so the game master's AI fits in memory."""
