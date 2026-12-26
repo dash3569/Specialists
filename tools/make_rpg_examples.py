@@ -114,6 +114,42 @@ GREY, CYAN, GREEN, RED, YELLOW, BOLD, END = "\033[90m", "\033[96m", "\033[92m", 
 SPEAKS = re.compile(r"\byou (say|said|reply|replied|mutter|shout|growl|whisper|snap|ask|answer|tell)\b", re.I)
 
 
+TALK = r"(?:says?|said|asks?|asked|replies|replied|mutters?|muttered|whispers?|whispered|shouts?|shouted|growls?|growled|snaps?|snapped|hisses|hissed|calls?|called|yells?|yelled|answers?|answered|grins?|laughs?)"
+
+
+PLAIN = {"The", "A", "An", "He", "She", "They", "His", "Her", "Their", "It", "But", "Then", "When", "As", "With", "In", "On", "At"}
+
+
+def hero_speaks(story, hero, move):
+    """True when the answer gives the user's hero words the user didn't write (by name, not only "you say")."""
+    if '"' in move or "“" in move:
+        return False                  # the user gave the hero's words; the answer may use them
+    name = re.escape(hero.split()[0])
+    q = "[\"“”]"
+    if re.search(rf"{q}[^\"“”\n]{{1,300}}[,!?.]{q}\s*{name}\b[^.\n\"“”]{{0,25}}\b{TALK}\b", story) or \
+            re.search(rf"\b{name}\b[^.\n\"“”]{{0,40}}\b{TALK}\b[^\"“”\n]{{0,25}}{q}", story):
+        return True
+    first = hero.split()[0]
+    for para in story.split("\n\n"):         # a paragraph that starts with the hero and has words in quotes, no one else named before them
+        para = para.strip()
+        if re.match(rf"{name}\b", para) and re.search(q, para):
+            before = re.split(q, para, maxsplit=1)[0]
+            if all(w == first or w in PLAIN for w in re.findall(r"\b[A-Z][a-z]+\b", before)):
+                return True
+    return False
+
+
+def done_again(game, tags):
+    """A DONE line for a quest that was already finished (it would pay the reward twice)."""
+    finished = [q[0].lower() for q in game["quests"] if q[2]]
+    for kind, rest in tags:
+        if kind == "DONE":
+            name = rest.split(":")[0].strip().lower()
+            if name and any(name == f or name in f or f in name for f in finished):
+                return True
+    return False
+
+
 def check(game, answer, move=""):
     """(ok, why not). The program's own checks of one game-master answer; move is what the player typed."""
     if not R.RECORD.search(answer):
@@ -135,6 +171,11 @@ def check(game, answer, move=""):
     said = {m.group(1).lower()[:4] for m in SPEAKS.finditer(story)}
     if said and '"' not in move and not any(stem in move.lower() for stem in said):
         return False, "it decided what the player's hero says"
+    you = R.find(game, game.get("you")) if game.get("you") else None
+    if you and hero_speaks(story, you["name"], move):
+        return False, "it wrote words for the player's hero"
+    if done_again(game, tags):
+        return False, "it finished a quest that was already finished (paying twice)"
     if len(story) < 200:
         return False, "too short"
     if len(story) > 3500:
