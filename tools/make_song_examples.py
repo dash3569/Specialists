@@ -36,7 +36,7 @@ Rules for the lyrics:
 - Usually two or three verses, a chorus and a bridge, under 3000 characters in all, unless the person asks for something else.
 - If the person asks for a change, write the whole song again with the change made."""
 
-ASKER = ("You are a person using an AI songwriter to make songs with Suno. Type one request to it the way a real person "
+ASKER = ("You are a person asking an AI songwriter (a chat helper, not Suno itself) to write a song you will make with Suno. Type one request to it the way a real person "
          "types, often casual, sometimes in lower case, one to three sentences. {how} Write only the request.")
 HOWS = ["Ask for a song about {topic} in the style of {genre}.",
         "Ask for a {genre} song about {topic}, and say what kind of singer you want.",

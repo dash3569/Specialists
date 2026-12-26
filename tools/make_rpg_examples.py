@@ -24,8 +24,8 @@ TRIES = 3
 PLAYER = ("You are a player at a tabletop role-playing game, typing on a computer. You play {hero}. Read what the game master "
           "just said and type what {hero} does next: one short sentence, sometimes two, the way a real player types, often "
           "casual and in lower case. Mix it up: fight, talk to people, sneak, search, buy or sell, ask the companions what they "
-          "think, rest, ask the game master a question, or try something clever or risky. Never write the story or the game "
-          "master's part. Write only what {hero} does or says.")
+          "think, rest, ask the game master a question, or try something clever or risky. When a quest is close to done, go "
+          "for the goal and finish it. Never write the story or the game master's part. Write only what {hero} does or says.")
 
 # Ideas the players asked for (the start of each adventure; the game master writes everything after)
 IDEAS = {
@@ -42,6 +42,68 @@ IDEAS = {
     "Post-apocalyptic": ["Find clean water for a settlement before the summer.", "Raiders demand tribute from the farm.",
                          "A working radio picks up a voice from the old city.", "", "Get a sick child to the doctor two towns over.",
                          "Salvage a working truck from the flooded highway.", "A cult says it has food for everyone."],
+}
+# Adventures that start near the end of a quest, so the game master gets to finish quests and pay rewards
+# (story so far, quest, what the quest says (with the promised reward), people met, the player's first move)
+NEAR_END = {
+    "Fantasy": [
+        ("Hired by Father Aldous, the party tracked the thieves who stole the temple's silver chalice through the marsh. "
+         "They learned the gang hides in the ruined mill by the river and that their leader, Wren, sells to a fence in the city.",
+         "Recover the chalice", "Father Aldous promised 150 gold for it. The thieves hide in the ruined mill.",
+         [("Father Aldous", "priest of the river temple, hired the party"), ("Wren", "leader of the thieves")],
+         "we sneak up to the mill and look for a way in"),
+        ("The miners of Copperhold paid the party to find out why their tunnels collapse. Deep in the mine the party found "
+         "claw marks and a nest of eggs, and heard something huge moving below.",
+         "Save the Copperhold mine", "Foreman Gessa promised 200 gold and free tools when the mine is safe.",
+         [("Foreman Gessa", "boss of the Copperhold miners")], "we follow the claw marks down to the lowest tunnel"),
+        ("Lady Merrin asked the party to bring her runaway son Tobin home before the wedding. They tracked him to a "
+         "travelling circus camped outside Harlow, where he is learning to juggle knives.",
+         "Bring Tobin home", "Lady Merrin promised 120 gold if he comes home unhurt.",
+         [("Lady Merrin", "noblewoman of Harlow, Tobin's mother"), ("Tobin", "her runaway son")], "i walk into the circus camp looking for tobin"),
+    ],
+    "Sci-fi": [
+        ("Station chief Okafor hired the party to find who sabotaged the water plant. The clues point to a maintenance tech, "
+         "Lyle Brandt, who was paid by a rival mining company and is about to leave on the next shuttle.",
+         "Catch the saboteur", "Chief Okafor promised 300 credits when the saboteur is caught.",
+         [("Chief Okafor", "station chief, hired the party"), ("Lyle Brandt", "maintenance tech, the saboteur")],
+         "we run for the shuttle dock before brandt gets away"),
+        ("The party agreed to deliver a crate of vaccine to the colony on Teska IV. They are in orbit now, but a pirate "
+         "ship is waiting near the landing zone.",
+         "Deliver the vaccine", "Doctor Vane on Teska IV will pay 400 credits on delivery.",
+         [("Doctor Vane", "colony doctor on Teska IV")], "can we come in low behind the moon and land fast"),
+        ("A ship's AI called MERIDIAN begged the party to free it from the derelict freighter where pirates locked it up. "
+         "The party is aboard, two decks from the core room.",
+         "Free MERIDIAN", "MERIDIAN promised the freighter's hidden cargo, worth 250 credits.",
+         [("MERIDIAN", "the freighter's AI")], "we head for the core room, quietly"),
+    ],
+    "Modern": [
+        ("A tech CEO, Dana Ruiz, hired the party to find who leaks her company's plans. The trail leads to her head of "
+         "security, Paul Kemp, who meets a reporter tonight at a parking garage.",
+         "Find the leak", "Dana Ruiz promised 2000 dollars for proof of who it is.",
+         [("Dana Ruiz", "tech CEO, hired the party"), ("Paul Kemp", "her head of security")], "we stake out the parking garage with a camera"),
+        ("The party is protecting a witness, Marcy Doyle, until her trial tomorrow morning. It is the last night in a "
+         "motel off the highway, and a black van has circled the lot twice.",
+         "Keep Marcy safe", "The prosecutor promised 1500 dollars when Marcy reaches the courthouse.",
+         [("Marcy Doyle", "the witness"), ("the prosecutor", "pays the party")], "i check the van's plates while the others watch marcy"),
+        ("Sheriff Boone asked the party who is poisoning the town's dogs. The clues point to the new feed store owner, "
+         "Hal Pruitt, who wants the land of the farms nearby.",
+         "Stop the poisoner", "Sheriff Boone promised 500 dollars from the town fund.",
+         [("Sheriff Boone", "the town sheriff"), ("Hal Pruitt", "feed store owner")], "we go to the feed store after closing time"),
+    ],
+    "Post-apocalyptic": [
+        ("The settlement of Greenhollow asked the party to find clean water. They found an old pumping station two days "
+         "away, but raiders use it as a camp. Its valves still work.",
+         "Water for Greenhollow", "Elder Maya promised 80 scrap and a home in Greenhollow.",
+         [("Elder Maya", "leader of Greenhollow")], "we watch the raider camp from the ridge and count them"),
+        ("A mother in Rustwater begged the party to get her sick son, Eli, to the doctor in Haven. They are one day from "
+         "Haven, but the bridge ahead is held by a toll gang.",
+         "Get Eli to Haven", "Eli's mother promised her late husband's rifle and 40 scrap.",
+         [("Eli", "the sick boy"), ("the toll gang", "holds the bridge")], "i walk up to the toll gang and try to talk our way across"),
+        ("The farmers of Dry Creek hired the party to stop the raiders who demand tribute. The party found the raider "
+         "boss, One-Eye Sal, in a gas station fort with a dozen fighters.",
+         "Stop the tribute", "The farmers promised 60 scrap and a share of the harvest.",
+         [("One-Eye Sal", "the raider boss")], "we set a fire at the back of the fort to pull them out"),
+    ],
 }
 DANGER = re.compile(r"\b(defeat(?:s|ed)?|kill(?:s|ed)?|slain|slay|escap(?:e|es|ed)|fled|flee(?:s)?|knock(?:s|ed)? (?:him|her|them|it) out|"
                     r"subdue[sd]?|stunned|fought (?:him|her|them|it) off|fights? off|beat(?:s|en)? (?:him|her|them|it)\b|surrender(?:s|ed)?|driv(?:e|es) (?:them|it|him|her) off|routed|falls? dead|collapses?, dead)\b", re.I)
@@ -140,6 +202,8 @@ def main():
     p.add_argument("--adventures", type=int, default=20)
     p.add_argument("--turns", type=int, default=12)
     p.add_argument("--until", default="", help="stop at this time of day, like 07:30")
+    p.add_argument("--solo", action="store_true", help="some adventures with one hero alone")
+    p.add_argument("--late", type=float, default=0.0, help="share of adventures that start near the end of a quest, like 0.5")
     a = p.parse_args()
     deadline = None
     if a.until:
@@ -165,13 +229,22 @@ def main():
         members = [(n, c) for n, c in R.GENRES[genre]["party"]]
         if random.random() < 0.5:                  # sometimes other classes, so it sees more than the ready parties
             members = [(n, random.choice(classes)) for n, _ in members]
-        members = members[:random.choice((2, 3, 4, 4))]
-        game = R.new_game(f"Practice {number}", members, random.choice(IDEAS[genre]), "", genre=genre)
+        members = members[:random.choice((1, 1, 2, 3, 4))] if a.solo else members[:random.choice((2, 3, 4, 4))]
+        late = random.random() < a.late
+        game = R.new_game(f"Practice {number}", members, "" if late else random.choice(IDEAS[genre]), "", genre=genre)
         game["you"] = random.choice(game["party"])["name"]
-        game["messages"] = [{"role": "user", "content": R.BEGIN, "dice": R.dice_for_turn()}]
+        first = R.BEGIN
+        if late:                               # the party is already near the end of a quest
+            story, quest, note, people, first = random.choice(NEAR_END[genre])
+            game["story"], game["quests"], game["npcs"] = story, [[quest, note, False]], [list(p) for p in people]
+            game["xp"] = random.choice((0, 60, 150, 320))
+            R.level_up(game)
+            if len(game["party"]) == 1:         # alone: no "we", no "the others"
+                first = re.sub(r"\bwe\b", "i", first).replace(" while the others watch marcy", "")
+        game["messages"] = [{"role": "user", "content": first, "dice": R.dice_for_turn()}]
         print(f"{BOLD}{YELLOW}═══ Adventure {number} of {a.adventures}: {genre} ═══{END}")
         print(f"{YELLOW}Party: {', '.join(c['name'] + ' (' + c['cls'] + ')' for c in game['party'])}. You play {game['you']}.")
-        print(f"Idea: {game['idea'] or '(none: the game master makes one up)'}{END}\n")
+        print(f"Idea: {game['idea'] or ('(near the end of: ' + game['quests'][0][0] + ')' if late else '(none: the game master makes one up)')}{END}\n")
         for turn in range(1, a.turns + 1):
             if deadline and time.time() >= deadline:
                 print(f"{BOLD}It is {a.until}: stopping. Kept {kept} examples, threw out {thrown}.{END}")
