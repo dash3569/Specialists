@@ -1,0 +1,268 @@
+"""Make training examples for a storytelling AI: the main AI writes what a person asks for and then the story, and the
+program checks every story. Four kinds: short stories, stories in chapters (with "next" turns), stories from the practice
+RPG adventures, and cutscene scripts. Kept ones go to training/story_examples/examples.jsonl.
+
+Run it in a terminal to watch:  python3 tools/make_story_examples.py [--stories 200] [--until 07:30]
+Ctrl+C stops it at any time; everything kept so far is already saved.
+"""
+import argparse
+import json
+import random
+import re
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import chat_tab                                    # noqa: E402
+import settings_tab                                # noqa: E402
+import storyteller                                 # noqa: E402
+from make_rpg_examples import stream, wait_for_room, GREY, CYAN, GREEN, RED, YELLOW, BOLD, END   # noqa: E402
+
+OUT = chat_tab.HOME / "training" / "story_examples"
+ADVENTURES = chat_tab.HOME / "training" / "rpg_examples"
+TRIES = 3
+SYSTEM = storyteller.SYSTEM
+
+GENRES = ["fantasy", "science fiction", "horror", "mystery", "western", "post-apocalyptic", "crime", "romance", "comedy",
+          "adventure", "ghost story", "fairy tale", "cyberpunk", "war story", "sports story", "small-town drama", "heist",
+          "survival", "space opera", "detective noir", "children's bedtime story", "fable", "superhero", "historical"]
+TOPICS = ["a lighthouse keeper who finds a message in a bottle", "two rival chefs stuck in a snowstorm", "a robot that wants to be a farmer",
+          "a thief who steals the wrong painting", "a girl who can hear the dead", "the last train out of a dying city",
+          "a dragon who is afraid of fire", "a detective with one day left before retirement", "a family road trip gone wrong",
+          "a soldier writing letters home", "a haunted pawn shop", "an old man and a stray dog", "a colony ship that wakes up early",
+          "a magician who loses her magic", "a small town where everyone lies on Tuesdays", "a cowboy hunting a ghost horse",
+          "two kids who find a door in the woods", "a mechanic who fixes time machines", "a knight who refuses to fight",
+          "a hacker who finds her own obituary", "a storm that brings strangers to an inn", "a widow who opens a bakery",
+          "a pirate who gets seasick", "the night the power went out for good", "a boxer's last fight", "a wish that goes wrong"]
+ASK_SHORT = ("You are a person asking an AI storyteller for a story. Type one request the way a real person types, often casual, "
+             "one to three sentences. {how} Write only the request.")
+HOWS = ["Ask for a {genre} story about {topic}.", "Ask for a short story about {topic}; say the mood you want.",
+        "Ask for a {genre} story about {topic} and name the main character.", "Ask for a funny story about {topic}.",
+        "Ask for a {genre} story about {topic} with a twist ending.", "Ask for a {genre} story about {topic}, told by the main character (\"I\")."]
+ASK_CHAPTERS = ("You are a person asking an AI storyteller to start a long story that will go on in chapters. Type one request the "
+                "way a real person types, one to three sentences: a {genre} story about {topic}. Write only the request.")
+ASK_NEXT = ("You are reading a story an AI storyteller is writing for you in chapters. This is the last chapter:\n\n{chapter}\n\n"
+            "Type what you say next, the way a real person types, short. {how} Write only that.")
+NEXTS = ["Just ask for the next chapter.", "Ask for the next chapter and say one thing you want to happen in it.",
+         "Ask for the next chapter and say which character you want more of."]
+ASK_CUTSCENE = ("You are making a video game and ask an AI writer for a cutscene. Type one request the way a real person types, "
+                "one to three sentences: a {genre} game, a scene where {scene}. Name one or two of the characters. Write only the request.")
+SCENES = ["the hero meets the villain for the first time", "the party arrives at a ruined town", "a friend betrays the hero",
+          "the crew wakes up on a strange planet", "the boss of the level reveals a secret", "the hero returns home after the war",
+          "two rivals agree to work together", "a merchant warns the hero about the road ahead", "the hero's mentor dies",
+          "the final battle is about to begin", "the hero finds a mysterious map", "the town is attacked at night"]
+ASK_RPG = ("Here is a role-playing game we played.\n\nSetting: {genre}\nThe party: {party}\n{idea}\nWhat happened:\n{events}\n\n"
+           "{how}")
+RPG_HOWS = ["Write this adventure as a story, like a chapter in a novel.", "turn this into a story please",
+            "Can you write what happened as a short story? Tell it from {hero}'s side.",
+            "write our adventure up as a story, make it exciting"]
+
+CLICHES = ["shiver ran down", "little did", "the air was thick", "testament to", "tapestry", "a wave of", "barely above a whisper",
+           "eyes widened", "let out a breath", "heart pounded", "in that moment", "unbeknownst", "the weight of", "elara",
+           "a mix of", "sent shivers", "time seemed to", "it was as if"]
+CHATTER = re.compile(r"^(?:sure|here is|here's|okay|of course|certainly|i hope|let me know|would you like|what do you think)\b", re.I | re.M)
+NAME = re.compile(r"\b[A-Z][a-z]{2,}\b")
+COMMON = {"The", "And", "But", "She", "Her", "His", "They", "Then", "When", "What", "There", "This", "That", "Chapter", "Title",
+          "Setting", "Cutscene", "Not", "For", "With", "Its", "Their", "Was", "Now", "One", "Two", "Yes", "Just", "Even", "Only",
+          "Still", "Who", "How", "Why", "Where", "All", "Some", "After", "Before", "Once", "From", "Into", "Over", "You", "Your",
+          "Our", "Him", "Them", "Out", "Back", "God", "Every", "Each", "Nothing", "Something", "Maybe", "Well", "Like", "Too",
+          "Behind", "Inside", "Outside", "Above", "Below", "Then", "Somewhere", "Someone", "Everyone", "Because", "While", "Until"}
+
+
+def words(text):
+    return len(re.findall(r"[A-Za-z']+", text))
+
+
+def check(answer, kind, request="", before=""):
+    """(ok, why not): the program's own checks of one story. before: the chapters already written (for a next chapter)."""
+    text = answer.strip()
+    if re.search(r"\*\*|^#|```", text, re.M):
+        return False, "markdown in the answer"
+    if CHATTER.search(text[:200]) or CHATTER.search(text[-300:]):
+        return False, "chatter before or after the story"
+    if text and text[-1] not in ".!?\"”’)]*—":
+        return False, "it stops in the middle"
+    first = text.split("\n", 1)[0]
+    head = {"short": "TITLE: ", "rpg": "TITLE: ", "chapter": "CHAPTER ", "cutscene": "CUTSCENE: "}[kind]
+    if not first.startswith(head):
+        return False, f"it doesn't start with {head.strip()}"
+    size = words(text)
+    low, high = {"short": (750, 1700), "chapter": (750, 1700), "rpg": (550, 1700), "cutscene": (230, 1000)}[kind]
+    if re.search(r"\b(?:short|quick|brief)\b", request.lower()) and kind == "short":
+        low = 500
+    if not low <= size <= high:
+        return False, f"{size} words (should be {low} to {high})"
+    paragraphs = [p.strip() for p in text.split("\n") if p.strip()]
+    if len(set(paragraphs)) < len(paragraphs):
+        return False, "a paragraph is repeated"
+    sentences = [s.strip().lower() for s in re.split(r"(?<=[.!?])\s+", text) if len(s.strip()) > 30]
+    if len(set(sentences)) < len(sentences):
+        return False, "a sentence is repeated"
+    found = [c for c in CLICHES if c in text.lower()]
+    if len(found) >= 3:
+        return False, f"clichés: {', '.join(found[:3])}"
+    if kind == "cutscene":
+        if not re.search(r"^SETTING: ", text, re.M):
+            return False, "no SETTING line"
+        body = [line for line in paragraphs[1:] if not line.startswith("SETTING: ")]
+        bad = [line for line in body if not (re.match(r"^\[[^\]]+\]$", line) or re.match(r"^[A-Z][A-Za-z .'-]{0,30}: \S", line))]
+        if bad:
+            return False, f"a line that is neither [action] nor NAME: words: {bad[0][:50]}"
+        speakers = {line.split(":", 1)[0] for line in body if not line.startswith("[")}
+        if len(speakers) < 2:
+            return False, "fewer than two people speak"
+    if kind == "rpg":
+        if re.search(r"\b(?:XP|HP|RECORD|EVENT|GOLD [+-]|d20|quest log)\b", text):
+            return False, "game words in the story"
+        party = re.search(r"The party: (.*)", request)
+        names = [n.strip().split()[0] for n in re.findall(r"([A-Z][\w' ]+?) \(", party.group(1))] if party else []
+        missing = [n for n in names if n not in text]
+        if missing:
+            return False, f"a hero is missing from the story: {missing[0]}"
+    if kind == "chapter" and before:
+        old = {n for n in NAME.findall(before) if n not in COMMON}
+        if old and not old & set(NAME.findall(text)):
+            return False, "none of the earlier characters are in the next chapter"
+        number = len(re.findall(r"^CHAPTER \d+", before, re.M)) + 1
+        if not first.startswith(f"CHAPTER {number}"):
+            return False, f"it should be CHAPTER {number}"
+    named = re.search(r"\bnamed ([A-Z][a-z]+)", request)
+    if named and named.group(1) not in text:
+        return False, f"the name the person asked for is missing: {named.group(1)}"
+    return True, ""
+
+
+def ask(url, model, abilities, prompt, context, size=300):
+    payload = {"model": model, "stream": False, "keep_alive": chat_tab.STAY,
+               "options": {"num_ctx": context, "num_predict": size, "temperature": 1.0},
+               "messages": [{"role": "user", "content": prompt}]}
+    if "thinking" in abilities:
+        payload["think"] = False
+    with chat_tab.request(url + "/api/chat", payload, timeout=900) as r:
+        text = json.loads(r.read()).get("message", {}).get("content", "")
+    return text.strip().strip('"').strip()[:1200]
+
+
+def adventure_request(how_pick=None):
+    """A request to retell one of the practice adventures, or None when there are none."""
+    games = [json.loads(p.read_text()) for p in sorted(ADVENTURES.glob("*.json"))]
+    games = [g for g in games if len(g.get("events", [])) >= 6]
+    if not games:
+        return None
+    game = random.choice(games)
+    events = game["events"]
+    start = random.randint(0, max(0, len(events) - 12))
+    part = events[start:start + random.randint(6, 12)]
+    party = ", ".join(f"{c['name']} ({c['cls']})" for c in game["party"])
+    hero = random.choice(game["party"])["name"]
+    idea = f"The adventure: {game['idea']}\n" if game.get("idea") and start == 0 else ""
+    if game.get("story") and start > 0:
+        idea += f"Before this: {game['story'][:600]}\n"
+    how = (how_pick or random.choice(RPG_HOWS)).format(hero=hero)
+    return ASK_RPG.format(genre=game["genre"], party=party, idea=idea, events="\n".join(f"- {e}" for e in part), how=how)
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--stories", type=int, default=1000)
+    p.add_argument("--until", default="", help="stop at this time of day, like 07:30")
+    a = p.parse_args()
+    deadline = None
+    if a.until:
+        hour, minute = map(int, a.until.split(":"))
+        now = time.localtime()
+        deadline = time.mktime((now.tm_year, now.tm_mon, now.tm_mday, hour, minute, 0, 0, 0, -1))
+        if deadline <= time.time():
+            deadline += 24 * 3600
+    s = settings_tab.read_settings(settings_tab.SETTINGS)
+    url = s.get("ollama_url", settings_tab.ADDRESS).rstrip("/")
+    context = int(s.get("context_size", "32768")) if s.get("context_size", "").isdigit() else 32768
+    model = s.get("model", "")
+    abilities = chat_tab.models(url).get(model, set())
+    OUT.mkdir(parents=True, exist_ok=True)
+    examples = OUT / "examples.jsonl"
+    kept = sum(1 for _ in examples.open()) if examples.exists() else 0
+    thrown = 0
+    print(f"{BOLD}Making storytelling examples{END}\nAI: {model}\nKept so far: {kept}\nSaved in {examples}\nCtrl+C stops at any time.\n")
+
+    def late():
+        return deadline and time.time() >= deadline
+
+    def write(messages, kind, request, before=""):
+        nonlocal kept, thrown
+        for attempt in range(1, TRIES + 1):
+            wait_for_room(url, model)
+            print(f"{GREY}Storyteller ({kind}, try {attempt}):{END}")
+            started = time.time()
+            try:
+                answer, finished = stream(url, model, abilities, SYSTEM, messages, context, lambda t: print(t, end="", flush=True))
+            except OSError as e:
+                print(f"\n{RED}{e} Waiting a minute, then trying again.{END}\n")
+                time.sleep(60)
+                continue
+            ok, why = check(answer, kind, request, before) if finished else (False, "cut off")
+            took = time.time() - started
+            if ok:
+                kept += 1
+                with examples.open("a") as f:
+                    f.write(json.dumps({"kind": kind, "messages": [{"role": "system", "content": SYSTEM}] + messages +
+                                        [{"role": "assistant", "content": answer.strip()}]}, ensure_ascii=False) + "\n")
+                print(f"\n{GREEN}✔ Kept ({took:.0f} s). Kept: {kept}, thrown out: {thrown}{END}\n")
+                return answer.strip()
+            thrown += 1
+            print(f"\n{RED}✘ Thrown out: {why} ({took:.0f} s). Kept: {kept}, thrown out: {thrown}{END}\n")
+            if late():
+                return None
+        return None
+
+    kinds = ["short", "short", "chapter", "rpg", "cutscene"]
+    for number in range(1, a.stories + 1):
+        if late():
+            print(f"{BOLD}It is {a.until}: stopping. Kept {kept} examples, threw out {thrown}.{END}")
+            return
+        kind = random.choice(kinds)
+        genre, topic = random.choice(GENRES), random.choice(TOPICS)
+        try:
+            if kind == "short":
+                request = ask(url, model, abilities, ASK_SHORT.format(how=random.choice(HOWS).format(genre=genre, topic=topic)), context)
+            elif kind == "chapter":
+                request = ask(url, model, abilities, ASK_CHAPTERS.format(genre=genre, topic=topic), context)
+            elif kind == "cutscene":
+                request = ask(url, model, abilities, ASK_CUTSCENE.format(genre=genre, scene=random.choice(SCENES)), context)
+            else:
+                request = adventure_request()
+                if request is None:
+                    continue
+        except (OSError, ValueError) as e:
+            print(f"{RED}No request came ({e}); waiting a minute.{END}\n")
+            time.sleep(60)
+            continue
+        print(f"{BOLD}{YELLOW}═══ Story {number} ({kind}) ═══{END}\n{CYAN}{BOLD}Person:{END}{CYAN} {request}{END}\n")
+        messages = [{"role": "user", "content": request}]
+        story = write(messages, kind, request)
+        if kind != "chapter" or not story:
+            continue
+        chapters = story
+        for _ in range(random.choice((1, 1, 2))):          # one or two "next" turns
+            if late():
+                break
+            try:
+                more = ask(url, model, abilities, ASK_NEXT.format(chapter=story[-3000:], how=random.choice(NEXTS)), context, 120)
+            except (OSError, ValueError):
+                break
+            print(f"{CYAN}{BOLD}Person:{END}{CYAN} {more}{END}\n")
+            messages = messages + [{"role": "assistant", "content": story}, {"role": "user", "content": more}]
+            story = write(messages, "chapter", more, chapters)
+            if not story:
+                break
+            chapters += "\n\n" + story
+    print(f"{BOLD}Finished. Kept {kept} examples, threw out {thrown}.{END}")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        print(f"\n{YELLOW}Stopped. Everything kept is saved in {OUT / 'examples.jsonl'}.{END}")

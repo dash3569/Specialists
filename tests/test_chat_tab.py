@@ -256,6 +256,17 @@ class Chat(unittest.TestCase):
             page.pick()
             self.assertTrue(page.songwriter.get())                           # picking the song chat turns it back on
             self.assertFalse(window.rpg.SONGS if getattr(window, "rpg", None) else C.ChatPage.SONGS is False)
+            page.new_chat()
+            page.storyteller.set(True)
+            page.stories_switched()
+            self.assertFalse(page.songwriter.get())                          # one helper at a time
+            page.entry.insert("1.0", "A story about a lighthouse")
+            page.send()
+            self.until(root, lambda: page.answer is None)
+            self.assertIn("You are a storyteller", Ollama.asked[-1]["messages"][0]["content"])
+            page.songwriter.set(True)
+            page.songs_switched()
+            self.assertFalse(page.storyteller.get())
         finally:
             root.destroy()
 

@@ -20,6 +20,7 @@ from tkinter import filedialog, messagebox, ttk
 
 import rulebook
 import songwriter
+import storyteller
 import settings_tab
 
 HOME = Path(__file__).resolve().parent
@@ -305,7 +306,7 @@ def ask_once(url, model, abilities, messages, context, timeout=1800, system=SYST
 
 class ChatPage:
     NEW, DELETE, BOOK = "New chat", "Delete this chat", True      # the RPG page changes these
-    SONGS = True                                                   # the Songwriter (Suno) choice; not in the RPG
+    SONGS = True                                                   # the Songwriter (Suno) and Storyteller choices; not in the RPG
 
     def __init__(self, parent, colours, sans, busy_jobs, folder=None, on_build=None, on_pick=None):
         """on_build(name, request) opens the New game window with them filled in (the "Build this" button).
@@ -355,7 +356,10 @@ class ChatPage:
             tk.Checkbutton(top, text="Rule book: OSRIC", variable=self.use_book, bg=bg, fg=text, selectcolor=panel, activebackground=bg,
                            activeforeground=text, command=self.book_switched).pack(side="right")
         self.songwriter = tk.BooleanVar(value=False)
+        self.storyteller = tk.BooleanVar(value=False)
         if self.SONGS:
+            tk.Checkbutton(top, text="Storyteller", variable=self.storyteller, bg=bg, fg=text, selectcolor=panel, activebackground=bg,
+                           activeforeground=text, command=self.stories_switched).pack(side="right", padx=(8, 0))
             tk.Checkbutton(top, text="Songwriter (Suno)", variable=self.songwriter, bg=bg, fg=text, selectcolor=panel, activebackground=bg,
                            activeforeground=text, command=self.songs_switched).pack(side="right", padx=(8, 0))
         self.note = tk.Label(top, bg=bg, fg=dim, anchor="w")
@@ -552,12 +556,26 @@ class ChatPage:
             self.show_ability()
 
     def songs_switched(self):
-        self.chat["songwriter"] = self.songwriter.get()
-        if self.chat["messages"]:
-            save_chat(self.folder, self.chat)
+        if self.songwriter.get():
+            self.storyteller.set(False)
+        self.helper_switched()
         if self.songwriter.get():
             self.say("Songwriter: ask for a song; you get a title, a style for Suno's \"Style of Music\" box, and the lyrics.")
-        else:
+
+    def stories_switched(self):
+        if self.storyteller.get():
+            self.songwriter.set(False)
+        self.helper_switched()
+        if self.storyteller.get():
+            self.say("Storyteller: ask for a short story, a story in chapters (then say next), a story of an RPG adventure "
+                     "(paste what happened), or a cutscene for a game.")
+
+    def helper_switched(self):
+        """Songwriter or Storyteller was ticked or unticked: the chat remembers it."""
+        self.chat["songwriter"], self.chat["storyteller"] = self.songwriter.get(), self.storyteller.get()
+        if self.chat["messages"]:
+            save_chat(self.folder, self.chat)
+        if not self.songwriter.get() and not self.storyteller.get():
             self.show_ability()
 
     def say(self, words, colour="dim"):
@@ -580,7 +598,9 @@ class ChatPage:
         self.stop()
         self.chat = {"id": f"{time.strftime('%Y%m%d_%H%M%S')}_{time.time_ns() % 1000000:06d}", "title": "", "messages": []}
         if self.songwriter.get():
-            self.chat["songwriter"] = True              # a new chat keeps the Songwriter choice
+            self.chat["songwriter"] = True              # a new chat keeps the Songwriter or Storyteller choice
+        if self.storyteller.get():
+            self.chat["storyteller"] = True
         self.list.selection_clear(0, "end")
         self.show_chat()
         self.entry.focus_set()
@@ -592,6 +612,7 @@ class ChatPage:
             self.stop()
             self.chat = next(c for c in load_chats(self.folder) if c["id"] == wanted)
             self.songwriter.set(bool(self.chat.get("songwriter")))
+            self.storyteller.set(bool(self.chat.get("storyteller")) and not self.songwriter.get())
             self.fill_list()
             self.show_chat()
 
@@ -772,6 +793,8 @@ class ChatPage:
     def system(self):
         if self.songwriter.get():
             return songwriter.SYSTEM + songwriter.EXAMPLES
+        if self.storyteller.get():
+            return storyteller.SYSTEM + storyteller.EXAMPLES
         return SYSTEM
 
     def ready(self, messages, context):
