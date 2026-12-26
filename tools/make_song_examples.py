@@ -72,17 +72,33 @@ def parts(answer):
     return (m.group(1).strip(), m.group(2).strip(), m.group(3).strip()) if m else None
 
 
+def rime(word):
+    """The end of a word from its last vowel sound on: night -> ight, away -> ay, fire -> ire, kick -> ick."""
+    word = re.sub(r"[’']", "", word.lower())
+    word = re.sub(r"in$", "ing", word)                      # workin' rhymes with working
+    if len(word) > 3 and word.endswith("s") and not word.endswith("ss"):
+        word = word[:-1]                                    # dreams rhymes with seems
+    m = re.search(r"([aeiouy]+[^aeiouy]*e?)$", word) if re.search(r"[^aeiouy]e$", word) and len(word) > 3 else None
+    m = m or re.search(r"([aeiouy]+[^aeiouy]*)$", word)
+    return m.group(1) if m else word
+
+
 def rhymes(a, b):
     a, b = a.lower().strip(" .,!?;:'\"()-—"), b.lower().strip(" .,!?;:'\"()-—")
-    if not a or not b:
-        return False
-    if a == b:
+    if not a or not b or a == b:
+        return False                                        # the same word again is not a rhyme
+    ra, rb = rime(a), rime(b)
+    if ra == rb:
         return True
-    return a[-2:] == b[-2:] or (len(a) > 3 and len(b) > 3 and a[-3:-1] == b[-3:-1])
+    same_sound = [("ight", "ite"), ("ay", "ey"), ("ee", "ea"), ("ire", "yre"), ("own", "oun"), ("ow", "o"), ("ue", "oo"),
+                  ("ain", "ane"), ("ore", "our"), ("ore", "oor"), ("ough", "uff"), ("ough", "off"), ("ome", "um"), ("umb", "um"),
+                  ("eat", "eet"), ("ear", "eer"), ("ine", "ign"), ("ole", "oal"), ("ole", "oul"), ("oal", "oul"),
+                  ("oor", "our"), ("eam", "eem"), ("ade", "ayed"), ("ise", "ize")]
+    return any((ra.endswith(x) and rb.endswith(y)) or (ra.endswith(y) and rb.endswith(x)) for x, y in same_sound)
 
 
-def check(answer):
-    """(ok, why not): the program's own checks of one song."""
+def check(answer, request=""):
+    """(ok, why not): the program's own checks of one song; request is what the person asked for (only for a new song)."""
     got = parts(answer)
     if not got:
         return False, "not the TITLE / STYLE / LYRICS form"
@@ -133,8 +149,21 @@ def check(answer):
             if any(rhymes(end, ends[j]) for j in (i - 2, i - 1, i + 1, i + 2) if 0 <= j < len(ends) and j != i):
                 paired += 1
     sung_lines = sum(1 for line in body if not line.startswith("("))
-    if sung_lines and paired / sung_lines < 0.4:
+    if sung_lines and paired / sung_lines < 0.45:
         return False, f"hardly rhymes ({paired} of {sung_lines} lines)"
+    asked = request.lower()
+    if re.search(r"\b(?:just|only) (?:a|one) verse|\bshort\b", asked):
+        if sum(1 for n in names if n.startswith("verse")) > (1 if re.search(r"(?:just|only) (?:a|one) verse", asked) else 2) or size > 1800:
+            return False, "the person asked for a short song"
+    for line in re.findall(r"[\"“]([^\"”]{6,80})[\"”]?", request):   # a line the person wants in it
+        words = re.sub(r"[^a-z ]", "", line.lower()).split()
+        if words and " ".join(words[:4]) not in re.sub(r"[^a-z ]", "", lyrics.lower().replace("\n", " ")):
+            return False, f"the line the person asked for is missing: {line[:40]}"
+    for voice in ("female", "male", "woman", "man", "girl", "guy"):
+        if re.search(rf"\b{voice}\b (?:singer|vocal|voice)", asked):
+            wanted = "female" if voice in ("female", "woman", "girl") else "male"
+            if not re.search(rf"\b{wanted}\b", style.lower()):
+                return False, f"the person asked for a {wanted} singer"
     seen = {}
     for line in body:
         seen[line.lower()] = seen.get(line.lower(), 0) + 1
@@ -179,7 +208,7 @@ def main():
     print(f"{BOLD}Making Suno songwriting examples{END}\nAI: {model}\nKept so far: {kept}\nSaved in {examples}\n"
           f"Ctrl+C stops at any time.\n")
 
-    def write(messages):
+    def write(messages, request=""):
         """The checked song for these messages, or None after three failed tries."""
         nonlocal kept, thrown
         for attempt in range(1, TRIES + 1):
@@ -193,7 +222,7 @@ def main():
                 print(f"\n{RED}{e} Waiting a minute, then trying again.{END}\n")
                 time.sleep(60)
                 continue
-            ok, why = check(answer) if finished else (False, "cut off")
+            ok, why = check(answer, request) if finished else (False, "cut off")
             took = time.time() - started
             if ok:
                 kept += 1
@@ -220,7 +249,7 @@ def main():
             continue
         print(f"{BOLD}{YELLOW}═══ Song {number} ({genre}, {topic}) ═══{END}\n{CYAN}{BOLD}Person:{END}{CYAN} {request}{END}\n")
         messages = [{"role": "user", "content": request}]
-        song = write(messages)
+        song = write(messages, request)
         if song and random.random() < 0.3 and not (deadline and time.time() >= deadline):
             change = random.choice(CHANGES).format(genre=random.choice(GENRES))
             try:
