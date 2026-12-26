@@ -174,6 +174,62 @@ class Window(unittest.TestCase):
             finally:
                 W.JOBS, W.settings_tab.SETTINGS = kept
 
+    def test_the_terminal_ends_with_its_window(self):
+        started = []
+
+        class PretendXterm:
+            def __init__(self, *args, **kwargs):
+                self.ended = False
+                started.append(self)
+
+            def poll(self):
+                return 0 if self.ended else None
+
+            def terminate(self):
+                self.ended = True
+
+            def wait(self, timeout=None):
+                return 0
+
+        real, W.subprocess.Popen = W.subprocess.Popen, PretendXterm
+        try:
+            root = tk.Tk()
+            terminal = W.Terminal(root)
+            terminal.pack()
+            terminal.start()
+            root.update()
+            root.destroy()                 # closed without the window's own Close, as the tests and a crash do
+        finally:
+            W.subprocess.Popen = real
+        self.assertEqual(len(started), 1)
+        self.assertTrue(started[0].ended)
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "Linux only")
+    def test_the_terminal_ends_when_its_program_is_killed(self):
+        import os
+        import signal
+        import subprocess
+        import time
+        parent = subprocess.Popen([sys.executable, "-c", "import subprocess, sys, time; sys.path.insert(0, sys.argv[1]); "
+                                   "import specialists_window as W; "
+                                   "p = subprocess.Popen(['sleep', '60'], preexec_fn=W.end_with_parent); "
+                                   "print(p.pid, flush=True); time.sleep(60)", str(HOME)], stdout=subprocess.PIPE, text=True)
+        child = int(parent.stdout.readline())
+        parent.stdout.close()
+        parent.kill()
+        parent.wait()
+        for _ in range(50):
+            try:
+                os.kill(child, 0)
+            except ProcessLookupError:
+                break
+            if Path(f"/proc/{child}/stat").read_text().split()[2] == "Z":
+                break                      # ended, waiting to be cleaned up
+            time.sleep(0.1)
+        else:
+            os.kill(child, signal.SIGKILL)
+            self.fail("the terminal outlived the program that started it")
+
     def test_settings_keep_the_same(self):
         self.assertEqual((T.same("builder_godot"), T.same("builder")), (T.LIKE_BIG, T.SAME))
         self.assertEqual(T.roles()["fixer_godot"], "Fixer (Godot)")

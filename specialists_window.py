@@ -255,6 +255,18 @@ class XHelper:
         return hit
 
 
+try:
+    PRCTL = ctypes.CDLL(None).prctl                  # Linux only; found now, because the new process may only call it
+except (OSError, AttributeError, TypeError):
+    PRCTL = None
+
+
+def end_with_parent():
+    """In the new xterm, before it starts: Linux ends it when this window's program ends, even when that is killed."""
+    if PRCTL:
+        PRCTL(1, signal.SIGHUP)                      # 1 = PR_SET_PDEATHSIG
+
+
 class Terminal(tk.Frame):
     """A real terminal (xterm) living inside the window, so full-screen programs such as Claude Code work."""
 
@@ -274,6 +286,7 @@ class Terminal(tk.Frame):
         except (OSError, AttributeError):
             self.x = None      # the terminal still works, but keeps its first size
         self.winfo_toplevel().bind("<FocusIn>", self.window_focused, add="+")
+        self.bind("<Destroy>", lambda event: self.stop() if event.widget is self else None, add="+")   # no xterm left behind
         self.note = tk.Frame(self, bg=PANEL)
         self.message = tk.Label(self.note, bg=PANEL, fg=DIM, font=FONT)
         self.message.pack(pady=(24, 8))
@@ -299,7 +312,8 @@ class Terminal(tk.Frame):
              "-b", "6", "-bw", "0", "-sl", "5000", "+sb", "-geometry", "300x80",
              "-xrm", "XTerm*selectToClipboard: true",
              "-xrm", "XTerm*VT100.translations: #override " + self.KEYS],
-            cwd=str(HOME), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            cwd=str(HOME), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            preexec_fn=end_with_parent)
         self.after(500, self.watch)
         for delay in (400, 1200, 3000):      # xterm takes a moment to appear; then fit it to the panel
             self.after(delay, self.fit)
@@ -382,9 +396,16 @@ class Terminal(tk.Frame):
 
     def stop(self):
         if self.x:
-            self.tk.deletefilehandler(self.x.fd)
+            try:
+                self.tk.deletefilehandler(self.x.fd)
+            except tk.TclError:
+                pass
         if self.running():
             self.proc.terminate()
+            try:
+                self.proc.wait(timeout=2)
+            except subprocess.TimeoutExpired:
+                self.proc.kill()
         self.proc = None
 
 
