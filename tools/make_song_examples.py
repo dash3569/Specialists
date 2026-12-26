@@ -125,9 +125,10 @@ def check(answer, request=""):
     names = [name.lower() for name, _ in sections]
     if not any(n.startswith("verse") for n in names) or not any("chorus" in n for n in names):
         return False, "no [Verse] or no [Chorus]"
+    lyric_part = re.compile(r"^(?:verse|chorus|pre-chorus|post-chorus|bridge|refrain|hook)\b", re.I)
     for i, (name, sung) in enumerate(sections):
-        cue_next = i + 1 < len(sections) and SOUNDS.search(sections[i + 1][0])     # [Bridge] then [Steel guitar solo]
-        if not sung and not ALONE.search(name) and not SOUNDS.search(name) and not cue_next:
+        cue_next = i + 1 < len(sections) and not lyric_part.match(sections[i + 1][0])   # [Bridge] then [Steel guitar solo]
+        if not sung and lyric_part.match(name) and not cue_next:
             return False, f"an empty [{name}] (write the words out)"
     if any(re.match(r"^[A-G][#b]?m?\d?(\s+[A-G][#b]?m?\d?)+$", line) or re.search(r"\b(chords?|capo|bpm):", line, re.I)
            for line in body):
