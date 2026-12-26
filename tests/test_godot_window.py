@@ -210,7 +210,8 @@ class Window(unittest.TestCase):
         import signal
         import subprocess
         import time
-        parent = subprocess.Popen([sys.executable, "-c", "import subprocess, sys, time; sys.path.insert(0, sys.argv[1]); "
+        parent = subprocess.Popen([sys.executable, "-c", "import signal, subprocess, sys, time; sys.path.insert(0, sys.argv[1]); "
+                                   "signal.signal(signal.SIGHUP, signal.SIG_IGN); "          # as when started with nohup
                                    "import specialists_window as W; "
                                    "p = subprocess.Popen(['sleep', '60'], preexec_fn=W.end_with_parent); "
                                    "print(p.pid, flush=True); time.sleep(60)", str(HOME)], stdout=subprocess.PIPE, text=True)

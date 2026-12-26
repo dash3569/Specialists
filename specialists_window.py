@@ -264,7 +264,7 @@ except (OSError, AttributeError, TypeError):
 def end_with_parent():
     """In the new xterm, before it starts: Linux ends it when this window's program ends, even when that is killed."""
     if PRCTL:
-        PRCTL(1, signal.SIGHUP)                      # 1 = PR_SET_PDEATHSIG
+        PRCTL(1, signal.SIGTERM)                     # 1 = PR_SET_PDEATHSIG (not SIGHUP: nohup makes it ignored)
 
 
 class Terminal(tk.Frame):
