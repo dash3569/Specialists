@@ -139,7 +139,15 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--adventures", type=int, default=20)
     p.add_argument("--turns", type=int, default=12)
+    p.add_argument("--until", default="", help="stop at this time of day, like 07:30")
     a = p.parse_args()
+    deadline = None
+    if a.until:
+        hour, minute = map(int, a.until.split(":"))
+        now = time.localtime()
+        deadline = time.mktime((now.tm_year, now.tm_mon, now.tm_mday, hour, minute, 0, 0, 0, -1))
+        if deadline <= time.time():
+            deadline += 24 * 3600
     s = settings_tab.read_settings(settings_tab.SETTINGS)
     url = s.get("ollama_url", settings_tab.ADDRESS).rstrip("/")
     context = int(s.get("context_size", "32768")) if s.get("context_size", "").isdigit() else 32768
@@ -165,6 +173,9 @@ def main():
         print(f"{YELLOW}Party: {', '.join(c['name'] + ' (' + c['cls'] + ')' for c in game['party'])}. You play {game['you']}.")
         print(f"Idea: {game['idea'] or '(none: the game master makes one up)'}{END}\n")
         for turn in range(1, a.turns + 1):
+            if deadline and time.time() >= deadline:
+                print(f"{BOLD}It is {a.until}: stopping. Kept {kept} examples, threw out {thrown}.{END}")
+                return
             print(f"{CYAN}{BOLD}{game['you']}:{END}{CYAN} {game['messages'][-1]['content']}{END}\n")
             system = R.system_for(game)
             good = None
