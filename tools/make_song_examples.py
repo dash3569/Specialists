@@ -57,7 +57,12 @@ ASK_CHANGE = ("You are a person using an AI songwriter. It just wrote you this s
               "change it, the way a real person types, about this: {change}. Write only the request.")
 
 SECTION = re.compile(r"^\[([^\]]+)\]\s*$")
-ALONE = re.compile(r"intro|outro|instrumental|solo|break|interlude|drop|end|fade|build|hook|riff|beat|silence", re.I)
+INSTRUMENTS = ["guitar", "banjo", "fiddle", "violin", "drum", "piano", "bass", "horn", "trumpet", "sax", "string", "synth",
+               "organ", "harmonica", "mandolin", "accordion", "cello", "flute", "keys", "percussion", "steel", "808"]
+SOUNDS = re.compile(r"\b(?:" + "|".join(INSTRUMENTS) + r")|\b(?:solo|fade|strum|swell|riff|instrumental|beat drops|sound of|"
+                    r"music|silence|applause|crowd noise|thunder|rain falls|static|hum of|clang|strike)\b", re.I)
+ALONE = re.compile(r"intro|outro|instrumental|solo|break|interlude|drop|end|fade|build|hook|riff|beat|silence|"
+                   + "|".join(INSTRUMENTS) + r"|strum|swell|sound|music|crowd|applause|rain|wind|thunder|static", re.I)
 WORDS = re.compile(r"[a-z']+")
 
 
@@ -104,12 +109,16 @@ def check(answer):
     names = [name.lower() for name, _ in sections]
     if not any(n.startswith("verse") for n in names) or not any("chorus" in n for n in names):
         return False, "no [Verse] or no [Chorus]"
-    for name, sung in sections:
-        if not sung and not ALONE.search(name):
+    for i, (name, sung) in enumerate(sections):
+        cue_next = i + 1 < len(sections) and SOUNDS.search(sections[i + 1][0])     # [Bridge] then [Steel guitar solo]
+        if not sung and not ALONE.search(name) and not SOUNDS.search(name) and not cue_next:
             return False, f"an empty [{name}] (write the words out)"
     if any(re.match(r"^[A-G][#b]?m?\d?(\s+[A-G][#b]?m?\d?)+$", line) or re.search(r"\b(chords?|capo|bpm):", line, re.I)
            for line in body):
         return False, "chords or notes in the lyrics"
+    for line in body:
+        if line.startswith("(") and SOUNDS.search(line):
+            return False, f"a sound note in (parentheses), which Suno would sing: {line[:50]}"
     if any(len(line) > 90 for line in body):
         return False, "a line too long to sing"
     size = len(lyrics)
