@@ -48,91 +48,41 @@ ASK_NEXT = ("You are reading a story an AI storyteller is writing for you in cha
 NEXTS = ["Just ask for the next chapter.", "Ask for the next chapter and say one thing you want to happen in it.",
          "Ask for the next chapter and say which character you want more of."]
 ASK_CUTSCENE = ("You are making a video game and ask an AI writer for a cutscene. Type one request the way a real person types, "
-                "one to three sentences: a {genre} game, a scene where {scene}. Name one or two of the characters. Write only the request.")
+                "one to three sentences: a {genre} game, a scene where {scene}. The main characters are called {names}. {detail} "
+                "Write only the request.")
 SCENES = ["the hero meets the villain for the first time", "the party arrives at a ruined town", "a friend betrays the hero",
           "the crew wakes up on a strange planet", "the boss of the level reveals a secret", "the hero returns home after the war",
           "two rivals agree to work together", "a merchant warns the hero about the road ahead", "the hero's mentor dies",
           "the final battle is about to begin", "the hero finds a mysterious map", "the town is attacked at night"]
+SCENES += ["two old friends say goodbye at a crossroads", "the hero talks their way past a guard", "somebody has eaten the last of the food",
+           "a prisoner offers the hero a deal", "the crew votes on whether to turn back", "the hero gives back something they stole",
+           "a child asks the hero a hard question", "the party finds someone already living in their hideout",
+           "the hero loses a bet", "a messenger brings news nobody believes", "two siblings argue over what their father left them",
+           "the villain asks the hero for help"]
+# Names and places the AI doesn't reach for by itself (left alone it writes Elara, Kael and Jax in rainy Oakhaven every time)
+PEOPLE = ["Agnes", "Tobias", "Ines", "Desmond", "Priya", "Walt", "Noor", "Hector", "Bridget", "Osman", "Lucille", "Pavel", "Yusuf",
+          "Greta", "Clement", "Ruth", "Tomasz", "Odette", "Femi", "Harriet", "Ignacio", "Sunniva", "Barton", "Mei", "Lorcan", "Delphine",
+          "Amos", "Zofia", "Curtis", "Imogen", "Rafael", "Nettie", "Dmitri", "Winnie", "Kofi", "Marguerite", "Stig", "Paloma", "Edwin", "Tamsin"]
+PLACES = ["Pell's Crossing", "Saltmarsh Row", "Dunmoor", "Kettle Hill", "Port Harrow", "Three Wells", "Cinder Flats", "Marrow Bay", "Low Tansy",
+          "Quarry Nine", "Gullet Pass", "Hobb's End", "Station Forty", "Windlass", "Red Clover", "the Sumps", "Tallow Street", "Brackwater"]
+MOODS = ["It happens at noon on a hot, dry day.", "It is a clear, freezing morning.", "It happens in the middle of a noisy market.",
+         "It is snowing.", "It is a windy afternoon.", "It happens at sunset, in fine weather.", "It happens in a warm, crowded kitchen.",
+         "It happens on something that is moving, like a cart, a train or a ship.", "It is a quiet Sunday.", "Fog has come in."]
+WORN = ["oakhaven", "aethelgard", "blackwood"]       # places the AI uses again and again
+
+
+def cutscene_ask(genre):
+    """What to ask the pretend person for: other names each time, and often a place or the weather."""
+    detail = random.choice((f"The place is called {random.choice(PLACES)}.", random.choice(MOODS),
+                            f"The place is called {random.choice(PLACES)}. {random.choice(MOODS)}"))
+    return ASK_CUTSCENE.format(genre=genre, scene=random.choice(SCENES), names=" and ".join(random.sample(PEOPLE, 2)), detail=detail)
+
+
 ASK_RPG = ("Here is a role-playing game we played.\n\nSetting: {genre}\nThe party: {party}\n{idea}\nWhat happened:\n{events}\n\n"
            "{how}")
 RPG_HOWS = ["Write this adventure as a story, like a chapter in a novel.", "turn this into a story please",
             "Can you write what happened as a short story? Tell it from {hero}'s side.",
             "write our adventure up as a story, make it exciting"]
-
-# Shown to the AI before a cutscene request, as if it had written it: the right length and layout. Written by Claude, and
-# never saved with the examples.
-SAMPLE_REQUEST = ("Can you write a cutscene for my fantasy game where Wren tries to cross the river, and Osk the ferryman won't take "
-                  "her money?")
-SAMPLE_SCENE = """CUTSCENE: The Fare
-
-SETTING: A ferry landing on a wide brown river, early morning. Three goats are tied to the only post.
-
-[Wren comes down the bank with a pack on one shoulder and mud to her knees. Osk sits on an upturned bucket, mending a net. He does not get up.]
-
-WREN: How much to cross?
-
-OSK: Depends who's asking.
-
-WREN: Someone with four silver and no patience.
-
-[She holds out the coins. Osk looks at her boots, then at the empty scabbard on her belt.]
-
-OSK: Keep it. I took a man over last night. Paid me in gold. He had a sword too long for him, with a blue cord round the grip.
-
-[Wren's hand goes to the scabbard. A scrap of the same blue cord still hangs from it.]
-
-WREN: Was he hurt?
-
-OSK: Limping. Laughing about it, though.
-
-WREN: That's my brother. He laughs when he's scared.
-
-OSK: Then he was very scared.
-
-[Osk ties off the net, bites the thread and spits it into the water.]
-
-OSK: He asked me to burn the boat once he was over. Gave me a second coin for it.
-
-WREN: And you're still sitting next to it.
-
-OSK: I've had this boat longer than I've had teeth missing. I told him yes and went to bed.
-
-[A horn sounds from the woods behind them. The goats all turn their heads the same way. Wren does too.]
-
-OSK: Friends of yours?
-
-WREN: No.
-
-OSK: Friends of his?
-
-WREN: They were, until he took what they were guarding.
-
-[Osk stands at last. He is much taller than he looked. He unties the goats one by one and slaps the first on the rump, and they trot off up the bank toward the horn.]
-
-WREN: What are you doing?
-
-OSK: Goats get in the way. It's what they're best at. Can you use a pole?
-
-WREN: I can learn.
-
-OSK: You can learn quickly.
-
-[He throws her the long pole. She catches it badly. They shove the ferry off the mud together, and Osk jumps aboard as the first rider breaks out of the trees.]
-
-RIDER: You there! Bring that boat back!
-
-OSK: We're closed!
-
-[An arrow thuds into the bucket where he was sitting. Osk stares at it.]
-
-OSK: I liked that bucket.
-
-WREN: I'll pay you for it.
-
-OSK: You'll pay me by keeping us off the rocks. Left side. Now!
-
-[The current takes the ferry and swings it round. Black rocks rise out of the water ahead. Wren plants the pole.]"""
-
 
 CLICHES = ["shiver ran down", "little did", "the air was thick", "testament to", "tapestry", "a wave of", "barely above a whisper",
            "eyes widened", "let out a breath", "heart pounded", "in that moment", "unbeknownst", "the weight of", "elara",
@@ -234,6 +184,9 @@ def check(answer, kind, request="", before=""):
             return False, f"speech inside [brackets]: {boxed[0][:50]}"
         if len(speakers) < 2:
             return False, "fewer than two people speak"
+        worn = [w for w in WORN if w in text.lower() and w not in request.lower()]
+        if worn:
+            return False, f"a worn-out place name: {worn[0].capitalize()}"
         changed = changed_name(text, request)
         if changed:
             return False, f"a name is spelled two ways: {changed[0]} and {changed[1]}"
@@ -317,7 +270,7 @@ def main():
 
     def write(messages, kind, request, before=""):
         nonlocal kept, thrown
-        shown = [{"role": "user", "content": SAMPLE_REQUEST}, {"role": "assistant", "content": SAMPLE_SCENE}] if kind == "cutscene" else []
+        shown = [{"role": "user", "content": storyteller.SAMPLE_REQUEST}, {"role": "assistant", "content": storyteller.SAMPLE_SCENE}] if kind == "cutscene" else []
         for attempt in range(1, TRIES + 1):
             wait_for_room(url, model)
             print(f"{GREY}Storyteller ({kind}, try {attempt}):{END}")
@@ -362,7 +315,7 @@ def main():
             elif kind == "chapter":
                 request = ask(url, model, abilities, ASK_CHAPTERS.format(genre=genre, topic=topic), context)
             elif kind == "cutscene":
-                request = ask(url, model, abilities, ASK_CUTSCENE.format(genre=genre, scene=random.choice(SCENES)), context)
+                request = ask(url, model, abilities, cutscene_ask(genre), context)
             else:
                 request = adventure_request()
                 if request is None:

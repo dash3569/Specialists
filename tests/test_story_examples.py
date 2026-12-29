@@ -46,8 +46,21 @@ class Cutscenes(unittest.TestCase):
         self.assertIsNone(M.changed_name(scene(one="ALEX", inside="the Apex")))
 
     def test_the_sample_passes_its_own_checks(self):
-        self.assertEqual(M.check(M.SAMPLE_SCENE, "cutscene", M.SAMPLE_REQUEST), (True, ""))
-        self.assertLessEqual(M.words(M.SAMPLE_SCENE), 700)
+        self.assertEqual(M.check(M.storyteller.SAMPLE_SCENE, "cutscene", M.storyteller.SAMPLE_REQUEST), (True, ""))
+        self.assertLessEqual(M.words(M.storyteller.SAMPLE_SCENE), 700)
+
+    def test_the_chat_shows_the_sample(self):
+        self.assertIn(M.storyteller.SAMPLE_SCENE, M.storyteller.EXAMPLES)
+
+    def test_worn_out_places(self):
+        text = scene().replace("A river", "The river at Oakhaven")
+        self.assertIn("worn-out", M.check(text, "cutscene")[1])
+        self.assertTrue(M.check(text, "cutscene", "A scene in Oakhaven with Elena.")[0])
+
+    def test_requests_are_varied(self):
+        asks = [M.cutscene_ask("western") for _ in range(50)]
+        self.assertGreater(len(set(asks)), 45)
+        self.assertFalse([a for a in asks if "{" in a])
 
     def test_length(self):
         self.assertTrue(M.check(scene(lines=85), "cutscene")[0])           # about 1,120 words

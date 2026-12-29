@@ -520,3 +520,8 @@ Not needed for step 1. Ask before the step that needs them:
   before each cutscene request, never saved) gave 27 kept of 29 in an hour, about 515 words each, none copying it. After reading them, 5 of the 27
   were taken out; the checker now also catches one-off name slips ("Jordans slides") and speech inside [brackets]. 84 cutscenes in all.
   The Storyteller in Chat doesn't show the AI the sample yet: ask the owner.
+- 2026-12-29 Storyteller: the sample cutscene now lives in `storyteller.py` and the Storyteller in Chat shows it too (`EXAMPLES`). One try each with
+  the 35B: a cutscene of 1,185 words (still long: the sample works less well there than in the example maker) and a normal 1,415-word story.
+  The example maker now picks names, places, weather and 12 more scenes (`cutscene_ask`) and throws out worn-out places (`WORN`). Four tries, four
+  passed, one taken out after reading (it contradicted itself). 87 cutscenes. The owner starts the next overnight run by saying go:
+  `python3 tools/make_story_examples.py --kinds cutscene --until 07:30` in a window.
