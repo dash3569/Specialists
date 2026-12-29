@@ -516,3 +516,7 @@ Not needed for step 1. Ask before the step that needs them:
 - 2026-12-29 Storyteller cutscenes: the 35B kept only 14 of 84 in a night (62 were over 1,000 words). Now: `storyteller.py` asks for 500 to 700
   words, never over 1,200 (the owner is fine with 1,200); `tools/make_story_examples.py` has `--kinds` and throws out scenes that spell a name two
   ways (`changed_name`). Tests: `tests/test_story_examples.py`. A 20-minute trial kept 1 good scene of 6; next try: show the AI an example scene.
+- 2026-12-29 Storyteller cutscenes, the example scene worked: `SAMPLE_SCENE` in `tools/make_story_examples.py` (written by Claude, shown to the AI
+  before each cutscene request, never saved) gave 27 kept of 29 in an hour, about 515 words each, none copying it. After reading them, 5 of the 27
+  were taken out; the checker now also catches one-off name slips ("Jordans slides") and speech inside [brackets]. 84 cutscenes in all.
+  The Storyteller in Chat doesn't show the AI the sample yet: ask the owner.

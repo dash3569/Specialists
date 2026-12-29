@@ -29,12 +29,25 @@ class Cutscenes(unittest.TestCase):
         self.assertEqual(M.changed_name(text), ("Elias", "Elise"))
         self.assertIsNone(M.changed_name(text, "A scene with Elias and Elise."))
 
+    def test_one_slip_at_the_start_of_an_action(self):
+        self.assertEqual(M.changed_name(scene(one="JORDAN", inside="Jordan") + "\n\n[Jordans slides the phone away.]"), ("Jordan", "Jordans"))
+        self.assertEqual(M.changed_name(scene(one="SALUCCI", inside="Salucci") + "\n\n[Sallucci kicks the door.]"), ("Salucci", "Sallucci"))
+
+    def test_speech_in_brackets(self):
+        ok, why = M.check(scene() + "\n\n[ELENA: Let me go.]", "cutscene")
+        self.assertFalse(ok)
+        self.assertIn("speech inside", why)
+
     def test_alike_names_that_are_fine(self):
         self.assertIsNone(M.changed_name(scene(one="MARA", two="MARK"), "A scene where Mark meets Lara and Mara."))
         self.assertIsNone(M.changed_name(scene(one="MILLER", inside="the Millers")))
         self.assertIsNone(M.changed_name(scene(one="VANCE", inside="Someone")  + "\n\n[Dance music starts.]"))
 
         self.assertIsNone(M.changed_name(scene(one="ALEX", inside="the Apex")))
+
+    def test_the_sample_passes_its_own_checks(self):
+        self.assertEqual(M.check(M.SAMPLE_SCENE, "cutscene", M.SAMPLE_REQUEST), (True, ""))
+        self.assertLessEqual(M.words(M.SAMPLE_SCENE), 700)
 
     def test_length(self):
         self.assertTrue(M.check(scene(lines=85), "cutscene")[0])           # about 1,120 words

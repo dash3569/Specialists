@@ -59,6 +59,81 @@ RPG_HOWS = ["Write this adventure as a story, like a chapter in a novel.", "turn
             "Can you write what happened as a short story? Tell it from {hero}'s side.",
             "write our adventure up as a story, make it exciting"]
 
+# Shown to the AI before a cutscene request, as if it had written it: the right length and layout. Written by Claude, and
+# never saved with the examples.
+SAMPLE_REQUEST = ("Can you write a cutscene for my fantasy game where Wren tries to cross the river, and Osk the ferryman won't take "
+                  "her money?")
+SAMPLE_SCENE = """CUTSCENE: The Fare
+
+SETTING: A ferry landing on a wide brown river, early morning. Three goats are tied to the only post.
+
+[Wren comes down the bank with a pack on one shoulder and mud to her knees. Osk sits on an upturned bucket, mending a net. He does not get up.]
+
+WREN: How much to cross?
+
+OSK: Depends who's asking.
+
+WREN: Someone with four silver and no patience.
+
+[She holds out the coins. Osk looks at her boots, then at the empty scabbard on her belt.]
+
+OSK: Keep it. I took a man over last night. Paid me in gold. He had a sword too long for him, with a blue cord round the grip.
+
+[Wren's hand goes to the scabbard. A scrap of the same blue cord still hangs from it.]
+
+WREN: Was he hurt?
+
+OSK: Limping. Laughing about it, though.
+
+WREN: That's my brother. He laughs when he's scared.
+
+OSK: Then he was very scared.
+
+[Osk ties off the net, bites the thread and spits it into the water.]
+
+OSK: He asked me to burn the boat once he was over. Gave me a second coin for it.
+
+WREN: And you're still sitting next to it.
+
+OSK: I've had this boat longer than I've had teeth missing. I told him yes and went to bed.
+
+[A horn sounds from the woods behind them. The goats all turn their heads the same way. Wren does too.]
+
+OSK: Friends of yours?
+
+WREN: No.
+
+OSK: Friends of his?
+
+WREN: They were, until he took what they were guarding.
+
+[Osk stands at last. He is much taller than he looked. He unties the goats one by one and slaps the first on the rump, and they trot off up the bank toward the horn.]
+
+WREN: What are you doing?
+
+OSK: Goats get in the way. It's what they're best at. Can you use a pole?
+
+WREN: I can learn.
+
+OSK: You can learn quickly.
+
+[He throws her the long pole. She catches it badly. They shove the ferry off the mud together, and Osk jumps aboard as the first rider breaks out of the trees.]
+
+RIDER: You there! Bring that boat back!
+
+OSK: We're closed!
+
+[An arrow thuds into the bucket where he was sitting. Osk stares at it.]
+
+OSK: I liked that bucket.
+
+WREN: I'll pay you for it.
+
+OSK: You'll pay me by keeping us off the rocks. Left side. Now!
+
+[The current takes the ferry and swings it round. Black rocks rise out of the water ahead. Wren plants the pole.]"""
+
+
 CLICHES = ["shiver ran down", "little did", "the air was thick", "testament to", "tapestry", "a wave of", "barely above a whisper",
            "eyes widened", "let out a breath", "heart pounded", "in that moment", "unbeknownst", "the weight of", "elara",
            "a mix of", "sent shivers", "time seemed to", "it was as if"]
@@ -98,6 +173,10 @@ def changed_name(text, request=""):
     asked = names(request)
     # Whoever starts an [action] line twice or more, and is never a plain word: Elise, when the speaker is ELIAS
     starts = [w.lower() for w in re.findall(r"^\[([A-Z][A-Za-z]{4,})\b", text, re.M)]
+    for speaker in sorted(speakers):               # one slip is enough here: "[Jordans slides the phone" or "[Sallucci kicks"
+        for other in sorted(set(starts) - speakers - asked):
+            if one_letter_apart(speaker, other) and not re.search(rf"\b{other}\b", text):
+                return speaker.capitalize(), other.capitalize()
     acting = {w for w in starts if starts.count(w) > 1 and not re.search(rf"\b{w}\b", text)}
     for speaker in sorted(speakers):
         for other in sorted(acting - speakers - asked):
@@ -150,6 +229,9 @@ def check(answer, kind, request="", before=""):
         if bad:
             return False, f"a line that is neither [action] nor NAME: words: {bad[0][:50]}"
         speakers = {line.split(":", 1)[0] for line in body if not line.startswith("[")}
+        boxed = [line for line in body if any(line.upper().startswith(f"[{name.upper()}: ") for name in speakers)]
+        if boxed:
+            return False, f"speech inside [brackets]: {boxed[0][:50]}"
         if len(speakers) < 2:
             return False, "fewer than two people speak"
         changed = changed_name(text, request)
@@ -235,12 +317,13 @@ def main():
 
     def write(messages, kind, request, before=""):
         nonlocal kept, thrown
+        shown = [{"role": "user", "content": SAMPLE_REQUEST}, {"role": "assistant", "content": SAMPLE_SCENE}] if kind == "cutscene" else []
         for attempt in range(1, TRIES + 1):
             wait_for_room(url, model)
             print(f"{GREY}Storyteller ({kind}, try {attempt}):{END}")
             started = time.time()
             try:
-                answer, finished = stream(url, model, abilities, SYSTEM, messages, context, lambda t: print(t, end="", flush=True))
+                answer, finished = stream(url, model, abilities, SYSTEM, shown + messages, context, lambda t: print(t, end="", flush=True))
             except OSError as e:
                 print(f"\n{RED}{e} Waiting a minute, then trying again.{END}\n")
                 time.sleep(60)
