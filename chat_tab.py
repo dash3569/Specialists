@@ -794,11 +794,17 @@ class ChatPage:
         if self.songwriter.get():
             return songwriter.SYSTEM + songwriter.EXAMPLES
         if self.storyteller.get():
-            return storyteller.SYSTEM + storyteller.EXAMPLES
+            return storyteller.SYSTEM
         return SYSTEM
 
     def ready(self, messages, context):
-        return fit(messages, context, self.system())
+        if not self.storyteller.get():
+            return fit(messages, context, self.system())
+        # Only in what is sent, never in the saved chat: a good cutscene when one is asked for, and fresh names for a new story
+        shown = storyteller.sample_for(messages)
+        newest = {**messages[-1], "content": messages[-1]["content"] + storyteller.fresh_names(messages, self.chat["id"])}
+        kept, left_out = fit(messages[:-1] + [newest], context - sum(size(m) for m in shown), self.system())
+        return shown + kept, left_out
 
     def dress(self, message):
         """Add to a new message before it is saved (here: the rule book pages)."""
@@ -809,6 +815,11 @@ class ChatPage:
 
     def answered(self, message):
         """An answer was kept (message is already in the chat)."""
+        if self.storyteller.get() and not message.get("note"):
+            asked = [m["content"] for m in self.chat["messages"] if m["role"] == "user"]
+            note = storyteller.look_over(message["content"], " ".join(asked))
+            if note:
+                message["note"] = note
 
     def send(self, words=None):
         if self.answer is not None:

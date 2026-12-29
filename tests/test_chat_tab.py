@@ -264,6 +264,18 @@ class Chat(unittest.TestCase):
             page.send()
             self.until(root, lambda: page.answer is None)
             self.assertIn("You are a storyteller", Ollama.asked[-1]["messages"][0]["content"])
+            self.assertNotIn("The Fare", json.dumps(Ollama.asked[-1]["messages"]))        # the sample is only for cutscenes
+            page.entry.insert("1.0", "Now a cutscene about a lighthouse")
+            page.send()
+            self.until(root, lambda: page.answer is None)
+            sent = Ollama.asked[-1]["messages"]
+            self.assertIn("CUTSCENE: The Fare", sent[2]["content"])
+            self.assertTrue(sent[-1]["content"].startswith("Now a cutscene about a lighthouse\n\n(For anyone I haven't named"))
+            self.assertEqual([m["content"] for m in page.chat["messages"] if m["role"] == "user"][-1], "Now a cutscene about a lighthouse")
+            self.assertNotIn("The Fare", json.dumps(page.chat))                           # and never saved in the chat
+            page.chat["messages"].append({"role": "assistant", "content": "CUTSCENE: X\n\n[Elena waits by the door.]\n\nELEAN: Hello.\n\n[Then Elena leaves.]"})
+            page.answered(page.chat["messages"][-1])
+            self.assertIn("two ways", page.chat["messages"][-1]["note"])
             page.songwriter.set(True)
             page.songs_switched()
             self.assertFalse(page.storyteller.get())

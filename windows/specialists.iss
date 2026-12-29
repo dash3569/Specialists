@@ -32,6 +32,8 @@ Source: "..\settings_tab.py"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\chat_tab.py"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\rpg_tab.py"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\rulebook.py"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\songwriter.py"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\storyteller.py"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\references\osric\book.json"; DestDir: "{app}\references\osric"; Flags: ignoreversion
 Source: "..\story_maker.py"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\README.md"; DestDir: "{app}"; Flags: ignoreversion

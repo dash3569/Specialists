@@ -525,3 +525,9 @@ Not needed for step 1. Ask before the step that needs them:
   The example maker now picks names, places, weather and 12 more scenes (`cutscene_ask`) and throws out worn-out places (`WORN`). Four tries, four
   passed, one taken out after reading (it contradicted itself). 87 cutscenes. The owner starts the next overnight run by saying go:
   `python3 tools/make_story_examples.py --kinds cutscene --until 07:30` in a window.
+- 2026-12-29 Storyteller in Chat, improvements built in (the owner asked; no GPU rental date yet): when a cutscene is asked for, the AI sees the sample
+  as its own earlier answer (`sample_for`; the same pirate scene went from 1,185 to 488 words); a new story gets 4 fresh names and a place added to the
+  request, only in what is sent (`fresh_names`; the same names among the instructions were ignored); a finished cutscene is checked (`look_over`: names
+  spelled two ways, over 1,200 words) and a note is shown under it. Known: ordinary stories may still say Elias or Oakhaven.
+  Windows: every installer build had failed since 2026-12-26, because a test of the Linux-only xterm terminal ran on Windows (now skipped there), and
+  songwriter.py and storyteller.py were missing from `windows/specialists.iss` (added; `tests/test_installer_files.py` checks the list).

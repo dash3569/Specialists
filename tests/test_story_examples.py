@@ -49,8 +49,31 @@ class Cutscenes(unittest.TestCase):
         self.assertEqual(M.check(M.storyteller.SAMPLE_SCENE, "cutscene", M.storyteller.SAMPLE_REQUEST), (True, ""))
         self.assertLessEqual(M.words(M.storyteller.SAMPLE_SCENE), 700)
 
-    def test_the_chat_shows_the_sample(self):
-        self.assertIn(M.storyteller.SAMPLE_SCENE, M.storyteller.EXAMPLES)
+    def test_the_sample_is_shown_only_for_cutscenes(self):
+        S, say = M.storyteller, lambda *turns: [{"role": r, "content": c} for r, c in turns]
+        self.assertEqual(S.sample_for(say(("user", "Write a cut scene with a dragon")))[1]["content"], S.SAMPLE_SCENE)
+        self.assertEqual(S.sample_for(say(("user", "A story about a lighthouse"))), [])
+        before = (("user", "A cutscene please"), ("assistant", "CUTSCENE: The Door"))
+        self.assertTrue(S.sample_for(say(*before, ("user", "make it shorter"))))
+        self.assertEqual(S.sample_for(say(*before, ("user", "now write a story about them"))), [])
+
+    def test_fresh_names_only_for_a_new_story(self):
+        fresh, user = M.storyteller.fresh_names, lambda text: {"role": "user", "content": text}
+        first = [user("A story about a lighthouse")]
+        self.assertEqual(fresh(first, "a"), fresh(first, "a"))
+        self.assertGreater(len({fresh(first, n) for n in range(20)}), 15)
+        self.assertNotIn("{", fresh(first, "a"))
+        chat = first + [{"role": "assistant", "content": "CHAPTER 1: The Lamp"}]
+        for more in ("next", "Write the next chapter of the story", "make it sadder"):
+            self.assertEqual(fresh(chat + [user(more)], "a"), "")
+        self.assertTrue(fresh(chat + [user("Now a cutscene about a train")], "a"))
+
+    def test_the_chat_looks_a_cutscene_over(self):
+        look = M.storyteller.look_over
+        self.assertEqual(look(scene()), "")
+        self.assertIn("Elean and Elena", look(scene(one="ELEAN")))
+        self.assertIn("it is long", look(scene(lines=110)))
+        self.assertEqual(look("TITLE: The Door\n\n" + scene(one="ELEAN", lines=110)), "")
 
     def test_worn_out_places(self):
         text = scene().replace("A river", "The river at Oakhaven")

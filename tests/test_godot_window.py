@@ -174,6 +174,7 @@ class Window(unittest.TestCase):
             finally:
                 W.JOBS, W.settings_tab.SETTINGS = kept
 
+    @unittest.skipUnless(sys.platform.startswith("linux"), "the built-in terminal (xterm) is Linux only")
     def test_the_terminal_ends_with_its_window(self):
         started = []
 

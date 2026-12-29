@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import chat_tab                                    # noqa: E402
 import settings_tab                                # noqa: E402
 import storyteller                                 # noqa: E402
+from storyteller import PEOPLE, PLACES, changed_name, words        # noqa: E402
 from make_rpg_examples import stream, wait_for_room, GREY, CYAN, GREEN, RED, YELLOW, BOLD, END   # noqa: E402
 
 OUT = chat_tab.HOME / "training" / "story_examples"
@@ -59,12 +60,6 @@ SCENES += ["two old friends say goodbye at a crossroads", "the hero talks their 
            "a child asks the hero a hard question", "the party finds someone already living in their hideout",
            "the hero loses a bet", "a messenger brings news nobody believes", "two siblings argue over what their father left them",
            "the villain asks the hero for help"]
-# Names and places the AI doesn't reach for by itself (left alone it writes Elara, Kael and Jax in rainy Oakhaven every time)
-PEOPLE = ["Agnes", "Tobias", "Ines", "Desmond", "Priya", "Walt", "Noor", "Hector", "Bridget", "Osman", "Lucille", "Pavel", "Yusuf",
-          "Greta", "Clement", "Ruth", "Tomasz", "Odette", "Femi", "Harriet", "Ignacio", "Sunniva", "Barton", "Mei", "Lorcan", "Delphine",
-          "Amos", "Zofia", "Curtis", "Imogen", "Rafael", "Nettie", "Dmitri", "Winnie", "Kofi", "Marguerite", "Stig", "Paloma", "Edwin", "Tamsin"]
-PLACES = ["Pell's Crossing", "Saltmarsh Row", "Dunmoor", "Kettle Hill", "Port Harrow", "Three Wells", "Cinder Flats", "Marrow Bay", "Low Tansy",
-          "Quarry Nine", "Gullet Pass", "Hobb's End", "Station Forty", "Windlass", "Red Clover", "the Sumps", "Tallow Street", "Brackwater"]
 MOODS = ["It happens at noon on a hot, dry day.", "It is a clear, freezing morning.", "It happens in the middle of a noisy market.",
          "It is snowing.", "It is a windy afternoon.", "It happens at sunset, in fine weather.", "It happens in a warm, crowded kitchen.",
          "It happens on something that is moving, like a cart, a train or a ship.", "It is a quiet Sunday.", "Fog has come in."]
@@ -94,53 +89,6 @@ COMMON = {"The", "And", "But", "She", "Her", "His", "They", "Then", "When", "Wha
           "Still", "Who", "How", "Why", "Where", "All", "Some", "After", "Before", "Once", "From", "Into", "Over", "You", "Your",
           "Our", "Him", "Them", "Out", "Back", "God", "Every", "Each", "Nothing", "Something", "Maybe", "Well", "Like", "Too",
           "Behind", "Inside", "Outside", "Above", "Below", "Then", "Somewhere", "Someone", "Everyone", "Because", "While", "Until"}
-
-
-def words(text):
-    return len(re.findall(r"[A-Za-z']+", text))
-
-
-def one_letter_apart(a, b):
-    """True when one letter was added, left out or swapped with its neighbour, or changed in a longer name (short names
-    with one letter changed, like Alex and Apex or Mara and Maya, are usually two different names)."""
-    if a == b or abs(len(a) - len(b)) > 1:
-        return False
-    if len(a) == len(b):
-        wrong = [i for i in range(len(a)) if a[i] != b[i]]
-        return (len(wrong) == 1 and len(a) >= 6) or (len(wrong) == 2 and wrong[1] == wrong[0] + 1
-                                   and a[wrong[0]] == b[wrong[1]] and a[wrong[1]] == b[wrong[0]])
-    small, big = sorted((a, b), key=len)
-    return any(big[:i] + big[i + 1:] == small for i in range(len(big)))
-
-
-def changed_name(text, request=""):
-    """(speaker, other spelling) when a cutscene spells a speaker's name in two ways (ELEAN and Elena), or None.
-    Two names the person asked for are two people, however alike. A plural (the Millers) is fine."""
-    def names(t):                                  # capitals in the middle of a sentence: names, not first words
-        return {w.lower() for w in re.findall(r"(?<=[a-z,] )[A-Z][A-Za-z]{3,}\b", t)}
-    speakers = {w.lower() for line in re.findall(r"^([A-Z][A-Za-z .'-]{0,30}): \S", text, re.M)
-                for w in re.findall(r"[A-Za-z]{4,}", line)} - {"cutscene", "setting"}
-    asked = names(request)
-    # Whoever starts an [action] line twice or more, and is never a plain word: Elise, when the speaker is ELIAS
-    starts = [w.lower() for w in re.findall(r"^\[([A-Z][A-Za-z]{4,})\b", text, re.M)]
-    for speaker in sorted(speakers):               # one slip is enough here: "[Jordans slides the phone" or "[Sallucci kicks"
-        for other in sorted(set(starts) - speakers - asked):
-            if one_letter_apart(speaker, other) and not re.search(rf"\b{other}\b", text):
-                return speaker.capitalize(), other.capitalize()
-    acting = {w for w in starts if starts.count(w) > 1 and not re.search(rf"\b{w}\b", text)}
-    for speaker in sorted(speakers):
-        for other in sorted(acting - speakers - asked):
-            if other[:3] == speaker[:3] and len(other) == len(speaker):
-                return speaker.capitalize(), other.capitalize()
-    for speaker in sorted(speakers):
-        for other in sorted(names(text) | asked | speakers):
-            if speaker in asked and other in asked:
-                continue
-            if other in (speaker + "s", speaker[:-1] if speaker.endswith("s") else ""):
-                continue
-            if one_letter_apart(speaker, other):
-                return speaker.capitalize(), other.capitalize()
-    return None
 
 
 def check(answer, kind, request="", before=""):
