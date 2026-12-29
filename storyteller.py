@@ -12,7 +12,7 @@ A story in chapters: start with "CHAPTER 1: " and the chapter's name, then the c
 
 A story from a role-playing game: the person gives the party and what happened. Turn it into a chapter of a novel, 600 to 1500 words, in the past tense and the third person, with "TITLE: " first. Keep the heroes' names and what they did; add the feelings, sights and sounds the game left out. No dice, no game words like XP, HP or quest.
 
-A cutscene for a game: start with "CUTSCENE: " and its name, then "SETTING: " and one or two sentences of where and when. Then the scene, one line each: what is seen or done in [square brackets], and speech as NAME: words. 250 to 900 words, at least two people speaking, and end on a moment that leads into play.
+A cutscene for a game: start with "CUTSCENE: " and its name, then "SETTING: " and one or two sentences of where and when. Then the scene, one line each: what is seen or done in [square brackets], and speech as NAME: words. Keep it short: aim for 500 to 700 words, about 20 to 30 lines in all, and never more than 1200 words. At least two people speak. Spell every name the same way each time. End as soon as the scene has made its point, on a moment that leads into play.
 
 How to write well:
 - Show what happens through actions, details and talk instead of explaining feelings.

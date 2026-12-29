@@ -75,6 +75,45 @@ def words(text):
     return len(re.findall(r"[A-Za-z']+", text))
 
 
+def one_letter_apart(a, b):
+    """True when one letter was added, left out or swapped with its neighbour, or changed in a longer name (short names
+    with one letter changed, like Alex and Apex or Mara and Maya, are usually two different names)."""
+    if a == b or abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        wrong = [i for i in range(len(a)) if a[i] != b[i]]
+        return (len(wrong) == 1 and len(a) >= 6) or (len(wrong) == 2 and wrong[1] == wrong[0] + 1
+                                   and a[wrong[0]] == b[wrong[1]] and a[wrong[1]] == b[wrong[0]])
+    small, big = sorted((a, b), key=len)
+    return any(big[:i] + big[i + 1:] == small for i in range(len(big)))
+
+
+def changed_name(text, request=""):
+    """(speaker, other spelling) when a cutscene spells a speaker's name in two ways (ELEAN and Elena), or None.
+    Two names the person asked for are two people, however alike. A plural (the Millers) is fine."""
+    def names(t):                                  # capitals in the middle of a sentence: names, not first words
+        return {w.lower() for w in re.findall(r"(?<=[a-z,] )[A-Z][A-Za-z]{3,}\b", t)}
+    speakers = {w.lower() for line in re.findall(r"^([A-Z][A-Za-z .'-]{0,30}): \S", text, re.M)
+                for w in re.findall(r"[A-Za-z]{4,}", line)} - {"cutscene", "setting"}
+    asked = names(request)
+    # Whoever starts an [action] line twice or more, and is never a plain word: Elise, when the speaker is ELIAS
+    starts = [w.lower() for w in re.findall(r"^\[([A-Z][A-Za-z]{4,})\b", text, re.M)]
+    acting = {w for w in starts if starts.count(w) > 1 and not re.search(rf"\b{w}\b", text)}
+    for speaker in sorted(speakers):
+        for other in sorted(acting - speakers - asked):
+            if other[:3] == speaker[:3] and len(other) == len(speaker):
+                return speaker.capitalize(), other.capitalize()
+    for speaker in sorted(speakers):
+        for other in sorted(names(text) | asked | speakers):
+            if speaker in asked and other in asked:
+                continue
+            if other in (speaker + "s", speaker[:-1] if speaker.endswith("s") else ""):
+                continue
+            if one_letter_apart(speaker, other):
+                return speaker.capitalize(), other.capitalize()
+    return None
+
+
 def check(answer, kind, request="", before=""):
     """(ok, why not): the program's own checks of one story. before: the chapters already written (for a next chapter)."""
     text = answer.strip()
@@ -89,7 +128,7 @@ def check(answer, kind, request="", before=""):
     if not first.startswith(head):
         return False, f"it doesn't start with {head.strip()}"
     size = words(text)
-    low, high = {"short": (750, 1700), "chapter": (750, 1700), "rpg": (550, 1700), "cutscene": (230, 1000)}[kind]
+    low, high = {"short": (750, 1700), "chapter": (750, 1700), "rpg": (550, 1700), "cutscene": (230, 1200)}[kind]
     if re.search(r"\b(?:short|quick|brief)\b", request.lower()) and kind == "short":
         low = 500
     if not low <= size <= high:
@@ -113,6 +152,9 @@ def check(answer, kind, request="", before=""):
         speakers = {line.split(":", 1)[0] for line in body if not line.startswith("[")}
         if len(speakers) < 2:
             return False, "fewer than two people speak"
+        changed = changed_name(text, request)
+        if changed:
+            return False, f"a name is spelled two ways: {changed[0]} and {changed[1]}"
     if kind == "rpg":
         if re.search(r"\b(?:XP|HP|RECORD|EVENT|GOLD [+-]|d20|quest log)\b", text):
             return False, "game words in the story"
@@ -168,6 +210,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--stories", type=int, default=1000)
     p.add_argument("--until", default="", help="stop at this time of day, like 07:30")
+    p.add_argument("--kinds", default="", help="only these kinds, like cutscene,rpg (short, chapter, rpg, cutscene)")
     a = p.parse_args()
     deadline = None
     if a.until:
@@ -218,6 +261,12 @@ def main():
         return None
 
     kinds = ["short", "short", "chapter", "rpg", "cutscene"]
+    if a.kinds:
+        kinds = [k.strip() for k in a.kinds.split(",") if k.strip()]
+        wrong = [k for k in kinds if k not in ("short", "chapter", "rpg", "cutscene")]
+        if wrong:
+            p.error("unknown kind: " + ", ".join(wrong))
+        print(f"Only making: {', '.join(kinds)}")
     for number in range(1, a.stories + 1):
         if late():
             print(f"{BOLD}It is {a.until}: stopping. Kept {kept} examples, threw out {thrown}.{END}")

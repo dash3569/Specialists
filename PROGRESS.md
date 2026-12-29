@@ -513,3 +513,6 @@ Not needed for step 1. Ask before the step that needs them:
 - 2026-12-25 RPG: the game master's instructions now hold two good example answers (EXAMPLES in rpg_tab.py, shown only when
   the hero has companions). Their stories are verbatim from the 35B's practice games (tools/make_rpg_examples.py); only wrong
   record lines were trimmed. Practice examples for fine-tuning: training/rpg_examples/examples.jsonl (55 so far, gitignored).
+- 2026-12-29 Storyteller cutscenes: the 35B kept only 14 of 84 in a night (62 were over 1,000 words). Now: `storyteller.py` asks for 500 to 700
+  words, never over 1,200 (the owner is fine with 1,200); `tools/make_story_examples.py` has `--kinds` and throws out scenes that spell a name two
+  ways (`changed_name`). Tests: `tests/test_story_examples.py`. A 20-minute trial kept 1 good scene of 6; next try: show the AI an example scene.
