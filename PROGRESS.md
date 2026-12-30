@@ -535,3 +535,6 @@ Not needed for step 1. Ask before the step that needs them:
   aside (contradictions, wrong names, not what was asked) in `thrown_out_later.jsonl`, 78 kept, 27 of them after small typo fixes. Now 384 examples:
   165 cutscenes, 80 rpg, 77 short, 62 chapters. Passing the checks isn't enough: 45% were bad. The checks missed: labels in odd capitals (NELl, ODette),
   labels that don't match the names asked for (HARLETT, GRETAS), the sample's Wren and Osk turning up, and two scenes in one answer. Not built yet: ask the owner.
+- 2026-12-30 Cutscene checks improved in `tools/make_story_examples.py` (the owner asked): `cast_problem` (odd capitals, names near-missed or missing,
+  the sample's people), one scene per answer, and `tidy` puts speakers' names in capitals. Tried on last night's 142: stops 9 of the 64 bad ones and no good
+  one (11 more had name faults that were fixed by hand). Contradictions still need reading. Not in Chat; no new AI run yet.

@@ -6,6 +6,7 @@ Run it in a terminal to watch:  python3 tools/make_story_examples.py [--stories 
 Ctrl+C stops it at any time; everything kept so far is already saved.
 """
 import argparse
+import difflib
 import json
 import random
 import re
@@ -64,6 +65,37 @@ MOODS = ["It happens at noon on a hot, dry day.", "It is a clear, freezing morni
          "It is snowing.", "It is a windy afternoon.", "It happens at sunset, in fine weather.", "It happens in a warm, crowded kitchen.",
          "It happens on something that is moving, like a cart, a train or a ship.", "It is a quiet Sunday.", "Fog has come in."]
 WORN = ["oakhaven", "aethelgard", "blackwood"]       # places the AI uses again and again
+BORROWED = ["Wren", "Osk", "Halloway"]              # people from the sample scene, and one the AI brings in from nowhere
+
+
+def tidy(answer, kind):
+    """A cutscene with every speaker's name in capitals (the AI sometimes writes "Greta:" or "ODette:")."""
+    if kind != "cutscene":
+        return answer
+    return re.sub(r"^([A-Z][A-Za-z .'-]{0,30}):(?= \S)", lambda m: m.group(1).upper() + ":", answer, flags=re.M)
+
+
+def cast_problem(text, request, speakers):
+    """What is wrong with the people in a cutscene, or "": odd capitals, people from the sample, not the people asked for."""
+    odd = [w for w in re.findall(r"\b[A-Z]{2,}[a-z]+\b", text) if not re.fullmatch(r"[A-Z]+s", w)]
+    if odd:
+        return f"odd capitals: {odd[0]}"
+    borrowed = [n for n in BORROWED if re.search(rf"\b{n}\b", text, re.I) and not re.search(rf"\b{n}\b", request, re.I)]
+    if borrowed:
+        return f"somebody nobody asked for: {borrowed[0]}"
+    asked = [n for n in PEOPLE if re.search(rf"\b{n}\b", request)]
+    missing = [n for n in asked if not re.search(rf"\b{n}\b", text, re.I)]
+    if missing:
+        return f"a name the person asked for is missing: {missing[0]}"
+    seen = {n.capitalize() for n in speakers} | {n for n in NAME.findall(text) if len(re.findall(rf"\b{n}\b", text)) >= 3}
+    for other in sorted(seen - set(PEOPLE) - COMMON):
+        if re.search(rf"\b{re.escape(other)}\b", request, re.I):
+            continue
+        for name in asked:
+            short = name.startswith(other)                                   # Clem for Clement is fine
+            if not short and other[0] == name[0] and difflib.SequenceMatcher(None, other.lower(), name.lower()).ratio() >= 0.66:
+                return f"a name is spelled two ways: {name} and {other}"
+    return ""
 
 
 def cutscene_ask(genre):
@@ -120,6 +152,8 @@ def check(answer, kind, request="", before=""):
     if len(found) >= 3:
         return False, f"clichés: {', '.join(found[:3])}"
     if kind == "cutscene":
+        if len(re.findall(r"^CUTSCENE: ", text, re.M)) > 1:
+            return False, "more than one scene"
         if not re.search(r"^SETTING: ", text, re.M):
             return False, "no SETTING line"
         body = [line for line in paragraphs[1:] if not line.startswith("SETTING: ")]
@@ -138,6 +172,9 @@ def check(answer, kind, request="", before=""):
         changed = changed_name(text, request)
         if changed:
             return False, f"a name is spelled two ways: {changed[0]} and {changed[1]}"
+        cast = cast_problem(text, request, speakers)
+        if cast:
+            return False, cast
     if kind == "rpg":
         if re.search(r"\b(?:XP|HP|RECORD|EVENT|GOLD [+-]|d20|quest log)\b", text):
             return False, "game words in the story"
@@ -229,6 +266,7 @@ def main():
                 print(f"\n{RED}{e} Waiting a minute, then trying again.{END}\n")
                 time.sleep(60)
                 continue
+            answer = tidy(answer, kind)
             ok, why = check(answer, kind, request, before) if finished else (False, "cut off")
             took = time.time() - started
             if ok:

@@ -80,6 +80,29 @@ class Cutscenes(unittest.TestCase):
         self.assertIn("worn-out", M.check(text, "cutscene")[1])
         self.assertTrue(M.check(text, "cutscene", "A scene in Oakhaven with Elena.")[0])
 
+    def test_wrong_people(self):
+        ask = "A scene where Harriet and Clement meet."
+        good = scene(one="HARRIET", two="CLEM", inside="Harriet") + "\n\n[Clement nods.]"
+        self.assertEqual(M.check(good, "cutscene", ask), (True, ""))
+        for text, why in ((good.replace("HARRIET", "HARLETT"), "spelled two ways: Harriet and Harlett"),
+                          (good.replace("[Clement", "[CLEMENt"), "odd capitals: CLEMENt"),
+                          (good.replace("[Clement", "[Somebody"), "is missing: Clement"),
+                          (good + "\n\n[Mrs. Halloway waves.]", "nobody asked for: Halloway"),
+                          (good + "\n\n[Osk mends a net.]", "nobody asked for: Osk")):
+            ok, said = M.check(text, "cutscene", ask)
+            self.assertFalse(ok)
+            self.assertIn(why, said)
+        self.assertTrue(M.check(good + "\n\n[Osk mends a net.]", "cutscene", ask + " Osk is there.")[0])
+        self.assertTrue(M.check(good + "\n\n[The NPCs run.]", "cutscene", ask)[0])
+
+    def test_two_scenes_in_one_answer(self):
+        self.assertEqual(M.check(scene() + "\n\nCUTSCENE: Later\n\n[Morning comes.]", "cutscene"), (False, "more than one scene"))
+
+    def test_speakers_get_capitals(self):
+        self.assertEqual(M.tidy("CUTSCENE: The Door\n\nSETTING: Night.\n\nGreta: Hello.\n\nODette: You: go.\n\n[Stig: no.]", "cutscene"),
+                         "CUTSCENE: The Door\n\nSETTING: Night.\n\nGRETA: Hello.\n\nODETTE: You: go.\n\n[Stig: no.]")
+        self.assertEqual(M.tidy("Greta: Hello.", "short"), "Greta: Hello.")
+
     def test_requests_are_varied(self):
         asks = [M.cutscene_ask("western") for _ in range(50)]
         self.assertGreater(len(set(asks)), 45)
