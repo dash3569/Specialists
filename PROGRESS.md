@@ -531,3 +531,7 @@ Not needed for step 1. Ask before the step that needs them:
   spelled two ways, over 1,200 words) and a note is shown under it. Known: ordinary stories may still say Elias or Oakhaven.
   Windows: every installer build had failed since 2026-12-26, because a test of the Linux-only xterm terminal ran on Windows (now skipped there), and
   songwriter.py and storyteller.py were missing from `windows/specialists.iss` (added; `tests/test_installer_files.py` checks the list).
+- 2026-12-30 Overnight cutscenes (10:50 PM to 07:30, 35B, varied names and places): 142 passed the checks, 125 thrown out. Claude read all 142: 64 set
+  aside (contradictions, wrong names, not what was asked) in `thrown_out_later.jsonl`, 78 kept, 27 of them after small typo fixes. Now 384 examples:
+  165 cutscenes, 80 rpg, 77 short, 62 chapters. Passing the checks isn't enough: 45% were bad. The checks missed: labels in odd capitals (NELl, ODette),
+  labels that don't match the names asked for (HARLETT, GRETAS), the sample's Wren and Osk turning up, and two scenes in one answer. Not built yet: ask the owner.
